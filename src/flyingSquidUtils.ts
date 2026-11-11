@@ -24,14 +24,47 @@ export async function savePlayers (autoSave: boolean) {
   await localServer.savePlayersSingleplayer()
 }
 
-// todo flying squid should expose save function instead
-export const saveServer = async (autoSave = true) => {
-  if (!localServer || fsState.isReadonly) return
-  // todo
+let activeSave: Promise<void> | undefined
+let queuedSave: Promise<void> | undefined
+
+const writeServerToStorage = async (autoSave: boolean) => {
+  const server = localServer
+  if (!server) return
   console.time('save server')
-  const worlds = [(localServer as any).overworld] as Array<import('prismarine-world').world.World>
-  await Promise.all([localServer.writeLevelDat(), savePlayers(autoSave), ...worlds.map(async world => world.saveNow())])
-  console.timeEnd('save server')
+  try {
+    const worlds = [(server as any).overworld] as Array<import('prismarine-world').world.World>
+    // level.dat goes first and alone. The player save reads level.dat back and rewrites it, so running
+    // both at once failed on a new world (no file yet) and could leave either version on top.
+    await server.writeLevelDat()
+    await Promise.all([savePlayers(autoSave), ...worlds.map(async world => world.saveNow())])
+  } finally {
+    console.timeEnd('save server')
+  }
+}
+
+// todo flying squid should expose save function instead
+export const saveServer = async (autoSave = true): Promise<void> => {
+  if (!localServer || fsState.isReadonly) return
+  if (!activeSave) {
+    activeSave = writeServerToStorage(autoSave).finally(() => {
+      activeSave = undefined
+    })
+    return activeSave
+  }
+  // A save is still writing (hiding a tab asks three times in a row). Run one more when it ends so the
+  // newest state is stored too; every caller that arrives meanwhile shares that one.
+  queuedSave ??= activeSave.catch(() => {}).then(async () => {
+    queuedSave = undefined
+    return saveServer(autoSave)
+  })
+  return queuedSave
+}
+
+/** For timers and events that cannot wait for the save or show an error. */
+export const saveServerInBackground = () => {
+  saveServer(true).catch(err => {
+    console.warn('World save failed', err)
+  })
 }
 export const disconnect = async () => {
   if (localServer) {
