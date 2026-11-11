@@ -6,6 +6,15 @@ const allowedBlocks = new Set(['oak_planks', 'oak_log', 'cobblestone', 'glass', 
 type Point = { x: number, y: number, z: number }
 type Action = { kind: 'fill' | 'villager', block: string, from: Point, to: Point }
 let working = false
+let awaitingReply = false
+let conversationBot: typeof bot | undefined
+let history: Array<{ role: 'user' | 'assistant', content: string }> = []
+
+export function handlePipReply (message: string): boolean {
+  if (!awaitingReply || message.startsWith('/') || !miscUiState.singleplayer || miscUiState.wanOpened || conversationBot !== bot) return false
+  void runBuildingAssistant([message])
+  return true
+}
 
 function isPoint (point: unknown): point is Point {
   if (!point || typeof point !== 'object') return false
@@ -29,18 +38,28 @@ function validateActions (value: unknown): Action[] {
 export async function runBuildingAssistant (args: string[]) {
   if (working) { displayClientChat('Pip: I am still working on your last idea.'); return }
   const message = args.join(' ').trim().replace(/^"|"$/g, '')
+  if (message.toLowerCase() === 'stop' || message.toLowerCase() === 'reset') {
+    awaitingReply = false
+    history = []
+    displayClientChat('Pip: Chat closed. Use /ai whenever you need me.')
+    return
+  }
   if (!message || message.length > 600) { displayClientChat('Pip: Try /ai build a small house'); return }
   if (!miscUiState.singleplayer || miscUiState.wanOpened || !localServer || !bot?.entity) { displayClientChat('Pip only builds in your own private single-player world.'); return }
+  if (conversationBot !== bot) { conversationBot = bot; history = []; awaitingReply = false }
   working = true
   displayClientChat('Pip: Thinking about your idea...')
   try {
-    const response = await fetch('/api/demos/opencraft-ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message }), signal: AbortSignal.timeout(55000) })
+    const response = await fetch('/api/demos/opencraft-ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message, history }), signal: AbortSignal.timeout(55000) })
     const result: unknown = await response.json()
     if (!result || typeof result !== 'object') throw new Error('Pip could not make a plan.')
     const plan = result as { error?: string, reply?: string, actions?: unknown }
     if (!response.ok) throw new Error(typeof plan.error === 'string' ? plan.error : 'Pip could not make a plan.')
     const actions = validateActions(plan.actions)
-    if (!actions.length) { displayClientChat(`Pip: ${String(plan.reply || 'Tell me more about your idea.').slice(0, 500)}`); return }
+    const reply = String(plan.reply || 'Tell me more about your idea.').slice(0, 500)
+    const remember = () => { history = [...history, { role: 'user' as const, content: message }, { role: 'assistant' as const, content: reply }].slice(-6) }
+    awaitingReply = actions.length === 0 && reply.trim().endsWith('?')
+    if (!actions.length) { remember(); displayClientChat(`Pip: ${reply}${awaitingReply ? ' (Reply in chat, or type /ai stop.)' : ''}`); return }
     // Only the local single-player server is allowed to receive bounded, validated block updates.
     const server = localServer as any
     const player = server.players?.[0]
@@ -76,6 +95,7 @@ export async function runBuildingAssistant (args: string[]) {
     if (localServer !== server || !miscUiState.singleplayer || miscUiState.wanOpened || server.players.length !== 1) throw new Error('The world changed while I was planning. Please try again.')
     for (const { pos, state } of blocks.values()) await server.setBlock(player.world, pos, state)
     for (const pos of spawns) server.spawnMob(villager.id, player.world, pos)
+    remember()
     displayClientChat(`Pip: ${String(plan.reply || 'Build complete!').slice(0, 500)} (${blocks.size} blocks, ${spawns.length} villagers)`)
   } catch (error) {
     displayClientChat(`Pip: ${error instanceof Error ? error.message.slice(0, 300) : 'Something went wrong. Please try again.'}`)

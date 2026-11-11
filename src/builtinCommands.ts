@@ -10,6 +10,7 @@ import { setLoadingScreenStatus } from './appStatus'
 import { displayClientChat } from './botUtils'
 import { miscUiState } from './globalState'
 import { runBuildingAssistant } from './opencraftAssistant'
+import { runMilitaryCommand } from './militaryCommand'
 
 const notImplemented = () => {
   return 'Not implemented yet'
@@ -88,6 +89,10 @@ export const commands: Array<{
   invoke (args: string[]): Promise<void> | void
   //@ts-format-ignore-region
 }> = [
+  {
+    command: ['/military'],
+    invoke: runMilitaryCommand
+  },
   {
     command: ['/ai'],
     invoke: runBuildingAssistant

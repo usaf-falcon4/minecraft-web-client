@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSnapshot } from 'valtio'
 import { formatMessage, isStringAllowed } from '../chatUtils'
 import { getBuiltinCommandsList, tryHandleBuiltinCommand } from '../builtinCommands'
+import { handlePipReply } from '../opencraftAssistant'
 import { gameAdditionalState, hideCurrentModal, miscUiState } from '../globalState'
 import { options } from '../optionsStorage'
 import { viewerVersionState } from '../viewerConnector'
@@ -182,7 +183,7 @@ const ChatProviderBase = () => {
           lastPingTime.current = Date.now()
         }
 
-        const builtinHandled = tryHandleBuiltinCommand(message)
+        const builtinHandled = handlePipReply(message) || tryHandleBuiltinCommand(message)
         if (getServerIndex() !== undefined && (message.startsWith('/login') || message.startsWith('/register'))) {
           const password = message.split(' ')[1]
           if (password) {
