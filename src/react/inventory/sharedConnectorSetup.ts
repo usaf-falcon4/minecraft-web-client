@@ -4,6 +4,8 @@ import PItem from 'prismarine-item'
 import type { Item } from 'prismarine-item'
 import { renderSlot } from 'minecraft-renderer/src/three/renderSlot'
 import { getItemModelName, getItemNameRaw, RenderItem } from '../../mineflayer/items'
+import { kitIcon } from '../../opencraft/client/kit'
+import { kitKeyOf } from '../../opencraft/kit/kit'
 import { inventoryBundledConfig } from './inventoryTexturesConfig'
 
 // ----- Atlas sprite extraction (for item textures with resource pack support) -----
@@ -93,6 +95,10 @@ export function resolveItemTextures (item: {
   nbt?: any
   components?: any[]
 }): { texture?: string; blockTexture?: BlockTextureRender } {
+  // OpenCraft's vehicles and soldiers have their own pictures.
+  const kitKey = kitKeyOf(item.nbt)
+  const kitTexture = kitKey && kitIcon(kitKey)
+  if (kitTexture) return { texture: kitTexture }
   if (!appViewer?.resourcesManager?.currentResources) return {}
   try {
     const modelName = getItemModelName(

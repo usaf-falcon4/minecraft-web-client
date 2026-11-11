@@ -124,7 +124,10 @@ export const Inventory = () => {
   const handleJeiItemGive = useCallback((item: JEIItem, count: number) => {
     if (!item.type || !loadedData.items[item.type]) return
     const PrismarineItem = require('prismarine-item')(bot.version)
-    const pItem = new PrismarineItem(item.type, count, item.metadata ?? 0)
+    const { nbt } = item as JEIItem & { nbt?: unknown }
+    // Items with their own data (OpenCraft's vehicles and soldiers) come one at a time and keep that data.
+    const pItem = new PrismarineItem(item.type, nbt ? 1 : count, item.metadata ?? 0)
+    if (nbt) pItem.nbt = nbt
     const freeSlot = bot.inventory.firstEmptyInventorySlot()
     if (freeSlot === null) return
     bot._client.write('set_creative_slot', {

@@ -9,6 +9,7 @@ import { blastDamage } from '../life/survival'
 import type { SoundName } from '../signals'
 import { blockTags } from '../tags/tags'
 import { siteChance, type Site } from '../worldgen/sites'
+import { kitStack } from '../kit/deploy'
 import { VEHICLES, vehicleDef, type VehicleDef } from './catalog'
 import { angleBetween, headingTowards, idleControls, newVehicle, restingHeight, stepVehicle, type Controls, type Terrain, type Vehicle } from './drive'
 
@@ -128,8 +129,11 @@ export class Garage {
     return unit
   }
 
-  /** Finds open, level ground near a spot and parks a vehicle there. Looks further and further out, up to 14 blocks. */
-  park (key: string, x: number, y: number, z: number, heading = 0, team?: Team): Unit | undefined {
+  /**
+   * Finds open, level ground near a spot and parks a vehicle there. Looks further and further out, up to 14 blocks.
+   * `clear` is a point the hull must stay off, such as the player who asked for it.
+   */
+  park (key: string, x: number, y: number, z: number, heading = 0, team?: Team, clear?: { x: number, z: number }): Unit | undefined {
     const def = vehicleDef(key)
     if (!def) return undefined
     const { view } = this.life
@@ -138,6 +142,7 @@ export class Garage {
         const turn = ring === 0 ? 0 : step / (ring * 4) * Math.PI * 2
         const px = Math.floor(x + Math.cos(turn) * ring) + 0.5
         const pz = Math.floor(z + Math.sin(turn) * ring) + 0.5
+        if (clear && Math.hypot(clear.x - px, clear.z - pz) < def.length / 2 + 1) continue
         // Not on top of another vehicle.
         if (this.units.some(unit => Math.hypot(unit.state.x - px, unit.state.z - pz) < (unit.def.length + def.length) / 2 + 0.5)) continue
         const ground = view.surfaceY(Math.floor(px), Math.floor(pz), Math.floor(y) + 8, Math.floor(y) - 24)
@@ -410,6 +415,11 @@ export class Garage {
   }
 
   /** Listens to one player: where they look, and when they pull the trigger. */
+  /** The heading a vehicle would have if it faced the way this player is looking. */
+  facing (player: any) {
+    return Math.PI - (this.looks.get(player)?.yaw ?? 0) * Math.PI / 180
+  }
+
   hookPlayer (player: any) {
     const remember = ({ pitch, yaw }: { yaw?: number, pitch?: number } = {}) => {
       if (yaw === undefined || pitch === undefined) return
@@ -576,10 +586,9 @@ export class Garage {
         label: def.label,
         deliver: player => {
           const { x, y, z } = player.position
-          const ahead = this.looks.get(player)
-          const yaw = (ahead?.yaw ?? 0) * Math.PI / 180
+          const heading = this.facing(player)
           // Dropped a few blocks in front of the buyer, facing the same way.
-          const unit = this.park(def.key, x - Math.sin(yaw) * 6, y, z + Math.cos(yaw) * 6, Math.PI - yaw)
+          const unit = this.park(def.key, x - Math.sin(heading) * 6, y, z - Math.cos(heading) * 6, heading)
           return unit ? `${def.label} delivered. Walk up to it and press R to drive.` : undefined
         },
       })
@@ -588,8 +597,7 @@ export class Garage {
       price: 3,
       label: 'Guard Rifle',
       deliver: player => {
-        const { serv } = this.life
-        const item = serv.mcData.itemsByName[RIFLE.item]
+        const item = kitStack(this.life.serv, 'rifle')
         // Into the hand if it is empty, else the first free place on the bar, else the pack.
         const { slots } = player.inventory
         const inHand = 36 + player.heldItemSlot
@@ -599,7 +607,7 @@ export class Garage {
         }
         free ??= player.inventory.firstEmptyInventorySlot()
         if (!item || typeof free !== 'number') return undefined
-        player.inventory.updateSlot(free, new serv.PrismarineItem(item.id, 1))
+        player.inventory.updateSlot(free, item)
         return 'Guard Rifle issued. Hold it and right-click to shoot.'
       },
     })

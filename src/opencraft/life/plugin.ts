@@ -1,4 +1,5 @@
 // Plugs the life system into the single-player server: creatures, survival, weather and the war.
+import { Depot } from '../kit/deploy'
 import type { ColumnBuilder } from '../worldgen/column'
 import { Garage } from '../vehicles/garage'
 import { biomeDef } from '../worldgen/biomes'
@@ -20,6 +21,7 @@ const startLife = (serv: any, world: ColumnBuilder | undefined) => {
   const sky = new SkyDriver(life)
   const garage = new Garage(life, military)
   serv.openCraftGarage = garage
+  serv.openCraftDepot = new Depot(life, garage)
   serv.openCraftLife = life
   serv.openCraftMilitary = military
   serv.openCraftSky = sky
@@ -154,6 +156,8 @@ export const lifePlugin = (worldOf: (serv: any) => ColumnBuilder | undefined) =>
     hookPlayer(player, serv)
     const garage: Garage | undefined = serv.openCraftGarage
     garage?.hookPlayer(player)
+    const depot: Depot | undefined = serv.openCraftDepot
+    depot?.hookPlayer(player)
     // After a teleport the server library waits for a confirmation this game never sends, and ignores every
     // later move: the player looks fine on screen but is frozen for the server. The game does answer a teleport
     // by reporting the new position, so that report is taken as the confirmation.

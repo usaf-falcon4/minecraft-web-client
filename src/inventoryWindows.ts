@@ -17,6 +17,7 @@ import { MessageFormatPart } from './chatUtils'
 import { getItemNameRaw, RenderItem } from './mineflayer/items'
 import { clearInventoryCaches } from './react/inventory/Inventory'
 import { enrichItemStack } from './react/inventory/sharedConnectorSetup'
+import { kitListItems } from './opencraft/client/kit'
 
 let PrismarineItem: typeof Item
 
@@ -369,6 +370,15 @@ export const getItemUsages = (itemName: string): RecipeGuide[] => {
  * Items are enriched with texture/blockTexture data from the rendering pipeline.
  */
 export const getJeiItems = (): JEIItem[] => {
+  // OpenCraft's own vehicles, soldiers and weapons come first. They are not cached with the rest,
+  // because they belong to the world that is open, not to the game version.
+  const kit: JEIItem[] = kitListItems()
+  for (const item of kit) enrichItemStack(item as any)
+  const rest = getVersionJeiItems()
+  return kit.length > 0 ? [...kit, ...rest] : rest
+}
+
+const getVersionJeiItems = (): JEIItem[] => {
   if (jeiItemsCache) return jeiItemsCache
   if (!PrismarineItem) return []
 
