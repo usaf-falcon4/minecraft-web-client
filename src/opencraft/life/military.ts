@@ -63,7 +63,20 @@ export const rosterFor = (site: Site, posts: Array<[number, number, number]>): S
   })
 }
 
+/** Something else the army can sell: vehicles and weapons. Returns what to tell the buyer, or undefined when it cannot be delivered. */
+export interface ShopItem {
+  price: number
+  label: string
+  deliver (player: any): string | undefined
+}
+
 export class Military {
+  /** Extra things `/army buy` sells, by the word the player types. */
+  readonly shop = new Map<string, ShopItem>()
+  /** Called when a site wakes up, goes back to sleep, or changes hands. */
+  readonly onRaise: Array<(site: Site) => void> = []
+  readonly onSleep: Array<(site: Site) => void> = []
+  readonly onCapture: Array<(site: Site) => void> = []
   private readonly garrisons = new Map<string, Garrison>()
 
   constructor (private readonly life: Life, private readonly world: ColumnBuilder | undefined) {
@@ -121,6 +134,7 @@ export class Military {
     for (const slot of garrison.slots) {
       if (slot.alive) this.post(garrison, slot)
     }
+    for (const listener of this.onRaise) listener(garrison.site)
   }
 
   private post (garrison: Garrison, slot: Slot) {
@@ -142,6 +156,7 @@ export class Military {
   /** Everyone goes home when no player is near. The dead stay dead. */
   private sleep (garrison: Garrison) {
     garrison.awake = false
+    for (const listener of this.onSleep) listener(garrison.site)
     for (const slot of garrison.slots) {
       // A unit that walked off with a player has left this garrison for good.
       if (slot.mob?.follow) slot.alive = false
@@ -181,6 +196,7 @@ export class Military {
     garrison.slots = ground.slice(0, site.kind === 'outpost' ? 3 : 2).map((slot, index) => ({ ...slot, key: crew[index], alive: true, mob: undefined }))
     garrison.site = { ...site, side: 'ally' }
     for (const slot of garrison.slots) this.post(garrison, slot)
+    for (const listener of this.onCapture) listener(garrison.site)
   }
 
   /** A Tesla coil hums, then strikes the nearest intruder it can see. Break its tip to silence it. */
@@ -266,9 +282,17 @@ export class Military {
         return followers.length > 0 ? `${followers.length} units hold this spot.` : 'Nobody is following you.'
       }
       case 'buy': {
+        const extra = this.shop.get(words[1])
+        if (extra) {
+          if (player.gameMode !== 1 && !this.has(player, extra.price)) return `A ${extra.label} costs ${extra.price} gold ingots. Mine gold ore fields or take enemy sites to earn them.`
+          const told = extra.deliver(player)
+          if (told === undefined) return `There is no room for a ${extra.label} here. Find flatter, more open ground.`
+          if (player.gameMode !== 1) this.pay(player, extra.price)
+          return told
+        }
         const price = UNIT_PRICES[words[1]]
         const def = creatureDef(words[1])
-        if (!price || !def) return `You can buy: ${Object.entries(UNIT_PRICES).map(([unit, cost]) => `${unit} (${cost} gold)`).join(', ')}.`
+        if (!price || !def) return `You can buy: ${[...Object.entries(UNIT_PRICES), ...[...this.shop].map(([word, item]): [string, number] => [word, item.price])].map(([unit, cost]) => `${unit} (${cost} gold)`).join(', ')}.`
         if (followers.length >= 12) return 'Your squad is full. Twelve units is the most that can follow you.'
         if (player.gameMode !== 1 && !this.pay(player, price)) return `A ${def.label} costs ${price} gold ingots. Mine gold ore fields or take enemy sites to earn them.`
         const { x, y, z } = player.position
@@ -282,19 +306,23 @@ export class Military {
           `Squad: ${followers.length} following you. Sites captured: ${this.captured}.`,
           '/army call - nearby Allied Guard units follow you',
           '/army hold - your squad holds this spot',
-          `/army buy <${Object.keys(UNIT_PRICES).join('|')}> - call in a unit for gold ingots`,
+          `/army buy <${[...Object.keys(UNIT_PRICES), ...this.shop.keys()].join('|')}> - call in a unit for gold ingots`,
           'Right-click a unit to make it follow or hold.',
         ].join('\n')
     }
   }
 
-  private pay (player: any, price: number) {
-    const { slots } = player.inventory
+  private has (player: any, price: number) {
     let have = 0
-    for (const item of slots) {
+    for (const item of player.inventory.slots) {
       if (item?.name === 'gold_ingot') have += item.count
     }
-    if (have < price) return false
+    return have >= price
+  }
+
+  private pay (player: any, price: number) {
+    const { slots } = player.inventory
+    if (!this.has(player, price)) return false
     let owed = price
     for (let slot = 0; slot < slots.length && owed > 0; slot++) {
       const item = slots[slot]

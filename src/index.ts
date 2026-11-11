@@ -83,6 +83,7 @@ import { findServerPassword, updateAuthenticatedAccountData, updateLoadedServerD
 import { monitorLoginAttempt } from './core/authModal'
 import { mainMenuState } from './react/MainMenuRenderApp'
 import './mobileShim'
+import './opencraft/client/driving'
 import { parseFormattedMessagePacket } from './botUtils'
 import { appStartup } from './clientMods'
 import { getViewerVersionData, getWsProtocolStream, onBotCreatedViewerHandler } from './viewerConnector'

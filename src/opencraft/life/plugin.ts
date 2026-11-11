@@ -1,5 +1,6 @@
 // Plugs the life system into the single-player server: creatures, survival, weather and the war.
 import type { ColumnBuilder } from '../worldgen/column'
+import { Garage } from '../vehicles/garage'
 import { biomeDef } from '../worldgen/biomes'
 import { standingY } from './body'
 import { CREATURES } from './catalog'
@@ -17,6 +18,8 @@ const startLife = (serv: any, world: ColumnBuilder | undefined) => {
   if (world) life.biomeAt = (x, _y, z) => biomeDef(world.terrain.sample(Math.floor(x), Math.floor(z)).biome).key
   const military = new Military(life, world)
   const sky = new SkyDriver(life)
+  const garage = new Garage(life, military)
+  serv.openCraftGarage = garage
   serv.openCraftLife = life
   serv.openCraftMilitary = military
   serv.openCraftSky = sky
@@ -36,6 +39,7 @@ const startLife = (serv: any, world: ColumnBuilder | undefined) => {
       life.tick()
       for (const player of life.players) tickPlayer(life, player)
       military.tick()
+      garage.tick()
       sky.tick()
     } catch (error) {
       failures++
@@ -55,6 +59,18 @@ const addCommands = (serv: any) => {
     action (words: string[], ctx: any) {
       const military: Military | undefined = serv.openCraftMilitary
       for (const line of (military?.order(words, ctx.player) ?? 'The world is still waking up.').split('\n')) ctx.player.chat(line)
+    },
+  })
+  serv.commands.add({
+    base: 'vehicle',
+    info: 'Tanks and jeeps',
+    usage: '/vehicle [spawn <vehicle>|clear]',
+    onlyPlayer: true,
+    op: true,
+    parse: (text: string) => text.trim().split(/\s+/),
+    action (words: string[], ctx: any) {
+      const garage: Garage | undefined = serv.openCraftGarage
+      return garage?.order(words, ctx.player) ?? 'The world is still waking up.'
     },
   })
   serv.commands.add({
@@ -136,6 +152,8 @@ export const lifePlugin = (worldOf: (serv: any) => ColumnBuilder | undefined) =>
     // Players see creatures out to here. Further ones are asleep anyway.
     player.viewDistance = 100
     hookPlayer(player, serv)
+    const garage: Garage | undefined = serv.openCraftGarage
+    garage?.hookPlayer(player)
     // After a teleport the server library waits for a confirmation this game never sends, and ignores every
     // later move: the player looks fine on screen but is frozen for the server. The game does answer a teleport
     // by reporting the new position, so that report is taken as the confirmation.
