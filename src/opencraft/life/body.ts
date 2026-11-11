@@ -158,3 +158,57 @@ export const clearLine = (blocks: Blocks, ax: number, ay: number, az: number, bx
   }
   return true
 }
+
+/** How far along a ray the first solid block is, and which block. Undefined when nothing solid lies within `max`. */
+export const raycastBlocks = (blocks: Blocks, ox: number, oy: number, oz: number, dx: number, dy: number, dz: number, max: number) => {
+  let x = Math.floor(ox)
+  let y = Math.floor(oy)
+  let z = Math.floor(oz)
+  const stepX = dx > 0 ? 1 : -1
+  const stepY = dy > 0 ? 1 : -1
+  const stepZ = dz > 0 ? 1 : -1
+  const deltaX = dx === 0 ? Number.POSITIVE_INFINITY : Math.abs(1 / dx)
+  const deltaY = dy === 0 ? Number.POSITIVE_INFINITY : Math.abs(1 / dy)
+  const deltaZ = dz === 0 ? Number.POSITIVE_INFINITY : Math.abs(1 / dz)
+  let nextX = dx === 0 ? Number.POSITIVE_INFINITY : (dx > 0 ? x + 1 - ox : ox - x) * deltaX
+  let nextY = dy === 0 ? Number.POSITIVE_INFINITY : (dy > 0 ? y + 1 - oy : oy - y) * deltaY
+  let nextZ = dz === 0 ? Number.POSITIVE_INFINITY : (dz > 0 ? z + 1 - oz : oz - z) * deltaZ
+  let t = 0
+  // Walks from block to block along the ray, always crossing the nearest wall next.
+  for (let guard = 0; guard < 600 && t <= max; guard++) {
+    if (blocks.cell(x, y, z) === Cell.Solid) return { t, x, y, z }
+    if (nextX <= nextY && nextX <= nextZ) {
+      t = nextX
+      nextX += deltaX
+      x += stepX
+    } else if (nextY <= nextZ) {
+      t = nextY
+      nextY += deltaY
+      y += stepY
+    } else {
+      t = nextZ
+      nextZ += deltaZ
+      z += stepZ
+    }
+  }
+  return undefined
+}
+
+/** How far along a ray it enters a box, or undefined when it misses. A ray that starts inside counts as 0. */
+export const rayBox = (ox: number, oy: number, oz: number, dx: number, dy: number, dz: number, minX: number, minY: number, minZ: number, maxX: number, maxY: number, maxZ: number) => {
+  let near = 0
+  let far = Number.POSITIVE_INFINITY
+  const axes = [[ox, dx, minX, maxX], [oy, dy, minY, maxY], [oz, dz, minZ, maxZ]]
+  for (const [origin, direction, min, max] of axes) {
+    if (direction === 0) {
+      if (origin < min || origin > max) return undefined
+      continue
+    }
+    const a = (min - origin) / direction
+    const b = (max - origin) / direction
+    near = Math.max(near, Math.min(a, b))
+    far = Math.min(far, Math.max(a, b))
+    if (near > far) return undefined
+  }
+  return near
+}

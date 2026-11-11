@@ -150,7 +150,7 @@ export const hookPlayer = (player: any, serv: any) => {
       if (now - state.lastAttack < 200) return
       state.lastAttack = now
       state.vitals.exhaustion += 0.1
-      world.hurt(mob, weaponDamage(heldItem(player)?.name), { x: position.x, z: position.z, player })
+      world.hurt(mob, weaponDamage(heldItem(player)?.name), { x: position.x, z: position.z, player, how: 'struck' })
     } else {
       if (now - state.lastUse < 350) return
       state.lastUse = now
@@ -202,7 +202,8 @@ export const tickPlayer = (life: Life, player: any) => {
   const onGround = Boolean(player.onGround)
   const { wasOnGround } = state
   state.wasOnGround = onGround
-  if (!canBeHurt(player)) {
+  // Inside a vehicle the hull takes the falls, the water and the fire.
+  if (!canBeHurt(player) || life.riders.has(player)) {
     state.fallFrom = y
     state.eating = undefined
     return

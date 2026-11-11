@@ -1,7 +1,9 @@
 // The living world: every creature on the server, moved, fed with decisions and kept in step with the players.
 // This is the only part of the life system that talks to the server library. The rules themselves live in the pure files beside it.
 import { Vec3 } from 'vec3'
-import { Cell, jump, newBody, standingY, stepBody, type Body } from './body'
+import { Signals } from '../signals'
+import { blockTags, creatureTags, defaultReactions, type ReactionWorld, type TagEvent } from '../tags/tags'
+import { Cell, jump, newBody, rayBox, raycastBlocks, standingY, stepBody, type Body } from './body'
 import { newMind, provoke, think, yawTowards, type Mind, type Target } from './brain'
 import { CREATURES, creatureDef, creatureForEntity, isFoe, type CreatureDef, type ProjectileKind, type Team } from './catalog'
 import { Net } from './net'
@@ -27,6 +29,30 @@ export interface Source {
   cause?: string
   /** The hit does not throw its victim back. */
   still?: boolean
+  /** How the hit landed, for the sound it makes. Blasts and the world itself leave this out. */
+  how?: TagEvent
+  /** The vehicle that did it, so its own blast does not count against it. */
+  from?: Solid
+}
+
+/** Something big and solid that is not a creature or a block: a vehicle. Bullets, arrows and blasts ask these too. */
+export interface Solid {
+  team: Team
+  /** How far along the ray it is hit, or undefined for a miss. */
+  ray (ox: number, oy: number, oz: number, dx: number, dy: number, dz: number, max: number): number | undefined
+  contains (x: number, y: number, z: number): boolean
+  /** Takes a hit at a spot. `heavy` is a shell or a blast; anything else is small arms. */
+  hit (x: number, y: number, z: number, damage: number, source: Source, heavy: boolean): void
+}
+
+export interface BulletShot {
+  damage: number
+  team: Team
+  source: Source
+  /** 1 is a rifle round. Glass breaks at 0.9 and up. */
+  power?: number
+  /** The solid thing that fired, so it cannot hit itself. */
+  from?: Solid
 }
 
 export interface Mob {
@@ -69,6 +95,8 @@ interface Projectile {
   vz: number
   ticksLeft: number
   damage: number
+  /** How hard it lands: an arrow is 0.7, a bullet 1. */
+  power: number
   team: Team
   owner: Mob
   sent: { x: number, y: number, z: number }
@@ -113,7 +141,32 @@ export class Life {
   readonly playerCooldown = new WeakMap<object, number>()
   /** The biome name at a spot. Set by the plugin, because OpenCraft worlds know theirs exactly. */
   biomeAt: (x: number, y: number, z: number) => string
+  /** Everything worth hearing or seeing: hits, blasts, shots. The sound and effects code listens here. */
+  readonly signals = new Signals()
+  /** What tagged things do when shot, struck, blasted or crushed. Add a reaction here to teach every such thing a new trick. */
+  readonly reactions = defaultReactions()
+  /** Vehicles and other big solid things. */
+  readonly solids = new Set<Solid>()
+  /** Players sitting inside something. They do not fall, drown or burn; `shield` decides what a hit on them does. */
+  readonly riders = new WeakSet<object>()
+  /** Takes a hit meant for a player. Returns true when the player is spared. */
+  shield?: (player: any, amount: number, source: Source | undefined) => boolean
+  /** Called for every blast, after creatures and players are hurt. */
+  onBlast: Array<(x: number, y: number, z: number, radius: number, damage: number, source: Source) => void> = []
+  /** What reactions may do to the world. Blasts wait a tick, so a chain of them cannot pile up inside one another. */
+  readonly reactionWorld: ReactionWorld = {
+    signal: signal => {
+      this.signals.emit(signal)
+    },
+    breakBlock: (x, y, z) => {
+      void this.serv.setBlock(this.serv.overworld, new Vec3(x, y, z), 0)
+    },
+    explode: (x, y, z, radius, damage) => {
+      this.later.push(() => this.explode(x, y, z, radius, damage, true, { x, z, cause: 'blown up' }))
+    },
+  }
 
+  private later: Array<() => void> = []
   private readonly projectiles: Projectile[] = []
   private readonly known = new Set<string>()
   private readonly itemEntityId: number | undefined
@@ -121,7 +174,7 @@ export class Life {
   constructor (readonly serv: any) {
     const { mcData } = serv
     this.view = new WorldView(serv.overworld, mcData)
-    this.net = new Net(serv)
+    this.net = new Net(serv, this.signals)
     for (const def of CREATURES) {
       if (mcData.entitiesByName[def.entity]) this.known.add(def.key)
     }
@@ -245,6 +298,9 @@ export class Life {
     mob.entity.health = mob.hp
     this.net.hurt(mob.watchers, mob.id)
     this.net.sound(`entity.${def.entity}.hurt`, body.x, body.y, body.z)
+    if (source?.how) {
+      this.reactions.touch({ kind: 'creature', tags: creatureTags(def.entity) }, source.how, { x: body.x, y: body.y + body.height * 0.6, z: body.z, power: 1 }, this.reactionWorld)
+    }
     if (source) {
       const dx = body.x - source.x
       const dz = body.z - source.z
@@ -304,7 +360,12 @@ export class Life {
   /** Damages a player the way a creature or the world would. Returns false when the hit did not count. */
   hurtPlayer (player: any, amount: number, source: Source | undefined, armour = true) {
     if (!canBeHurt(player) || (this.playerCooldown.get(player) ?? 0) > 0 || amount <= 0) return false
+    if (this.shield?.(player, amount, source)) return false
     this.playerCooldown.set(player, 10)
+    if (source?.how) {
+      const { x, y, z } = player.position
+      this.reactions.touch({ kind: 'player' }, source.how, { x, y: y + 1, z, power: 1 }, this.reactionWorld)
+    }
     let dealt = amount
     if (armour) {
       const { slots } = player.inventory
@@ -345,13 +406,14 @@ export class Life {
       vy: dy / time + PROJECTILE_GRAVITY * time / 2 + spread(),
       vz: dz / time + spread(),
       damage: attack.damage,
+      power: attack.projectile === 'arrow' ? 0.7 : 1,
       owner: mob,
     })
     this.net.swing(mob.watchers, mob.id)
     this.net.sound(attack.projectile === 'arrow' ? 'entity.arrow.shoot' : attack.projectile === 'snowball' ? 'entity.snowball.throw' : 'entity.blaze.shoot', body.x, body.y, body.z, 0.7)
   }
 
-  private launch (kind: ProjectileKind, x: number, y: number, z: number, shot: { vx: number, vy: number, vz: number, damage: number, owner: Mob }) {
+  private launch (kind: ProjectileKind, x: number, y: number, z: number, shot: { vx: number, vy: number, vz: number, damage: number, power: number, owner: Mob }) {
     const type = this.serv.mcData.entitiesByName[kind] ?? this.serv.mcData.entitiesByName.arrow
     if (!type) return
     let entity: any
@@ -370,7 +432,7 @@ export class Life {
     entity.yaw = yaw
     entity.metadata = []
     entity.updateAndSpawn()
-    this.projectiles.push({ entity, x, y, z, vx: shot.vx, vy: shot.vy, vz: shot.vz, ticksLeft: 60, damage: shot.damage, team: shot.owner.team, owner: shot.owner, sent: { x, y, z }, yaw })
+    this.projectiles.push({ entity, x, y, z, vx: shot.vx, vy: shot.vy, vz: shot.vz, ticksLeft: 60, damage: shot.damage, power: shot.power, team: shot.owner.team, owner: shot.owner, sent: { x, y, z }, yaw })
   }
 
   private tickProjectiles (players: any[]) {
@@ -381,8 +443,20 @@ export class Life {
       shot.x += shot.vx * DT
       shot.y += shot.vy * DT
       shot.z += shot.vz * DT
-      let done = --shot.ticksLeft <= 0 || view.cell(Math.floor(shot.x), Math.floor(shot.y), Math.floor(shot.z)) === Cell.Solid
-      const source: Source = { x: shot.x - shot.vx, z: shot.z - shot.vz, mob: shot.owner, cause: `shot by ${shot.owner.def.label ?? shot.owner.def.key.replaceAll('_', ' ')}` }
+      let done = --shot.ticksLeft <= 0
+      if (!done && view.cell(Math.floor(shot.x), Math.floor(shot.y), Math.floor(shot.z)) === Cell.Solid) {
+        done = true
+        this.touchBlock(Math.floor(shot.x), Math.floor(shot.y), Math.floor(shot.z), 'shot', shot.x - shot.vx * DT, shot.y - shot.vy * DT, shot.z - shot.vz * DT, shot.power)
+      }
+      const source: Source = { x: shot.x - shot.vx, z: shot.z - shot.vz, mob: shot.owner, how: 'shot', cause: `shot by ${shot.owner.def.label ?? shot.owner.def.key.replaceAll('_', ' ')}` }
+      if (!done) {
+        for (const solid of this.solids) {
+          if (!isFoe(shot.team, solid.team) || !solid.contains(shot.x, shot.y, shot.z)) continue
+          solid.hit(shot.x, shot.y, shot.z, shot.damage, source, false)
+          done = true
+          break
+        }
+      }
       if (!done && isFoe(shot.team, 'player')) {
         for (const player of players) {
           const { x, y, z } = player.position
@@ -416,9 +490,71 @@ export class Life {
     }
   }
 
+  /** The block at a spot reacts to being shot, struck, blasted or crushed, according to its tags. */
+  touchBlock (bx: number, by: number, bz: number, event: TagEvent, x: number, y: number, z: number, power: number) {
+    const state = this.view.stateAt(bx, by, bz)
+    const name: string | undefined = state === undefined ? undefined : this.serv.mcData.blocksByStateId[state]?.name
+    if (!name || name === 'air') return
+    this.reactions.touch({ kind: 'block', name, x: bx, y: by, z: bz }, event, { x, y, z, power }, this.reactionWorld)
+  }
+
+  /**
+   * A bullet: flies straight and lands at once. Hits the first block, creature, player or vehicle in its way
+   * and returns where it stopped, so the shooter can draw the tracer.
+   */
+  bullet (ox: number, oy: number, oz: number, dx: number, dy: number, dz: number, range: number, shot: BulletShot) {
+    const { view } = this
+    const power = shot.power ?? 1
+    const source: Source = { ...shot.source, how: 'shot' }
+    const wall = raycastBlocks(view, ox, oy, oz, dx, dy, dz, range)
+    let nearest = wall?.t ?? range
+    let land: (() => void) | undefined
+    if (wall) {
+      land = () => {
+        const back = Math.max(0, wall.t - 0.05)
+        this.touchBlock(wall.x, wall.y, wall.z, 'shot', ox + dx * back, oy + dy * back, oz + dz * back, power)
+      }
+    }
+    for (const mob of this.mobs) {
+      if (mob === shot.source.mob || mob.team === shot.team) continue
+      const { body } = mob
+      const half = body.width / 2 + 0.1
+      const t = rayBox(ox, oy, oz, dx, dy, dz, body.x - half, body.y, body.z - half, body.x + half, body.y + body.height, body.z + half)
+      if (t === undefined || t >= nearest) continue
+      nearest = t
+      land = () => {
+        this.hurt(mob, shot.damage, source)
+      }
+    }
+    if (isFoe(shot.team, 'player')) {
+      for (const player of this.players) {
+        if (player === shot.source.player || !canBeHurt(player) || this.riders.has(player)) continue
+        const { x, y, z } = player.position
+        const t = rayBox(ox, oy, oz, dx, dy, dz, x - 0.4, y, z - 0.4, x + 0.4, y + 1.8, z + 0.4)
+        if (t === undefined || t >= nearest) continue
+        nearest = t
+        land = () => {
+          this.hurtPlayer(player, shot.damage, source)
+        }
+      }
+    }
+    for (const solid of this.solids) {
+      if (solid === shot.from) continue
+      const t = solid.ray(ox, oy, oz, dx, dy, dz, nearest)
+      if (t === undefined || t >= nearest) continue
+      nearest = t
+      land = () => {
+        solid.hit(ox + dx * t, oy + dy * t, oz + dz * t, shot.damage, source, false)
+      }
+    }
+    land?.()
+    return { x: ox + dx * nearest, y: oy + dy * nearest, z: oz + dz * nearest, distance: nearest, hit: land !== undefined }
+  }
+
   /** A blast: hurts everything close, throws it back and, when `breaks` is set, digs a crater. */
   explode (x: number, y: number, z: number, radius: number, damage: number, breaks: boolean, source: Source) {
-    this.net.particles('explosion_emitter', x, y + 0.5, z, 1, 0)
+    const big = radius >= 4
+    this.signals.emit({ sound: big ? 'explosion.big' : 'explosion', fx: big ? 'blast.big' : 'blast', x, y: y + 0.5, z, power: Math.max(0.6, Math.min(2, radius / 3)) })
     this.net.particles('explosion', x, y + 0.5, z, 8, radius / 2)
     this.net.sound('entity.generic.explode', x, y, z, 2)
     const reach = radius * 2
@@ -433,6 +569,7 @@ export class Life {
       const distance = Math.hypot(mob.body.x - x, mob.body.y - y, mob.body.z - z)
       if (distance < reach) this.hurt(mob, blastDamage(damage, radius, distance), source)
     }
+    for (const listener of this.onBlast) listener(x, y, z, radius, damage, source)
     if (!breaks) return
     const { blocksByStateId } = this.serv.mcData
     const edge = radius - 0.5
@@ -447,6 +584,10 @@ export class Life {
           if (!state) continue
           const block = blocksByStateId[state]
           if (!block || block.hardness === null || block.hardness < 0 || block.resistance > 100 || block.name === 'water' || block.name === 'lava') continue
+          if (this.reactions.reactsTo(blockTags(block.name), 'blast')) {
+            this.reactions.touch({ kind: 'block', name: block.name, x: bx, y: by, z: bz }, 'blast', { x: bx + 0.5, y: by + 0.5, z: bz + 0.5, power: 1 }, this.reactionWorld)
+            continue
+          }
           void this.serv.setBlock(this.serv.overworld, new Vec3(bx, by, bz), 0)
         }
       }
@@ -460,6 +601,11 @@ export class Life {
     this.view.reset()
     const { players } = this
     if (players.length === 0) return
+    if (this.later.length > 0) {
+      const waiting = this.later
+      this.later = []
+      for (const act of waiting) act()
+    }
     for (const player of players) {
       const cooldown = this.playerCooldown.get(player) ?? 0
       if (cooldown > 0) this.playerCooldown.set(player, cooldown - 1)
@@ -581,7 +727,7 @@ export class Life {
       if (mob.fusing) this.net.sound('entity.creeper.primed', body.x, body.y, body.z)
     }
     if (target && plan.strike && def.attack?.kind === 'melee') {
-      const source: Source = { x: body.x, z: body.z, mob }
+      const source: Source = { x: body.x, z: body.z, mob, how: 'struck' }
       this.net.swing(mob.watchers, mob.id)
       if (aim && isPlayerTarget(aim)) this.hurtPlayer(aim.player, def.attack.damage, source)
       else if (aim) this.hurt(aim, def.attack.damage, source)

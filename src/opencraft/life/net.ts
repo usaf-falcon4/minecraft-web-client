@@ -1,6 +1,8 @@
 // Telling players what creatures are doing: the few network messages the life system sends,
 // written once here because their shape changes between Minecraft versions.
 
+import { signalForParticles, signalForSound, type Signals } from '../signals'
+
 export interface Watcher {
   writePacket (name: string, data: unknown): void
 }
@@ -38,7 +40,7 @@ export class Net {
   private readonly deltaScale: number
   private readonly modernHurt: boolean
 
-  constructor (private readonly serv: any) {
+  constructor (private readonly serv: any, private readonly signals?: Signals) {
     const { types } = serv.mcData.protocol
     const mappings = findMappings(types.entityMetadataEntry ?? types.entityMetadata)
     for (const kind of ['byte', 'int', 'boolean'] as const) {
@@ -127,6 +129,8 @@ export class Net {
   }
 
   particles (name: string, x: number, y: number, z: number, count: number, spread = 0.3) {
+    const signal = signalForParticles(name, x, y, z)
+    if (signal) this.signals?.emit(signal)
     const particle = this.serv.mcData.particlesByName?.[name]
     if (!particle) return
     const packet = {
@@ -151,6 +155,8 @@ export class Net {
   }
 
   sound (name: string, x: number, y: number, z: number, volume = 1, pitch = 1) {
+    const signal = signalForSound(name, x, y, z, volume, pitch)
+    if (signal) this.signals?.emit(signal)
     const modern = this.serv.supportFeature('removedNamedSoundEffectPacket')
     const packet = {
       soundName: name,
