@@ -7,13 +7,16 @@ import {
   menuBackgroundOptionsFromStorage,
   type MenuBackgroundOptions
 } from 'minecraft-renderer/src'
-import { generateGuiAtlas } from 'minecraft-renderer/src/lib/guiRenderer'
 import { BotEvents, type EntityMovedMetadata } from 'mineflayer'
+import { generateGuiAtlas } from './guiAtlas'
+import { installPerformancePatches } from './performancePatches'
 import { activeModalStack, miscUiState } from './globalState'
 import { options } from './optionsStorage'
 import { watchOptionsAfterWorldViewInit } from './watchOptions'
 import { updateLightRemeshBlockKey } from './mineflayer/updateLightRemeshKey'
 import { buildEntityRenderHints } from './boatRenderHints'
+
+installPerformancePatches()
 
 // do not import this. Use global appViewer instead (without window prefix).
 export const appViewer = new AppViewer()

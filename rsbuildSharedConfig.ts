@@ -48,6 +48,8 @@ export const appAndRendererSharedConfig = () => defineConfig({
             yggdrasil: path.join(__dirname, `./src/shims/yggdrasilReplacement.ts`),
             'three$': 'three/src/Three.js',
             'stats.js$': 'stats.js/src/Stats.js',
+            // same terrain as the package, generated faster (see the notes in the shim)
+            'diamond-square$': path.join(__dirname, `./src/shims/diamondSquare.js`),
         },
         define: {
             'process.platform': '"browser"',
