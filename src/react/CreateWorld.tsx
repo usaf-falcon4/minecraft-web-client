@@ -12,7 +12,15 @@ import { InputOption, showInputsModal, showOptionsModal } from './SelectOption'
 import { withInjectableUi } from './extendableSystem'
 
 // const worldTypes = ['default', 'flat', 'largeBiomes', 'amplified', 'customized', 'buffet', 'debug_all_block_states']
-const worldTypes = ['default', 'flat', 'empty', 'nether', 'all_the_blocks']
+const worldTypes = ['opencraft', 'default', 'flat', 'empty', 'nether', 'all_the_blocks']
+const worldTypeNames: Record<string, string> = {
+  opencraft: 'OpenCraft',
+  default: 'Classic',
+  flat: 'Flat',
+  empty: 'Empty',
+  nether: 'Nether',
+  all_the_blocks: 'All the blocks',
+}
 const gameModes = ['survival', 'creative'/* , 'adventure', 'spectator' */]
 
 export const creatingWorldState = proxy({
@@ -64,7 +72,7 @@ const CreateWorldBase = ({ cancelClick, createClick, customizeClick, versions, d
         const index = worldTypes.indexOf(type)
         creatingWorldState.type = worldTypes[index === worldTypes.length - 1 ? 0 : index + 1]
       }}
-      >World Type: {type}
+      >World Type: {worldTypeNames[type] ?? type}
       </Button>
       {/* <Button onClick={() => customizeClick()} disabled>
         Customize
@@ -110,7 +118,7 @@ const CreateWorldBase = ({ cancelClick, createClick, customizeClick, versions, d
         Save Type: Java
       </Button>
     </div>
-    <div className='muted' style={{ fontSize: 8 }}>Default and other world types are WIP</div>
+    <div className='muted' style={{ fontSize: 8 }}>OpenCraft worlds have many biomes, caves and military sites. Classic is the old, simple world.</div>
 
     <div style={{ display: 'flex' }}>
       <Button onClick={() => {

@@ -1,8 +1,10 @@
 import { LocalServer } from './customServer'
+import { registerOpenCraft } from './opencraft/register'
 
 const { createMCServer } = require('flying-squid/dist')
 
 export const startLocalServer = (serverOptions) => {
+  registerOpenCraft()
   const passOptions = { ...serverOptions, Server: LocalServer }
   const server: NonNullable<typeof localServer> = createMCServer(passOptions)
   server.formatMessage = (message) => `[server] ${message}`

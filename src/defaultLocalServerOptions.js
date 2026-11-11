@@ -17,7 +17,8 @@ module.exports = {
     // superflat
     // all_the_blocks
     // nether
-    'name': 'diamond_square',
+    // opencraft (ours; saved worlds keep the generator they were made with)
+    'name': 'opencraft',
     options: {}
     // 'options': {
     //   'worldHeight': 80
