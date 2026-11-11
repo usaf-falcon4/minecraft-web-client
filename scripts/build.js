@@ -41,7 +41,7 @@ exports.copyFilesDev = () => {
     exports.copyFiles()
 }
 
-exports.getSwAdditionalEntries = () => {
+exports.getSwAdditionalEntries = (distDir = 'dist') => {
     // need to be careful with this
     const filesToCachePatterns = [
         'index.html',
@@ -66,9 +66,9 @@ exports.getSwAdditionalEntries = () => {
     const output = []
     console.log('Generating sw additional entries...')
     for (const pattern of filesToCachePatterns) {
-        const files = globSync(pattern, { cwd: 'dist' })
+        const files = globSync(pattern, { cwd: distDir })
         for (const file of files) {
-            const fullPath = path.join('dist', file)
+            const fullPath = path.join(distDir, file)
             if (!fs.lstatSync(fullPath).isFile()) continue
             let revision = null
             const url = './' + file.replace(/\\/g, '/')

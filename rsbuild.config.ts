@@ -20,6 +20,10 @@ import { applyWatermarkPackagesToConfig } from './scripts/watermarkLockfilePins'
 
 const SINGLE_FILE_BUILD = process.env.SINGLE_FILE_BUILD === 'true'
 
+// Output folder. The studio builds into its own folder so a running dev server keeps dist/ to itself.
+const distDir = process.env.OPENCRAFT_DIST || 'dist'
+const dist = (file: string) => path.join(distDir, file)
+
 if (SINGLE_FILE_BUILD) {
     const patchCssFile = 'node_modules/pixelarticons/fonts/pixelart-icons-font.css'
     const text = fs.readFileSync(patchCssFile, 'utf8')
@@ -158,9 +162,10 @@ const appConfig = defineConfig({
                 },
             },
         },
-        distPath: SINGLE_FILE_BUILD ? {
-            html: './single',
-        } : undefined,
+        distPath: {
+            root: distDir,
+            ...SINGLE_FILE_BUILD ? { html: './single' } : {},
+        },
         inlineScripts: SINGLE_FILE_BUILD,
         inlineStyles: SINGLE_FILE_BUILD,
         // 50kb limit for data uri
@@ -228,46 +233,46 @@ const appConfig = defineConfig({
                     }
                     // childProcess.execSync(['tsx', './scripts/genLargeDataAliases.ts', ...(SINGLE_FILE_BUILD ? ['--compressed'] : [])].join(' '), { stdio: 'inherit' })
                     genLargeDataAliases(SINGLE_FILE_BUILD || process.env.ALWAYS_COMPRESS_LARGE_DATA === 'true')
-                    fsExtra.copySync('./node_modules/mc-assets/dist/other-textures/latest/entity', './dist/textures/entity')
-                    fsExtra.copySync('./assets/background', './dist/background')
-                    fs.copyFileSync('./assets/favicon.png', './dist/favicon.png')
-                    fs.copyFileSync('./assets/playground.html', './dist/playground.html')
-                    fs.copyFileSync('./assets/manifest.json', './dist/manifest.json')
-                    fs.copyFileSync('./assets/config.html', './dist/config.html')
-                    fs.copyFileSync('./assets/debug-inputs.html', './dist/debug-inputs.html')
-                    fs.copyFileSync('./assets/loading-bg.jpg', './dist/loading-bg.jpg')
-                    fs.copyFileSync('./assets/mojangles.ttf', './dist/mojangles.ttf')
+                    fsExtra.copySync('./node_modules/mc-assets/dist/other-textures/latest/entity', dist('textures/entity'))
+                    fsExtra.copySync('./assets/background', dist('background'))
+                    fs.copyFileSync('./assets/favicon.png', dist('favicon.png'))
+                    fs.copyFileSync('./assets/playground.html', dist('playground.html'))
+                    fs.copyFileSync('./assets/manifest.json', dist('manifest.json'))
+                    fs.copyFileSync('./assets/config.html', dist('config.html'))
+                    fs.copyFileSync('./assets/debug-inputs.html', dist('debug-inputs.html'))
+                    fs.copyFileSync('./assets/loading-bg.jpg', dist('loading-bg.jpg'))
+                    fs.copyFileSync('./assets/mojangles.ttf', dist('mojangles.ttf'))
                     if (fs.existsSync('./assets/release.json')) {
-                        fs.copyFileSync('./assets/release.json', './dist/release.json')
+                        fs.copyFileSync('./assets/release.json', dist('release.json'))
                     }
 
                     if (configSource === 'REMOTE') {
-                        fs.writeFileSync('./dist/config.json', JSON.stringify(configJson, undefined, 2), 'utf8')
+                        fs.writeFileSync(dist('config.json'), JSON.stringify(configJson, undefined, 2), 'utf8')
                     }
                     if (fs.existsSync('./generated/sounds.js')) {
-                        fs.copyFileSync('./generated/sounds.js', './dist/sounds.js')
+                        fs.copyFileSync('./generated/sounds.js', dist('sounds.js'))
                     }
                     // childProcess.execSync('./scripts/prepareSounds.mjs', { stdio: 'inherit' })
                     // childProcess.execSync('tsx ./scripts/genMcDataTypes.ts', { stdio: 'inherit' })
                     // childProcess.execSync('tsx ./scripts/genPixelartTypes.ts', { stdio: 'inherit' })
                     // copy mesher worker
                     if (fs.existsSync('./node_modules/minecraft-renderer/src/wasm-mesher/runtime-build/wasm_mesher_bg.wasm')) {
-                        fs.copyFileSync('./node_modules/minecraft-renderer/src/wasm-mesher/runtime-build/wasm_mesher_bg.wasm', './dist/wasm_mesher_bg.wasm')
+                        fs.copyFileSync('./node_modules/minecraft-renderer/src/wasm-mesher/runtime-build/wasm_mesher_bg.wasm', dist('wasm_mesher_bg.wasm'))
                     } else {
                         console.warn('wasm_mesher_bg.wasm not found')
                     }
                     if (fs.existsSync('./node_modules/minecraft-renderer/dist/mesherWasm.js')) {
-                        fs.copyFileSync('./node_modules/minecraft-renderer/dist/mesherWasm.js', './dist/mesherWasm.js')
+                        fs.copyFileSync('./node_modules/minecraft-renderer/dist/mesherWasm.js', dist('mesherWasm.js'))
                     }
                     if (fs.existsSync('./node_modules/minecraft-renderer/dist/mesher.js')) {
                         // copy mesher
-                        fs.copyFileSync('./node_modules/minecraft-renderer/dist/mesher.js', './dist/mesher.js')
-                        fs.copyFileSync('./node_modules/minecraft-renderer/dist/mesher.js.map', './dist/mesher.js.map')
-                        fs.copyFileSync('./node_modules/minecraft-renderer/dist/threeWorker.js', './dist/threeWorker.js')
+                        fs.copyFileSync('./node_modules/minecraft-renderer/dist/mesher.js', dist('mesher.js'))
+                        fs.copyFileSync('./node_modules/minecraft-renderer/dist/mesher.js.map', dist('mesher.js.map'))
+                        fs.copyFileSync('./node_modules/minecraft-renderer/dist/threeWorker.js', dist('threeWorker.js'))
                     } else {
                         throw new Error('mesher.js not found')
                     }
-                    fs.writeFileSync('./dist/version.txt', buildingVersion, 'utf-8')
+                    fs.writeFileSync(dist('version.txt'), buildingVersion, 'utf-8')
 
                     // Start WebSocket server in development
                     if (dev && enableMetrics) {
@@ -287,13 +292,13 @@ const appConfig = defineConfig({
 
                         if (SINGLE_FILE_BUILD) {
                             // check that only index.html is in the dist/single folder
-                            const singleBuildFiles = fs.readdirSync('./dist/single')
+                            const singleBuildFiles = fs.readdirSync(dist('single'))
                             if (singleBuildFiles.length !== 1 || singleBuildFiles[0] !== 'index.html') {
                                 throw new Error('Single file build must only have index.html in the dist/single folder. Ensure workers are imported & built correctly.')
                             }
 
                             // process index.html
-                            const singleBuildHtml = './dist/single/index.html'
+                            const singleBuildHtml = dist('single/index.html')
                             let html = fs.readFileSync(singleBuildHtml, 'utf8')
                             const verToMajor = (ver: string) => ver.split('.').slice(0, 2).join('.')
                             const supportedMajorVersions = [...new Set(supportedVersions.map(a => verToMajor(a)))].join(', ')
@@ -302,7 +307,7 @@ const appConfig = defineConfig({
                             const resizedImage = (await (sharp('./assets/favicon.png') as any).resize(64).toBuffer()).toString('base64')
                             html = html.replace('favicon.png', `data:image/png;base64,${resizedImage}`)
                             html = html.replace('src="./loading-bg.jpg"', `src="data:image/png;base64,${fs.readFileSync('./assets/loading-bg.jpg', 'base64')}"`)
-                            html += '<script id="mesher-worker-code">' + fs.readFileSync('./dist/mesher.js', 'utf8') + '</script>'
+                            html += '<script id="mesher-worker-code">' + fs.readFileSync(dist('mesher.js'), 'utf8') + '</script>'
                             fs.writeFileSync(singleBuildHtml, html, 'utf8')
                             // write output file size
                             console.log('single file size', (fs.statSync(singleBuildHtml).size / 1024 / 1024).toFixed(2), 'mb')
@@ -310,12 +315,12 @@ const appConfig = defineConfig({
                             if (!disableServiceWorker) {
                             const { count, size, warnings } = await generateSW({
                                     // dontCacheBustURLsMatching: [new RegExp('...')],
-                                    globDirectory: 'dist',
+                                    globDirectory: distDir,
                                     skipWaiting: true,
                                     clientsClaim: true,
-                                    additionalManifestEntries: getSwAdditionalEntries(),
+                                    additionalManifestEntries: getSwAdditionalEntries(distDir),
                                     globPatterns: [],
-                                    swDest: './dist/service-worker.js',
+                                    swDest: dist('service-worker.js'),
                                 })
                             }
                         }

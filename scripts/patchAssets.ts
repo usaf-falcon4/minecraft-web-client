@@ -117,7 +117,7 @@ async function patchTextureAtlas(
 async function main() {
   const customBlocksDir = './assets/customTextures/blocks'
   const customItemsDir = './assets/customTextures/items'
-  const distDir = './dist/static/image'
+  const distDir = path.join(process.env.OPENCRAFT_DIST || 'dist', 'static/image')
 
   try {
     // Patch blocks atlas
