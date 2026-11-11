@@ -9,6 +9,7 @@ import { saveServer } from './flyingSquidUtils'
 import { setLoadingScreenStatus } from './appStatus'
 import { displayClientChat } from './botUtils'
 import { miscUiState } from './globalState'
+import { runBuildingAssistant } from './opencraftAssistant'
 
 const notImplemented = () => {
   return 'Not implemented yet'
@@ -87,6 +88,10 @@ export const commands: Array<{
   invoke (args: string[]): Promise<void> | void
   //@ts-format-ignore-region
 }> = [
+  {
+    command: ['/ai'],
+    invoke: runBuildingAssistant
+  },
   {
     command: ['/download', '/export'],
     invoke: exportLoadedWorld
