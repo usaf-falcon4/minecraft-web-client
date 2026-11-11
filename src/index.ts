@@ -574,6 +574,10 @@ export async function connect (connectOptions: ConnectOptions) {
         version: serverOptions.version,
         connect () { },
         Client: CustomChannelClient as any,
+        // The local server already simulates mobs. Applying Mineflayer's
+        // additional client-side physics makes them drift away from the
+        // server's position (villagers can fall far below the world).
+        plugins: { entity_physics: false },
       } : {},
       ...localReplaySession ? {
         connect () { },
