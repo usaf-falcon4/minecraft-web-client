@@ -8,6 +8,7 @@ const physicsUtilSrcRoot = path.join(__dirname, 'node_modules/@nxg-org/mineflaye
 
 export const appAndRendererSharedConfig = () => defineConfig({
     dev: {
+        assetPrefix: process.env.OPENCRAFT_BASE || undefined,
         progressBar: true,
         writeToDisk: true,
         watchFiles: {
@@ -20,7 +21,7 @@ export const appAndRendererSharedConfig = () => defineConfig({
         polyfill: 'usage',
         // 50kb limit for data uri
         dataUriLimit: 50 * 1024,
-        assetPrefix: './',
+        assetPrefix: process.env.OPENCRAFT_BASE || './',
     },
     source: {
         alias: {
@@ -138,3 +139,4 @@ export const rspackViewerConfig = (config: any, { appendPlugins, addRules, rspac
         config.module!.parser!.javascript!.dynamicImportMode = 'eager'
     }
 }
+
