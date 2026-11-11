@@ -1,6 +1,7 @@
 // Adds OpenCraft's own world generator and game rules to the single-player server.
 // The server library keeps its generators and plugins in plain lists, so they can be added before a server starts.
 import { Vec3 } from 'vec3'
+import { lifePlugin, quietFallPlugin } from './life/plugin'
 import { OPENCRAFT_GENERATOR, openCraftGeneration, type OpenCraftGenerator } from './worldgen'
 
 const generations = require('flying-squid/dist/lib/generations') as Record<string, (options: any) => OpenCraftGenerator>
@@ -24,4 +25,8 @@ const worldPlugin = {
 export const registerOpenCraft = () => {
   generations[OPENCRAFT_GENERATOR] ??= openCraftGeneration(options => generations.diamond_square(options))
   builtinPlugins.opencraftWorld ??= worldPlugin
+  // Creatures, survival, weather and the war run in every single-player world, old or new.
+  builtinPlugins.opencraftLife ??= lifePlugin(openCraftWorldOf)
+  // The life system handles falls itself, so the server's own slower check is switched off.
+  builtinPlugins.fallDamange = quietFallPlugin
 }

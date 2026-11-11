@@ -82,7 +82,6 @@ const CreateWorldBase = ({ cancelClick, createClick, customizeClick, versions, d
           const index = gameModes.indexOf(gameMode)
           creatingWorldState.gameMode = gameModes[index === gameModes.length - 1 ? 0 : index + 1]
         }}
-        disabled
       >
         Game Mode: {gameMode}
       </Button>
@@ -119,6 +118,7 @@ const CreateWorldBase = ({ cancelClick, createClick, customizeClick, versions, d
       </Button>
     </div>
     <div className='muted' style={{ fontSize: 8 }}>OpenCraft worlds have many biomes, caves and military sites. Classic is the old, simple world.</div>
+    <div className='muted' style={{ fontSize: 8 }}>Survival has hunger, monsters at night and enemy soldiers that fight back. Creative lets you build in peace.</div>
 
     <div style={{ display: 'flex' }}>
       <Button onClick={() => {

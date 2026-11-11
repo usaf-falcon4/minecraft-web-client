@@ -15,6 +15,7 @@ import { options } from './optionsStorage'
 import { watchOptionsAfterWorldViewInit } from './watchOptions'
 import { updateLightRemeshBlockKey } from './mineflayer/updateLightRemeshKey'
 import { buildEntityRenderHints } from './boatRenderHints'
+import { unitLabel } from './opencraft/life/labels'
 
 installPerformancePatches()
 
@@ -139,7 +140,7 @@ const connectAppWorldViewToBot = () => {
       ...e,
       ...eventMetadata,
       pos: e.position,
-      username: e.username,
+      username: e.username ?? unitLabel(e.id),
       team: bot.teamMap[e.username] || bot.teamMap[e.uuid],
       renderHints,
     })
