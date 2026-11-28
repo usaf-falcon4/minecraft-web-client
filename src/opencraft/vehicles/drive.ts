@@ -120,6 +120,20 @@ export const angleBetween = (from: number, to: number) => {
 /** The heading that looks from the origin along (dx, dz). */
 export const headingTowards = (dx: number, dz: number) => Math.atan2(-dx, -dz)
 
+/** Throttle and steering that drive toward a spot. `arrived` means stop and hold. */
+export const driveOrder = (heading: number, x: number, z: number, goalX: number, goalZ: number) => {
+  const dx = goalX - x
+  const dz = goalZ - z
+  if (Math.hypot(dx, dz) < 5) return { throttle: 0, steer: 0, brake: true, arrived: true }
+  const turn = angleBetween(heading, headingTowards(dx, dz))
+  return {
+    throttle: Math.abs(turn) < 0.7 ? 1 : 0.4,
+    steer: Math.max(-1, Math.min(1, turn * 1.2)),
+    brake: false,
+    arrived: false,
+  }
+}
+
 /** Where the gun points, as a direction. */
 export const gunDirection = (vehicle: Vehicle) => {
   const cos = Math.cos(vehicle.gunPitch)
@@ -146,6 +160,8 @@ const footprint = (def: VehicleDef) => {
 
 interface Footing {
   blocked: boolean
+  /** The water here is deeper than a puddle. A boat can sit on it. A tank falls through it. */
+  deep: boolean
   /** The height the hull would rest at. */
   ground: number
   /** The lowest ground under any part of the hull. */
@@ -173,7 +189,7 @@ const footingAt = (vehicle: Vehicle, terrain: Terrain, x: number, z: number, hea
     }
     return true
   }
-  const footing: Footing = { blocked: false, ground: Number.NEGATIVE_INFINITY, low: Number.POSITIVE_INFINITY, front: 0, back: 0, left: 0, right: 0, crushed }
+  const footing: Footing = { blocked: false, deep: false, ground: Number.NEGATIVE_INFINITY, low: Number.POSITIVE_INFINITY, front: 0, back: 0, left: 0, right: 0, crushed }
   let frontCount = 0
   let backCount = 0
   let leftCount = 0
@@ -190,21 +206,27 @@ const footingAt = (vehicle: Vehicle, terrain: Terrain, x: number, z: number, hea
         return footing
       }
     }
-    let ground = feet - 6
+    // Far enough to reach the bottom of a lake under a hill, not only the next step.
+    const reach = 48
+    let ground = feet - reach
     if (solidAt(bx, feet, bz)) {
       ground = feet + 1
     } else {
-      for (let by = feet - 1; by >= feet - 6; by--) {
+      for (let by = feet - 1; by >= feet - reach; by--) {
         if (solidAt(bx, by, bz)) {
           ground = by + 1
           break
         }
       }
     }
-    // Water over the tracks is fine. Water over the hull is not.
-    if (terrain.cell(bx, ground, bz) === Cell.Water && terrain.cell(bx, ground + 1, bz) === Cell.Water) {
-      footing.blocked = true
-      return footing
+    // A boat sits on the water. A tank or a car falls through it and rests on the bottom.
+    if (def.drive === 'hull') {
+      let top = Math.min(ground, feet)
+      const limit = feet + 4
+      while (top < limit && terrain.cell(bx, top, bz) === Cell.Water) top++
+      if (terrain.cell(bx, top - 1, bz) === Cell.Water) ground = top
+    } else if (terrain.cell(bx, ground, bz) === Cell.Water && terrain.cell(bx, ground + 1, bz) === Cell.Water) {
+      footing.deep = true
     }
     if (ground > footing.ground) footing.ground = ground
     if (ground < footing.low) footing.low = ground
@@ -242,14 +264,14 @@ const footingAt = (vehicle: Vehicle, terrain: Terrain, x: number, z: number, hea
 
 /**
  * Could this vehicle be parked here? Returns the height it would rest at, or undefined when something is in the way,
- * the ground is too steep, or it is deep water. `y` is a first guess at the ground height.
+ * the ground is too steep, or the spot is a lake. `y` is a first guess at the ground height.
  */
 export const restingHeight = (def: VehicleDef, terrain: Terrain, x: number, y: number, z: number, heading: number) => {
   const vehicle = newVehicle(def, x, y, z, heading)
   // Settle onto the ground, as it would if it were dropped there.
   for (let settle = 0; settle < 3; settle++) {
     const footing = footingAt(vehicle, terrain, x, z, heading)
-    if (footing.blocked || footing.ground - vehicle.y > 1 || vehicle.y - footing.ground > 4) return undefined
+    if (footing.blocked || footing.deep || footing.ground - vehicle.y > 1 || vehicle.y - footing.ground > 4) return undefined
     // Level ground only: no corner hanging off a ledge, a tree top or the edge of a pit.
     if (footing.ground === vehicle.y) return footing.ground - footing.low <= 1 ? vehicle.y : undefined
     vehicle.y = footing.ground
@@ -352,6 +374,52 @@ const stepGun = (vehicle: Vehicle, dt: number, random: () => number, events: Dri
  * Moves a vehicle one step of `dt` seconds. `crewed` says someone is at the wheel, which starts the engine.
  * Returns what happened, for sounds and for the things that need the world (firing, crushing).
  */
+/** An aircraft climbs once it is moving, levels off, and falls when the engine is off. */
+const fly = (vehicle: Vehicle, terrain: Terrain, dt: number, running: boolean, turn: number, events: DriveEvent[]) => {
+  const { def } = vehicle
+  let air = 0
+  const bx = Math.floor(vehicle.x)
+  const bz = Math.floor(vehicle.z)
+  for (let below = 1; below <= 16; below++) {
+    if (terrain.cell(bx, Math.floor(vehicle.y) - below, bz) === Cell.Solid) break
+    air++
+  }
+  if (!running) vehicle.vy -= GRAVITY * dt
+  else if (Math.abs(vehicle.speed) > 6 && air < 12) vehicle.vy = 7
+  else vehicle.vy = approach(vehicle.vy, 0, 30 * dt)
+
+  const heading = vehicle.heading + turn
+  const step = vehicle.speed * dt
+  let x = vehicle.x - Math.sin(heading) * step
+  let z = vehicle.z - Math.cos(heading) * step
+  let y = vehicle.y + vehicle.vy * dt
+  const blocked = terrain.cell(Math.floor(x), Math.floor(y), Math.floor(z)) === Cell.Solid
+    || terrain.cell(Math.floor(x), Math.floor(y) + 1, Math.floor(z)) === Cell.Solid
+  if (blocked) {
+    if (vehicle.vy < 0) {
+      const drop = -vehicle.vy
+      vehicle.vy = 0
+      vehicle.speed = 0
+      vehicle.onGround = true
+      y = Math.floor(y) + 1
+      if (drop > 6) events.push({ type: 'land', drop })
+    } else {
+      vehicle.speed *= 0.2
+      x = vehicle.x
+      z = vehicle.z
+      y = vehicle.y
+    }
+  } else {
+    vehicle.onGround = air === 0
+  }
+  vehicle.x = x
+  vehicle.y = y
+  vehicle.z = z
+  vehicle.heading = heading
+  vehicle.lift = y
+  vehicle.pitch = approach(vehicle.pitch, clamp(vehicle.vy / 20, -0.4, 0.35), dt * 2)
+}
+
 export const stepVehicle = (vehicle: Vehicle, terrain: Terrain, dt: number, crewed: boolean, random: () => number = Math.random): DriveEvent[] => {
   const events: DriveEvent[] = []
   const { controls, def } = vehicle
@@ -382,6 +450,15 @@ export const stepVehicle = (vehicle: Vehicle, terrain: Terrain, dt: number, crew
     events.push({ type: 'halt', from: braking ? vehicle.brakingFrom : 0 })
   }
   if (!braking || vehicle.speed === 0) vehicle.brakingFrom = 0
+  // In the water the hull is heavy: it can still creep, but it does not skip across the top.
+  if (def.drive !== 'air' && def.drive !== 'hull') {
+    const wet = terrain.cell(Math.floor(vehicle.x), Math.floor(vehicle.y + 0.4), Math.floor(vehicle.z)) === Cell.Water
+    if (wet) {
+      const crawl = def.topSpeed * 0.28
+      if (vehicle.speed > crawl) vehicle.speed = approach(vehicle.speed, crawl, def.brake * dt)
+      else if (vehicle.speed < -crawl) vehicle.speed = approach(vehicle.speed, -crawl, def.brake * dt)
+    }
+  }
 
   stepGearbox(vehicle, pushing, dt, events)
 
@@ -394,6 +471,11 @@ export const stepVehicle = (vehicle: Vehicle, terrain: Terrain, dt: number, crew
   }
 
   const forward = vehicle.speed * dt
+  if (def.drive === 'air') {
+    fly(vehicle, terrain, dt, running, turn, events)
+    stepGun(vehicle, dt, random, events)
+    return events
+  }
   if (forward !== 0 || turn !== 0 || !vehicle.onGround) {
     let heading = vehicle.heading + turn
     let x = vehicle.x - Math.sin(heading) * forward

@@ -3,7 +3,7 @@ import { Cell, rayBox, raycastBlocks, type CellKind } from '../life/body'
 import { hearing, HIT_FX, MATERIALS, signalForParticles, signalForSound, Signals, soundRange, type Signal } from '../signals'
 import { blockTags, creatureTags, defaultReactions, materialOf, type ReactionWorld } from '../tags/tags'
 import { VEHICLES, vehicleDef } from './catalog'
-import { angleBetween, engineTone, gunDirection, headingTowards, newVehicle, restingHeight, stepVehicle, type DriveEvent, type Terrain, type Vehicle } from './drive'
+import { angleBetween, driveOrder, engineTone, gunDirection, headingTowards, newVehicle, restingHeight, stepVehicle, type DriveEvent, type Terrain, type Vehicle } from './drive'
 
 const DT = 0.05
 const GROUND = 63
@@ -35,6 +35,16 @@ const recorder = () => {
   }
   return { signals, broken, blasts, world }
 }
+
+describe('drive orders', () => {
+  it('drives toward a spot ahead and stops when it is close', () => {
+    const going = driveOrder(0, 0, 0, 0, -20)
+    expect(going.arrived).toBe(false)
+    expect(going.throttle).toBe(1)
+    expect(Math.abs(going.steer)).toBeLessThan(0.2)
+    expect(driveOrder(0, 0, 0, 0, -2).arrived).toBe(true)
+  })
+})
 
 describe('tags', () => {
   it('knows what blocks are made of', () => {
@@ -313,13 +323,14 @@ describe('driving', () => {
     expect(events.some(event => event.type === 'land')).toBe(true)
   })
 
-  it('will not drive into deep water', () => {
+  it('drives off the bank and sinks to the bottom', () => {
     const lake: Terrain = { cell: (_x, y, z) => (z < -8 ? (y <= 60 ? Cell.Solid : y <= GROUND ? Cell.Water : Cell.Open) : (y <= GROUND ? Cell.Solid : Cell.Open)) }
     const vehicle = tank()
     vehicle.controls.throttle = 1
-    run(vehicle, lake, 8)
-    expect(vehicle.z).toBeGreaterThan(-9)
-    expect(vehicle.y).toBe(64)
+    run(vehicle, lake, 12)
+    expect(vehicle.z).toBeLessThan(-12)
+    expect(vehicle.y).toBe(61)
+    expect(vehicle.onGround).toBe(true)
   })
 
   it('lets a tank flatten leaves, but not a jeep', () => {
@@ -419,5 +430,27 @@ describe('driving', () => {
     expect(angleBetween(3, -3)).toBeCloseTo(Math.PI * 2 - 6)
     expect(headingTowards(0, -1)).toBeCloseTo(0)
     expect(headingTowards(-1, 0)).toBeCloseTo(Math.PI / 2)
+  })
+
+  it('lifts the aircraft once it is moving, and floats a boat on water', () => {
+    const craft = newVehicle(vehicleDef('aircraft')!, 0.5, 64, 0.5)
+    craft.engine = 'running'
+    craft.controls.throttle = 1
+    run(craft, flat(), 3)
+    expect(craft.y).toBeGreaterThan(70)
+    const hull = newVehicle(vehicleDef('boat')!, 0.5, 63, 0.5)
+    hull.engine = 'running'
+    const lake: Record<string, CellKind> = {}
+    for (let x = -6; x <= 6; x++) {
+      for (let z = -8; z <= 8; z++) {
+        for (let y = 58; y <= 62; y++) lake[`${x},${y},${z}`] = Cell.Water
+      }
+    }
+    hull.controls.throttle = 1
+    run(hull, flat(lake), 1)
+    expect(hull.y).toBeGreaterThan(61)
+    expect(hull.y).toBeLessThan(65)
+    expect(vehicleDef('car')?.explodes).toBe(true)
+    expect(vehicleDef('aircraft')?.blast.radius).toBeGreaterThan(vehicleDef('car')!.blast.radius)
   })
 })

@@ -1,7 +1,8 @@
-// What vehicles look like: tanks and jeeps built from plain boxes, in the game's blocky style.
+// What vehicles look like. The Field Tank is the olive-and-tan sheet. The others are plain boxes.
 // Each model points its nose along -z, so turning it by the vehicle's heading just works.
 import * as THREE from 'three'
 import type { VehicleDef } from '../vehicles/catalog'
+import { buildSheetTank } from './tankSheet'
 
 interface Paint {
   body: number
@@ -207,8 +208,89 @@ const jeep = (def: VehicleDef): VehicleModel => {
   }
 }
 
+const car = (def: VehicleDef): VehicleModel => {
+  const { box, dispose, geometries, materials, paint } = builder()
+  const root = new THREE.Group()
+  const { length } = def
+  const halfWidth = def.width / 2
+  const wheels: THREE.Mesh[] = []
+  const tyre = new THREE.CylinderGeometry(0.38, 0.38, 0.28, 8)
+  tyre.rotateZ(Math.PI / 2)
+  geometries.push(tyre)
+  for (const side of [-1, 1]) {
+    for (const end of [-1, 1]) {
+      const wheel = new THREE.Mesh(tyre, materials.tyre)
+      wheel.position.set(side * (halfWidth - 0.16), 0.38, end * (length / 2 - 0.7))
+      root.add(wheel)
+      wheels.push(wheel)
+    }
+  }
+  box(root, 'body', def.width - 0.35, 0.45, length - 0.3, 0, 0.7, 0.1)
+  box(root, 'body', def.width - 0.7, 0.4, length * 0.45, 0, 1.05, 0.15)
+  box(root, 'glass', def.width - 0.85, 0.28, length * 0.32, 0, 1.15, -0.15)
+  box(root, 'lamp', 0.22, 0.14, 0.06, -0.5, 0.78, -length / 2 + 0.15)
+  box(root, 'lamp', 0.22, 0.14, 0.06, 0.5, 0.78, -length / 2 + 0.15)
+  box(root, 'mark', def.width - 0.4, 0.1, 0.4, 0, 0.85, length / 2 - 0.3)
+  const turret = new THREE.Group()
+  turret.position.set(0, def.turret.up, 0)
+  root.add(turret)
+  return {
+    root,
+    turret,
+    gun: turret,
+    barrel: turret,
+    roll (distance) {
+      for (const wheel of wheels) wheel.rotation.x = -distance / 0.38
+    },
+    paint,
+    dispose,
+  }
+}
+
+const boat = (def: VehicleDef): VehicleModel => {
+  const { box, dispose, paint } = builder()
+  const root = new THREE.Group()
+  const { length } = def
+  box(root, 'body', def.width, 0.45, length, 0, 0.35, 0)
+  box(root, 'dark', def.width + 0.15, 0.12, 0.4, 0, 0.55, -length / 2 + 0.15)
+  box(root, 'dark', def.width + 0.15, 0.12, 0.4, 0, 0.55, length / 2 - 0.15)
+  box(root, 'body', def.width - 0.5, 0.35, 1.2, 0, 0.7, 0.4)
+  box(root, 'trim', 0.08, 0.7, 0.08, 0, 1.1, -length / 2 + 0.4)
+  box(root, 'mark', 0.7, 0.35, 0.08, 0, 1.35, -length / 2 + 0.4)
+  const turret = new THREE.Group()
+  root.add(turret)
+  return { root, turret, gun: turret, barrel: turret, roll () {}, paint, dispose }
+}
+
+const plane = (def: VehicleDef): VehicleModel => {
+  const { box, dispose, paint } = builder()
+  const root = new THREE.Group()
+  const { length } = def
+  box(root, 'body', 0.7, 0.55, length, 0, 0.7, 0)
+  box(root, 'body', def.width, 0.12, 0.9, 0, 0.75, 0.2)
+  box(root, 'dark', 0.15, 0.7, 0.7, 0, 1.15, length / 2 - 0.4)
+  box(root, 'glass', 0.45, 0.28, 0.7, 0, 1.05, -0.3)
+  box(root, 'trim', 0.2, 0.2, 0.35, 0, 0.7, -length / 2)
+  box(root, 'mark', 0.9, 0.08, 0.5, 0, 0.85, 0.2)
+  const turret = new THREE.Group()
+  root.add(turret)
+  const gun = new THREE.Group()
+  turret.add(gun)
+  return { root, turret, gun, barrel: gun, roll () {}, paint, dispose }
+}
+
 export const createVehicleModel = (def: VehicleDef): VehicleModel => {
-  const model = def.drive === 'tracks' ? tank(def) : jeep(def)
+  const model = def.key === 'field_tank'
+    ? buildSheetTank()
+    : def.drive === 'air'
+      ? plane(def)
+      : def.drive === 'hull'
+        ? boat(def)
+        : def.key === 'car'
+          ? car(def)
+          : def.drive === 'tracks'
+            ? tank(def)
+            : jeep(def)
   model.root.name = `opencraft-vehicle-${def.key}`
   return model
 }

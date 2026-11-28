@@ -199,7 +199,7 @@ const tuneEngines = (garage: Garage) => {
       continue
     }
     voices++
-    entry.voice ??= mixer.engine(unit.def.engine, unit.def.drive)
+    entry.voice ??= mixer.engine(unit.def.engine, unit.def.drive === 'tracks' ? 'tracks' : 'wheels')
     entry.voice?.tune(engineTone(state), heard.gain, heard.pan)
   }
 }
