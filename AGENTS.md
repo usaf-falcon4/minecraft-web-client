@@ -27,11 +27,11 @@ If `pnpm <script>` refuses to run because it cannot reach the registry to verify
 
 ## Modpack porting
 
-The long-term goal is recreating content from two pinned Java modpacks (Voltz on 1.7.10, Create Guns and Boats on 1.19.2) in the web client. Research and plans are in [docs/modpack-parity-spec/](docs/modpack-parity-spec/README.md). The current foundation covers static assets only: textures, JSON and OBJ models, blockstates, sounds, lang, recipes, loot tables and tags. Nothing is registered in-game yet.
+The long-term goal is recreating content from two pinned Java modpacks (Voltz on 1.7.10, Create Guns and Boats on 1.19.2) in the web client. Research and plans are in [docs/modpack-parity-spec/](docs/modpack-parity-spec/README.md). The current foundation covers static assets only: textures and `.mcmeta` sidecars (animated textures included), JSON, OBJ, MQO and Techne models, blockstates, sounds, lang, recipes, loot tables and tags, plus GeckoLib animation and geometry, particles, MCHeli definitions, Ponder schematics and shader JSON. Motion and behavior that Java code produces are recorded in a per-job animation dossier and stay in the unknown tier. Nothing is registered in-game yet. `pnpm modpipe coverage <pack>` shows what the pipeline cannot classify yet.
 
 ### Tools own bytes, agents own judgment
 
-Every byte that moves from a JAR into a package goes through `pnpm modpipe` (source in `scripts/modpipe/`). Agents never copy, edit or hand-write asset files, manifests, reports or job JSON. Agents choose the scope, read results, inspect visuals, write the Markdown judgment files (`handoff.md`, `review.md`, `reflection.md`, plus the judge's `review.json`) and propose toolchain improvements. If the tool can't do something you need, that is a `tooling-gap` finding, not a reason to work around it by hand.
+Every byte that moves from a JAR into a package goes through `pnpm modpipe` (source in `scripts/modpipe/`). Agents never copy, edit or hand-write asset files, manifests, reports or job JSON. Agents choose the scope, read results, inspect visuals, write the Markdown judgment files (`handoff.md`, `review.md`, `reflection.md`, plus the judge's `review.json`), fill the judgment fields of `animation-dossier.json` (the tool writes its skeleton and the facts it detects, and validates the rest against the files) and propose toolchain improvements. If the tool can't do something you need, that is a `tooling-gap` finding, not a reason to work around it by hand.
 
 ### Hard rules
 
@@ -46,7 +46,7 @@ Every byte that moves from a JAR into a package goes through `pnpm modpipe` (sou
 
 One job is one bounded, homogeneous batch (about 10 to 25 assets from one container). The lifecycle, file layout and command list are in [docs/modpack-parity-spec/jobs/README.md](docs/modpack-parity-spec/jobs/README.md); `pnpm modpipe --help` has every flag. In short:
 
-1. Worker: `inspect`, `job new`, `extract`, `validate`, `build`, `capture --verify`, fill `handoff.md`, `job handoff`.
+1. Worker: `inspect`, `job new`, `extract`, `validate`, `build`, `capture --animations --verify`, `dossier new` and fill it (when the batch has animated or behavior assets), fill `handoff.md`, `job handoff`.
 2. Judge: `review rerun`, spot checks against the JAR, independent captures, `review.md` + `review.json`, `review verify`.
 3. Worker: `reflect`, fill `reflection.md`, `reflect` again, `job close`.
 4. Lessons that recur in two or more jobs are promoted into validators, CLI behaviour or skills via [LESSONS.md](docs/modpack-parity-spec/LESSONS.md).

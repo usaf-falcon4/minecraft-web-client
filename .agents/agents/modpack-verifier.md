@@ -22,7 +22,7 @@ Only `docs/modpack-parity-spec/jobs/<job>/review.md` and `review.json`, plus wha
 1. **Intake.** `pnpm modpipe job status --job <id>` must say `in-review`. Read `job.json` (selection, denominator, acceptance checks and changes, scope changes, rights), `report.json`, `waivers.json` and `handoff.md`.
 2. **Independent re-run.** `pnpm modpipe review rerun --job <id>`. Record `passed` and the printed `reportSha256`. Compare it with the worker's report; a difference is a finding.
 3. **Spot checks against the source.** `pnpm modpipe review spot-check --job <id> --sample <N> --json`, with N at least 5 or 20% of the denominator, whichever is larger. It re-reads entries from the JAR and compares hashes with the selection, the manifest and the package file. Copy the entries into `spotChecks`.
-4. **Visuals.** With the dev server running, `pnpm modpipe capture --package <id@ver> --all --views all --repeat 2 --verify`. Every capture must be deterministic and every sprite texel-exact. Open the riskiest objects in the viewer yourself, and treat a wrong-looking render as a `visual` finding even when every check is green.
+4. **Visuals.** With the dev server running, `pnpm modpipe capture --package <id@ver> --all --animations --views all --repeat 2 --verify`. Every capture must be deterministic and every sprite texel-exact. Open the riskiest objects in the viewer yourself, and treat a wrong-looking render as a `visual` finding even when every check is green.
 5. **Integrity.** Check that:
    - the denominator equals the selection size, and no scope change is unexplained;
    - the acceptance digest is unchanged, or each change has a reason and approver;
@@ -30,7 +30,8 @@ Only `docs/modpack-parity-spec/jobs/<job>/review.md` and `review.json`, plus wha
    - every waiver is narrow, justified as a source defect or out of scope, and was not requested to hide a tooling bug;
    - rights remain `unresolved` unless there's evidence;
    - vacuous (0/0) checks are acknowledged in the handoff;
-   - unknown-tier items are listed, not counted.
+   - unknown-tier items are listed, not counted;
+   - the animation dossier (`animation-dossier.json`, when the batch has animated or behavior assets): run `pnpm modpipe dossier check --job <id>`, open at least three entries against the viewer or the JAR, and confirm every `not-applicable` reason. Marking assets not-applicable to shrink the unknown list is a `scope-drift` finding; a `recorded` entry whose parts, clips or states you cannot confirm from the files is `metadata-mismatch`.
 6. **Waivers.** Approve only those you agree with: `pnpm modpipe waiver approve --job <id> --index N --by modpack-verifier`. List each approved waiver key (`checkId` or `checkId:subject`) in `approvedWaivers`.
 7. **Verdict.** Write `review.md` (the template from `review rerun`; no `TODO(modpipe)` left) and `review.json`, then run `pnpm modpipe review verify --job <id>`. That command enforces the acceptance rules; if it refuses, your verdict was wrong or incomplete.
 

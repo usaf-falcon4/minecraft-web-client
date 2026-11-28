@@ -29,7 +29,8 @@ Use the skills; they hold the details.
 
 1. **Scope** (`modpack-inspect-extract`): `inspect` the container (zero drift required), choose 10 to 25 self-contained assets, `job new` with the requirement ID from `MOD_COVERAGE.md`, `extract`.
 2. **Validate and build** (`modpack-validate-build`): `validate` until every exact check is 100% by fixing causes, then `build` twice and confirm the same `buildDigest`.
-3. **Look at it** (`modpack-asset-viewer`): with the dev server running, `capture --package <id@ver> --all --repeat 2 --verify`, then open library mode and at least the riskiest objects in object mode (every blockstate variant, animated textures, OBJ models).
+3. **Look at it** (`modpack-asset-viewer`): with the dev server running, `capture --package <id@ver> --all --animations --repeat 2 --verify`, then open library mode and at least the riskiest objects in object mode (every blockstate variant, animated textures, OBJ models).
+3b. **Animations** (`modpack-validate-build`, Animation dossier): when the batch has animated or behavior assets, `dossier new`, record each entry from the files and the viewer (use `capture --animations --verify` for texture animations), and `dossier check` until clean. Never mark assets `not-applicable` to shorten the list.
 4. **Hand off** (`modpack-job-reflect`): fill `handoff.md`, run `job handoff`. Tell the caller the job id and that it is ready for `modpack-verifier`. Don't review your own job and don't brief the judge with your reasoning.
 5. **After the verdict**: `reflect`, fill `reflection.md` (root causes, missing checks, `- [validator|cli|skill|agent|process]` proposals), `reflect` again, then `job close` if accepted. If rejected, address the findings in a new job and reflect on that one too.
 

@@ -22,10 +22,13 @@ Look the container up in `docs/modpack-parity-spec/MOD_COVERAGE.md` for its requ
 ## 2. Choose the batch
 
 - One container, one coherent slice: about 10 to 25 assets of related kinds, for example "all trapdoor blockstates, models and textures" or "all item textures".
-- Kinds: `textures`, `models`, `blockstates`, `sounds`, `lang`, `recipes`, `loot`, `tags`.
+- Kinds: `textures` (includes `.mcmeta` sidecars), `models` (json, obj, mtl, mqo, tcn, `.cgmmeta`), `blockstates`, `sounds`, `lang`, `recipes`, `loot`, `tags`, `animations` (GeckoLib animation and geo), `particles`, `definitions` (MCHeli vehicle, weapon and HUD `.txt`), `ponder`, `shaders`.
+- Animated or behavior assets get an animation dossier (see `modpack-validate-build`). Keep each such batch small enough to describe, because every asset needs a recorded entry or a reason.
 - Include the closure. A blockstate needs its models; models need their parents and textures. Missing pieces fail `model-references` and `blockstate-models` with "not in this batch; widen the selection".
 - `--include` takes comma- or space-separated globs or prefixes, for example `assets/alloyed/blockstates/steel_trapdoor,assets/alloyed/models/block/steel_trapdoor`.
-- Prefer static, `visual-static` content. Containers with Java classes always carry an unknown-tier item (`java-generated-content`); that is expected and is not a reason to stop.
+- Prefer static, `visual-static` content. Containers with Java classes always carry unknown-tier items (`java-generated-content`: one per model, renderer or animation class, plus one for registrations and behavior); that is expected and is not a reason to stop.
+- Loose folders (`--container loose-files`, for example `--include mods/mcheli/assets/mcheli/`) are supported. Files are rebased from `mods/<x>/assets/...`; resource-pack and datapack folders (`resourcepacks/<name>/...`, `packs/<name>/...`) get a `layer-<kind>-<name>` segment in their canonical ID so they never collide with the base files. A loose job's package id is its `--slug`.
+- Not sure what is in a container or pack? `pnpm modpipe coverage <pack> [--container <path>] [--top N]` lists what the pipeline classifies, what is ignorable packaging metadata, and the unclassified buckets it cannot see yet (advancements, structures, shader-pack sources and worldgen today). Report a bucket as a tooling gap rather than hand-copying it.
 
 ## 3. Create and extract
 

@@ -1,0 +1,33 @@
+name: Modpack tools
+on:
+  pull_request:
+    paths:
+      - 'scripts/modpipe/**'
+      - 'src/modpackViewer/**'
+      - '.agents/**'
+      - '.claude/**'
+      - '.cursor/**'
+      - '.codex/**'
+      - 'scripts/syncAgentConfigs.ts'
+      - 'AGENTS.md'
+      - 'CLAUDE.md'
+      - 'docs/modpack-parity-spec/**'
+      - '.github/workflows/modpipe.yml'
+jobs:
+  modpipe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+      - run: pnpm install
+      # The pipeline reads real mod installs only when a user runs it locally; these tests build their own fixture JARs.
+      - run: pnpm test-modpipe
+      - run: pnpm agents:check
+      - name: JSON Schemas are up to date
+        run: |
+          pnpm tsx scripts/modpipe/cli.ts schema
+          git diff --exit-code -- scripts/modpipe/schema/json

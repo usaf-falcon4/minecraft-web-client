@@ -28,7 +28,10 @@ Without a dev server, the page offers "Open package folder…" (File System Acce
 |---|---|
 | blockstate | Every variant in the picker: rotations (x/y), multipart parts, cutouts. The issues list must be empty; vanilla parents resolve through the dev server. |
 | model | Geometry, face UVs (the Textures and UVs panel outlines each face's UV rectangle), missing textures (magenta/black). |
-| texture | Block textures appear on a unit cube, item textures (`item/`, `items/`) as a flat front-facing sprite. `.mcmeta` animations play frame by frame with their frametime. |
+| texture | Block textures appear on a unit cube, item textures (`item/`, `items/`) as a flat front-facing sprite. Frame 0 comes from the texture's own `.mcmeta` (never guessed from the image shape). |
+| texture-mcmeta | Animation sidecars play at 50 ms per tick with a scrub slider; `interpolate` blends towards the next frame. Behaviour sidecars (`fusion`, `glowsections`, `colors`, `liminals`, `void_worm`) show raw JSON, and say they need runtime code. |
+| model-mqo | Normal-shaded meshes with a parts table. The part names are what MCHeli definitions animate. Textures are not applied. |
+| ponder, model-tcn | Binary; the viewer shows a note. Evidence is the `format-wellformed` result and the dossier. |
 | model-obj | Geometry with normal shading only; MTL textures are not applied (say so in evidence). |
 | sound, lang, other | Playback, key/value table, raw JSON. |
 
@@ -45,6 +48,7 @@ pnpm modpipe capture --package <id@ver> --object "<id>,<id>" --views all
 - Each capture uses a fixed 512×512 canvas and a frozen orthographic pose (`iso` for 3D, `front` for flat sprites) at frame 0. It is saved through the viewer's own capture path to `docs/modpack-parity-spec/jobs/<job>/captures/`, and `capture.json` records the sha256, pose, settings and the package `buildDigest`.
 - `--views all` captures every blockstate variant; the default captures the first.
 - `--repeat N` re-captures N times and fails if any PNG hash differs. Use 2 for evidence.
+- `--animations` captures every animated texture frame by frame: one capture at the start tick of each playback-sequence entry, plus the loop seam (tick `totalTicks` must be identical to tick 0). Frames are rendered 1 texel per pixel and, with `--verify`, each is compared with the matching crop of the source PNG (same tolerance as sprites, frame sizes follow the 1.7.10 or 1.19.2 rule for the pack). A seam or frame mismatch fails the run.
 - `--verify` compares every flat item sprite with its source PNG at each texel centre (frame 0, max channel delta 1, alpha cutoff 26). Any mismatch fails the run. 3D views are not texel-verified; inspect them.
 - The capture PNGs are gitignored (they render mod art with unresolved rights). `capture.json` is committed, and anyone can regenerate the PNGs and compare hashes.
 

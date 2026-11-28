@@ -13,9 +13,10 @@ description: Hand off a built modpipe job to the independent judge, take in the 
    - decisions and assumptions, separating observed from inferred;
    - checks run, with the validate result, `buildDigest` and determinism;
    - evidence: `report.json`, `capture --repeat 2 --verify` results and `capture.json` hashes;
-   - known gaps: unknown-tier items, vacuous (0/0) checks, out-of-batch references, OBJ without MTL;
+   - the animation dossier: `pnpm modpipe dossier check --job <id>` result, or "no animated or behavior assets";
+   - known gaps: unknown-tier items, vacuous (0/0) checks, out-of-batch references, OBJ without MTL, behaviour sidecars that need runtime code;
    - the proposed next step.
-2. `pnpm modpipe job handoff --job <id>`. It refuses while placeholders remain or the job isn't built.
+2. `pnpm modpipe job handoff --job <id>`. It refuses while placeholders remain, the job isn't built, or the batch has animated or behavior assets and the animation dossier is missing, incomplete or contradicts the files.
 3. Hand the judge only the job id. Don't pass your reasoning, transcript or opinions; the judge works from artifacts.
 
 ## Review (judge, `modpack-verifier`)
