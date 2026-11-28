@@ -1,0 +1,76 @@
+{
+  "basis": "Intersection of saved diagnostic recipe-book IDs and static recipe-resource paths. An absent book entry can be special, conditional, or unavailable. Neither membership nor resource order proves which recipe a player can craft. Vanilla base resources are outside the pack archive ledger.",
+  "bookIds": 10134,
+  "uniquePackRecipeResourceIds": 12329,
+  "commonIds": 9047,
+  "bookOnlyIds": 1087,
+  "packResourceOnlyIds": 3282,
+  "multipleSourcePathsAmongCommonIds": 26,
+  "cases": {
+    "farmersdelight:carrot_crate": {
+      "presentInSavedBook": true,
+      "sourceCandidates": [
+        {
+          "container": "mods/FarmersDelight-1.19.2-1.2.4.jar",
+          "entry": "data/farmersdelight/recipes/carrot_crate.json",
+          "sha256": "de18a7d1f7667b86b0e338c06bf86334b1eb6b51d2b2be56a8b66cdc2fd3bfb2"
+        }
+      ]
+    },
+    "quark:building/crafting/compressed/carrot_crate": {
+      "presentInSavedBook": true,
+      "sourceCandidates": [
+        {
+          "container": "mods/Quark-3.4-418.jar",
+          "entry": "data/quark/recipes/building/crafting/compressed/carrot_crate.json",
+          "sha256": "9b0ff575fb19c88d545c21876750e8fb05dd834cd4cc7cb3be5e09697cb55e20"
+        }
+      ]
+    },
+    "cgm:workbench": {
+      "presentInSavedBook": true,
+      "sourceCandidates": [
+        {
+          "container": "mods/alloyedguns-1.1.0-1.19.2.jar",
+          "entry": "data/cgm/recipes/workbench.json",
+          "sha256": "b01231b2674d3e660d5c38dd2cede32c389a3e350191fb757bd649278c1af56b"
+        },
+        {
+          "container": "mods/cgm-forge-1.19.2-1.3.7.jar",
+          "entry": "data/cgm/recipes/workbench.json",
+          "sha256": "9332db37720bf9ed4db2e278940f571345387cae53eef2abed5f994506b7aaca"
+        }
+      ]
+    },
+    "create:crafting/materials/andesite_alloy": {
+      "presentInSavedBook": true,
+      "sourceCandidates": [
+        {
+          "container": "mods/create-1.19.2-0.5.1.h.jar",
+          "entry": "data/create/recipes/crafting/materials/andesite_alloy.json",
+          "sha256": "06adbdc2f76764feffe6d582f8155e0af40714fa514fe4b6d639d2749feaad78"
+        }
+      ]
+    },
+    "create:crafting/materials/andesite_alloy_from_zinc": {
+      "presentInSavedBook": true,
+      "sourceCandidates": [
+        {
+          "container": "mods/create-1.19.2-0.5.1.h.jar",
+          "entry": "data/create/recipes/crafting/materials/andesite_alloy_from_zinc.json",
+          "sha256": "02c0b3c2f959b63376055c4e960b0a94cd9b25b161fdf2d8c2ab326d58909411"
+        }
+      ]
+    },
+    "create:pressing/iron_ingot": {
+      "presentInSavedBook": false,
+      "sourceCandidates": [
+        {
+          "container": "mods/create-1.19.2-0.5.1.h.jar",
+          "entry": "data/create/recipes/pressing/iron_ingot.json",
+          "sha256": "0717f8a57b8022d4666eb4bf2c79d08afaa860467319d22f1903c74c2c4c833c"
+        }
+      ]
+    }
+  }
+}

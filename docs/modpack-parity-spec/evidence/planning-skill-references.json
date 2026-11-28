@@ -1,0 +1,24 @@
+{
+  "reviewedOn": "2026-11-28",
+  "scope": "Installed planning guidance; no implementation execution.",
+  "skills": [
+    {
+      "name": "using-superpowers",
+      "version": "7.0.1",
+      "path": "C:/Users/parke/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md",
+      "sha256": "82c5c8866ad7f5dd4440ce66bd7806ba48a2f13771beae5cf112e53f08fe36ba"
+    },
+    {
+      "name": "brainstorming",
+      "version": "7.0.1",
+      "path": "C:/Users/parke/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/brainstorming/SKILL.md",
+      "sha256": "61a7ef918652108c76a3fd01e02dd92d39996c6b46d4cb2819cbd03f6c45e46a"
+    },
+    {
+      "name": "writing-plans",
+      "version": "7.0.1",
+      "path": "C:/Users/parke/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/writing-plans/SKILL.md",
+      "sha256": "a6c67c1900064347c2a329990dd3c555657c51c3ec53b259a08aa01a2c26139a"
+    }
+  ]
+}

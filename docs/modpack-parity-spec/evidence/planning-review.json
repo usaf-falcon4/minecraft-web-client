@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-28",
+  "scope": "Independent read-only planning reviews; no game implementation or media generation.",
+  "reviewers": [
+    "confidence_review",
+    "animation_delegation_review"
+  ],
+  "findingsAddressed": [
+    "Keep confidence qualitative and conditional; do not claim full leaf-task enumeration.",
+    "Move host capability audit before architecture commitment.",
+    "Require thin end-to-end gameplay slice and sustained soak.",
+    "Make physics/Lua/authority/service branches independent where possible.",
+    "Explicitly join all feasibility and five animation fixture results.",
+    "Conditional hybrid gate may close only with reviewed not-requested disposition or actual verification.",
+    "Keep runtime animation separate from optional Remotion/media workflows.",
+    "Use exclusive ownership, small handoffs and independent acceptance for subagents."
+  ],
+  "status": "incorporated"
+}

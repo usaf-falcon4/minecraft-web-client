@@ -1,0 +1,233 @@
+{
+  "acceptance": {
+    "changes": [],
+    "checks": [
+      {
+        "dimension": "acceptance",
+        "id": "acceptance-integrity",
+        "tier": "exact"
+      },
+      {
+        "dimension": "import",
+        "id": "import-digest",
+        "tier": "exact"
+      },
+      {
+        "dimension": "counts",
+        "id": "counts",
+        "tier": "exact"
+      },
+      {
+        "dimension": "references",
+        "id": "model-references",
+        "tier": "exact"
+      },
+      {
+        "dimension": "references",
+        "id": "blockstate-models",
+        "tier": "exact"
+      },
+      {
+        "dimension": "metadata",
+        "id": "asset-metadata",
+        "tier": "exact"
+      },
+      {
+        "dimension": "identity",
+        "id": "identity",
+        "tier": "exact"
+      },
+      {
+        "dimension": "provenance",
+        "id": "provenance",
+        "tier": "exact"
+      },
+      {
+        "dimension": "overlaps",
+        "id": "overlap-precedence",
+        "tier": "exact"
+      },
+      {
+        "dimension": "determinism",
+        "id": "determinism",
+        "tier": "exact"
+      },
+      {
+        "dimension": "layout",
+        "id": "layout",
+        "tier": "exact"
+      },
+      {
+        "dimension": "behavior",
+        "id": "java-generated-content",
+        "tier": "unknown"
+      }
+    ],
+    "digest": "db2b6993b879c2f512cfc2306228205a0f9ac285d9f879195009f795166a9b9e"
+  },
+  "createdAt": "2026-11-28T22:46:01.967Z",
+  "denominator": 22,
+  "id": "20261128-forgemultipart-static",
+  "ownedScope": [
+    "docs/modpack-parity-spec/jobs/20261128-forgemultipart-static/",
+    ".modpack-work/extract/20261128-forgemultipart-static/"
+  ],
+  "pack": "voltz",
+  "package": {
+    "id": "voltz.forgemultipart-1-7-10-1-2-0-345-universal",
+    "version": "0.1.0"
+  },
+  "precedence": [],
+  "requirementIds": [
+    "V-003"
+  ],
+  "rightsDefault": "unresolved",
+  "schemaVersion": 1,
+  "scopeChanges": [],
+  "selection": {
+    "container": "mods/1.7.10/ForgeMultipart-1.7.10-1.2.0.345-universal.jar",
+    "containerSha256": "6ff759efc10f9ea0deabb4aed7c1f61408d9bb9bce278949544c0a613f7ae4c8",
+    "entries": [
+      {
+        "bytes": 4459,
+        "kind": "model-or-material",
+        "path": "assets/microblock/models/saw.obj",
+        "sha256": "a2f627e1da2ff16fdfd36eaf0da6537e3a10559e617e2120334d5d3792355a63"
+      },
+      {
+        "bytes": 6233,
+        "kind": "texture-or-image",
+        "path": "assets/microblock/textures/items/saw.png",
+        "sha256": "4235a789c8a97e40393fa3a43a67359cab9c546315fac8860dd0ebb5aebdc83a"
+      },
+      {
+        "bytes": 18683,
+        "kind": "texture-or-image",
+        "path": "assets/microblock/textures/items/sawDiamond.png",
+        "sha256": "5a65a216424f9c66e02ad233f34390123d212b1c3efcd134caee088976e2f6ee"
+      },
+      {
+        "bytes": 18516,
+        "kind": "texture-or-image",
+        "path": "assets/microblock/textures/items/sawIron.png",
+        "sha256": "f32c88c149042ce3c289d6370c3cfbc5244236290096ea5ba8f97cf2eb88d8ed"
+      },
+      {
+        "bytes": 18501,
+        "kind": "texture-or-image",
+        "path": "assets/microblock/textures/items/sawStone.png",
+        "sha256": "feb5c92ab7f2efe08fa40b7d13b5f1237ee40f106ef3b4bff1580f537697a2cd"
+      },
+      {
+        "bytes": 531,
+        "kind": "texture-or-image",
+        "path": "assets/microblock/textures/items/stoneRod.png",
+        "sha256": "5b9376595a8b93e41a844d0f6826a1295a9c8cf7aac14f2ad5077049b8b519e4"
+      },
+      {
+        "bytes": 978,
+        "kind": "localization",
+        "path": "assets/multipart/lang/cs_CZ.lang",
+        "sha256": "30d2d175a15a633a11008431def218ad8beb9315c3dd1f7ca44b3ecc03f38153"
+      },
+      {
+        "bytes": 1005,
+        "kind": "localization",
+        "path": "assets/multipart/lang/de_DE.lang",
+        "sha256": "2c9b091a74b97efa242adc0596f919ab03aa80584db23b10fce66ac60f7cd8b6"
+      },
+      {
+        "bytes": 985,
+        "kind": "localization",
+        "path": "assets/multipart/lang/en_US.lang",
+        "sha256": "ee347782bf00f574678c32d5d863216580232b65687a008517cf5bb4219c171f"
+      },
+      {
+        "bytes": 865,
+        "kind": "localization",
+        "path": "assets/multipart/lang/es_ES.lang",
+        "sha256": "5ae8cba694191b4a016d7f65daec353875f10b8fb9cb8b6c387f05cc75c1bacf"
+      },
+      {
+        "bytes": 1134,
+        "kind": "localization",
+        "path": "assets/multipart/lang/fr_CA.lang",
+        "sha256": "674397803e1b09ab5a14e993b5744becc7926ebd87d03adbbbe04296a1344e87"
+      },
+      {
+        "bytes": 873,
+        "kind": "localization",
+        "path": "assets/multipart/lang/fr_FR.lang",
+        "sha256": "57d54fddf866227f83c2907dbe44a5e6aa5702fcec45dcb045c8a4f8b29154c4"
+      },
+      {
+        "bytes": 1019,
+        "kind": "localization",
+        "path": "assets/multipart/lang/hr_HR.lang",
+        "sha256": "deb90cc98ca442a43cdf1f537e33f9e072fbe497fd325f86617116348a561fba"
+      },
+      {
+        "bytes": 1162,
+        "kind": "localization",
+        "path": "assets/multipart/lang/it_IT.lang",
+        "sha256": "39007dbed728936b4722a322cea68839502648577ff2571d4222c842fbe091c4"
+      },
+      {
+        "bytes": 1007,
+        "kind": "localization",
+        "path": "assets/multipart/lang/ko_KR.lang",
+        "sha256": "de5b0b8b619c6448d5945877ba158041ca2e27c3000051833a3617d4dc701734"
+      },
+      {
+        "bytes": 819,
+        "kind": "localization",
+        "path": "assets/multipart/lang/nl_NL.lang",
+        "sha256": "6f702f563f85f685c41b2a2f3e209123f0cc65a75bd89bbf95fcc97915780e56"
+      },
+      {
+        "bytes": 1027,
+        "kind": "localization",
+        "path": "assets/multipart/lang/pl_PL.lang",
+        "sha256": "776d5e21b49a4eed6471901134a2ae586100be7c1bbe64a4f8c385ddf7b02c31"
+      },
+      {
+        "bytes": 1011,
+        "kind": "localization",
+        "path": "assets/multipart/lang/pt_BR.lang",
+        "sha256": "f9c20641ef199c3ae251a3b1220fcaba13696dd92c561a8690cfb33740c92645"
+      },
+      {
+        "bytes": 1451,
+        "kind": "localization",
+        "path": "assets/multipart/lang/ru_RU.lang",
+        "sha256": "f845adab4ee4bf7f135dd72ccbc93f72d57ab283195a51e8d0f29797435e8abb"
+      },
+      {
+        "bytes": 999,
+        "kind": "localization",
+        "path": "assets/multipart/lang/tr_TR.lang",
+        "sha256": "4c5a829b8bb89572dc232814d46adbca76c0e4921022a230b65f4d912405c384"
+      },
+      {
+        "bytes": 783,
+        "kind": "localization",
+        "path": "assets/multipart/lang/zh_CN.lang",
+        "sha256": "2f345791c77368183cb9ce3134f42139693b8537716d739be004fc160cf00652"
+      },
+      {
+        "bytes": 777,
+        "kind": "localization",
+        "path": "assets/multipart/lang/zh_TW.lang",
+        "sha256": "9d760c488c22be47a0b1d0de28f7f4f97d2a9c2df8c7d0bec42b5b2227877f90"
+      }
+    ],
+    "include": [],
+    "kinds": [
+      "textures",
+      "models",
+      "lang"
+    ]
+  },
+  "status": "built",
+  "title": "ForgeMultipart static assets (sample job)"
+}

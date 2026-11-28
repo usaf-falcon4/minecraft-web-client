@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-28",
+  "status": "pass",
+  "scope": "Recovery and planning artifact integrity, not gameplay validation.",
+  "recoveredPriorFiles": 36,
+  "priorFileHashMismatches": 0,
+  "formalDesign": "docs/superpowers/specs/2026-11-28-offline-modpack-extension-design.md",
+  "builderCheck": "completed; BC1 included as proposed scope for design approval; BC2-BC4 resolved from requirements/builder calls",
+  "confirmedUserRequirements": 5,
+  "sourceAnchorsRechecked": 88,
+  "localLinksChecked": 145,
+  "programTasks": 135,
+  "componentClosureSteps": 1467,
+  "taskGraphAcyclic": true,
+  "combinedGateRequired": true,
+  "designApproved": false,
+  "writingPlansStarted": false,
+  "gameImplementationStarted": false,
+  "errors": [],
+  "jsonDocumentsParsed": 21,
+  "latestReview": "Design review pending; new/existing native web worlds with safe-copy migration proposed; current version-default and pre-write migration seams documented. No implementation.",
+  "historicalCheckpoint": "This recovery report predates design approval. Current planning state and verification: ../superpowers/plans/planning-verification.json from the research root."
+}

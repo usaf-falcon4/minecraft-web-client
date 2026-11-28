@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-28",
+  "phase": "detailed-plans-delivered-planning-only",
+  "design": "docs/superpowers/specs/2026-11-28-offline-modpack-extension-design.md",
+  "designApproval": true,
+  "detailedWritingPlanStarted": true,
+  "implementationStarted": false,
+  "confirmedRequirements": [
+    {
+      "id": "U1",
+      "requirement": "Extend the existing Minecraft web game; retain current launch/play flow.",
+      "source": "User: same as it is ... extending the current mindcraft web."
+    },
+    {
+      "id": "U2",
+      "requirement": "All required gameplay/assets/saves work locally without internet.",
+      "source": "User: all of it should work without internet offline if its running locally."
+    },
+    {
+      "id": "U3",
+      "requirement": "Voltz and Create content coexist in one world as additions.",
+      "source": "User: yes its all addition to the current game."
+    },
+    {
+      "id": "U4",
+      "requirement": "Game-level enable/disable checkboxes for feature sets.",
+      "source": "User: ability to check/uncheck if that feature set is enabled at the game level."
+    },
+    {
+      "id": "U5",
+      "requirement": "Research, design and planning only; no implementation.",
+      "source": "User: I only want the spec/plan created dont do any of the work."
+    }
+  ],
+  "proposedBuilderCalls": [
+    "Both collections enabled by default with source/group selections and hidden shared libraries.",
+    "Keep disabled content dormant/recoverable; apply stateful changes via checkpoint/reload.",
+    "Preserve source recipe outputs using explicit recipe IDs and deterministic conflict selection.",
+    "Include offline/LAN joining and proximity voice for applicable multiplayer features.",
+    "Assemble the private local offline package from pinned local authoring inputs where permitted; public redistribution is separate.",
+    "Support new and existing native web-game worlds, using verified copy migration when needed; preserve original worlds and explicit supported-version evidence. User review must accept or change this scope."
+  ],
+  "builderCheck": [
+    {
+      "id": "BC1",
+      "classification": "accepted-user-design-choice",
+      "question": "Which existing web-game worlds and selectable host versions must support the additions, and is safe migration/new expanded world acceptable?",
+      "why": "Changes compatibility adapters, asset closure, migration and acceptance scope.",
+      "proposedAnswer": "Support both new and existing native web-game worlds with verified compatibility or safe-copy migration, preserving originals. Freeze an evidence-based version matrix; unknown/broken baseline cases stay visible."
+    },
+    {
+      "id": "BC2",
+      "classification": "resolved-from-goal-and-builder-call",
+      "answer": "Preserve original acquisition outputs; use explicit recipe conflict selection, typed resource bridges and recorded adaptation differences."
+    },
+    {
+      "id": "BC3",
+      "classification": "resolved-from-all-features-offline-goal",
+      "answer": "Disconnected-LAN joining/proximity voice are required applicable network paths; single-device play remains fully local."
+    },
+    {
+      "id": "BC4",
+      "classification": "builder-call-for-current-local-delivery",
+      "answer": "Primary target is this local repository/build; source asset admission/rights gates retained, public distribution/importer separate."
+    }
+  ],
+  "resumeInstruction": "Planning delivered. Preserve eight accepted design choices. No game implementation authorized. If execution is requested, use the task dependency graph and close reference/capability gates before content leaf dispatch.",
+  "approvalRecord": "docs/modpack-parity-spec/evidence/design-approval.json",
+  "plan": "docs/superpowers/plans/2026-11-28-modpack-extension-program.md",
+  "detailedWritingPlanCompleted": true
+}

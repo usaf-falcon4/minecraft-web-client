@@ -248,6 +248,12 @@ Only during development:
 
 - Mods, plugins (basically JARs) support, shaders - since they all are related to specific game pipelines
 
+### Modpack recreation research
+
+The [modpack extension project plan](docs/modpack-parity-spec/PROJECT_PLAN.md) and [research index](docs/modpack-parity-spec/README.md) cover the proposed Voltz and Create Guns and Boats recreation. They include pinned references, a current-source capability audit, dependency and animation plans, performance gates and a phased backlog. This is research and planning; it does not add Forge JAR execution or claim implemented modpack compatibility.
+
+The [detailed Superpowers program plan](docs/superpowers/plans/2026-11-28-modpack-extension-program.md) follows the eight accepted design decisions, with seven subsystem plans, future file/interface/test boundaries and full program/component mappings. Game implementation remains unstarted and unauthorized.
+
 ### Alternatives
 
 - [ClassiCube](https://github.com/ClassiCube/ClassiCube) - Better C# rewrite [\[DEMO\]](https://www.classicube.net/server/play/?warned=true)

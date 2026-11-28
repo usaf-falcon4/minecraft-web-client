@@ -1,0 +1,429 @@
+import type { ManifestAsset } from '../../scripts/modpipe/schema'
+import { ModelResolver, resolveScene, type ResolvedScene } from './modelResolver'
+import { CAPTURE_POSES, CAPTURE_SIZE, ObjectScene } from './scene'
+import { connectDevServer, openFileSystemSource, type CaptureRecord, type ViewerPackage, type ViewerSource } from './source'
+
+type Status = 'pass' | 'fail' | 'waived' | 'unvalidated'
+
+interface ViewerAutomation {
+  state: 'loading' | 'ready' | 'error'
+  error?: string
+  mode?: 'library' | 'object'
+  /** Views the current object can capture (one per blockstate variant, or `default`). */
+  views: string[]
+  objectIds: () => string[]
+  captureAndSave: (view?: string) => Promise<CaptureRecord>
+}
+
+declare global {
+  interface Window { __modpackViewer: ViewerAutomation }
+}
+
+const automation: ViewerAutomation = {
+  state: 'loading',
+  views: [],
+  objectIds: () => [],
+  async captureAndSave () {
+    throw new Error('no object is open')
+  },
+}
+window.__modpackViewer = automation
+
+const app = document.querySelector<HTMLDivElement>('#app')!
+
+type Child = Node | string | undefined | false
+const h = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string, unknown> = {}, ...children: Child[]) => {
+  const el = document.createElement(tag)
+  for (const [key, value] of Object.entries(attrs)) {
+    if (value === undefined || value === false) continue
+    if (key.startsWith('on')) el.addEventListener(key.slice(2), value as EventListener)
+    else if (key === 'className') el.className = String(value)
+    else el.setAttribute(key, String(value))
+  }
+  for (const child of children) if (child) el.append(child)
+  return el
+}
+
+const params = new URLSearchParams(location.search)
+
+const navigate = (next: Record<string, string | undefined>) => {
+  const query = new URLSearchParams()
+  for (const [key, value] of Object.entries(next)) if (value) query.set(key, value)
+  history.pushState(undefined, '', `?${query.toString()}`)
+  route()
+}
+window.addEventListener('popstate', async () => route())
+
+const statusOf = (pkg: ViewerPackage, asset: ManifestAsset): Status => pkg.report?.objects[asset.id] ?? 'unvalidated'
+
+const badge = (status: Status) => h('span', { className: `badge ${status}` }, status)
+
+/** Report failures attributed to an asset by canonical id or source path, matching the validator's object mapping. */
+const failuresFor = (pkg: ViewerPackage, asset: ManifestAsset) => {
+  const subjects = [asset.id, asset.path, asset.aliases.sourcePath]
+  return (pkg.report?.checks ?? []).flatMap(check => check.failures
+    .filter(f => subjects.some(s => f.subject === s || f.subject.startsWith(`${s}#`) || f.subject.startsWith(`${s}[`) || f.subject.startsWith(`${s}:`)))
+    .map(f => ({ check: check.id, tier: check.tier, ...f })))
+}
+
+const findPackage = (source: ViewerSource, ref: string | null) => {
+  if (!ref) return source.packages.length === 1 ? source.packages[0] : undefined
+  return source.packages.find(p => p.dir === ref || p.manifest.id === ref)
+}
+
+let source: ViewerSource | undefined
+let activeScene: ObjectScene | undefined
+
+const header = (pkg?: ViewerPackage, extra?: Child) => h('header', {}, h('h1', {}, 'Modpack asset viewer'), h('span', { className: 'muted' }, source?.kind === 'file-system' ? 'local folder (read-only, no vanilla, no capture)' : 'dev server'), source && source.packages.length > 1 && (() => {
+  const select = h('select', { onchange: (e: Event) => navigate({ package: (e.target as HTMLSelectElement).value }) }, h('option', { value: '' }, 'choose package…'), ...source.packages.map(p => h('option', { value: p.dir, ...p.dir === pkg?.dir ? { selected: true } : {} }, p.dir)))
+  return select
+})(), pkg && h('a', { href: `?package=${encodeURIComponent(pkg.dir)}`, onclick (e: Event) { e.preventDefault(); navigate({ package: pkg.dir }) } }, 'library'), pkg?.job && h('span', { className: 'muted' }, `job ${pkg.manifest.source.jobId}: ${pkg.job.status}${pkg.job.verdict ? ` (${pkg.job.verdict})` : ''}`), extra)
+
+const renderChooser = (message: string) => {
+  app.replaceChildren(header(), h('main', {}, h('div', { className: 'empty' }, h('p', {}, message), h('p', { className: 'muted' }, 'Packages come from `pnpm modpipe build <job>` under .modpack-work/packages. With no dev server, pick a package folder:'), h('button', {
+    async onclick () {
+      try {
+        source = await openFileSystemSource()
+        await route()
+      } catch (err) {
+        renderChooser(err.message)
+      }
+    },
+  }, 'Open package folder…'))))
+}
+
+const ROLE_ORDER = ['blockstate', 'model', 'model-obj', 'texture', 'texture-animation', 'model-mtl', 'sound', 'sound-index', 'lang', 'recipe', 'loot', 'tag']
+
+const lazyThumb = (pkg: ViewerPackage, asset: ManifestAsset) => {
+  const thumb = h('div', { className: 'thumb' }, asset.role)
+  if (asset.role !== 'texture') return thumb
+  const observer = new IntersectionObserver(async entries => {
+    if (!entries.some(e => e.isIntersecting)) return
+    observer.disconnect()
+    const blob = await source!.file(pkg.dir, asset.path)
+    if (blob) thumb.replaceChildren(h('img', { src: URL.createObjectURL(blob), alt: asset.id }))
+  })
+  observer.observe(thumb)
+  return thumb
+}
+
+const renderLibrary = (pkg: ViewerPackage) => {
+  automation.mode = 'library'
+  automation.views = []
+  const text = h('input', { placeholder: 'filter by id or path', value: params.get('q') ?? '', size: 32 })
+  const role = h('select', {}, h('option', { value: '' }, 'all roles'), ...ROLE_ORDER.filter(r => pkg.manifest.assets.some(a => a.role === r)).map(r => h('option', { value: r }, r)))
+  const status = h('select', {}, ...['', 'pass', 'fail', 'waived', 'unvalidated'].map(s => h('option', { value: s }, s || 'all statuses')))
+  const count = h('span', { className: 'muted' })
+  const grid = h('div', { className: 'grid' })
+  const assets = [...pkg.manifest.assets].sort((a, b) => ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role) || a.id.localeCompare(b.id))
+  const cards = assets.map(asset => ({
+    asset,
+    el: h('div', { className: 'card', title: asset.path, onclick: () => navigate({ package: pkg.dir, object: asset.id }) }, lazyThumb(pkg, asset), h('div', { className: 'name' }, asset.id.split(':')[1]), h('div', {}, badge(statusOf(pkg, asset)))),
+  }))
+  const apply = () => {
+    const q = text.value.toLowerCase()
+    let shown = 0
+    for (const { asset, el } of cards) {
+      const visible = (!q || asset.id.toLowerCase().includes(q) || asset.path.toLowerCase().includes(q)) &&
+        (!role.value || asset.role === role.value) && (!status.value || statusOf(pkg, asset) === status.value)
+      el.style.display = visible ? '' : 'none'
+      if (visible) shown++
+    }
+    count.textContent = `${shown} / ${cards.length} assets`
+  }
+  for (const input of [text, role, status]) input.addEventListener('input', apply)
+  grid.append(...cards.map(c => c.el))
+  const summary = pkg.report
+    ? `report ${pkg.report.passed ? 'passed' : 'FAILED'} at ${pkg.report.generatedAt}`
+    : 'no validation report: every object shows as unvalidated'
+  app.replaceChildren(header(pkg), h('main', {}, h('div', { className: 'row' }, text, role, status, count, h('span', { className: 'muted' }, `${pkg.manifest.id}@${pkg.manifest.version} · ${pkg.manifest.minecraftVersion} · ${summary}`)), grid))
+  apply()
+}
+
+const panel = (title: string, ...children: Child[]) => h('div', { className: 'panel' }, h('h2', {}, title), ...children)
+
+const pixelCanvas = (image: CanvasImageSource & { width: number, height: number }, scale = 8, draw?: (ctx: CanvasRenderingContext2D, scale: number) => void) => {
+  const canvas = h('canvas', { className: 'pixel' })
+  canvas.width = image.width * scale
+  canvas.height = image.height * scale
+  const ctx = canvas.getContext('2d')!
+  ctx.imageSmoothingEnabled = false
+  ctx.drawImage(image, 0, 0, canvas.width, canvas.height)
+  draw?.(ctx, scale)
+  return canvas
+}
+
+const uvPanel = (resolved: ResolvedScene) => {
+  const blocks: Child[] = []
+  for (const [ref, image] of [...resolved.textures.entries()].sort(([a], [b]) => a.localeCompare(b))) {
+    const uses = resolved.faceUses.filter(u => u.texture === ref)
+    const label = h('div', { className: 'muted' }, `${ref} · ${uses.length} face(s)${image ? ` · ${image.width}×${image.height}` : ' · MISSING'}`)
+    if (!image) {
+      blocks.push(label)
+      continue
+    }
+    const scale = Math.max(2, Math.floor(256 / image.width))
+    blocks.push(label, pixelCanvas(image, scale, (ctx, s) => {
+      ctx.lineWidth = 1
+      for (const use of uses) {
+        const [u1, v1, u2, v2] = use.uv.map(n => n / 16 * image.width * s) as [number, number, number, number]
+        ctx.strokeStyle = 'rgba(88,166,255,.9)'
+        ctx.strokeRect(Math.min(u1, u2) + 0.5, Math.min(v1, v2) + 0.5, Math.abs(u2 - u1) - 1, Math.abs(v2 - v1) - 1)
+      }
+    }))
+  }
+  return panel('Textures and UVs', ...blocks)
+}
+
+const animationPanel = async (pkg: ViewerPackage, texturePath: string) => {
+  const mcmetaAsset = pkg.manifest.assets.find(a => a.path.toLowerCase() === `${texturePath}.mcmeta`.toLowerCase())
+  if (!mcmetaAsset) return undefined
+  const [strip, meta] = await Promise.all([source!.file(pkg.dir, texturePath), source!.file(pkg.dir, mcmetaAsset.path)])
+  if (!strip || !meta) return panel('Animation', 'mcmeta or texture missing from package')
+  const bitmap = await createImageBitmap(strip)
+  const animation = (JSON.parse(await meta.text()) as { animation?: { frametime?: number, frames?: Array<number | { index: number, time?: number }> } }).animation ?? {}
+  const size = bitmap.width
+  const frameCount = Math.floor(bitmap.height / size)
+  const frames = (animation.frames ?? [...Array.from({ length: frameCount }).keys()]).map(f => (typeof f === 'number' ? { index: f, time: animation.frametime ?? 1 } : { index: f.index, time: f.time ?? animation.frametime ?? 1 }))
+  const scale = Math.max(2, Math.floor(192 / size))
+  const canvas = h('canvas', { className: 'pixel' })
+  canvas.width = size * scale
+  canvas.height = size * scale
+  const ctx = canvas.getContext('2d')!
+  ctx.imageSmoothingEnabled = false
+  const label = h('span', { className: 'muted' })
+  let current = 0
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const draw = () => {
+    const frame = frames[current]!
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
+    ctx.drawImage(bitmap, 0, frame.index * size, size, size, 0, 0, canvas.width, canvas.height)
+    label.textContent = `frame ${current + 1}/${frames.length} (strip index ${frame.index}, ${frame.time} tick(s))`
+  }
+  const tick = () => {
+    current = (current + 1) % frames.length
+    draw()
+    timer = setTimeout(tick, frames[current]!.time * 50)
+  }
+  const toggle = h('button', {
+    onclick () {
+      if (timer) {
+        clearTimeout(timer)
+        timer = undefined
+        toggle.textContent = 'play'
+      } else {
+        toggle.textContent = 'pause'
+        timer = setTimeout(tick, frames[current]!.time * 50)
+      }
+    },
+  }, 'play')
+  draw()
+  return panel('Animation (.mcmeta)', h('div', { className: 'row' }, toggle, label), canvas, h('pre', {}, JSON.stringify(animation, undefined, 2)))
+}
+
+const langPanel = async (blob: Blob, filePath: string) => {
+  const text = await blob.text()
+  const entries: Array<[string, string]> = filePath.endsWith('.json')
+    ? Object.entries(JSON.parse(text) as Record<string, string>)
+    : text.split(/\r?\n/).filter(l => l.includes('=') && !l.startsWith('#')).map(l => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1)])
+  return panel(`Lang (${entries.length} keys)`, h('table', {}, ...entries.slice(0, 500).map(([k, v]) => h('tr', {}, h('td', {}, k), h('td', {}, v)))), entries.length > 500 && h('p', { className: 'muted' }, `showing 500 of ${entries.length}`))
+}
+
+const sanitizeView = (view: string) => view.replaceAll(/[^\w.=,-]+/g, '_') || 'default'
+
+const renderObject = async (pkg: ViewerPackage, objectId: string) => {
+  automation.mode = 'object'
+  const asset = pkg.manifest.assets.find(a => a.id === objectId)
+  if (!asset) {
+    app.replaceChildren(header(pkg), h('main', {}, h('p', {}, `No asset ${objectId} in ${pkg.dir}.`)))
+    throw new Error(`no asset ${objectId} in ${pkg.dir}`)
+  }
+  const resolver = new ModelResolver(source!, pkg)
+  const left = h('div', {})
+  const right = h('div', {})
+  const failures = failuresFor(pkg, asset)
+  app.replaceChildren(header(pkg), h('main', {}, h('div', { className: 'row' }, h('strong', {}, asset.id), badge(statusOf(pkg, asset)), h('span', { className: 'muted' }, asset.path)), h('div', { className: 'object' }, left, right)))
+
+  right.append(
+    panel('Validation', failures.length
+      ? h('ul', { className: 'failures' }, ...failures.map(f => h('li', {}, `[${f.tier}] ${f.check}: ${f.subject}: ${f.message}${f.waived ? ' (waived)' : ''}`)))
+      : h('p', { className: 'muted' }, pkg.report ? 'No failures attributed to this object.' : 'No report yet: run `pnpm modpipe validate <job>`.')),
+    panel('Manifest record', h('pre', {}, JSON.stringify(asset, undefined, 2)))
+  )
+
+  const blob = await source!.file(pkg.dir, asset.path)
+  if (!blob) {
+    left.append(panel('Missing', `${asset.path} is listed in the manifest but not in the package folder.`))
+    throw new Error(`package file missing: ${asset.path}`)
+  }
+
+  let showScene: ((view: string) => Promise<void>) | undefined
+  let views: string[] = []
+
+  switch (asset.role) {
+    case 'blockstate':
+    case 'model':
+    case 'texture': {
+      const canvas = h('canvas', { className: 'view', width: CAPTURE_SIZE, height: CAPTURE_SIZE })
+      const scene = new ObjectScene(canvas)
+      activeScene = scene
+      const variantSelect = h('select', {})
+      const info = h('span', { className: 'muted' })
+      const issues = h('ul', { className: 'issues' })
+      const uvHolder = h('div', {})
+      const blockstate = asset.role === 'blockstate' ? await resolver.readBlockstate(asset.path) : undefined
+      const modelRef = asset.role === 'model' ? asset.aliases.resourceLocation : undefined
+      const textureRef = asset.role === 'texture' ? asset.aliases.resourceLocation : undefined
+
+      showScene = async (view: string) => {
+        resolver.issues = []
+        let inputs: Array<Array<{ ref?: string, x?: number, y?: number, texture?: string }>>
+        let note: string | undefined
+        if (blockstate) {
+          const picked = resolver.blockstateParts(blockstate, view === 'default' ? undefined : view)
+          views = picked.variants
+          inputs = picked.parts.map(part => part.map(entry => ({ ref: entry.model, x: entry.x, y: entry.y })))
+        } else if (modelRef) {
+          views = ['default']
+          inputs = [[{ ref: modelRef }]]
+        } else {
+          views = ['default']
+          inputs = [[{ texture: textureRef }]]
+        }
+        const resolved = await resolveScene(resolver, inputs, views, note)
+        const stats = scene.show(resolved)
+        info.textContent = `${stats.triangles} triangles · ${resolved.textures.size} texture(s)${resolved.note ? ` · ${resolved.note}` : ''}`
+        issues.replaceChildren(...resolver.issues.map(i => h('li', {}, i)))
+        uvHolder.replaceChildren(uvPanel(resolved))
+        variantSelect.replaceChildren(...views.map(v => h('option', { value: v, ...v === view ? { selected: true } : {} }, v)))
+        automation.views = views.map(sanitizeView)
+      }
+      variantSelect.addEventListener('change', async () => showScene!(variantSelect.value))
+
+      left.append(panel('Render (minecraft-renderer renderBlockThree)',
+        h('div', { className: 'row' }, variantSelect, h('button', { onclick: () => scene.resetCamera() }, 'reset camera'), source!.capture && h('button', {
+          async onclick (e: Event) {
+            const button = e.target as HTMLButtonElement
+            button.disabled = true
+            try {
+              const record = await automation.captureAndSave(sanitizeView(variantSelect.value || 'default'))
+              button.textContent = `saved ${record.file}`
+            } catch (err) {
+              button.textContent = `capture failed: ${err.message}`
+            } finally {
+              button.disabled = false
+            }
+          },
+        }, 'save capture to job')),
+        canvas,
+        info,
+        issues), uvHolder)
+      await showScene(params.get('view') ?? 'default')
+      if (asset.role === 'texture') {
+        const anim = await animationPanel(pkg, asset.path)
+        if (anim) left.append(anim)
+      }
+
+      break
+    }
+    case 'texture-animation': {
+      const anim = await animationPanel(pkg, asset.path.replace(/\.mcmeta$/i, ''))
+      left.append(anim ?? panel('Animation', h('pre', {}, await blob.text())))
+
+      break
+    }
+    case 'model-obj': {
+      const canvas = h('canvas', { className: 'view', width: CAPTURE_SIZE, height: CAPTURE_SIZE })
+      const scene = new ObjectScene(canvas)
+      activeScene = scene
+      const THREE = await import('three')
+      const { OBJLoader } = await import('three/examples/jsm/loaders/OBJLoader.js')
+      const object = new OBJLoader().parse(await blob.text())
+      object.traverse(o => {
+        if (o instanceof THREE.Mesh) o.material = new THREE.MeshNormalMaterial({ side: THREE.DoubleSide })
+      })
+      scene.showObject(object)
+      views = ['default']
+      automation.views = views
+      showScene = async () => {}
+      left.append(panel('OBJ geometry (normals shading; MTL textures not applied)', canvas))
+
+      break
+    }
+    case 'sound': {
+      left.append(panel('Sound', h('audio', { controls: true, src: URL.createObjectURL(blob) })))
+
+      break
+    }
+    case 'lang': {
+      left.append(await langPanel(blob, asset.path))
+
+      break
+    }
+    default: {
+      left.append(panel(asset.role, h('pre', {}, await blob.text())))
+    }
+  }
+
+  automation.captureAndSave = async (view = 'default') => {
+    if (!activeScene || !showScene) throw new Error(`${asset.role} assets have no 3D view to capture`)
+    if (!source!.capture) throw new Error('capture needs the dev server')
+    if (!automation.views.includes(view)) throw new Error(`unknown view ${view}; available: ${automation.views.join(', ')}`)
+    const rawView = views.find(v => sanitizeView(v) === view) ?? view
+    await showScene(rawView)
+    return source!.capture({
+      jobId: pkg.manifest.source.jobId,
+      objectId: asset.id,
+      packageRef: pkg.dir,
+      view,
+      pngBase64: activeScene.capture(),
+      settings: { pose: activeScene.pose, camera: CAPTURE_POSES[activeScene.pose], size: CAPTURE_SIZE, view: rawView, renderer: 'minecraft-renderer renderBlockThree', userAgent: navigator.userAgent },
+    })
+  }
+}
+
+const route = async () => {
+  activeScene?.dispose()
+  activeScene = undefined
+  automation.state = 'loading'
+  automation.views = []
+  automation.captureAndSave = async () => {
+    throw new Error('no object is open')
+  }
+  const current = new URLSearchParams(location.search)
+  for (const key of params.keys()) params.delete(key)
+  for (const [key, value] of current) params.set(key, value)
+  try {
+    source ??= await connectDevServer()
+    if (!source) {
+      renderChooser('No dev server modpack endpoint found (start it with `pnpm start`).')
+      automation.state = 'error'
+      automation.error = 'no source'
+      return
+    }
+    if (source.packages.length === 0) {
+      renderChooser('No built packages yet.')
+      automation.state = 'error'
+      automation.error = 'no packages'
+      return
+    }
+    const pkg = findPackage(source, params.get('package'))
+    if (!pkg) {
+      app.replaceChildren(header(), h('main', {}, h('p', {}, params.get('package') ? `Unknown package ${params.get('package')}.` : 'Choose a package.'), h('ul', {}, ...source.packages.map(p => h('li', {}, h('a', { href: `?package=${encodeURIComponent(p.dir)}` }, p.dir))))))
+      automation.objectIds = () => []
+      automation.state = params.get('package') ? 'error' : 'ready'
+      return
+    }
+    automation.objectIds = () => pkg.manifest.assets.map(a => a.id)
+    const objectId = params.get('object')
+    if (objectId) await renderObject(pkg, objectId)
+    else renderLibrary(pkg)
+    automation.state = 'ready'
+  } catch (err) {
+    automation.state = 'error'
+    automation.error = err.message
+    console.error(err)
+  }
+}
+
+route()

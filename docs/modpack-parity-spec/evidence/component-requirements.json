@@ -1,0 +1,932 @@
+[
+  {
+    "prefix": "ae2stuff",
+    "family": "V5",
+    "role": "content",
+    "requirements": "AE2 machines, processing utilities, patterns and network integrations; preserve device recipes, power, storage and persistence."
+  },
+  {
+    "prefix": "AOBD",
+    "family": "V5",
+    "role": "content",
+    "requirements": "Dynamically generated ore-dictionary materials, dusts, tints and processing recipes for installed metals."
+  },
+  {
+    "prefix": "appliedenergistics2",
+    "family": "V5",
+    "role": "content",
+    "requirements": "ME power/channels, grids, terminals, storage cells, patterns, crafting CPUs, security and registered spatial systems."
+  },
+  {
+    "prefix": "BetterInvalidSession",
+    "family": "V8",
+    "role": "session",
+    "requirements": "Session failure messages, ReAuth-aware recovery and settings through the supported web identity path."
+  },
+  {
+    "prefix": "BetterQuesting",
+    "family": "V8",
+    "role": "content",
+    "requirements": "Quest editor, graph, tasks, rewards, parties, repeat/visibility rules and progress; resolve active default database and stale references."
+  },
+  {
+    "prefix": "BigReactors",
+    "family": "V2",
+    "role": "content",
+    "requirements": "Reactor/turbine multiblocks, fuels, cooling, control rods, waste, ports, computer integration and destruction/rebuild in 0.4.3A."
+  },
+  {
+    "prefix": "BiomesOPlenty",
+    "family": "WORLD",
+    "role": "content",
+    "requirements": "Version-specific biomes, terrain, plants, materials, colors, structures, recipes and generation; legacy and modern catalogs remain distinct."
+  },
+  {
+    "prefix": "Carpenter",
+    "family": "V6",
+    "role": "content",
+    "requirements": "Shapes, coverings, overlays, dyes, doors/beds, per-face state, collision and selection."
+  },
+  {
+    "prefix": "ChickenChunks",
+    "family": "V8",
+    "role": "content",
+    "requirements": "Chunk loaders, ownership, radius, tickets and persistent/offline simulation rules."
+  },
+  {
+    "prefix": "Chisel",
+    "family": "V6",
+    "role": "content",
+    "requirements": "All registered carving groups, tools, metadata variants, recipes, connected textures and block geometry."
+  },
+  {
+    "prefix": "CoFHCore",
+    "family": "V1",
+    "role": "capability",
+    "requirements": "Registered materials, generation, energy conventions and shared machine/config capabilities consumed by Thermal/MFR."
+  },
+  {
+    "prefix": "CraftPresence",
+    "family": "V8",
+    "role": "service",
+    "requirements": "Presence text/state/images and controls; desktop Discord IPC needs an explicit supported companion or alternative."
+  },
+  {
+    "prefix": "CraftTweaker",
+    "family": "V8",
+    "role": "capability",
+    "requirements": "Effective recipes and an extensible recipe-patch contract; no loose scripts observed, but generated/default handlers remain relevant."
+  },
+  {
+    "prefix": "CustomMainMenu",
+    "family": "V8",
+    "role": "content",
+    "requirements": "Configured menu layout, button actions, texts, images, scaling and the three local menu images."
+  },
+  {
+    "prefix": "Dynamic Lights",
+    "family": "V8",
+    "role": "visual",
+    "requirements": "Configured held/dropped/equipped light sources, brightness, water behavior, updates and toggles."
+  },
+  {
+    "prefix": "ExtraCells",
+    "family": "V5",
+    "role": "content",
+    "requirements": "Expanded AE2 item/fluid storage, buses, terminals, capacities and crafting integration."
+  },
+  {
+    "prefix": "ExtraPlanets",
+    "family": "V4",
+    "role": "content",
+    "requirements": "Registered dimensions, rockets, environments, suits, resources, machines, mobs, structures and progression."
+  },
+  {
+    "prefix": "extrautilities",
+    "family": "V5",
+    "role": "content",
+    "requirements": "Registered generators, pipes/nodes/filters, utility blocks, tools/items and world/dimensional mechanics."
+  },
+  {
+    "prefix": "Galacticraft-Planets",
+    "family": "V4",
+    "role": "content",
+    "requirements": "Planet destinations, rocket tiers, landers, environmental rules, mobs/dungeons and progression."
+  },
+  {
+    "prefix": "GalacticraftCore",
+    "family": "V4",
+    "role": "content",
+    "requirements": "Rocket travel, navigation, oxygen, equipment, vehicles, machines, dimensions, GUIs and energy integration."
+  },
+  {
+    "prefix": "ICBM-classic",
+    "family": "V3",
+    "role": "content",
+    "requirements": "Every missile, explosive, launcher, targeting/radar/control device and defense interaction; freeze damage, range, costs and persistence."
+  },
+  {
+    "prefix": "InventoryTweaks",
+    "family": "V8",
+    "role": "content",
+    "requirements": "Sorting, refill, rules, hotkeys and stack transactions across every installed container."
+  },
+  {
+    "prefix": "ironchest",
+    "family": "V5",
+    "role": "content",
+    "requirements": "Chest tiers/capacities, upgrades, GUIs/models, drop contents and transfer integrations."
+  },
+  {
+    "prefix": "itlt-",
+    "family": "V8",
+    "role": "visual",
+    "requirements": "Configured branding/title/icon, startup messages and welcome/settings behavior applicable to web deployment."
+  },
+  {
+    "prefix": "Mekanism-",
+    "family": "V1",
+    "role": "content",
+    "requirements": "Patched machine tiers, ore processing, gases/fluids, transport, energy, storage, tools and registered generators; retain patch differences."
+  },
+  {
+    "prefix": "MineFactoryReloaded",
+    "family": "V5",
+    "role": "content",
+    "requirements": "Farming/animal/mob/processing machines, fluids, power, RedNet, range upgrades and activated integrations."
+  },
+  {
+    "prefix": "ModTweaker",
+    "family": "V8",
+    "role": "capability",
+    "requirements": "Installed custom-machine recipe handlers, ordering and conditions through declarative web recipe adapters."
+  },
+  {
+    "prefix": "ModularPowersuits",
+    "family": "V3",
+    "role": "content",
+    "requirements": "Armor/tool modules, energy/heat/weight, movement/flight, upgrades, colors, glow/transparency and animations."
+  },
+  {
+    "prefix": "mw-",
+    "family": "V3",
+    "role": "content",
+    "requirements": "Vic firearms, ammo/magazines, attachments, reload phases, aiming/recoil, sounds, poses and configured damage."
+  },
+  {
+    "prefix": "neiaddons",
+    "family": "V8",
+    "role": "content",
+    "requirements": "Activated NEI recipe handlers, pattern/transfer shortcuts and installed integrations; absent consumers stay inactive."
+  },
+  {
+    "prefix": "NoMoreRecipeConflict",
+    "family": "V8",
+    "role": "content",
+    "requirements": "Multiple crafting outcomes, cycling/selection UI and deterministic server-confirmed recipe choice."
+  },
+  {
+    "prefix": "NotEnoughItems",
+    "family": "V8",
+    "role": "content",
+    "requirements": "Catalog/search, recipe/use views, overlays, installed handlers, controls and permitted utility actions."
+  },
+  {
+    "prefix": "NotEnoughResources",
+    "family": "V8",
+    "role": "content",
+    "requirements": "Ore/resource distributions and drop-information displays for the actual profile and world."
+  },
+  {
+    "prefix": "NuclearCraft",
+    "family": "V2",
+    "role": "content",
+    "requirements": "Legacy 1.9g materials, nuclear/processing machinery, recipes, heat, energy and active hazards."
+  },
+  {
+    "prefix": "OpenBlocks",
+    "family": "V5",
+    "role": "content",
+    "requirements": "Every enabled utility, movement, tank/XP, grave, painting and automation object with config and persistence."
+  },
+  {
+    "prefix": "OpenComputers",
+    "family": "V7",
+    "role": "content",
+    "requirements": "Executable Lua computers/robots, components, terminals/input, power, boot media, virtual disks, timers/events and installed adapters."
+  },
+  {
+    "prefix": "OpenModularTurrets",
+    "family": "V3",
+    "role": "content",
+    "requirements": "Turret tiers/heads/bases, upgrades, ammo/energy, targeting/trust, animation, damage and defense interactions."
+  },
+  {
+    "prefix": "OptiFineFixer",
+    "family": "V8",
+    "role": "reference",
+    "requirements": "Observable patch outcome if activated; no OptiFine JAR was observed and Java patch injection need not be ported."
+  },
+  {
+    "prefix": "PhysicaCore",
+    "family": "V1",
+    "role": "content",
+    "requirements": "Actual electrical/material/machine/network registrations; reconcile multiple declared Physica modules against runtime ownership."
+  },
+  {
+    "prefix": "PhysicaForcefield",
+    "family": "V3",
+    "role": "content",
+    "requirements": "Field projectors/shapes/modules, permissions, consumption and entity/projectile/explosion interaction."
+  },
+  {
+    "prefix": "PhysicaNuclearPhysics",
+    "family": "V2",
+    "role": "content",
+    "requirements": "Nuclear devices/reactions/fuels, heat/hazards where active, output, GUIs, multiblocks and material chains."
+  },
+  {
+    "prefix": "ProjectRed-1.7.10-4.7.0pre12.95-Base",
+    "family": "V6",
+    "role": "content",
+    "requirements": "Core materials/tools and visible registrations/recipes shared by installed ProjectRed modules."
+  },
+  {
+    "prefix": "ProjectRed-1.7.10-4.7.0pre12.95-Integration",
+    "family": "V6",
+    "role": "content",
+    "requirements": "Logic gates, timers/latches, colored/bundled transmission, propagation timing and multipart connections."
+  },
+  {
+    "prefix": "ProjectRed-1.7.10-4.7.0pre12.95-Lighting",
+    "family": "V6",
+    "role": "content",
+    "requirements": "All lamp/colors/inversion/redstone states, placement, multipart interaction and emitted lighting."
+  },
+  {
+    "prefix": "ReAuth",
+    "family": "V8",
+    "role": "session",
+    "requirements": "Expiry detection, supported reauthentication and reconnect; replace legacy Java credential UI."
+  },
+  {
+    "prefix": "ResourceLoader",
+    "family": "V8",
+    "role": "capability",
+    "requirements": "Loose resource domains, override precedence, reload and menu resource behavior."
+  },
+  {
+    "prefix": "StandardExpansion",
+    "family": "V8",
+    "role": "content",
+    "requirements": "Active quest task/reward/import/theme types, loot tiers, commands, consumption and detection rules."
+  },
+  {
+    "prefix": "ThermalDynamics",
+    "family": "V1",
+    "role": "content",
+    "requirements": "Item/fluid/energy ducts, servos/retrievers, filters, routing, throughput, modes and network rebuild/save."
+  },
+  {
+    "prefix": "ThermalExpansion",
+    "family": "V1",
+    "role": "content",
+    "requirements": "Machines, dynamos, augments, side colors/config, redstone modes, portable resources/tools and recipes in 4.1.5."
+  },
+  {
+    "prefix": "ThermalFoundation",
+    "family": "V1",
+    "role": "content",
+    "requirements": "Metals, ores, materials, fluids, tools/equipment, recipes and configured generation."
+  },
+  {
+    "prefix": "VoltzCommunityModpack",
+    "family": "V8",
+    "role": "content",
+    "requirements": "Default settings/server-list seeding without overwriting user choices on pack update."
+  },
+  {
+    "prefix": "VoltzEngine",
+    "family": "V3",
+    "role": "capability",
+    "requirements": "Conditionally registered materials/content and shared ICBM engine effects; retain actual outputs before replacing infrastructure."
+  },
+  {
+    "prefix": "Waila",
+    "family": "V8",
+    "role": "content",
+    "requirements": "Target overlays and installed identity/machine/inventory/fluid providers with permissions and server sync."
+  },
+  {
+    "prefix": "WirelessCraftingTerminal",
+    "family": "V5",
+    "role": "content",
+    "requirements": "Wireless crafting UI, linking, charge/range/dimension rules and item-state persistence; reconcile internal/filename versions."
+  },
+  {
+    "prefix": "Xaeros_Minimap_FP",
+    "family": "V8",
+    "role": "content",
+    "requirements": "Fair-play minimap, terrain, waypoints and enforced restrictions; preserve separation from full-edition radar/caves."
+  },
+  {
+    "prefix": "alexsmobs",
+    "family": "C6",
+    "role": "content",
+    "requirements": "Each species/variant, spawning, AI, tame/breed/interact behavior, animations, drops/effects and biome integrations."
+  },
+  {
+    "prefix": "alloyedguns",
+    "family": "C3",
+    "role": "content",
+    "requirements": "Flintlock/musket and CGM gun/recipe/model/texture overrides; freeze selected resource precedence and effective stats."
+  },
+  {
+    "prefix": "alloyed-",
+    "family": "C1",
+    "role": "content",
+    "requirements": "Bronze/steel processing, materials/tools/decor, exact recipes/proportions and food-mod integrations."
+  },
+  {
+    "prefix": "AmbientSounds",
+    "family": "C8",
+    "role": "visual",
+    "requirements": "Contextual ambience selection, layering, fades, attenuation, settings and bounded audio loading."
+  },
+  {
+    "prefix": "appleskin",
+    "family": "C8",
+    "role": "visual",
+    "requirements": "Hunger/saturation/exhaustion and food-preview HUD/tooltips with server-supported values."
+  },
+  {
+    "prefix": "artifacts-",
+    "family": "C8",
+    "role": "content",
+    "requirements": "All accessory/food/mimic candidates, Curios slots, effects, equipped models, campsites, loot and stacking/unequip cleanup."
+  },
+  {
+    "prefix": "bellsandwhistles",
+    "family": "C4",
+    "role": "content",
+    "requirements": "Installed industrial/rail fittings, signs, bells/whistles, variants, sounds and interactions."
+  },
+  {
+    "prefix": "canary-",
+    "family": "PERF",
+    "role": "reference",
+    "requirements": "Correct simulation and measured efficiency; replace Java patch implementation."
+  },
+  {
+    "prefix": "cgm-",
+    "family": "C3",
+    "role": "content",
+    "requirements": "Weapons/ammo/grenades, workbench, attachments, controls, enchantments, aim/reload/recoil and authoritative firing with Alloyed overrides."
+  },
+  {
+    "prefix": "clockwork-",
+    "family": "C2",
+    "role": "content",
+    "requirements": "Pinned 0.1.13 wings/flaps, propellers, bearings, controls/seats, gyro/altimeter and registered resources/components."
+  },
+  {
+    "prefix": "comforts-",
+    "family": "C7",
+    "role": "content",
+    "requirements": "Sleeping bags/hammocks, colors, placement, day/night sleep, spawn behavior, multiplayer rules and save state."
+  },
+  {
+    "prefix": "corpse-",
+    "family": "C7",
+    "role": "content",
+    "requirements": "Death storage, ownership/recovery, skin, decay/skeleton/permissions where active, dimensions and item conservation."
+  },
+  {
+    "prefix": "create-1.19",
+    "family": "C1",
+    "role": "content",
+    "requirements": "Core 0.5.1.h kinetics, stress/speed, machines, transport, fluids, contraptions, railways, schematics, recipes and Ponder."
+  },
+  {
+    "prefix": "Create-DnDesire",
+    "family": "C1",
+    "role": "content",
+    "requirements": "All historical Dreams & Desires machines/materials/fluids/processing and decor; pin early-release behavior."
+  },
+  {
+    "prefix": "create-stuff-additions",
+    "family": "C1",
+    "role": "content",
+    "requirements": "Registered wearable/movement, utility/tool/machine additions, resources, controls and animations in 2.0.4a."
+  },
+  {
+    "prefix": "create_central_kitchen",
+    "family": "C5",
+    "role": "content",
+    "requirements": "Installed food-processing automation, containers/tools, fluids and active food-mod recipe integrations."
+  },
+  {
+    "prefix": "create_connected",
+    "family": "C1",
+    "role": "content",
+    "requirements": "Each registered kinetic/utility/processing/copycat addition, settings and collision/material-copy behavior in 0.8.2."
+  },
+  {
+    "prefix": "create_crystal_clear",
+    "family": "C1",
+    "role": "content",
+    "requirements": "Transparent glass casings/variants, connected faces, collision, interactions and rendering compatibility."
+  },
+  {
+    "prefix": "create_enchantment_industry",
+    "family": "C5",
+    "role": "content",
+    "requirements": "Installed XP-fluid, enchanting/disenchanting/printing and automation with exact item metadata/quantity semantics."
+  },
+  {
+    "prefix": "create_misc_and_things",
+    "family": "C1",
+    "role": "content",
+    "requirements": "Every historical registered miscellaneous device/tool/decor/procedure, controls, interaction and recipe."
+  },
+  {
+    "prefix": "createaddition",
+    "family": "C1",
+    "role": "content",
+    "requirements": "Motors/alternators, electric-kinetic conversion, wires/connectors/storage and processing recipes."
+  },
+  {
+    "prefix": "createbigcannons",
+    "family": "C3",
+    "role": "content",
+    "requirements": "Cannon/autocannon segments/materials, manufacture, breeches/mounts, loading/aiming, ammo/propellant/fuzes and projectile/recoil/failure effects."
+  },
+  {
+    "prefix": "createdeco",
+    "family": "C7",
+    "role": "content",
+    "requirements": "All installed industrial block/material/color families, signs/doors/panels, recipes and states."
+  },
+  {
+    "prefix": "createdieselgenerators",
+    "family": "C1",
+    "role": "content",
+    "requirements": "Generators/engines, fuel production/properties/consumption, stress/output, exhaust/audio and settings."
+  },
+  {
+    "prefix": "createliquidfuel",
+    "family": "C1",
+    "role": "content",
+    "requirements": "Burner liquid-fuel feeding, accepted fluids, heat/fuel rates and automated/persistent behavior."
+  },
+  {
+    "prefix": "design_decor",
+    "family": "C7",
+    "role": "content",
+    "requirements": "All installed decor and functional device variants, materials/colors, connection appearance, interactions and recipes."
+  },
+  {
+    "prefix": "DiagonalFences",
+    "family": "C7",
+    "role": "capability",
+    "requirements": "Diagonal adjacency geometry/collision, supported modded fences and exclusion/connection tags."
+  },
+  {
+    "prefix": "DiagonalWindows",
+    "family": "C7",
+    "role": "capability",
+    "requirements": "Diagonal panes/bars/windows geometry, collision, exclusions and connected-material interactions."
+  },
+  {
+    "prefix": "effortlessbuilding",
+    "family": "C7",
+    "role": "content",
+    "requirements": "Build modes/previews/mirrors/arrays, material consumption, reach, undo and authoritative permissions."
+  },
+  {
+    "prefix": "essential_",
+    "family": "C8",
+    "role": "service",
+    "requirements": "Attainable hosting/invites, friends/social, screenshots and cosmetic/skin functionality with explicit remote-service boundaries."
+  },
+  {
+    "prefix": "eureka-",
+    "family": "C2",
+    "role": "content",
+    "requirements": "Helm, assembly/disassembly, registered flotation/engine parts, tuned stabilizing forces, passengers and persistence."
+  },
+  {
+    "prefix": "Fallingleaves",
+    "family": "C8",
+    "role": "visual",
+    "requirements": "Leaf particle types/rate/lifespan/size and toggles independently from server decay."
+  },
+  {
+    "prefix": "FarmersDelight",
+    "family": "C5",
+    "role": "content",
+    "requirements": "Crops/soil, knives/tools, cutting/cooking/frying devices, foods/effects, container returns and automation."
+  },
+  {
+    "prefix": "FarmersRespite",
+    "family": "C5",
+    "role": "content",
+    "requirements": "Tea/brewing plants/devices/recipes and drink effects with installed food/automation integration."
+  },
+  {
+    "prefix": "FastLeafDecay",
+    "family": "C6",
+    "role": "content",
+    "requirements": "Authoritative decay schedule, supporting logs/leaves, drops and configured timing."
+  },
+  {
+    "prefix": "fusion-",
+    "family": "C7",
+    "role": "capability",
+    "requirements": "Connected-texture/model capabilities consumed by installed packs; retain face/material grouping semantics."
+  },
+  {
+    "prefix": "garnished-",
+    "family": "C5",
+    "role": "content",
+    "requirements": "Every registered historical crop/food/material/processing/building feature and recipe in 1.9.8."
+  },
+  {
+    "prefix": "immersive_aircraft",
+    "family": "C4",
+    "role": "content",
+    "requirements": "All 0.7.9 aircraft/components/upgrades, recipes, controls/flight/fuel/damage, passengers and expression-driven tuning."
+  },
+  {
+    "prefix": "interiors-",
+    "family": "C4",
+    "role": "content",
+    "requirements": "All interior/train seat and decor variants, seating behavior and transformed placement."
+  },
+  {
+    "prefix": "jei-",
+    "family": "C8",
+    "role": "content",
+    "requirements": "Search syntax, item/recipe/use categories, plugins, ingredient displays, transfer controls and permissions."
+  },
+  {
+    "prefix": "lightspeed-",
+    "family": "PERF",
+    "role": "reference",
+    "requirements": "Startup-performance goal; Java class/model loading patches do not belong in browser runtime."
+  },
+  {
+    "prefix": "mcw-doors",
+    "family": "C7",
+    "role": "content",
+    "requirements": "Door styles/materials/states, placement, collision, redstone, sounds and recipes."
+  },
+  {
+    "prefix": "mcw-fences",
+    "family": "C7",
+    "role": "content",
+    "requirements": "Fence/wall/gate materials/styles, connections/collision, state and diagonal integration."
+  },
+  {
+    "prefix": "mcw-windows",
+    "family": "C7",
+    "role": "content",
+    "requirements": "Window/pane/shutter styles/materials, states, interactions, transparency, collision and connections."
+  },
+  {
+    "prefix": "MouseTweaks",
+    "family": "C8",
+    "role": "content",
+    "requirements": "Drag/click/scroll gestures, modifiers and server-confirmed inventory stack transactions."
+  },
+  {
+    "prefix": "NaturesCompass",
+    "family": "C6",
+    "role": "content",
+    "requirements": "Biome search filters/radius/steps, progress/results, UI and background-search correctness."
+  },
+  {
+    "prefix": "NethersDelight",
+    "family": "C5",
+    "role": "content",
+    "requirements": "Nether plants/resources/food/effects, processing/devices and world generation."
+  },
+  {
+    "prefix": "oculus-",
+    "family": "C8",
+    "role": "optional",
+    "requirements": "Preserve disabled state; optional shader compatibility requires explicit activation and web rendering support."
+  },
+  {
+    "prefix": "Quark-",
+    "family": "C6",
+    "role": "content",
+    "requirements": "Every enabled 3.4-418 module and setting across building/automation/world/mobs/client behavior; decompose individually."
+  },
+  {
+    "prefix": "rechiseledcreate",
+    "family": "C7",
+    "role": "content",
+    "requirements": "Create chiseling groups/variants, connected materials and cross-mod recipes."
+  },
+  {
+    "prefix": "rechiseled-",
+    "family": "C7",
+    "role": "content",
+    "requirements": "All chiseling groups/generated variants, connected textures, tool/UI and recipes."
+  },
+  {
+    "prefix": "refurbished_furniture",
+    "family": "C7",
+    "role": "content",
+    "requirements": "Furniture/appliance devices, variants/materials/colors, power/fluid interactions where active, storage, animations and recipes."
+  },
+  {
+    "prefix": "rubidium-",
+    "family": "PERF",
+    "role": "reference",
+    "requirements": "Rendering correctness and performance goal; replace Java/OpenGL patches with browser batching/culling."
+  },
+  {
+    "prefix": "skinlayers3d",
+    "family": "C8",
+    "role": "visual",
+    "requirements": "Second-layer 3D skin geometry/alpha, body types, toggles, distance fallback and armor/accessory composition."
+  },
+  {
+    "prefix": "sliceanddice",
+    "family": "C5",
+    "role": "content",
+    "requirements": "Slicer recipes, tools/durability, heat/fluid/routing conditions and cutting-board automation."
+  },
+  {
+    "prefix": "smarterfarmers",
+    "family": "C5",
+    "role": "content",
+    "requirements": "Villager crop choice, harvesting/replanting, inventory/seeds and mob-griefing dependencies."
+  },
+  {
+    "prefix": "sophisticatedbackpacks",
+    "family": "C7",
+    "role": "content",
+    "requirements": "Tiers/capacities/colors, placement/wearable rendering, upgrades/filters/automation and Curios integration."
+  },
+  {
+    "prefix": "sophisticatedstorage",
+    "family": "C7",
+    "role": "content",
+    "requirements": "Storage tiers/capacities, colors/materials, upgrades/controllers, transactions and on-ship state."
+  },
+  {
+    "prefix": "sound-physics",
+    "family": "C8",
+    "role": "visual",
+    "requirements": "Occlusion, reverb/attenuation/absorption, config and active voice integration with bounded raycasts."
+  },
+  {
+    "prefix": "Steam_Rails",
+    "family": "C4",
+    "role": "content",
+    "requirements": "Installed track/material/gauge/bogey variants, switches, signals, controls/schedules and Create train integrations."
+  },
+  {
+    "prefix": "supplementaries",
+    "family": "C6",
+    "role": "content",
+    "requirements": "Every enabled utility/decor/automation/world feature and generated material/color variant in 2.4.20."
+  },
+  {
+    "prefix": "valkyrienskies_sophisticated",
+    "family": "C2",
+    "role": "capability",
+    "requirements": "On-ship storage coordinates, GUIs, inventory transactions, replication and save consistency."
+  },
+  {
+    "prefix": "valkyrienskies-",
+    "family": "C2",
+    "role": "capability",
+    "requirements": "Moving block physics, transforms, mass/inertia/buoyancy/contacts, collision/raycasting, passengers and replication; replace Krunch JNI."
+  },
+  {
+    "prefix": "voicechat-",
+    "family": "C8",
+    "role": "service",
+    "requirements": "Proximity/group voice, controls/devices/mutes/range, reconnect and explicit original-server protocol/gateway requirements."
+  },
+  {
+    "prefix": "Xaeros_Minimap_",
+    "family": "C8",
+    "role": "content",
+    "requirements": "Full-edition minimap, waypoints and enabled radar/cave/server options for this profile."
+  },
+  {
+    "prefix": "XaerosWorldMap",
+    "family": "C8",
+    "role": "content",
+    "requirements": "Exploration map, dimension caches, zoom, waypoints, controls/exports where present and minimap integration."
+  },
+  {
+    "prefix": "YungsBetterDesertTemples",
+    "family": "C6",
+    "role": "content",
+    "requirements": "All temple pieces/traps/loot, placement and configured generation."
+  },
+  {
+    "prefix": "YungsBetterDungeons",
+    "family": "C6",
+    "role": "content",
+    "requirements": "All dungeon families/pieces/spawners/loot, placement and configured generation."
+  },
+  {
+    "prefix": "YungsBetterEndIsland",
+    "family": "C6",
+    "role": "content",
+    "requirements": "End island pieces, pillars/gateways/portal/spawn and dragon trigger/progression."
+  },
+  {
+    "prefix": "YungsBetterMineshafts",
+    "family": "C6",
+    "role": "content",
+    "requirements": "All mineshaft families/pieces, support/placement, loot/spawners and biome rules."
+  },
+  {
+    "prefix": "YungsBetterNetherFortresses",
+    "family": "C6",
+    "role": "content",
+    "requirements": "All fortress pieces/connectors, terrain placement, spawners/loot and progression."
+  },
+  {
+    "prefix": "YungsBetterOceanMonuments",
+    "family": "C6",
+    "role": "content",
+    "requirements": "All monument pieces, water/biome placement, guardian encounters and loot."
+  },
+  {
+    "prefix": "YungsBetterStrongholds",
+    "family": "C6",
+    "role": "content",
+    "requirements": "All stronghold pieces/locator/generation rules, portal progression, mobs/loot and settings."
+  },
+  {
+    "prefix": "CodeChickenLib",
+    "family": "DEP",
+    "role": "capability",
+    "requirements": "Legacy rendering, items, containers, world and event services consumed by the ChickenBones ecosystem."
+  },
+  {
+    "prefix": "CodingLib",
+    "family": "DEP",
+    "role": "capability",
+    "requirements": "Pinned shared multipart/redstone utilities; resolve consumed API and observable outcomes."
+  },
+  {
+    "prefix": "ForgeMultipart",
+    "family": "V6",
+    "role": "content",
+    "requirements": "Multipart and Microblocks IDs, shapes/covers, shared-space placement/collision, occlusion and redstone."
+  },
+  {
+    "prefix": "MrTJPCore",
+    "family": "DEP",
+    "role": "capability",
+    "requirements": "ProjectRed common math/config, network and support APIs."
+  },
+  {
+    "prefix": "bdlib",
+    "family": "DEP",
+    "role": "capability",
+    "requirements": "AE2 Stuff machine/UI/network/config support from the installed GTNH-labelled build."
+  },
+  {
+    "prefix": "CodeChickenCore",
+    "family": "DEP",
+    "role": "reference",
+    "requirements": "Legacy loading/utilities; preserve consumed NEI/ChickenBones outcomes while replacing JVM patch machinery."
+  },
+  {
+    "prefix": "MicdoodleCore",
+    "family": "DEP",
+    "role": "capability",
+    "requirements": "Galacticraft player/world/travel effects; replace loading and bytecode-transform implementations."
+  },
+  {
+    "prefix": "Numina",
+    "family": "DEP",
+    "role": "capability",
+    "requirements": "Patched powersuit configuration/player/render support and corrected animations."
+  },
+  {
+    "prefix": "OpenModsLib",
+    "family": "DEP",
+    "role": "capability",
+    "requirements": "OpenBlocks event, inventory, fluid, GUI, rendering and persistence support."
+  },
+  {
+    "prefix": "p455w0rdslib",
+    "family": "DEP",
+    "role": "capability",
+    "requirements": "Wireless Crafting Terminal support, config/UI and integration contracts."
+  },
+  {
+    "prefix": "PlayerAPI",
+    "family": "DEP",
+    "role": "capability",
+    "requirements": "Consumed player/render/movement hook outcomes through explicit web services."
+  },
+  {
+    "prefix": "architectury",
+    "family": "DEP",
+    "role": "capability",
+    "requirements": "Consumed cross-loader registration, events, data and network services."
+  },
+  {
+    "prefix": "AutoRegLib",
+    "family": "DEP",
+    "role": "capability",
+    "requirements": "Quark 1.19.2 registration/config and shared support; no current Zeta expansion."
+  },
+  {
+    "prefix": "citadel",
+    "family": "DEP",
+    "role": "capability",
+    "requirements": "Consumed entity models/animations and persistent-property services, especially Alex's Mobs."
+  },
+  {
+    "prefix": "cloth-config",
+    "family": "DEP",
+    "role": "capability",
+    "requirements": "Equivalent config values/ranges/scopes/widgets and persistence consumed by installed mods."
+  },
+  {
+    "prefix": "CreativeCore",
+    "family": "DEP",
+    "role": "capability",
+    "requirements": "AmbientSounds and other consumed shared config/UI/event contracts."
+  },
+  {
+    "prefix": "curios",
+    "family": "DEP",
+    "role": "capability",
+    "requirements": "Slots, validation, GUI, equipped models, attributes, synchronization and persistence."
+  },
+  {
+    "prefix": "framework",
+    "family": "DEP",
+    "role": "capability",
+    "requirements": "MrCrayfish model extensions, registration and authoritative network/data contracts."
+  },
+  {
+    "prefix": "geckolib",
+    "family": "DEP",
+    "role": "capability",
+    "requirements": "Used rigs/animations, transitions/interpolation and animation sound/particle events."
+  },
+  {
+    "prefix": "kotlinforforge",
+    "family": "DEP",
+    "role": "reference",
+    "requirements": "Kotlin/JVM language and loader infrastructure; preserve required algorithms/data semantics through web services."
+  },
+  {
+    "prefix": "moonlight",
+    "family": "DEP",
+    "role": "capability",
+    "requirements": "Supplementaries config, dynamic variants, models, recipes and integration support."
+  },
+  {
+    "prefix": "PuzzlesLib",
+    "family": "DEP",
+    "role": "capability",
+    "requirements": "Diagonal-block shared configuration, connection/tag/placement and networking contracts."
+  },
+  {
+    "prefix": "sophisticatedcore",
+    "family": "DEP",
+    "role": "capability",
+    "requirements": "Shared upgrades/inventory/filter/UI and experience-fluid services."
+  },
+  {
+    "prefix": "supermartijn642configlib",
+    "family": "DEP",
+    "role": "capability",
+    "requirements": "Config schemas/ranges, persistence, scoped reload and server synchronization."
+  },
+  {
+    "prefix": "supermartijn642corelib",
+    "family": "DEP",
+    "role": "capability",
+    "requirements": "Shared model/GUI/block/entity/network registration consumed by installed content."
+  },
+  {
+    "prefix": "TerraBlender",
+    "family": "DEP",
+    "role": "capability",
+    "requirements": "Biome placement/blending needed by modern Biomes O' Plenty terrain."
+  },
+  {
+    "prefix": "YungsApi",
+    "family": "DEP",
+    "role": "capability",
+    "requirements": "Shared template, placement and generation services for all seven YUNG overhauls."
+  }
+]

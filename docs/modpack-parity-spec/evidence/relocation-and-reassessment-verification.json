@@ -1,0 +1,25 @@
+{
+  "status": "pass",
+  "canonicalDirectory": "C:/Users/parke/Documents/github/minecraft-web-client/docs/modpack-parity-spec",
+  "oldResearchDirectoryAbsent": true,
+  "oldBundleAbsent": true,
+  "planningDocuments": 15,
+  "versionSpecificReferenceRows": 155,
+  "checkedCodeAnchors": 88,
+  "uniqueSourceFiles": 58,
+  "localDocumentAndSourceLinksChecked": 124,
+  "externalLinksRetained": 566,
+  "externalURLAvailability": "Historical page retrieval status retained; not every external URL rechecked live.",
+  "programTasks": 135,
+  "componentClosureSteps": 1467,
+  "dependencyGraphAcyclic": true,
+  "sourceDigestsMatch": true,
+  "trackedChanges": [
+    "README.MD"
+  ],
+  "implementationTestsOrBenchmarksRun": false,
+  "independentCodeAuditAgents": 3,
+  "independentPlanningReview": "accepted after correcting current Superpowers installation status",
+  "superpowersInstalledVersion": "7.0.1",
+  "errors": []
+}

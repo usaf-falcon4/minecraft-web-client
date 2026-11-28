@@ -1,0 +1,267 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "assets": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "aliases": {
+            "additionalProperties": false,
+            "properties": {
+              "resourceLocation": {
+                "description": "Original namespace:path resource location",
+                "type": "string"
+              },
+              "sourcePath": {
+                "description": "Original path inside the source container",
+                "type": "string"
+              }
+            },
+            "required": [
+              "sourcePath",
+              "resourceLocation"
+            ],
+            "type": "object"
+          },
+          "animation": {
+            "additionalProperties": false,
+            "properties": {
+              "frameCount": {
+                "exclusiveMinimum": 0,
+                "type": "integer"
+              },
+              "frametime": {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "frameCount"
+            ],
+            "type": "object"
+          },
+          "bytes": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "compiledSha256": {
+            "pattern": "^[\\da-f]{64}$",
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^(voltz|cgb):[\\d_a-z-]+\\/[\\d_a-z-]+\\/[\\w./-]+$",
+            "type": "string"
+          },
+          "image": {
+            "additionalProperties": false,
+            "properties": {
+              "bitDepth": {
+                "exclusiveMinimum": 0,
+                "type": "integer"
+              },
+              "colorType": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "height": {
+                "exclusiveMinimum": 0,
+                "type": "integer"
+              },
+              "width": {
+                "exclusiveMinimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "width",
+              "height",
+              "bitDepth",
+              "colorType"
+            ],
+            "type": "object"
+          },
+          "path": {
+            "description": "Path inside the built package",
+            "type": "string"
+          },
+          "rights": {
+            "additionalProperties": false,
+            "properties": {
+              "attribution": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "unresolved",
+                  "permitted",
+                  "restricted",
+                  "replaced"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "type": "object"
+          },
+          "role": {
+            "enum": [
+              "texture",
+              "texture-animation",
+              "model",
+              "model-obj",
+              "model-mtl",
+              "blockstate",
+              "sound",
+              "sound-index",
+              "lang",
+              "recipe",
+              "loot",
+              "tag"
+            ],
+            "type": "string"
+          },
+          "sourceSha256": {
+            "pattern": "^[\\da-f]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "role",
+          "path",
+          "aliases",
+          "sourceSha256",
+          "compiledSha256",
+          "bytes",
+          "rights"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "dependencies": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "optional": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "optional"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "id": {
+      "pattern": "^[\\da-z][\\d.a-z-]*$",
+      "type": "string"
+    },
+    "layout": {
+      "enum": [
+        "legacy-1.7",
+        "modern-1.13+"
+      ],
+      "type": "string"
+    },
+    "lifecycleClass": {
+      "enum": [
+        "visual-static",
+        "data-static"
+      ],
+      "type": "string"
+    },
+    "minecraftVersion": {
+      "type": "string"
+    },
+    "namespaces": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "canonical": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "canonical"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "profile": {
+      "enum": [
+        "voltz",
+        "create-guns-boats"
+      ],
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "source": {
+      "additionalProperties": false,
+      "properties": {
+        "container": {
+          "type": "string"
+        },
+        "containerSha256": {
+          "pattern": "^[\\da-f]{64}$",
+          "type": "string"
+        },
+        "jobId": {
+          "type": "string"
+        },
+        "pack": {
+          "enum": [
+            "voltz",
+            "create-guns-boats"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "pack",
+        "container",
+        "containerSha256",
+        "jobId"
+      ],
+      "type": "object"
+    },
+    "version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+(-[\\d.a-z-]+)?$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "version",
+    "profile",
+    "minecraftVersion",
+    "layout",
+    "lifecycleClass",
+    "source",
+    "namespaces",
+    "dependencies",
+    "assets"
+  ],
+  "title": "modpipe manifest",
+  "type": "object"
+}

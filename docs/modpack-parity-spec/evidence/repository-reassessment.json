@@ -1,0 +1,161 @@
+{
+  "reviewedOn": "2026-11-28",
+  "repository": "C:/Users/parke/Documents/github/minecraft-web-client",
+  "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
+  "reviewers": [
+    "client_extension_audit",
+    "authority_save_audit",
+    "render_performance_audit"
+  ],
+  "method": "Read-only source and installed-dependency inspection; no game/build/test/benchmark execution.",
+  "sourceLedger": "repository-source-references.json",
+  "referenceCatalog": "reference-catalog.json",
+  "findings": [
+    {
+      "id": "HOST-01",
+      "status": "static-observed",
+      "finding": "Client Mods is JavaScript/CSS/settings/UI scaffolding; safe ownership, dependency/hash and persisted content removal are incomplete.",
+      "action": "Extend existing manager and add transactional scoped contracts.",
+      "references": [
+        "CODE-001",
+        "CODE-002",
+        "CODE-004",
+        "CODE-005",
+        "CODE-006",
+        "CODE-020"
+      ]
+    },
+    {
+      "id": "HOST-02",
+      "status": "static-observed",
+      "finding": "Default installed local chest handler returns before storage logic; window hooks do not supply persistent machine inventory authority.",
+      "action": "Prove and implement persistent baseline container before broad machines.",
+      "references": [
+        "CODE-036",
+        "CODE-046",
+        "CODE-047"
+      ]
+    },
+    {
+      "id": "HOST-03",
+      "status": "static-observed",
+      "finding": "Default world/provider initialization and application flush are not complete mod dimension persistence.",
+      "action": "Add explicit dimension ownership and coordinated storage/flush.",
+      "references": [
+        "CODE-035",
+        "CODE-043"
+      ]
+    },
+    {
+      "id": "HOST-04",
+      "status": "static-observed",
+      "finding": "No supported 1.7 path; inspected legacy writer cannot establish extended-ID, entity/block-entity, unknown NBT and level/player metadata preservation. Modern profile requires separate validation.",
+      "action": "Keep original worlds read-only until profile-specific lossless fixtures pass; design native persistence separately.",
+      "references": [
+        "CODE-031",
+        "CODE-034",
+        "CODE-044",
+        "CODE-045",
+        "CODE-048",
+        "CODE-049",
+        "CODE-050",
+        "CODE-051",
+        "CODE-052",
+        "CODE-053",
+        "CODE-054"
+      ]
+    },
+    {
+      "id": "HOST-05",
+      "status": "static-observed",
+      "finding": "Vanilla-derived registries and visual/custom channels do not establish Forge handshake or gameplay registration.",
+      "action": "Add typed registry/authority/protocol layer; compare native and optional original-server modes.",
+      "references": [
+        "CODE-015",
+        "CODE-017",
+        "CODE-019",
+        "CODE-039",
+        "CODE-042",
+        "CODE-055",
+        "CODE-056",
+        "CODE-057"
+      ]
+    },
+    {
+      "id": "HOST-06",
+      "status": "static-observed",
+      "finding": "Installed renderer has real glTF/OBJ/Bedrock geometry and animation hooks, but not all source animation formats, authoritative state graphs or application plumbing.",
+      "action": "Reuse existing eligible loaders/playback and add event/state/format/backend adapters.",
+      "references": [
+        "CODE-058",
+        "CODE-060",
+        "CODE-061",
+        "CODE-064",
+        "CODE-065",
+        "CODE-066",
+        "CODE-067",
+        "CODE-068",
+        "CODE-069",
+        "CODE-070",
+        "CODE-071",
+        "CODE-072",
+        "CODE-073"
+      ]
+    },
+    {
+      "id": "HOST-07",
+      "status": "static-observed",
+      "finding": "Section animation translates render objects only; global buffers require compatibility work and physics/rotation/picking/passengers are not supplied.",
+      "action": "Add ship-local geometry and dynamic transform/query/physics systems.",
+      "references": [
+        "CODE-018",
+        "CODE-075",
+        "CODE-076"
+      ]
+    },
+    {
+      "id": "HOST-08",
+      "status": "static-observed",
+      "finding": "Workers/WASM mesher/caches/metrics already exist, but performance thresholds and full resource ownership are not established.",
+      "action": "Extend and validate measurement/ownership rather than rebuilding these foundations.",
+      "references": [
+        "CODE-077",
+        "CODE-078",
+        "CODE-079",
+        "CODE-080",
+        "CODE-081",
+        "CODE-082",
+        "CODE-083",
+        "CODE-084",
+        "CODE-085",
+        "CODE-086",
+        "CODE-087",
+        "CODE-088"
+      ]
+    }
+  ],
+  "confidenceRevision": "Strong browser/render reuse; native local gameplay readiness is conditional on container, registry, lossless persistence/dimensions and ownership gates. No measured parity/performance confidence claimed.",
+  "superpowers": {
+    "catalogCheckedOn": "2026-11-28",
+    "initiallyInstalled": false,
+    "currentlyInstalled": true,
+    "installedVersion": "7.0.1",
+    "installedGuidanceRead": [
+      "using-superpowers",
+      "brainstorming",
+      "writing-plans"
+    ],
+    "workflowState": "Written brainstorming design and fresh builder check complete; one existing-web-world compatibility question pending; no design approval or detailed writing-plans execution.",
+    "openDesignQuestion": "Must additions support existing native web-game worlds, and is migration/new expanded world acceptable?",
+    "recommendation": "Brainstorming then reviewed subsystem design/spec then exact file/interface/test implementation plan; implementation only after requested."
+  },
+  "currentProductRequirements": {
+    "sameAppAndLaunch": true,
+    "allLocalGameplayOffline": true,
+    "bothCollectionsInOneWorld": true,
+    "gameLevelFeatureCheckboxes": true,
+    "hostedGameplayFallbackAllowed": false,
+    "originalForgeServerAndJavaSavePrerequisites": false,
+    "existingWebWorldCompatibility": "awaiting user scope decision"
+  }
+}

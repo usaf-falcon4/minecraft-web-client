@@ -1,0 +1,95 @@
+{
+  "minecraft:block": {
+    "overrides": [],
+    "blocked": [],
+    "aliases": [],
+    "dummied": []
+  },
+  "minecraft:enchantment": {
+    "overrides": [],
+    "blocked": [],
+    "aliases": [],
+    "dummied": []
+  },
+  "minecraft:entity_type": {
+    "overrides": [],
+    "blocked": [],
+    "aliases": [],
+    "dummied": []
+  },
+  "minecraft:fluid": {
+    "overrides": [],
+    "blocked": [],
+    "aliases": [],
+    "dummied": []
+  },
+  "minecraft:item": {
+    "overrides": [
+      {
+        "K": "minecraft:pumpkin_pie",
+        "V": "create_central_kitchen"
+      },
+      {
+        "K": "minecraft:shulker_shell",
+        "V": "supplementaries"
+      }
+    ],
+    "blocked": [],
+    "aliases": [],
+    "dummied": []
+  },
+  "minecraft:memory_module_type": {
+    "overrides": [],
+    "blocked": [],
+    "aliases": [],
+    "dummied": []
+  },
+  "minecraft:mob_effect": {
+    "overrides": [],
+    "blocked": [],
+    "aliases": [],
+    "dummied": []
+  },
+  "minecraft:painting_variant": {
+    "overrides": [],
+    "blocked": [],
+    "aliases": [],
+    "dummied": []
+  },
+  "minecraft:point_of_interest_type": {
+    "overrides": [],
+    "blocked": [],
+    "aliases": [],
+    "dummied": []
+  },
+  "minecraft:potion": {
+    "overrides": [],
+    "blocked": [],
+    "aliases": [],
+    "dummied": []
+  },
+  "minecraft:sound_event": {
+    "overrides": [],
+    "blocked": [],
+    "aliases": [],
+    "dummied": []
+  },
+  "minecraft:stat_type": {
+    "overrides": [],
+    "blocked": [],
+    "aliases": [],
+    "dummied": []
+  },
+  "minecraft:villager_profession": {
+    "overrides": [],
+    "blocked": [],
+    "aliases": [],
+    "dummied": []
+  },
+  "minecraft:worldgen/biome": {
+    "overrides": [],
+    "blocked": [],
+    "aliases": [],
+    "dummied": []
+  }
+}

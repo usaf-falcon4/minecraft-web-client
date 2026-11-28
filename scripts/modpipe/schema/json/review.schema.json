@@ -1,0 +1,137 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "approvedWaivers": {
+      "description": "checkId[:subject] keys approved in waivers.json",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "findings": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "enum": [
+              "digest-drift",
+              "missing-reference",
+              "scope-drift",
+              "identity",
+              "metadata-mismatch",
+              "precedence-unresolved",
+              "rights",
+              "tolerance-change",
+              "nondeterminism",
+              "evidence-missing",
+              "tooling-gap",
+              "process",
+              "visual",
+              "other"
+            ],
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "blocker",
+              "major",
+              "minor"
+            ],
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "severity",
+          "category",
+          "subject",
+          "message"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "jobId": {
+      "type": "string"
+    },
+    "reviewedAt": {
+      "type": "string"
+    },
+    "reviewer": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "spotChecks": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "method": {
+            "type": "string"
+          },
+          "result": {
+            "enum": [
+              "match",
+              "mismatch"
+            ],
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "subject",
+          "method",
+          "result"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "validateRerun": {
+      "additionalProperties": false,
+      "properties": {
+        "passed": {
+          "type": "boolean"
+        },
+        "reportSha256": {
+          "pattern": "^[\\da-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "passed",
+        "reportSha256"
+      ],
+      "type": "object"
+    },
+    "verdict": {
+      "enum": [
+        "accept",
+        "reject"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "jobId",
+    "reviewer",
+    "reviewedAt",
+    "verdict",
+    "validateRerun",
+    "spotChecks",
+    "findings",
+    "approvedWaivers"
+  ],
+  "title": "modpipe review",
+  "type": "object"
+}

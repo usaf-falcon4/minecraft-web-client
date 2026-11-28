@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modpack asset viewer</title>
+  <style>
+    :root { color-scheme: dark; --bg: #16181d; --panel: #1f2229; --line: #30343d; --text: #e6e6e6; --muted: #9aa0aa; --pass: #3fb950; --fail: #f85149; --waived: #d29922; --unknown: #8b949e; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 14px/1.45 system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    header { display: flex; gap: 12px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--panel); position: sticky; top: 0; z-index: 2; flex-wrap: wrap; }
+    header h1 { font-size: 15px; margin: 0 8px 0 0; }
+    main { padding: 16px; }
+    a { color: #58a6ff; }
+    button, select, input { font: inherit; color: inherit; background: #2a2e37; border: 1px solid var(--line); border-radius: 4px; padding: 4px 8px; }
+    button { cursor: pointer; }
+    button:hover { border-color: #58a6ff; }
+    .muted { color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .card:hover { border-color: #58a6ff; }
+    .thumb { height: 96px; display: flex; align-items: center; justify-content: center; background: repeating-conic-gradient(#2a2e37 0 25%, #23262e 0 50%) 0 0 / 16px 16px; border-radius: 4px; font-size: 12px; color: var(--muted); }
+    .thumb img { max-width: 96px; max-height: 96px; image-rendering: pixelated; width: 96px; height: 96px; object-fit: contain; }
+    .name { font-size: 12px; word-break: break-all; }
+    .badge { display: inline-block; font-size: 11px; padding: 0 6px; border-radius: 10px; border: 1px solid currentColor; }
+    .badge.pass { color: var(--pass); } .badge.fail { color: var(--fail); } .badge.waived { color: var(--waived); } .badge.unvalidated { color: var(--unknown); }
+    .object { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 16px; align-items: start; }
+    @media (max-width: 1000px) { .object { grid-template-columns: 1fr; } }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px; margin-bottom: 12px; min-width: 0; }
+    .panel h2 { font-size: 13px; margin: 0 0 8px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+    canvas.view { width: 512px; max-width: 100%; aspect-ratio: 1; display: block; background: repeating-conic-gradient(#2a2e37 0 25%, #23262e 0 50%) 0 0 / 32px 32px; border-radius: 4px; }
+    canvas.pixel { image-rendering: pixelated; background: repeating-conic-gradient(#2a2e37 0 25%, #23262e 0 50%) 0 0 / 16px 16px; max-width: 100%; }
+    pre { white-space: pre-wrap; word-break: break-all; margin: 0; font-size: 12px; max-height: 420px; overflow: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: 12px; }
+    td, th { border-bottom: 1px solid var(--line); padding: 3px 6px; text-align: left; vertical-align: top; word-break: break-all; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+    .issues li { color: var(--waived); }
+    .failures li { color: var(--fail); }
+    .empty { padding: 40px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+</body>
+</html>

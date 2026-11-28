@@ -1,0 +1,1203 @@
+{
+  "status": "planning-only; no implementation started",
+  "contractDocument": "2026-11-28-extension-contracts.md",
+  "tasks": [
+    {
+      "id": "R1",
+      "title": "Pin immutable source packets and shared types",
+      "area": "reference",
+      "slug": "source-packet",
+      "files": [
+        "Create: src/parity/contracts.ts",
+        "Create: scripts/parity/sourcePacket.ts",
+        "Create: parity/reference/schema.md"
+      ],
+      "consumes": "Existing inventory.json, source-files.jsonl and repository-source-references.json at the accepted baseline.",
+      "produces": "buildSourcePacket(paths: string[], readBytes: (path: string) => Promise<Uint8Array>): Promise<{ files: Record<string,string>; digest: string }>; export shared data types from extension-contracts.md.",
+      "fixture": "Two synthetic files a/b have known bytes. Reverse input order; then change one byte. Include a Unicode/spaced path and a reader spy that cannot write.",
+      "assertions": "expect(first.digest).toBe(reordered.digest)\nexpect(changed.digest).not.toBe(first.digest)\nexpect(writeCalls).toHaveLength(0)\nexpect(Object.keys(first.files)).toEqual(['a','b'])",
+      "implementation": "Normalize relative paths, reject duplicates/conflicts, sort and hash exact bytes. Do not copy original assets into source control. Shared contracts contain data types, no filesystem/renderer/global implementation.",
+      "dependsOn": [],
+      "readiness": "specified",
+      "owner": "reference",
+      "test": "src/parity/reference/source-packet.test.ts",
+      "command": "pnpm exec vitest run parity/reference/source-packet.test.ts --reporter=verbose",
+      "reviewCases": []
+    },
+    {
+      "id": "R2",
+      "title": "Validate isolated runtime reference capture",
+      "area": "reference",
+      "slug": "sealed-capture",
+      "files": [
+        "Create: scripts/parity/captureReference.ts",
+        "Create: scripts/parity/sealCapture.ts",
+        "Create: parity/reference/capture-protocol.md"
+      ],
+      "consumes": "R1 buildSourcePacket(...); Capture and ReferenceFixture from contracts.ts.",
+      "produces": "sealCapture(capture: Capture, readBytes: (path: string) => Promise<Uint8Array>): Promise<{ digest: string; fixtureIds: string[] }>; captureReference(requestPath: string): Promise<string>.",
+      "fixture": "Synthetic complete/missing-page/incomplete/hash-mismatched captures. Later capture BOTH exact installations in disposable copies, excluding original worlds/accounts. Capture active registry IDs, generated recipes/tags, config precedence, dimensions, controls, containers, animations and integrations. Required player and host scenarios: [schematics](2026-11-28-functional-review.md#schematics), [coverage](2026-11-28-functional-review.md#coverage). Verify the setup and pass conditions for each.",
+      "assertions": "expect(complete.fixtureIds.length).toBeGreaterThan(0)\nawait expect(missingPage).rejects.toThrow('incomplete-capture')\nawait expect(changedBytes).rejects.toThrow('digest-mismatch')\nexpect(sourceHashesAfter).toEqual(sourceHashesBefore)",
+      "implementation": "Specify source-version exporters first, then implement the minimal exporters in a disposable toolchain after execution authorization. Record failed activation. Static filenames never substitute for a live dump.",
+      "dependsOn": [
+        "R1"
+      ],
+      "readiness": "gated-reference",
+      "owner": "reference",
+      "test": "src/parity/reference/sealed-capture.test.ts",
+      "command": "pnpm exec vitest run parity/reference/sealed-capture.test.ts --reporter=verbose",
+      "reviewCases": [
+        "schematics",
+        "coverage"
+      ]
+    },
+    {
+      "id": "R3",
+      "title": "Resolve dependencies and asset permissions by consumers",
+      "area": "reference",
+      "slug": "dependency-decisions",
+      "files": [
+        "Create: scripts/parity/resolveDependencies.ts",
+        "Create: parity/catalog/dependency-decisions.json",
+        "Create: parity/catalog/asset-permissions.json"
+      ],
+      "consumes": "R2 sealed captures; dependency-recon.json, dependency-coverage.json; DependencyDecision and AssetRecord.",
+      "produces": "validateDependencyDecisions(rows: DependencyDecision[], expected: ExpectedCoverage): { complete: boolean; unresolved: string[] }; classifyAssetPermission(record: AssetRecord): \"admitted\" | \"blocked\".",
+      "fixture": "Shared library with two consumers; two nested selected versions; absent optional endpoint; code-only implementation dependency; an asset with no permission evidence. Required player and host scenarios: [coverage](2026-11-28-functional-review.md#coverage). Verify the setup and pass conditions for each.",
+      "assertions": "expect(shared.providerId).toBe('test:inventory')\nexpect(unresolved.complete).toBe(false)\nexpect(unresolved.unresolved).toContain('test:missing-provider')\nexpect(noPermission).toBe('blocked')\nexpect(missingSecondEdge.unresolved).toContain(secondEdgeId)",
+      "implementation": "Retain occurrence IDs and consumed semantics when consolidating Java implementations into services. Explicitly classify disabled Oculus, shader/resource packs and installer caches. Unresolved rights stay blocking for applicable asset claims.",
+      "dependsOn": [
+        "R2"
+      ],
+      "readiness": "gated-reference",
+      "owner": "reference",
+      "test": "src/parity/reference/dependency-decisions.test.ts",
+      "command": "pnpm exec vitest run parity/reference/dependency-decisions.test.ts --reporter=verbose",
+      "reviewCases": [
+        "coverage"
+      ]
+    },
+    {
+      "id": "R4",
+      "title": "Build requirement identities and non-shrinking coverage",
+      "area": "reference",
+      "slug": "requirement-ledger",
+      "files": [
+        "Create: scripts/parity/buildRequirements.ts",
+        "Create: src/parity/reference/coverageLedger.ts",
+        "Create: parity/catalog/requirements.json"
+      ],
+      "consumes": "R2 captures, R3 decisions; Requirement and RunEvidence.",
+      "produces": "buildRequirements(captures: Capture[], prior: Requirement[], expected: ExpectedCoverage): Requirement[]; evaluateCoverage(candidate: CandidateScope, expected: ExpectedCoverage, requirements: Requirement[], evidence: RunEvidence[]): { required: number; passed: number; openIds: string[] }.",
+      "fixture": "Two active objects, one inactive entry, broken quest data and a generated recipe. Evidence has one pass, one blocked and one not-run. Add an object to a later sealed generation. Required player and host scenarios: [coverage](2026-11-28-functional-review.md#coverage). Verify the setup and pass conditions for each.",
+      "assertions": "expect(summary.passed).toBe(1)\nexpect(summary.openIds).toContain('test:blocked')\nexpect(summary.openIds).toContain('test:not-run')\nexpect(next.required).toBeGreaterThan(previous.required)\nexpect(twoAddedOneLost.openIds).toContain(lostId)\nexpect(staleEvidence.openIds).toContain(currentId)",
+      "implementation": "Assign IDs by source/object/state/axis. Retain aliases/dispositions and reject stale or orphan evidence. Report each acceptance axis independently; never compute gameplay completion from resource file counts. Independently enumerate source subjects, edges and required axes. Reconcile the 787 nonpackage artifact records, 233 recursive nodes, 339 declarations, 587 overlap groups, 136 native paths and 14 aliases by identity. Retain old IDs with evidenced transitions.",
+      "dependsOn": [
+        "R2",
+        "R3"
+      ],
+      "readiness": "gated-reference",
+      "owner": "reference",
+      "test": "src/parity/reference/requirement-ledger.test.ts",
+      "command": "pnpm exec vitest run parity/reference/requirement-ledger.test.ts --reporter=verbose",
+      "reviewCases": [
+        "coverage"
+      ]
+    },
+    {
+      "id": "R5",
+      "title": "Record a host/version capability matrix",
+      "area": "reference",
+      "slug": "host-matrix",
+      "files": [
+        "Create: src/parity/reference/hostCapabilities.ts",
+        "Create: parity/reference/host-matrix.json",
+        "Create: scripts/parity/runHostFixtures.ts"
+      ],
+      "consumes": "R1 baseline; CapabilityReport. F7 later contributes actual native-browser reports.",
+      "produces": "evaluateHostVersion(version: string, reports: CapabilityReport[]): { supported: boolean; missing: string[] }; runHostFixtures(requestPath: string): Promise<CapabilityReport[]>.",
+      "fixture": "1.18 with no evidence; a menu-only newer version; a synthetic version with all required reports. Axes: persistent containers, registries, player metadata, dimensions, codecs, reload and rendering paths.",
+      "assertions": "expect(noEvidence.supported).toBe(false)\nexpect(menuOnly.supported).toBe(false)\nexpect(complete.supported).toBe(true)\nexpect(partial.missing).toContain('persistent-container')",
+      "implementation": "Keep the source default, dropdown suggestions and host declarations separate. Preserve visible choices with accurate support state. Initial matrix is unverified; F7 can add results later, avoiding a dependency cycle.",
+      "dependsOn": [
+        "R1"
+      ],
+      "readiness": "gated-reference",
+      "owner": "reference",
+      "test": "src/parity/reference/host-matrix.test.ts",
+      "command": "pnpm exec vitest run parity/reference/host-matrix.test.ts --reporter=verbose",
+      "reviewCases": []
+    },
+    {
+      "id": "F1",
+      "title": "Register durable identities without vanilla substitution",
+      "area": "authority",
+      "slug": "content-registry",
+      "files": [
+        "Create: src/parity/authority/contentRegistry.ts",
+        "Create: src/parity/authority/aliasIndex.ts"
+      ],
+      "consumes": "R1 contracts; ContentId, ModuleManifest; R4 records later populate actual source identities.",
+      "produces": "createContentRegistry(): { register(ownerId: string, ids: string[], aliases: Record<string,string>): OwnedHandle; resolve(id: string): { id: string; known: boolean } }.",
+      "fixture": "Register test:copper-a/b with identical display names and different aliases. Resolve an unknown ID; reject a conflicting alias; release one owner twice. Required player and host scenarios: [voxel](2026-11-28-functional-review.md#voxel). Verify the setup and pass conditions for each.",
+      "assertions": "expect(resolved.id).toBe('test:copper-a')\nexpect(unknown).toEqual({id:'missing:ore',known:false})\nexpect(conflictingAlias).toThrow('alias-conflict')\nexpect(remainingIds).toContain('test:copper-b')",
+      "implementation": "Keep logical IDs independent of numeric transport slots. Unknown content retains its identity and opaque bytes instead of becoming air. Registration releases only its owner.",
+      "dependsOn": [
+        "R1"
+      ],
+      "readiness": "specified",
+      "owner": "authority",
+      "test": "src/parity/authority/content-registry.test.ts",
+      "command": "pnpm exec vitest run parity/authority/content-registry.test.ts --reporter=verbose",
+      "reviewCases": [
+        "voxel"
+      ]
+    },
+    {
+      "id": "F2",
+      "title": "Make container actions authoritative and idempotent",
+      "area": "authority",
+      "slug": "container-transactions",
+      "files": [
+        "Create: src/parity/authority/containers.ts",
+        "Create: src/parity/authority/transactions.ts",
+        "Modify: src/inventoryWindows.ts"
+      ],
+      "consumes": "F1 registry; ContainerState, Action and ActionResult.",
+      "produces": "createContainerAuthority(initial: ContainerState[]): { apply(action: Action): ActionResult; read(id: string): ContainerState }.",
+      "fixture": "Synthetic counts [7,0]. Transfer 3 with a1/revision 0; replay a1; send stale a2/revision 0, negative/fractional amounts, unauthorized actor and blocked destination. Required player and host scenarios: [craft](2026-11-28-functional-review.md#craft). Verify the setup and pass conditions for each.",
+      "assertions": "expect(afterTransfer).toEqual([4,3])\nexpect(afterReplay).toEqual([4,3])\nexpect(stale.accepted).toBe(false)\nexpect(negative.accepted).toBe(false)\nexpect(totalAfterRejected).toBe(7)",
+      "implementation": "Validate ownership, slots, integer counts, capacity and revisions before committing multi-container changes. Dedup results have checkpoint/session-generation scope. Real stack limits come from sealed source definitions.",
+      "dependsOn": [
+        "F1"
+      ],
+      "readiness": "specified",
+      "owner": "authority",
+      "test": "src/parity/authority/container-transactions.test.ts",
+      "command": "pnpm exec vitest run parity/authority/container-transactions.test.ts --reporter=verbose",
+      "reviewCases": [
+        "craft"
+      ]
+    },
+    {
+      "id": "F3",
+      "title": "Checkpoint all providers and recover unknown bytes",
+      "area": "worlds",
+      "slug": "checkpoint-store",
+      "files": [
+        "Create: src/parity/worlds/providerRegistry.ts",
+        "Create: src/parity/worlds/checkpointStore.ts",
+        "Modify: src/flyingSquidUtils.ts:28",
+        "Modify: src/globalDomListeners.ts",
+        "Modify: src/flyingSquidEvents.ts"
+      ],
+      "consumes": "F2 quiescent container state; WorldSnapshot and Checkpoint.",
+      "produces": "commitCheckpoint(worldPath: string, snapshot: WorldSnapshot, store: CheckpointStore): Promise<Checkpoint>; recoverCheckpoint(worldPath: string, store: CheckpointStore): Promise<WorldSnapshot>; CheckpointStore exposes read(path: string):Promise<Uint8Array>, write(path: string, bytes: Uint8Array):Promise<void>, list(prefix: string):Promise<string[]>, flush():Promise<void>, publishIfCurrent(world: string, expectedGeneration: string, next: Checkpoint, writerEpoch: string):Promise<boolean> .",
+      "fixture": "World fixture includes overworld, second dimension, player inventory, custom entity and opaque bytes [0,255,7]. Fail each write boundary and commit-pointer publication; recover using a fresh store instance. Required player and host scenarios: [recovery](2026-11-28-functional-review.md#recovery), [writers](2026-11-28-functional-review.md#writers). Verify the setup and pass conditions for each.",
+      "assertions": "expect(recovered.opaqueBytes['test:unknown']).toEqual(new Uint8Array([0,255,7]))\nexpect(Object.keys(recovered.providerBytes).sort()).toEqual(expectedProviderIds)\nexpect(recovered.generation).toBe(lastCommittedGeneration)\nexpect(partialGenerationVisible).toBe(false)",
+      "implementation": "Write immutable generation data and verify digests before a recoverable commit pointer. Save every mounted state provider/dimension, not only overworld. Do not assume atomic rename across browser providers; recovery validates the prior complete manifest. Verify real region/player/provider round trips, including unknown tags and untouched terrain; retaining a fake opaque blob in an isolated snapshot test is insufficient. Coordinate provider autosave, player level.dat updates and every UI/timer entry point under one writer lease or equivalent transactional fence. Await durable flush/error reporting before acknowledging a generation. Exercise the actual storage adapter with competing tabs.",
+      "dependsOn": [
+        "F2"
+      ],
+      "readiness": "specified",
+      "owner": "worlds",
+      "test": "src/parity/worlds/checkpoint-store.test.ts",
+      "command": "pnpm exec vitest run parity/worlds/checkpoint-store.test.ts --reporter=verbose",
+      "reviewCases": [
+        "recovery",
+        "writers"
+      ]
+    },
+    {
+      "id": "F4",
+      "title": "Clone before migration and before any save writes",
+      "area": "worlds",
+      "slug": "world-preflight",
+      "files": [
+        "Create: src/parity/worlds/preflight.ts",
+        "Create: src/parity/worlds/migrations.ts",
+        "Modify: src/loadSave.ts:78",
+        "Modify: src/react/SingleplayerProvider.tsx:124"
+      ],
+      "consumes": "F3 CheckpointStore/recovery; R5 evaluateHostVersion(...); WorldPreflight.",
+      "produces": "preflightWorld(sourcePath: string, store: CheckpointStore, reports: CapabilityReport[]): Promise<WorldPreflight>; prepareWorld(plan: WorldPreflight, store: CheckpointStore): Promise<{ openPath: string; checkpoint: Checkpoint }> .",
+      "fixture": "Existing world has embedded Player and unknown bytes. Compatible path checkpoints before open. Migration writes only a unique copy. Inject quota, unknown schema, malformed metadata and failed verification. ZIP/HTTP/read-only input is never mutated. Required player and host scenarios: [export](2026-11-28-functional-review.md#export), [writers](2026-11-28-functional-review.md#writers). Verify the setup and pass conditions for each.",
+      "assertions": "expect(originalAfter).toEqual(originalBefore)\nexpect(migrated.openPath).not.toBe(sourcePath)\nexpect(firstWritePath.startsWith(copyPath)).toBe(true)\nexpect(hostStartsAfterFailedPreflight).toBe(0)",
+      "implementation": "Insert the shared gate after metadata read and before current player-data writes. Never relabel a save as conversion. The existing loadInMemorySave helper opens the original path and must not be treated as a backup. Keep copies hidden until verified.",
+      "dependsOn": [
+        "F3",
+        "R5"
+      ],
+      "readiness": "specified",
+      "owner": "worlds",
+      "test": "src/parity/worlds/world-preflight.test.ts",
+      "command": "pnpm exec vitest run parity/worlds/world-preflight.test.ts --reporter=verbose",
+      "reviewCases": [
+        "export",
+        "writers"
+      ]
+    },
+    {
+      "id": "F5",
+      "title": "Attach an explicit session to the current local host",
+      "area": "authority",
+      "slug": "host-session",
+      "files": [
+        "Create: src/parity/authority/hostAdapter.ts",
+        "Create: src/parity/authority/actionChannel.ts",
+        "Modify: src/createLocalServer.ts:5",
+        "Modify: src/customChannels.ts:18",
+        "Modify: src/gameUnload.ts:4",
+        "Create: cypress.parity.config.ts"
+      ],
+      "consumes": "F1 registry, F2 transactions, F3 providers; RuntimeSession and StateEvent.",
+      "produces": "attachParityHost(server: unknown, graph: ResolvedGraph): Promise<RuntimeSession>; decodeAction(bytes: Uint8Array): Action.",
+      "fixture": "Two authorized local actors send duplicate/stale/unauthorized/malformed actions. A late join starts at revision 4 and converges through 6. An unloaded session rejects commands; registration cleanup returns to baseline. Required player and host scenarios: [voxel](2026-11-28-functional-review.md#voxel), [peers](2026-11-28-functional-review.md#peers). Verify the setup and pass conditions for each.",
+      "assertions": "expect(duplicateResults[0]).toEqual(duplicateResults[1])\nexpect(unauthorized.accepted).toBe(false)\nexpect(joinedRevision).toBe(6)\nexpect(malformedMutationCount).toBe(0)\nexpect(finalListenerCount).toBe(initialListenerCount)",
+      "implementation": "Initialize authority before player actions; use typed messages in every transport context. Existing any[] channels and raw packet noops are not sufficient proof. Missing host capabilities block startup or require a reviewed pinned patch; never edit node_modules as the deliverable. Create cypress.parity.config.ts with explicit parity/**/*.spec.ts discovery and baseUrl http://localhost:8080, retaining relevant existing plugin setup. F6/F7 browser scenarios consume this config.",
+      "dependsOn": [
+        "F1",
+        "F2",
+        "F3",
+        "R5"
+      ],
+      "readiness": "gated-capability",
+      "owner": "authority",
+      "test": "src/parity/authority/host-session.test.ts",
+      "command": "pnpm exec vitest run parity/authority/host-session.test.ts --reporter=verbose",
+      "reviewCases": [
+        "voxel",
+        "peers"
+      ]
+    },
+    {
+      "id": "F6",
+      "title": "Prove a reference-confirmed processor through the full game",
+      "area": "authority",
+      "slug": "processor-slice",
+      "files": [
+        "Create: src/parity/content/referenceProcessor.ts",
+        "Create: src/parity/authority/processorHarness.ts",
+        "Create: cypress/e2e/parity/processor.spec.ts"
+      ],
+      "consumes": "F5 RuntimeSession, P3 ownership, A3 event playback, S1 resource services; sealed R2 processor fixture.",
+      "produces": "runProcessorFixture(session: RuntimeSession, fixture: ReferenceFixture): Promise<SimulationTrace>; registerReferenceProcessor(manifest: ModuleManifest, fixture: ReferenceFixture): OwnedHandle.",
+      "fixture": "Select the smallest installed processor with a sealed recipe/power/time fixture. Exercise actual slots, blocked output, transfer, GUI, sound/motion, save/reload, two clients, reconnect, disable/restore. Expected quantities/ticks come only from independent reference capture. Required player and host scenarios: [craft](2026-11-28-functional-review.md#craft). Verify the setup and pass conditions for each.",
+      "assertions": "expect(actual.finalState).toEqual(reference.finalState)\nexpect(actual.events).toEqual(reference.expectedEvents)\nexpect(outputAfterReplayAndReload).toEqual(reference.outputOnce)\nexpect(afterReactivate).toEqual(beforeDisable)",
+      "implementation": "Complete a real vertical slice through existing host/UI/renderer, not a mocked window. Its identity is selected by sealed evidence, not a guessed source ID. Synthetic harness success does not close differential/browser acceptance.",
+      "dependsOn": [
+        "F5",
+        "P3",
+        "A3",
+        "S1",
+        "R2",
+        "A4",
+        "P4"
+      ],
+      "readiness": "gated-reference",
+      "owner": "authority",
+      "test": "src/parity/authority/processor-slice.test.ts",
+      "command": "pnpm exec vitest run parity/authority/processor-slice.test.ts --reporter=verbose",
+      "reviewCases": [
+        "craft"
+      ]
+    },
+    {
+      "id": "F7",
+      "title": "Verify native-world support in real browser flows",
+      "area": "worlds",
+      "slug": "native-world-conformance",
+      "files": [
+        "Create: cypress/e2e/parity/foundation.spec.ts",
+        "Modify: parity/reference/host-matrix.json",
+        "Create: src/parity/worlds/nativeWorldEvidence.ts",
+        "Modify: src/builtinCommands.ts"
+      ],
+      "consumes": "F3/F4/F5; R5 matrix; actual CreateWorldProvider/SingleplayerProvider paths. F5 cypress.parity.config.ts.",
+      "produces": "collectNativeWorldEvidence(version: string, artifacts: Record<string,string>): CapabilityReport.",
+      "fixture": "Create/open named test worlds through the real menus. Verify inventories, extra persisted dimension, player metadata, unknown bytes, interruption and copy migration. Run each intended supported version; unexecuted rows stay unsupported. Required player and host scenarios: [export](2026-11-28-functional-review.md#export). Verify the setup and pass conditions for each.",
+      "assertions": "expect(reopenedContainers).toEqual(savedContainers)\nexpect(reopenedDimensions).toEqual(savedDimensions)\nexpect(originalDigestAfter).toBe(originalDigestBefore)\nexpect(unexecutedVersion.supported).toBe(false)",
+      "implementation": "Unit-test report validation and introduce separate Cypress config so smoke-only specPattern does not hide new cases. Future browser command: pnpm exec cypress run --config-file cypress.parity.config.ts --spec cypress/e2e/parity/foundation.spec.ts . Requires an authorized local server at port 8080. R5 initial matrix is not a prerequisite for its own future verification.",
+      "dependsOn": [
+        "F3",
+        "F4",
+        "F5",
+        "R5"
+      ],
+      "readiness": "gated-capability",
+      "owner": "worlds",
+      "test": "src/parity/worlds/native-world-conformance.test.ts",
+      "command": "pnpm exec vitest run parity/worlds/native-world-conformance.test.ts --reporter=verbose",
+      "reviewCases": [
+        "export"
+      ]
+    },
+    {
+      "id": "P1",
+      "title": "Validate package ABI, hashes and version constraints",
+      "area": "packages",
+      "slug": "manifest-validation",
+      "files": [
+        "Create: src/parity/packages/manifest.ts",
+        "Create: src/parity/packages/versionRange.ts",
+        "Modify: src/clientMods.ts:139"
+      ],
+      "consumes": "R3 dependency decisions; ModuleManifest and R1 digests.",
+      "produces": "parseModuleManifest(input: unknown): ModuleManifest; satisfiesVersion(version: string, range: string): boolean.",
+      "fixture": "Valid ABI 1, unsupported ABI 2, bad digest; versions 1.9.0 and 1.10.0. Test explicit supported constraint syntax and prerelease policy; reject unsupported range grammar.",
+      "assertions": "expect(valid.abi).toBe(1)\nexpect(unsupportedAbi).toThrow('unsupported-abi')\nexpect(satisfiesVersion('1.10.0','>=1.9.0 <2.0.0')).toBe(true)\nexpect(unsupportedRange).toThrow('unsupported-version-range')",
+      "implementation": "Keep legacy installed scripts behind an explicit compatibility adapter. Reject arbitrary Java execution. fullyOffline metadata is not proof until local closure is verified.",
+      "dependsOn": [
+        "R1",
+        "R3"
+      ],
+      "readiness": "specified",
+      "owner": "packages",
+      "test": "src/parity/packages/manifest-validation.test.ts",
+      "command": "pnpm exec vitest run parity/packages/manifest-validation.test.ts --reporter=verbose",
+      "reviewCases": []
+    },
+    {
+      "id": "P2",
+      "title": "Resolve required, optional and integration dependencies",
+      "area": "packages",
+      "slug": "dependency-graph",
+      "files": [
+        "Create: src/parity/packages/resolveGraph.ts"
+      ],
+      "consumes": "P1 parsers; FeatureSelection, ResolveResult. ModuleManifest supplies versioned integration clauses, conditional dependencies, asset digests and configuration policy.",
+      "produces": "resolveFeatureGraph(selection: FeatureSelection, retainedStateOwners: string[]): ResolveResult.",
+      "fixture": "A and B share X. Disable A, keep B; omit optional Y; introduce required cycle and incompatible X constraints. Reverse installed input order.",
+      "assertions": "expect(graph.active).toContain('test:x')\nexpect(graph.integrationIds).not.toContain('test:missing-y')\nexpect(cycle.ok).toBe(false)\nexpect(conflict.ok).toBe(false)\nexpect(reordered).toEqual(original)",
+      "implementation": "Compute complete consistent graph before mutation and expose affected IDs/reasons. Core retention providers may retain dormant state without ticking disabled gameplay.",
+      "dependsOn": [
+        "P1"
+      ],
+      "readiness": "specified",
+      "owner": "packages",
+      "test": "src/parity/packages/dependency-graph.test.ts",
+      "command": "pnpm exec vitest run parity/packages/dependency-graph.test.ts --reporter=verbose",
+      "reviewCases": []
+    },
+    {
+      "id": "P3",
+      "title": "Own activation, handles and cleanup across contexts",
+      "area": "packages",
+      "slug": "owned-runtime",
+      "files": [
+        "Create: src/parity/packages/ownership.ts",
+        "Create: src/parity/packages/runtime.ts",
+        "Modify: src/clientMods.ts:267",
+        "Modify: src/gameUnload.ts:4"
+      ],
+      "consumes": "P2 graph; F1 registry handles and F5 RuntimeSession.",
+      "produces": "createOwnerScope(ownerId: string): { own(handle: OwnedHandle): void; release(): Promise<void> }; activateGraph(graph: ResolvedGraph): Promise<OwnedHandle>.",
+      "fixture": "Two modules share an asset; second async activation fails after acquiring listener/worker. Release twice; repeat 20 settled cycles and count resources after reload boundaries.",
+      "assertions": "expect(existingModuleDisposed).toBe(false)\nexpect(failedOwnerResources).toEqual([])\nexpect(doubleReleaseErrors).toHaveLength(0)\nexpect(finalOwnedCounts).toEqual(baselineOwnedCounts)",
+      "implementation": "Await activation and ordered cleanup; reference-count shared handles/bytes. Install handlers independently in worker contexts. Main-window code reclamation may require world/app reload; do not equate deleted registry entries with reclaimed memory.",
+      "dependsOn": [
+        "P2",
+        "F1",
+        "F5"
+      ],
+      "readiness": "specified",
+      "owner": "packages",
+      "test": "src/parity/packages/owned-runtime.test.ts",
+      "command": "pnpm exec vitest run parity/packages/owned-runtime.test.ts --reporter=verbose",
+      "reviewCases": []
+    },
+    {
+      "id": "P4",
+      "title": "Stage safe dormant transitions with rollback",
+      "area": "packages",
+      "slug": "lifecycle-transition",
+      "files": [
+        "Create: src/parity/packages/transition.ts",
+        "Create: src/parity/worlds/dormantContent.ts"
+      ],
+      "consumes": "P2 graph, P3 owner scope, F3 checkpoints; LifecyclePlan.",
+      "produces": "planFeatureChange(from: ResolvedGraph, to: ResolvedGraph, snapshot: WorldSnapshot): LifecyclePlan; applyFeatureChange(plan: LifecyclePlan): Promise<Checkpoint>.",
+      "fixture": "Pending processing, moving passenger, player in removed dimension, unknown item bytes. No safe destination defers. With relocation, checkpoint/reload/restore. Fail activation after checkpoint and verify old graph returns.",
+      "assertions": "expect(noDestination.status).toBe('deferred')\nexpect(checkpointBeforeUnload).toBe(true)\nexpect(restoredOpaqueBytes).toEqual(originalOpaqueBytes)\nexpect(disabledGameplayTicks).toBe(0)\nexpect(failedChangeGraph).toEqual(previousGraph)",
+      "implementation": "Quiesce work, settle/cancel transactions, relocate safely or defer, then checkpoint and reopen. Retain core collision/selection separately from disabled simulation. Generation changes affect only new terrain. Restoring cannot duplicate work/output.",
+      "dependsOn": [
+        "P2",
+        "P3",
+        "F3"
+      ],
+      "readiness": "specified",
+      "owner": "packages",
+      "test": "src/parity/packages/lifecycle-transition.test.ts",
+      "command": "pnpm exec vitest run parity/packages/lifecycle-transition.test.ts --reporter=verbose",
+      "reviewCases": []
+    },
+    {
+      "id": "P5",
+      "title": "Add grouping and applied preferences to existing menus",
+      "area": "packages",
+      "slug": "feature-preferences",
+      "files": [
+        "Create: src/react/FeatureSets.tsx",
+        "Create: src/react/FeatureSetsProvider.tsx",
+        "Create: src/react/featureSets.module.css",
+        "Create: src/parity/packages/preferences.ts",
+        "Modify: src/optionsStorage.ts:86",
+        "Modify: src/react/CreateWorldProvider.tsx:35",
+        "Modify: src/react/SingleplayerProvider.tsx:316"
+      ],
+      "consumes": "P2 resolution, P4 transitions; accepted defaults and per-world applied graph.",
+      "produces": "reconcileFeaturePreferences(preferred: string[], applied: ResolvedGraph | null): { proposed: string[]; needsWorldChange: boolean }.",
+      "fixture": "Fresh defaults both collections enabled. Global preferences change while existing save has another applied graph; reopen retains saved rules. Conflicts show affected groups; cancel keeps state. Test keyboard apply/cancel and missing-package messaging.",
+      "assertions": "expect(freshSelection).toEqual(['voltz','create-guns-boats'])\nexpect(reopenedGraph).toEqual(savedGraph)\nexpect(cancelledGraph).toEqual(savedGraph)\nexpect(reconcile.needsWorldChange).toBe(true)",
+      "implementation": "Use existing world/menu modal conventions. Technical libraries are not ordinary switches. Display proposed versus applied state, and successful changes only after verified reload. Proven cosmetic live changes remain separately classified.",
+      "dependsOn": [
+        "P2",
+        "P4",
+        "F4"
+      ],
+      "readiness": "specified",
+      "owner": "packages",
+      "test": "src/parity/packages/feature-preferences.test.ts",
+      "command": "pnpm exec vitest run parity/packages/feature-preferences.test.ts --reporter=verbose",
+      "reviewCases": []
+    },
+    {
+      "id": "P6",
+      "title": "Verify complete offline installation and lazy residency",
+      "area": "offline",
+      "slug": "offline-closure",
+      "files": [
+        "Create: src/parity/offline/closure.ts",
+        "Create: src/parity/offline/bundleCache.ts",
+        "Create: scripts/parity/buildOfflinePackage.ts",
+        "Modify: src/resourcePack.ts:73",
+        "Modify: src/serviceWorker.ts"
+      ],
+      "consumes": "P1 manifests, P2 graph, A1 provenance, F3 durable saves.",
+      "produces": "verifyOfflineClosure(graph: ResolvedGraph, readLocal: (digest: string) => Promise<Uint8Array | null>): Promise<{ ready: boolean; missing: string[] }>; acquireLocalBundle(ownerId: string, digest: string): Promise<OwnedHandle>.",
+      "fixture": "Closure contains code/worker/WASM/base data/texture/sound/shader/font. Remove WASM, corrupt digest, evict browser cache and read installed nonresident texture with all external requests blocked. Required player and host scenarios: [cold](2026-11-28-functional-review.md#cold). Verify the setup and pass conditions for each.",
+      "assertions": "expect(missing.ready).toBe(false)\nexpect(corrupt.ready).toBe(false)\nexpect(installedNonresident.ready).toBe(true)\nexpect(externalRequests).toHaveLength(0)\nexpect(durableSavesAfterEviction).toEqual(durableSavesBeforeEviction)",
+      "implementation": "Assemble permitted pinned local inputs and audit dynamic requests, not only HTML. Report ready only for complete closure; lazy residency reads local bundles. Preserve previous world graph if activation assets are absent. Durable saves cannot rely on disposable caches.",
+      "dependsOn": [
+        "P1",
+        "P2",
+        "A1",
+        "F3"
+      ],
+      "readiness": "specified",
+      "owner": "offline",
+      "test": "src/parity/offline/offline-closure.test.ts",
+      "command": "pnpm exec vitest run parity/offline/offline-closure.test.ts --reporter=verbose",
+      "reviewCases": [
+        "cold"
+      ]
+    },
+    {
+      "id": "A1",
+      "title": "Admit assets with provenance and shared ownership",
+      "area": "presentation",
+      "slug": "asset-provenance",
+      "files": [
+        "Create: scripts/parity/assets/admitAsset.ts",
+        "Create: src/parity/presentation/assetCatalog.ts",
+        "Create: parity/catalog/assets.json"
+      ],
+      "consumes": "R1 pinned bytes; R3 rights decisions; AssetRecord.",
+      "produces": "admitAsset(record: AssetRecord, bytes: Uint8Array): { admitted: boolean; reasons: string[] }; deduplicateAssets(records: AssetRecord[]): { digests: string[]; owners: Record<string,string[]> }.",
+      "fixture": "Two byte-identical assets have distinct owners; third same filename has changed bytes. Missing permissions/authoring source and incorrect derived digest block admission.",
+      "assertions": "expect(dedup.digests).toHaveLength(2)\nexpect(sharedOwners.sort()).toEqual(['test:a','test:b'])\nexpect(noPermission.admitted).toBe(false)\nexpect(badDigest.admitted).toBe(false)",
+      "implementation": "Retain source paths, role/material/tint/alpha, conversion settings and edit sources. Deduplicate bytes, not behavior identities. Use asset-production/vendoring skills at later execution only when invoking those workflows.",
+      "dependsOn": [
+        "R1",
+        "R3"
+      ],
+      "readiness": "specified",
+      "owner": "presentation",
+      "test": "src/parity/presentation/asset-provenance.test.ts",
+      "command": "pnpm exec vitest run parity/presentation/asset-provenance.test.ts --reporter=verbose",
+      "reviewCases": []
+    },
+    {
+      "id": "A2",
+      "title": "Convert geometry and verify source render semantics",
+      "area": "presentation",
+      "slug": "model-conversion",
+      "files": [
+        "Create: scripts/parity/assets/convertModel.ts",
+        "Create: src/parity/presentation/modelAdapters.ts",
+        "Create: parity/reference/model-fixtures.json"
+      ],
+      "consumes": "A1 admitted assets; R2 sealed view/model fixtures.",
+      "produces": "convertModel(record: AssetRecord, bytes: Uint8Array): Promise<{ geometryBytes: Uint8Array; metadata: Record<string,unknown> }>; validateModelFixture(actual: unknown, reference: ReferenceFixture): string[].",
+      "fixture": "OBJ/glTF/Bedrock, Java-generated or MCHeli geometry and unsupported format. Independent expected extents/pivots/UV samples/tints/alpha/emission, first/third-person views and source captures.",
+      "assertions": "expect(bounds).toEqual(referenceBounds)\nexpect(uvSamples).toEqual(referenceUvSamples)\nexpect(unsupportedFormat).toThrow('unsupported-model-format')\nexpect(runtimeComparisonFailures).toEqual([])",
+      "implementation": "Build format-specific adapters; glTF parsing does not imply Java/Molang/GeckoLib support. Blockbench helps UV/pivot/rig inspection. Editor preview alone is not runtime acceptance.",
+      "dependsOn": [
+        "A1",
+        "R2"
+      ],
+      "readiness": "gated-reference",
+      "owner": "presentation",
+      "test": "src/parity/presentation/model-conversion.test.ts",
+      "command": "pnpm exec vitest run parity/presentation/model-conversion.test.ts --reporter=verbose",
+      "reviewCases": []
+    },
+    {
+      "id": "A3",
+      "title": "Sample state-driven poses and deduplicate effects",
+      "area": "presentation",
+      "slug": "animation-events",
+      "files": [
+        "Create: src/parity/presentation/animationState.ts",
+        "Create: src/parity/presentation/effectEvents.ts",
+        "Modify: src/entityMovementAnimationPipeline.ts",
+        "Modify: src/entities.ts"
+      ],
+      "consumes": "F5 StateEvent; A2 clips; Pose.",
+      "produces": "samplePose(events: StateEvent[], renderTick: number): Pose; createEffectConsumer(sessionGeneration: string): { consume(events: StateEvent[]): StateEvent[]; release(): void }.",
+      "fixture": "Per-entity action stream aim/reload/interrupt/fire; reject mixed-entity input; duplicate fire event; new session generation; snapshot mid-reload. Compare same tick sampled at 30/144 FPS; hide/show entity during animation.",
+      "assertions": "expect(effectIds).toEqual(['test:fire-1'])\nexpect(poseAt30fps).toEqual(poseAt144fps)\nexpect(authorityMutationCalls).toBe(0)\nexpect(restoredPose).toEqual(snapshotPose)",
+      "implementation": "Authority owns action timing and outcomes; rendering interpolates samples. Bound event dedup by session/entity ID and retain ongoing loop/procedural phase. Run existing player-movement regression tests with affected changes.",
+      "dependsOn": [
+        "F5",
+        "A2"
+      ],
+      "readiness": "specified",
+      "owner": "presentation",
+      "test": "src/parity/presentation/animation-events.test.ts",
+      "command": "pnpm exec vitest run parity/presentation/animation-events.test.ts --reporter=verbose",
+      "reviewCases": []
+    },
+    {
+      "id": "A4",
+      "title": "Bridge presentation in main and worker renderers",
+      "area": "presentation",
+      "slug": "renderer-bridge",
+      "files": [
+        "Create: src/parity/presentation/rendererBridge.ts",
+        "Create: src/parity/presentation/renderMessages.ts",
+        "Modify: src/appViewer.ts:111",
+        "Modify: src/appViewerLoad.ts:10"
+      ],
+      "consumes": "A1/A2 catalog, A3 poses, P3 OwnedHandle; active minecraft-renderer boundaries from source ledger.",
+      "produces": "installPresentationBridge(backend: unknown, graph: ResolvedGraph): Promise<OwnedHandle>; encodePose(pose: Pose): Uint8Array; decodePose(bytes: Uint8Array): Pose.",
+      "fixture": "Pose with attachments round-trips worker messages. Compare install/dispose outputs in main/off-thread paths; lose/restart worker. Ensure transferred buffers do not detach still-owned state. Required player and host scenarios: [voxel](2026-11-28-functional-review.md#voxel). Verify the setup and pass conditions for each.",
+      "assertions": "expect(decodePose(encodePose(pose))).toEqual(pose)\nexpect(mainIds).toEqual(workerIds)\nexpect(recoveredIds).toEqual(mainIds)\nexpect(ownedStateReadable).toBe(true)",
+      "implementation": "Recreate handlers per context from serializable definitions. Use active renderer, not unused viewer code. Missing APIs require a durable pinned patch and both backend tests. Namespace-aware models/audio must replace hardcoded minecraft-only lookup.",
+      "dependsOn": [
+        "A1",
+        "A2",
+        "A3",
+        "P3"
+      ],
+      "readiness": "specified",
+      "owner": "presentation",
+      "test": "src/parity/presentation/renderer-bridge.test.ts",
+      "command": "pnpm exec vitest run parity/presentation/renderer-bridge.test.ts --reporter=verbose",
+      "reviewCases": [
+        "voxel"
+      ]
+    },
+    {
+      "id": "A5",
+      "title": "Compose skins, equipment, seats and moving attachments",
+      "area": "presentation",
+      "slug": "equipment-composition",
+      "files": [
+        "Create: src/parity/presentation/equipmentPose.ts",
+        "Modify: src/mountedPlayerState.ts",
+        "Modify: src/boatRenderHints.ts",
+        "Modify: src/sounds/soundsMap.ts"
+      ],
+      "consumes": "A3/A4 presentation; S3 coordinate transforms; source equipment/skin fixtures.",
+      "produces": "composeEquipmentPose(base: Pose, equipmentIds: string[], bodyKind: \"classic\" | \"slim\"): Pose; composeMountedPose(player: Pose, bodyTransform: number[], seatTransform: number[]): Pose.",
+      "fixture": "Classic/slim bodies wear armor/accessories and hold a weapon on a rotated moving seat. Test reload/unequip, skin change, death, dimension transfer, disable and rejoin. Expected transforms use independently computed matrices.",
+      "assertions": "expect(worldTransform).toEqual(expectedMatrixProduct)\nexpect(slimPose.attachments).toEqual(expectedAttachments)\nexpect(unequippedEffectCount).toBe(0)\nexpect(rejoinedEquipment).toEqual(savedEquipment)",
+      "implementation": "Compose authoritative seat/equipment transforms once; retain tints and source view differences. Matrix tests complement actual renders; neither substitutes for the other.",
+      "dependsOn": [
+        "A3",
+        "A4",
+        "S3"
+      ],
+      "readiness": "gated-reference",
+      "owner": "presentation",
+      "test": "src/parity/presentation/equipment-composition.test.ts",
+      "command": "pnpm exec vitest run parity/presentation/equipment-composition.test.ts --reporter=verbose",
+      "reviewCases": []
+    },
+    {
+      "id": "A6",
+      "title": "Build the real asset/animation conformance tester",
+      "area": "presentation",
+      "slug": "asset-tester",
+      "files": [
+        "Create: src/react/ParityAssetTester.tsx",
+        "Create: src/react/ParityAssetTesterProvider.tsx",
+        "Create: src/parity/presentation/testerCases.ts",
+        "Create: cypress/e2e/parity/assets.spec.ts"
+      ],
+      "consumes": "A1\u2013A5 adapters; R4 Requirement/RunEvidence; existing UI and renderer.",
+      "produces": "buildTesterCases(requirements: Requirement[]): { id: string; fixtureId: string; views: string[] }[]; recordTesterEvidence(caseId: string, artifacts: Record<string,string>): RunEvidence.",
+      "fixture": "Block variants/items, gun interruption, mob blends, machinery phase, rotor/turret, passenger, skins/armor, sounds/particles and GUI. Missing required view/asset or uncaptured comparison cannot pass.",
+      "assertions": "expect(missingView.result).not.toBe('pass')\nexpect(missingAsset.result).toBe('blocked')\nexpect(noCapture.result).toBe('not-run')\nexpect(complete.requirementIds).toContain(expectedId)",
+      "implementation": "Use real previews, pose scrubbing, source comparison and bounds/pivots, with captured evidence. No fake renderer. Impeccable applies to later tester/settings UI; optional Remotion/infographic/caption tools present real captures without proving game animation.",
+      "dependsOn": [
+        "A4",
+        "A5",
+        "R4"
+      ],
+      "readiness": "gated-capability",
+      "owner": "presentation",
+      "test": "src/parity/presentation/asset-tester.test.ts",
+      "command": "pnpm exec vitest run parity/presentation/asset-tester.test.ts --reporter=verbose",
+      "reviewCases": []
+    },
+    {
+      "id": "S1",
+      "title": "Make resource quantities and recipe choices explicit",
+      "area": "simulation",
+      "slug": "resource-transactions",
+      "files": [
+        "Create: src/parity/simulation/resources.ts",
+        "Create: src/parity/simulation/recipes.ts"
+      ],
+      "consumes": "F2 transactions, F1 IDs; R2 captured units/limits/acquisition routes.",
+      "produces": "applyResourceTransfer(input: { source: bigint; destination: bigint; requested: bigint; capacity: bigint; loss: bigint }): { source: bigint; destination: bigint; lost: bigint }; selectRecipe(recipeIds: string[], selectedId: string): string.",
+      "fixture": "Synthetic source 10n, destination 0n, request 4n, capacity 20n, loss 1n. Reject negative/excess/fractional boundary input and unsupported units. Two identical-input recipes retain both outputs. Required player and host scenarios: [craft](2026-11-28-functional-review.md#craft). Verify the setup and pass conditions for each.",
+      "assertions": "expect(actual).toEqual({source:6n,destination:3n,lost:1n})\nexpect(actual.source+actual.destination+actual.lost).toBe(10n)\nexpect(selectRecipe(['test:a','test:b'],'test:b')).toBe('test:b')\nexpect(negativeTransfer).toThrow('invalid-quantity')",
+      "implementation": "Use exact accounting where source semantics permit; adapters preserve actual source fixed/floating behavior. Every bridge records units/conversion/loss/return containers. Synthetic quantities test conservation, not a source recipe.",
+      "dependsOn": [
+        "F2",
+        "R2"
+      ],
+      "readiness": "gated-reference",
+      "owner": "simulation",
+      "test": "src/parity/simulation/resource-transactions.test.ts",
+      "command": "pnpm exec vitest run parity/simulation/resource-transactions.test.ts --reporter=verbose",
+      "reviewCases": [
+        "craft"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Preserve network/kinetic behavior through topology changes",
+      "area": "simulation",
+      "slug": "network-topology",
+      "files": [
+        "Create: src/parity/simulation/networks.ts",
+        "Create: src/parity/simulation/kinetics.ts"
+      ],
+      "consumes": "S1 transfer, F5 scheduler; R2 topology/phase/stress/chunk-loading fixtures.",
+      "produces": "stepNetwork(fixture: ReferenceFixture, tickCount: number): SimulationTrace; updateNetworkEdges(added: string[], removed: string[]): { affectedComponentIds: string[] }.",
+      "fixture": "Independent fixture splits and merges shaft/fluid/power networks, changes orientation, blocks output, unloads/reloads a chunk and resumes sleep. Compare phase/stress/amounts/event order to captured traces. Required player and host scenarios: [circuit](2026-11-28-functional-review.md#circuit). Verify the setup and pass conditions for each.",
+      "assertions": "expect(actual.finalState).toEqual(reference.finalState)\nexpect(affectedIds.sort()).toEqual(expectedAffectedIds)\nexpect(totalAfterSplitMerge).toBe(totalBeforeSplitMerge)\nexpect(reloadedPhase).toBe(referencePhase)",
+      "implementation": "Cache graph connectivity and update affected components. Capture wake/catch-up and chunk-loader semantics; distant machines cannot silently stop. Rendering machinery phase is separate from tick authority.",
+      "dependsOn": [
+        "S1",
+        "F5",
+        "R2"
+      ],
+      "readiness": "gated-reference",
+      "owner": "simulation",
+      "test": "src/parity/simulation/network-topology.test.ts",
+      "command": "pnpm exec vitest run parity/simulation/network-topology.test.ts --reporter=verbose",
+      "reviewCases": [
+        "circuit"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Evaluate physics backends and moving-world coordinates",
+      "area": "simulation",
+      "slug": "moving-body-gate",
+      "files": [
+        "Create: src/parity/simulation/bodyQueries.ts",
+        "Create: src/parity/simulation/physicsGate.ts",
+        "Create: src/parity/simulation/physics.worker.ts",
+        "Create: parity/reference/physics-scenarios.json"
+      ],
+      "consumes": "R2 body fixtures, F5 authority; SimulationTrace/CapabilityReport.",
+      "produces": "runPhysicsCandidate(candidateId: string, fixture: ReferenceFixture): Promise<{ report: CapabilityReport; trace: SimulationTrace }>; queryMovingBlocks(bodyId: string, worldRay: number[]): { contentId: string; localHit: number[]; worldHit: number[] } | null.",
+      "fixture": "Non-origin rotated body; buoyancy/resting contact/constraints/passengers; mounted cannon recoil, placement/query, chunk borders and save/resume. Pin reference tolerances and substeps before candidate comparison. Use analytic coordinate round trips independent of the physics engine.",
+      "assertions": "expect(roundTripPoint).toEqual(originalPoint)\nexpect(hit.contentId).toBe('test:mounted-block')\nexpect(unproven.report.supported).toBe(false)\nexpect(traceWithinDeclaredTolerance).toBe(true)",
+      "implementation": "Inspect browser/rights closure before evaluating a bounded candidate set. Section translation is not rotated collision/physics. Select no backend until behavioral and named workload gates pass. Failure blocks dependent mass vehicle authoring.",
+      "dependsOn": [
+        "R2",
+        "F5"
+      ],
+      "readiness": "gated-reference",
+      "owner": "simulation",
+      "test": "src/parity/simulation/moving-body-gate.test.ts",
+      "command": "pnpm exec vitest run parity/simulation/moving-body-gate.test.ts --reporter=verbose",
+      "reviewCases": []
+    },
+    {
+      "id": "S4",
+      "title": "Keep projectiles, damage and destruction authoritative",
+      "area": "simulation",
+      "slug": "combat-conservation",
+      "files": [
+        "Create: src/parity/simulation/projectiles.ts",
+        "Create: src/parity/simulation/destruction.ts",
+        "Create: src/parity/simulation/defenseQueries.ts"
+      ],
+      "consumes": "S3 moving queries, F5 actions; R2 gun/cannon/explosion/defense fixtures; A3 consumes resulting events.",
+      "produces": "runCombatFixture(fixture: ReferenceFixture): SimulationTrace; resolveProjectileAction(action: Action): ActionResult.",
+      "fixture": "Replay fire/reload input, hit moving structure through defense, explode a captured inventory/drop scene, save/resume and vary rendering frame rate. Timing/ammo/damage/range/ordering come from source fixtures.",
+      "assertions": "expect(ammoConsumed).toBe(referenceAmmo)\nexpect(damageAwards).toEqual(referenceDamage)\nexpect(dropsAndInventories).toEqual(referenceDropsAndInventories)\nexpect(replayedResult).toEqual(firstResult)",
+      "implementation": "Game authority decides collisions/damage in the documented order. Worker/chunk scheduling cannot alter rewards or shorten range/lifetime. Large destruction is a capacity probe with preserved outcomes, not an implied all-device promise.",
+      "dependsOn": [
+        "S3",
+        "F5",
+        "R2"
+      ],
+      "readiness": "gated-reference",
+      "owner": "simulation",
+      "test": "src/parity/simulation/combat-conservation.test.ts",
+      "command": "pnpm exec vitest run parity/simulation/combat-conservation.test.ts --reporter=verbose",
+      "reviewCases": []
+    },
+    {
+      "id": "S5",
+      "title": "Evaluate executable Lua, component calls and persistence",
+      "area": "simulation",
+      "slug": "computer-gate",
+      "files": [
+        "Create: src/parity/simulation/computerGate.ts",
+        "Create: src/parity/simulation/computer.worker.ts",
+        "Create: src/parity/simulation/computerComponents.ts",
+        "Create: parity/reference/computer-scenarios.json"
+      ],
+      "consumes": "R2 OpenComputers fixtures/language evidence; P6 offline runtime bytes; F3 state snapshots.",
+      "produces": "runComputerFixture(runtimeId: string, fixture: ReferenceFixture): Promise<{ report: CapabilityReport; trace: SimulationTrace }> .",
+      "fixture": "Language-appropriate numbers, coroutine/yield, signals/timers, quotas, components, files and save/resume. Runaway program cannot freeze UI or corrupt files. Reconnect cannot replay a component mutation.",
+      "assertions": "expect(consoleBytes).toEqual(referenceConsoleBytes)\nexpect(resumedFilesystem).toEqual(savedFilesystem)\nexpect(componentCommandIds).toEqual(referenceCommandIds)\nexpect(runawayReason).toBe('instruction-budget')",
+      "implementation": "Inspect Lua 5.2/5.3 needs rather than choosing cosmetically. Isolate offline candidate runtime and mediate components through authority. A runtime without required resumable state stays unsupported. Native OS binaries are reference evidence only.",
+      "dependsOn": [
+        "R2",
+        "P6",
+        "F3"
+      ],
+      "readiness": "gated-reference",
+      "owner": "simulation",
+      "test": "src/parity/simulation/computer-gate.test.ts",
+      "command": "pnpm exec vitest run parity/simulation/computer-gate.test.ts --reporter=verbose",
+      "reviewCases": []
+    },
+    {
+      "id": "S6",
+      "title": "Retain environmental, equipment and progression state",
+      "area": "simulation",
+      "slug": "environment-state",
+      "files": [
+        "Create: src/parity/simulation/environment.ts",
+        "Create: src/parity/simulation/equipmentEffects.ts",
+        "Create: src/parity/simulation/progression.ts"
+      ],
+      "consumes": "F3 providers, F5 actions; R2 environment/equipment/food/XP/quest fixtures.",
+      "produces": "runEnvironmentFixture(fixture: ReferenceFixture): SimulationTrace; removeOwnedEffects(ownerId: string): void.",
+      "fixture": "Applicable oxygen/radiation/temperature/equipment/food/XP/reward traces. Death, unequip, repeated reward, dimension transfer, disable/restore. Broken quest endpoint gets a disposition, not invented content. Required player and host scenarios: [recovery](2026-11-28-functional-review.md#recovery). Verify the setup and pass conditions for each.",
+      "assertions": "expect(reloadedEnvironment).toEqual(referenceEnvironment)\nexpect(duplicateRewardTotal).toBe(referenceRewardOnce)\nexpect(removedOwnerEffects).toHaveLength(0)\nexpect(unknownQuestDisposition).toBe('broken-reference')",
+      "implementation": "Preserve source-specific environments/equipment capabilities and persisted clocks/ownership. Split into separately reviewed adapters if the families exceed one bounded task; the parent cannot be marked verified from a sample.",
+      "dependsOn": [
+        "F3",
+        "F5",
+        "R2"
+      ],
+      "readiness": "gated-reference",
+      "owner": "simulation",
+      "test": "src/parity/simulation/environment-state.test.ts",
+      "command": "pnpm exec vitest run parity/simulation/environment-state.test.ts --reporter=verbose",
+      "reviewCases": [
+        "recovery"
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Make generation, loot and creatures reference-driven",
+      "area": "simulation",
+      "slug": "world-and-creatures",
+      "files": [
+        "Create: src/parity/simulation/worldGeneration.ts",
+        "Create: src/parity/simulation/creatureScheduler.ts",
+        "Create: parity/reference/world-scenarios.json"
+      ],
+      "consumes": "F3 dimension providers, R2 seeds/generation/loot/spawn/AI fixtures; P4 generation lifecycle.",
+      "produces": "runWorldFixture(fixture: ReferenceFixture): SimulationTrace; generationPolicy(savedGeneration: string, enabled: boolean): { generateNewChunks: boolean; rewriteExisting: false }.",
+      "fixture": "Named source seeds/coordinates/chunk data, biome colors, structures/loot and creature interactions. Revisit existing chunks after toggles/upgrades, cross boundaries and omit an optional biome endpoint.",
+      "assertions": "expect(existingAfterToggle).toEqual(existingBeforeToggle)\nexpect(policy.rewriteExisting).toBe(false)\nexpect(actualWorldTrace).toEqual(referenceWorldTrace)\nexpect(missingEndpointReported).toBe(true)",
+      "implementation": "Keep legacy/modern catalogs distinct. Approximate attractive terrain is not exact-generation evidence. Bound scheduling without silently changing required AI outcomes; unresolved exact behavior stays open.",
+      "dependsOn": [
+        "F3",
+        "R2",
+        "P4"
+      ],
+      "readiness": "gated-reference",
+      "owner": "simulation",
+      "test": "src/parity/simulation/world-and-creatures.test.ts",
+      "command": "pnpm exec vitest run parity/simulation/world-and-creatures.test.ts --reporter=verbose",
+      "reviewCases": []
+    },
+    {
+      "id": "C1",
+      "title": "Expand all dossiers into exact runtime-object packets",
+      "area": "content",
+      "slug": "leaf-plan-expansion",
+      "files": [
+        "Create: scripts/parity/expandLeafPlans.ts",
+        "Create: parity/catalog/object-tasks.json",
+        "Create: docs/superpowers/plans/content/README.md",
+        "Create: src/parity/content/familyClosure.ts"
+      ],
+      "consumes": "R4 requirements, R3 dependency decisions, A1 assets; program/component indexes in this plan set.",
+      "produces": "expandLeafPlans(expected: ExpectedCoverage, requirements: Requirement[], dependencies: DependencyDecision[]): { id: string; ownerId: string; requirementIds: string[]; dependsOn: string[]; readiness: string }[]. evaluateFamilyClosure(candidate: CandidateScope, expected: ExpectedCoverage, requirements: Requirement[], evidence: RunEvidence[]): { complete: boolean; openIds: string[] }.",
+      "fixture": "Reconcile all 163 IDs, including nested consumer, disabled resource pack, generated object, absent quest endpoint and overridden gun data. No fixture/rights/provider means gated dispatch. Required player and host scenarios: [coverage](2026-11-28-functional-review.md#coverage). Verify the setup and pass conditions for each.",
+      "assertions": "expect(componentIdsCovered.size).toBe(163)\nexpect(orphanRequiredIds).toHaveLength(0)\nexpect(unsealed.readiness).toBe('gated-reference')\nexpect(missingProvider.readiness).toBe('gated-capability')\nexpect(actualSubjectIds.sort()).toEqual(expectedSubjectIds.sort())",
+      "implementation": "Generate per-object/state/config/animation/integration leaf plans with real files/APIs/expected results/evidence and disjoint write sets. Nine component closure gates are not nine equally sized implementation tickets.",
+      "dependsOn": [
+        "R3",
+        "R4",
+        "A1"
+      ],
+      "readiness": "gated-reference",
+      "owner": "content",
+      "test": "src/parity/content/leaf-plan-expansion.test.ts",
+      "command": "pnpm exec vitest run parity/content/leaf-plan-expansion.test.ts --reporter=verbose",
+      "reviewCases": [
+        "coverage"
+      ]
+    },
+    {
+      "id": "C2",
+      "title": "Deliver all Voltz families through shared services",
+      "area": "content",
+      "slug": "voltz-family-closure",
+      "files": [
+        "Create: src/parity/content/voltz/index.ts",
+        "Create: parity/catalog/voltz-modules.json",
+        "Create: docs/superpowers/plans/content/voltz-family-index.md"
+      ],
+      "consumes": "C1 packets; F6 slice; S1\u2013S7 as required per module; A6 visual evidence. C1 evaluateFamilyClosure(...) provides the common closure evaluator.",
+      "produces": "registerVoltzModule(manifest: ModuleManifest, requirements: Requirement[]): Promise<OwnedHandle> .",
+      "fixture": "One sample per family is dispatch smoke only; closure requires every sealed object. Cover AE storage/crafting/security, industry/power/reactors, firearms/ICBM/defense/MCHeli, space, computers/quests/XP, building/equipment/utilities. Required player and host scenarios: [survival](2026-11-28-functional-review.md#survival), [circuit](2026-11-28-functional-review.md#circuit). Verify the setup and pass conditions for each.",
+      "assertions": "expect(oneSampleOnly.complete).toBe(false)\nexpect(unverifiedIds.length).toBeGreaterThan(0)\nexpect(allRequiredAxesPassed.complete).toBe(true)\nexpect(hiddenJobsAfterRelease).toBe(0)",
+      "implementation": "Expand historical phases 5\u20137 and assigned shared/world/equipment content into independently reviewed modules. Library replacement preserves consumed services; a support component with registered content keeps that content. Missing required service fails registration.",
+      "dependsOn": [
+        "C1",
+        "F6",
+        "A6"
+      ],
+      "readiness": "gated-capability",
+      "owner": "content",
+      "test": "src/parity/content/voltz-family-closure.test.ts",
+      "command": "pnpm exec vitest run parity/content/voltz-family-closure.test.ts --reporter=verbose",
+      "reviewCases": [
+        "survival",
+        "circuit"
+      ]
+    },
+    {
+      "id": "C3",
+      "title": "Deliver Create/shared families without source override loss",
+      "area": "content",
+      "slug": "create-family-closure",
+      "files": [
+        "Create: src/parity/content/create/index.ts",
+        "Create: src/parity/content/shared/index.ts",
+        "Create: parity/catalog/create-modules.json",
+        "Create: docs/superpowers/plans/content/create-family-index.md"
+      ],
+      "consumes": "C1 packets; F6 slice; A6; R2 effective ordering; S1\u2013S7 actual endpoints. C1 evaluateFamilyClosure(...) provides the common closure evaluator.",
+      "produces": "registerCreateModule(manifest: ModuleManifest, requirements: Requirement[]): Promise<OwnedHandle>; resolveEffectiveResource(inputs: ResourceInput[], policy: ResourcePolicy): { digest: Digest; value: unknown } .",
+      "fixture": "Create kinetics/contraptions/add-ons, moving ships/Clockwork, artillery, Alloyed Guns overrides, food/farming/XP, mobs/worldgen/building/equipment and presentation. Identical-input recipes retain distinct outputs. Required player and host scenarios: [survival](2026-11-28-functional-review.md#survival), [schematics](2026-11-28-functional-review.md#schematics), [merge](2026-11-28-functional-review.md#merge). Verify the setup and pass conditions for each.",
+      "assertions": "expect(effectiveGunDigest).toBe(referenceAlloyedOverrideDigest)\nexpect(recipeOutputs.sort()).toEqual(referenceDistinctOutputs.sort())\nexpect(sampleOnly.complete).toBe(false)\nexpect(unresolvedRequiredAssetClaim).not.toBe('pass')",
+      "implementation": "Expand phases 8\u201312 through sealed definitions, including skins/colors and Curios/ExpandAbility consumers. Keep overlapping source variants distinct unless full semantics prove equivalence. Per-module service prerequisites are mandatory C1 packet fields.",
+      "dependsOn": [
+        "C1",
+        "F6",
+        "A6"
+      ],
+      "readiness": "gated-capability",
+      "owner": "content",
+      "test": "src/parity/content/create-family-closure.test.ts",
+      "command": "pnpm exec vitest run parity/content/create-family-closure.test.ts --reporter=verbose",
+      "reviewCases": [
+        "survival",
+        "schematics",
+        "merge"
+      ]
+    },
+    {
+      "id": "C4",
+      "title": "Close combined integrations as endpoints become ready",
+      "area": "content",
+      "slug": "combined-integrations",
+      "files": [
+        "Create: src/parity/content/integrations/index.ts",
+        "Create: parity/catalog/integrations.json",
+        "Create: cypress/e2e/parity/integrations.spec.ts"
+      ],
+      "consumes": "C2/C3 endpoint modules; S1/S3/S4/S5; P2 graph.",
+      "produces": "activeIntegrations(graph: ResolvedGraph, definitions: { id: string; endpoints: string[] }[]): string[]; runIntegrationFixture(fixture: ReferenceFixture | CombinedFixture): Promise<SimulationTrace>.",
+      "fixture": "Ship-mounted machinery/storage, moving cannon recoil/hits, forcefields/projectiles, computer/reactor control, resource/food/XP bridges, equipment/movement and generation/loot. Disable one endpoint while retaining shared providers. Required player and host scenarios: [survival](2026-11-28-functional-review.md#survival), [recovery](2026-11-28-functional-review.md#recovery), [circuit](2026-11-28-functional-review.md#circuit), [merge](2026-11-28-functional-review.md#merge). Verify the setup and pass conditions for each.",
+      "assertions": "expect(missingEndpointIds).not.toContain('test:ship-machine')\nexpect(actualTrace).toEqual(referenceTrace)\nexpect(afterMountReloadTotals).toEqual(expectedTotals)\nexpect(requiredCombinedGate).toBe(true)",
+      "implementation": "New cross-collection bridges need explicit endpoint rules and independent expected traces. Exercise dependency/interaction equivalence classes and high-risk pairs; collapsing combinations requires evidence of equivalence. Combined operation is mandatory, not an optional hybrid. Dispatch an edge fixture once its own endpoints, services and rule are ready. The listed whole-family prerequisites apply to final C4 closure. Preserve the original endpoint evidence and version combined expectations independently.",
+      "dependsOn": [
+        "C2",
+        "C3",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "P2"
+      ],
+      "readiness": "gated-capability",
+      "owner": "content",
+      "test": "src/parity/content/combined-integrations.test.ts",
+      "command": "pnpm exec vitest run parity/content/combined-integrations.test.ts --reporter=verbose",
+      "reviewCases": [
+        "survival",
+        "recovery",
+        "circuit",
+        "merge"
+      ]
+    },
+    {
+      "id": "C5",
+      "title": "Close configuration, controls, GUI and local services",
+      "area": "content",
+      "slug": "config-and-service-closure",
+      "files": [
+        "Create: src/parity/content/configuration.ts",
+        "Create: src/parity/content/localServices.ts",
+        "Create: parity/catalog/service-dispositions.json"
+      ],
+      "consumes": "R2 effective config/controls; C1 requirements; P5 UI; V3/V4 local network/media.",
+      "produces": "applyModuleConfig(moduleId: string, input: unknown): { effective: Record<string,unknown>; rejectedKeys: string[] }; resolveLocalService(requirementId: string): { available: boolean; reason: string | null }.",
+      "fixture": "Default/range/boundary config, world/server precedence, rebind conflicts, GUI/widgets/localization, recipe selection, local identity/cosmetics and inaccessible catalogs. Toggle/rejoin retains valid preferences without restoring disabled effects. Required player and host scenarios: [navigation](2026-11-28-functional-review.md#navigation), [sound](2026-11-28-functional-review.md#sound). Verify the setup and pass conditions for each.",
+      "assertions": "expect(outOfRange.rejectedKeys).toContain('test:bounded')\nexpect(effective).toEqual(referenceConfig)\nexpect(inaccessible.available).toBe(false)\nexpect(inaccessibleClaim).not.toBe('pass')",
+      "implementation": "Preserve visible library settings/widgets through common APIs. Unobtainable remote behavior has explicit local equivalent or open interoperability gap. No unavailable service can count as complete parity.",
+      "dependsOn": [
+        "C1",
+        "P5",
+        "V3",
+        "V4"
+      ],
+      "readiness": "gated-reference",
+      "owner": "content",
+      "test": "src/parity/content/config-and-service-closure.test.ts",
+      "command": "pnpm exec vitest run parity/content/config-and-service-closure.test.ts --reporter=verbose",
+      "reviewCases": [
+        "navigation",
+        "sound"
+      ]
+    },
+    {
+      "id": "V1",
+      "title": "Measure real frame/tick/queue/resource traces",
+      "area": "verification",
+      "slug": "run-telemetry",
+      "files": [
+        "Create: src/parity/verification/telemetry.ts",
+        "Create: scripts/parity/summarizeRun.ts",
+        "Create: parity/reference/workload-envelope.json",
+        "Modify: src/benchmark.ts:124",
+        "Modify: cypress/e2e/rendering_performance.spec.ts"
+      ],
+      "consumes": "F6 slice; actual host/renderer timestamps; SimulationTrace/RunEvidence.",
+      "produces": "summarizeRun(frameIntervalsMs: number[], tickDurationsMs: number[]): { frameP95: number; frameP99: number; tickP95: number; tickP99: number }; recordRunEvidence(input: RunEvidence): RunEvidence.",
+      "fixture": "Hand-computed nearest-rank arrays, empty/truncated samples and worker-loss gaps. Later collect 10-minute warmed named workloads with actual device/browser/viewport/digests and raw traces. Required player and host scenarios: [capacity](2026-11-28-functional-review.md#capacity), [soak](2026-11-28-functional-review.md#soak). Verify the setup and pass conditions for each.",
+      "assertions": "expect(summarizeRun([10,20,30,40,50],[1,2,3,4,5])).toEqual({frameP95:50,frameP99:50,tickP95:5,tickP99:5})\nexpect(emptyTrace).toThrow('insufficient-samples')\nexpect(predictedFpsOnly.result).not.toBe('pass')",
+      "implementation": "Instrument real frame intervals, ticks, queues, animation and memory ownership. Account worker/WASM/audio/GPU/native separately. Existing predicted FPS/no-threshold checks remain baseline tools, not acceptance. Fix delayed sample scheduling so the measured window is real elapsed gameplay, with timestamps retained rather than a loop of end-of-delay samples.",
+      "dependsOn": [
+        "F6"
+      ],
+      "readiness": "specified",
+      "owner": "verification",
+      "test": "src/parity/verification/run-telemetry.test.ts",
+      "command": "pnpm exec vitest run parity/verification/run-telemetry.test.ts --reporter=verbose",
+      "reviewCases": [
+        "capacity",
+        "soak"
+      ]
+    },
+    {
+      "id": "V2",
+      "title": "Gate performance without changing gameplay outcomes",
+      "area": "verification",
+      "slug": "performance-gates",
+      "files": [
+        "Create: src/parity/verification/performanceGate.ts",
+        "Create: parity/reference/performance-budgets.json",
+        "Create: cypress/e2e/parity/performance.spec.ts"
+      ],
+      "consumes": "V1 telemetry, C4 combined fixtures, P6 streaming/P3 ownership.",
+      "produces": "evaluatePerformance(metrics: Record<string,number>, budgets: Record<string,number>, stateMatchesReference: boolean): { pass: boolean; failures: string[] }.",
+      "fixture": "Provisional desktop frame p95 <=20ms/p99 <=33.3ms; applicable simulation 20Hz and tick p95 <40ms/p99 <50ms over a 10-minute warmed scenario. Run same outcomes before/after optimization and 20 lifecycle cycles; test frameP95=20/frameP99=33.3 with tickP95=39/tickP99=49 passes, while tickP95=40 fails. Metric keys are frameP95, frameP99, tickP95 and tickP99. Required player and host scenarios: [capacity](2026-11-28-functional-review.md#capacity), [soak](2026-11-28-functional-review.md#soak). Verify the setup and pass conditions for each.",
+      "assertions": "expect(fastButWrong.pass).toBe(false)\nexpect(overBudget.failures).toContain('frameP95')\nexpect(atFrameLimit.pass).toBe(true)\nexpect(atStrictTickLimit.pass).toBe(false)\nexpect(afterOptimizationState).toEqual(beforeOptimizationState)",
+      "implementation": "Copy every provisional budget/operator/unit/device assumption from performance research into the budget file, then calibrate on named devices. Include factory/ships/destruction/computers/ecology/inventory/combined scenes. Use performance skill only after reproducible adapters exist; publish capacity/preset limits.",
+      "dependsOn": [
+        "V1",
+        "C4",
+        "P6"
+      ],
+      "readiness": "gated-capability",
+      "owner": "verification",
+      "test": "src/parity/verification/performance-gates.test.ts",
+      "command": "pnpm exec vitest run parity/verification/performance-gates.test.ts --reporter=verbose",
+      "reviewCases": [
+        "capacity",
+        "soak"
+      ]
+    },
+    {
+      "id": "V3",
+      "title": "Prove disconnected-LAN pairing and convergence",
+      "area": "verification",
+      "slug": "local-multiplayer",
+      "files": [
+        "Create: src/parity/authority/localPairing.ts",
+        "Create: cypress/e2e/parity/local-multiplayer.spec.ts",
+        "Modify: src/customChannels.ts",
+        "Modify: src/localServerMultiplayer.ts:52",
+        "Modify: src/index.ts:531",
+        "Modify: src/react/PauseScreen.tsx:23",
+        "Modify: server.js",
+        "Create: src/parity/verification/convergence.ts"
+      ],
+      "consumes": "F5 RuntimeSession, P6 closure; existing openToWanAndCopyJoinLink(writeText, doCopy), getJoinLink(), closeWan(), connectToPeer(peerId, options) in src/localServerMultiplayer.ts.",
+      "produces": "createLocalPairing(sessionId: string): Promise<{ localAddress: string; close(): Promise<void> }>; verifyConvergence(traces: SimulationTrace[]): boolean.",
+      "fixture": "Two actual local clients with internet/public signaling blocked; duplicate/stale actions, late join, reconnect and mixed machine/ship state. Record actual local-network browser policy on named devices. Required player and host scenarios: [peers](2026-11-28-functional-review.md#peers). Verify the setup and pass conditions for each.",
+      "assertions": "expect(externalSignalingRequests).toHaveLength(0)\nexpect(verifyConvergence(traces)).toBe(true)\nexpect(duplicateOutputCount).toBe(1)\nexpect(listenersAfterClose).toBe(0)",
+      "implementation": "Integrate local signaling into the existing Node local-serving process in server.js and the current pause/join flow. Replace default/public PeerJS signaling and ICE dependencies in the required LAN path; preserve optional remote behavior separately. Bind session ownership/cleanup to F5. No extra service launcher is permitted. Verify secure-context and local-network behavior on named devices before support claims.",
+      "dependsOn": [
+        "F5",
+        "P6"
+      ],
+      "readiness": "gated-capability",
+      "owner": "verification",
+      "test": "src/parity/verification/local-multiplayer.test.ts",
+      "command": "pnpm exec vitest run parity/verification/local-multiplayer.test.ts --reporter=verbose",
+      "reviewCases": [
+        "peers"
+      ]
+    },
+    {
+      "id": "V4",
+      "title": "Verify an offline proximity-voice transport",
+      "area": "verification",
+      "slug": "local-voice",
+      "files": [
+        "Create: src/voice/localVoiceTransport.ts",
+        "Modify: src/voice/voiceChat.ts",
+        "Modify: src/voice/voiceSpatializer.ts",
+        "Create: cypress/e2e/parity/local-voice.spec.ts"
+      ],
+      "consumes": "V3 pairing; existing LiveKit-oriented voice/spatializer and microphone-consent flow; R2 source audibility.",
+      "produces": "createLocalVoiceTransport(pairingAddress: string): Promise<{ connect(): Promise<void>; setMuted(muted: boolean): void; close(): Promise<void> }> .",
+      "fixture": "Two LAN peers: source positional/distance/occlusion behavior, mute/PTT, permission denied, no microphone, reconnect/teardown with public media blocked. Verify secure-context/local-network constraints on real devices. Required player and host scenarios: [sound](2026-11-28-functional-review.md#sound). Verify the setup and pass conditions for each.",
+      "assertions": "expect(publicMediaRequests).toHaveLength(0)\nexpect(deniedState).toBe('unavailable-permission')\nexpect(mutedOutgoingTracks).toBe(0)\nexpect(activeTracksAfterClose).toBe(0)\nexpect(audibility).toEqual(referenceAudibility)",
+      "implementation": "Add a local transport adapter preserving consent/spatialization and optional remote route separation. No mandatory extra service launch. A synthetic audio/UI test cannot establish actual microphone acceptance.",
+      "dependsOn": [
+        "V3",
+        "R2"
+      ],
+      "readiness": "gated-reference",
+      "owner": "verification",
+      "test": "src/parity/verification/local-voice.test.ts",
+      "command": "pnpm exec vitest run parity/verification/local-voice.test.ts --reporter=verbose",
+      "reviewCases": [
+        "sound"
+      ]
+    },
+    {
+      "id": "V5",
+      "title": "Seal local release closure, upgrades and rollback",
+      "area": "verification",
+      "slug": "release-gate",
+      "files": [
+        "Create: scripts/parity/release/sealRelease.ts",
+        "Create: src/parity/verification/releaseGate.ts",
+        "Create: cypress/e2e/parity/offline-release.spec.ts",
+        "Create: parity/catalog/releases.json",
+        "Create: parity/reference/production-offline-protocol.md"
+      ],
+      "consumes": "R4 coverage, P6 offline, F4 migration, C2\u2013C5 content, V2\u2013V4 real workload/network evidence. V6 independent extension conformance is required before final sealing.",
+      "produces": "sealRelease(candidate: CandidateScope, expected: ExpectedCoverage, requirements: Requirement[], evidence: RunEvidence[], graph: ResolvedGraph): { publishable: boolean; blockers: string[]; digest: string | null }.",
+      "fixture": "Complete fixture versus missing font/WASM, rights block, untested animation, failed combined gate, corrupted upgrade and cache eviction. Cold/warm launch uses complete local installation with internet disconnected before start. Missing independent extension-conformance evidence must also block final seal. Required player and host scenarios: [survival](2026-11-28-functional-review.md#survival), [recovery](2026-11-28-functional-review.md#recovery), [navigation](2026-11-28-functional-review.md#navigation), [schematics](2026-11-28-functional-review.md#schematics), [circuit](2026-11-28-functional-review.md#circuit), [voxel](2026-11-28-functional-review.md#voxel), [export](2026-11-28-functional-review.md#export), [cold](2026-11-28-functional-review.md#cold), [peers](2026-11-28-functional-review.md#peers), [sound](2026-11-28-functional-review.md#sound), [coverage](2026-11-28-functional-review.md#coverage), [merge](2026-11-28-functional-review.md#merge), [capacity](2026-11-28-functional-review.md#capacity), [writers](2026-11-28-functional-review.md#writers), [craft](2026-11-28-functional-review.md#craft), [soak](2026-11-28-functional-review.md#soak). Verify the setup and pass conditions for each.",
+      "assertions": "expect(notRun.publishable).toBe(false)\nexpect(rightsBlocked.publishable).toBe(false)\nexpect(missingBundle.publishable).toBe(false)\nexpect(originalAfterFailedUpgrade).toEqual(beforeUpgrade)\nexpect(allRequiredEvidence.publishable).toBe(true)\nexpect(missingExtensionEvidence.publishable).toBe(false)\nexpect(missingProgramReceipt.publishable).toBe(false)\nexpect(wrongBuildReceipt.publishable).toBe(false)\nexpect(missingScenario.publishable).toBe(false)",
+      "implementation": "Seal receipts with source/code/data/asset/tool digests and version/device limits. Publishable means internally eligible, not permission to publish/share/deploy. Public delivery remains separately authorized and rights-dependent. Compare the independent expected task, program, requirement and functional scenario ID sets against signed-off results for this candidate. Include all 135 original work-package acceptance statements. Record a disposition with evidence for every conditional axis. Check production distribution in a separate real-browser session outside Cypress.",
+      "dependsOn": [
+        "R4",
+        "P6",
+        "F4",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "V2",
+        "V3",
+        "V4",
+        "V6",
+        "F7",
+        "S2",
+        "S6",
+        "S7"
+      ],
+      "readiness": "gated-capability",
+      "owner": "verification",
+      "test": "src/parity/verification/release-gate.test.ts",
+      "command": "pnpm exec vitest run parity/verification/release-gate.test.ts --reporter=verbose",
+      "reviewCases": [
+        "survival",
+        "recovery",
+        "navigation",
+        "schematics",
+        "circuit",
+        "voxel",
+        "export",
+        "cold",
+        "peers",
+        "sound",
+        "coverage",
+        "merge",
+        "capacity",
+        "writers",
+        "craft",
+        "soak"
+      ]
+    },
+    {
+      "id": "V6",
+      "title": "Prove an independent extension through public APIs",
+      "area": "verification",
+      "slug": "extension-conformance",
+      "files": [
+        "Create: parity/examples/independent-extension/manifest.json",
+        "Create: parity/examples/independent-extension/README.md",
+        "Create: src/parity/verification/extensionConformance.ts",
+        "Create: cypress/e2e/parity/extension.spec.ts",
+        "Create: src/parity/content/examples/independentExtension.ts"
+      ],
+      "consumes": "F1\u2013F5 authority/providers; P1\u2013P6 packages; A4 presentation; accepted ABI v1 after first slice.",
+      "produces": "verifyExtensionConformance(manifest: ModuleManifest, evidence: RunEvidence[]): { conformant: boolean; failures: string[] }.",
+      "fixture": "Independent implementer makes synthetic block/item, persistent container/processor, event/pose and config only through public interfaces. Test ABI mismatch, save/rejoin/two clients, 20 lifecycle cycles, missing provider and rollback.",
+      "assertions": "expect(baseGameLoopEdits).toHaveLength(0)\nexpect(afterReenable).toEqual(beforeDisable)\nexpect(incompatibleAbi.conformant).toBe(false)\nexpect(finalOwnedCounts).toEqual(baselineOwnedCounts)",
+      "implementation": "Use synthetic original artwork. Capture author friction and fix contract gaps before claiming extensibility. No private globals/test-only mutation paths. Final release closure must include this conformance evidence.",
+      "dependsOn": [
+        "F5",
+        "P6",
+        "A4",
+        "F4",
+        "F6",
+        "P4",
+        "P5"
+      ],
+      "readiness": "gated-capability",
+      "owner": "verification",
+      "test": "src/parity/verification/extension-conformance.test.ts",
+      "command": "pnpm exec vitest run parity/verification/extension-conformance.test.ts --reporter=verbose",
+      "reviewCases": []
+    }
+  ]
+}

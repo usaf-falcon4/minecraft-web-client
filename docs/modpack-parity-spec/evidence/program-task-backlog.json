@@ -1,0 +1,2167 @@
+{
+  "scope": "135 program tasks/work packages, including five explicit animation feasibility fixtures; object-level leaf tasks expand after runtime discovery.",
+  "dependencySemantics": "dependsOn records hard readiness prerequisites. recommendedSequence is presentation/order guidance, not a prerequisite. Dispatched packets must add actual runtime-confirmed provider/integration dependencies. Conditional tasks require an evidenced verified or not-requested disposition.",
+  "tasks": [
+    {
+      "id": "P00-01",
+      "phase": 0,
+      "phaseTitle": "Reference and scope",
+      "title": "Confirm the target and audit host capabilities",
+      "done": "Record checkout/reference versions; use the source audit as partial static evidence, then execute isolated baseline checks for registries, persistent containers, dimensions, save codecs, renderer/animation and ownership before architecture commitment.",
+      "owner": "lead",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 0,
+      "planningEvidence": [
+        "CURRENT_STATE_AND_EXTENSION_PLAN.md",
+        "evidence/repository-source-references.json"
+      ],
+      "remainingGate": "Static code review completed; runtime baseline execution and complete reference enumeration remain unperformed."
+    },
+    {
+      "id": "P00-02",
+      "phase": 0,
+      "phaseTitle": "Reference and scope",
+      "title": "Record confirmed product direction and review defaults",
+      "done": "All eight visual-review choices accepted for detailed planning; preserve current launch/offline/combined-world scope, reversible toggles and safe-copy native-world support. Prove actual host/version coverage in R5/F7 rather than reopening settled product choices.",
+      "owner": "lead",
+      "status": "design-decisions-recorded-runtime-evidence-pending",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P00-01"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 0,
+      "planningEvidence": [
+        "evidence/design-approval.json",
+        "../superpowers/plans/2026-11-28-modpack-extension-program.md"
+      ]
+    },
+    {
+      "id": "P00-03",
+      "phase": 0,
+      "phaseTitle": "Reference and scope",
+      "title": "Specify isolated reference capture",
+      "done": "Define disposable copies, new test worlds, capture format and no-mutation checks.",
+      "owner": "qa",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P00-02"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 0
+    },
+    {
+      "id": "P00-04",
+      "phase": 0,
+      "phaseTitle": "Reference and scope",
+      "title": "Capture both initialized registries",
+      "done": "Future reference dumps cover enabled modules, object IDs, recipes, tags, dimensions, controls, containers and channels.",
+      "owner": "reference",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P00-03"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 0
+    },
+    {
+      "id": "P00-05",
+      "phase": 0,
+      "phaseTitle": "Reference and scope",
+      "title": "Reconcile configuration and duplicate resources",
+      "done": "Resolve global/world/server precedence, 587 overlapping paths and quest selection; retain disabled/stale dispositions.",
+      "owner": "reference",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P00-04"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 0
+    },
+    {
+      "id": "P00-06",
+      "phase": 0,
+      "phaseTitle": "Reference and scope",
+      "title": "Resolve dependency selection and rights",
+      "done": "Record selected nested versions, active optional consumers, legacy hooks and per-component distribution decisions.",
+      "owner": "reference",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P00-05"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 0
+    },
+    {
+      "id": "P00-07",
+      "phase": 0,
+      "phaseTitle": "Reference and scope",
+      "title": "Expand objects and freeze requirement IDs",
+      "done": "Convert candidates into runtime-confirmed object/state/animation/integration IDs with evidence links and named gaps.",
+      "owner": "lead",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P00-06"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 0
+    },
+    {
+      "id": "P00-08",
+      "phase": 0,
+      "phaseTitle": "Reference and scope",
+      "title": "Review the reference gate",
+      "done": "Allow downstream scope only when denominators and unavailable obligations are explicit; no automatic scope reduction.",
+      "owner": "qa",
+      "status": "planned-not-started",
+      "taskKind": "review-gate",
+      "dependsOn": [
+        "P00-07"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 0
+    },
+    {
+      "id": "P01-01",
+      "phase": 1,
+      "phaseTitle": "Feasibility gates",
+      "title": "Create moving-body reference fixtures",
+      "done": "Define buoyancy, stabilization, transforms, contacts and passenger/raycast traces with tolerances before candidate work.",
+      "owner": "physics",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P00-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 1
+    },
+    {
+      "id": "P01-02",
+      "phase": 1,
+      "phaseTitle": "Feasibility gates",
+      "title": "Evaluate physics backends in bounded experiments",
+      "done": "Measure one body, one collision, one buoyancy fixture and one passenger fixture separately; retain backend decision evidence.",
+      "owner": "physics",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P01-01"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 1
+    },
+    {
+      "id": "P01-03",
+      "phase": 1,
+      "phaseTitle": "Feasibility gates",
+      "title": "Evaluate executable computer compatibility",
+      "done": "Test language semantics, coroutine/event ordering, one component call and save/resume in separate experiments.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P00-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 1
+    },
+    {
+      "id": "P01-04",
+      "phase": 1,
+      "phaseTitle": "Feasibility gates",
+      "title": "Evaluate authoritative registration and containers",
+      "done": "First prove a real persistent vanilla container with atomic transactions, two-client access and save/reload; then prove custom block/entity/item/container identity, replication and reconnect without duplication. The existing default chest handler is not sufficient.",
+      "owner": "network",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P00-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 1
+    },
+    {
+      "id": "P01-05",
+      "phase": 1,
+      "phaseTitle": "Feasibility gates",
+      "title": "Evaluate staged module removal",
+      "done": "One running machine/container checkpoints, becomes inert and restores without state loss; cancel pending work and release styles/UI/channels/animation/workers through owned handles or an explicit restart boundary.",
+      "owner": "runtime",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P01-04"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 1
+    },
+    {
+      "id": "P01-06",
+      "phase": 1,
+      "phaseTitle": "Feasibility gates",
+      "title": "Evaluate explosion and projectile workloads",
+      "done": "Measure bounded destruction and projectile-to-moving-body collision with deterministic outcomes.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P01-01",
+        "P01-04"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 1
+    },
+    {
+      "id": "P01-07",
+      "phase": 1,
+      "phaseTitle": "Feasibility gates",
+      "title": "Prove a thin end-to-end gameplay slice",
+      "done": "One reference-confirmed processor and transfer connects real UI, authority, animation events, save/reload, two clients and checkpoint/disable/reactivation. Baseline container and unknown-data/dimension fixtures must pass; isolated or visual-only demos do not pass.",
+      "owner": "runtime",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P01-04",
+        "P01-05"
+      ],
+      "activeWorkBudget": "Multi-session package; split into bounded checkpoints before dispatch.",
+      "recommendedSequence": 1
+    },
+    {
+      "id": "P01-08",
+      "phase": 1,
+      "phaseTitle": "Feasibility gates",
+      "title": "Prove complete offline closure and applicable LAN services",
+      "done": "Verify local code/assets/runtime closure, identity without online sign-in, disconnected-LAN joining and proximity voice. Original Forge/Java-save interchange remain separate future tracks, not remote fallbacks.",
+      "owner": "network",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P00-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 1
+    },
+    {
+      "id": "P01-AN01",
+      "phase": 1,
+      "phaseTitle": "Feasibility gates",
+      "title": "Probe gun aim reload and interruption",
+      "done": "One pinned firearm samples aim/reload/recoil and cancellation, first/third-person poses and exactly-once authoritative ammo/event timing.",
+      "owner": "animation",
+      "status": "planned-not-started",
+      "taskKind": "bounded-feasibility-fixture",
+      "dependsOn": [
+        "P00-08",
+        "P01-04"
+      ],
+      "activeWorkBudget": "One reference fixture and bounded candidate experiment; split missing adapter work into checkpoints rather than claiming a complete animation system.",
+      "recommendedSequence": 1
+    },
+    {
+      "id": "P01-AN02",
+      "phase": 1,
+      "phaseTitle": "Feasibility gates",
+      "title": "Probe mob locomotion and attack blending",
+      "done": "One pinned creature samples idle/locomotion/attack/hurt transitions, skeletal attachment and authoritative contact/event timing.",
+      "owner": "animation",
+      "status": "planned-not-started",
+      "taskKind": "bounded-feasibility-fixture",
+      "dependsOn": [
+        "P00-08"
+      ],
+      "activeWorkBudget": "One reference fixture and bounded candidate experiment; split missing adapter work into checkpoints rather than claiming a complete animation system.",
+      "recommendedSequence": 1
+    },
+    {
+      "id": "P01-AN03",
+      "phase": 1,
+      "phaseTitle": "Feasibility gates",
+      "title": "Probe machinery procedural motion",
+      "done": "One shaft/piston processing cycle derives motion phase from simulation state, survives frame-rate changes and preserves resource timing.",
+      "owner": "animation",
+      "status": "planned-not-started",
+      "taskKind": "bounded-feasibility-fixture",
+      "dependsOn": [
+        "P00-08",
+        "P01-04"
+      ],
+      "activeWorkBudget": "One reference fixture and bounded candidate experiment; split missing adapter work into checkpoints rather than claiming a complete animation system.",
+      "recommendedSequence": 1
+    },
+    {
+      "id": "P01-AN04",
+      "phase": 1,
+      "phaseTitle": "Feasibility gates",
+      "title": "Probe rotor turret and mounted attachments",
+      "done": "One rotor/turret uses correct source pivots, phase, aim/attachment spaces and sound/event triggers under render-rate variation.",
+      "owner": "animation",
+      "status": "planned-not-started",
+      "taskKind": "bounded-feasibility-fixture",
+      "dependsOn": [
+        "P00-08",
+        "P01-02"
+      ],
+      "activeWorkBudget": "One reference fixture and bounded candidate experiment; split missing adapter work into checkpoints rather than claiming a complete animation system.",
+      "recommendedSequence": 1
+    },
+    {
+      "id": "P01-AN05",
+      "phase": 1,
+      "phaseTitle": "Feasibility gates",
+      "title": "Probe passenger pose on a moving body",
+      "done": "One seated passenger retains pose, equipment and camera/raycast attachment through body movement, correction and save/rejoin.",
+      "owner": "animation",
+      "status": "planned-not-started",
+      "taskKind": "bounded-feasibility-fixture",
+      "dependsOn": [
+        "P01-02",
+        "P01-04"
+      ],
+      "activeWorkBudget": "One reference fixture and bounded candidate experiment; split missing adapter work into checkpoints rather than claiming a complete animation system.",
+      "recommendedSequence": 1
+    },
+    {
+      "id": "P01-09",
+      "phase": 1,
+      "phaseTitle": "Feasibility gates",
+      "title": "Review feasibility and confidence",
+      "done": "Update subsystem confidence from raw traces; stop bulk authoring for any failed foundational capability.",
+      "owner": "lead",
+      "status": "planned-not-started",
+      "taskKind": "review-gate",
+      "dependsOn": [
+        "P01-02",
+        "P01-03",
+        "P01-06",
+        "P01-07",
+        "P01-08",
+        "P01-AN01",
+        "P01-AN02",
+        "P01-AN03",
+        "P01-AN04",
+        "P01-AN05"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 1
+    },
+    {
+      "id": "P02-01",
+      "phase": 2,
+      "phaseTitle": "Package and runtime foundation",
+      "title": "Specify public package and service contracts",
+      "done": "Versioned manifests, capability IDs, scopes, ownership and typed API contracts pass design review.",
+      "owner": "runtime",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P01-09"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 2
+    },
+    {
+      "id": "P02-02",
+      "phase": 2,
+      "phaseTitle": "Package and runtime foundation",
+      "title": "Implement dependency and profile resolution",
+      "done": "Required/optional/order/range/side/conflict handling produces a deterministic lock and actionable errors.",
+      "owner": "runtime",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P02-01"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 2
+    },
+    {
+      "id": "P02-03",
+      "phase": 2,
+      "phaseTitle": "Package and runtime foundation",
+      "title": "Implement staged registry ownership",
+      "done": "Register/rollback profile-qualified IDs and aliases atomically; no world corruption on failure.",
+      "owner": "runtime",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P02-01"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 2
+    },
+    {
+      "id": "P02-04",
+      "phase": 2,
+      "phaseTitle": "Package and runtime foundation",
+      "title": "Implement config and ruleset negotiation",
+      "done": "Client/common/server/world settings and digest mismatches behave predictably.",
+      "owner": "network",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P02-01"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 2
+    },
+    {
+      "id": "P02-05",
+      "phase": 2,
+      "phaseTitle": "Package and runtime foundation",
+      "title": "Implement authoritative module hosting",
+      "done": "Local and remote hosts use the same rules and message contracts.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P02-01",
+        "P02-03",
+        "P02-04"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 2
+    },
+    {
+      "id": "P02-06",
+      "phase": 2,
+      "phaseTitle": "Package and runtime foundation",
+      "title": "Implement save schemas and unknown-content retention",
+      "done": "Define native save schemas, coordinate all dimension providers, and preserve unknown logical IDs/NBT/opaque data with backup/rollback. Original 1.7.10 and 1.19.2 save interchange have separate codec/registry gates; do not rely on the current legacy serializer.",
+      "owner": "persistence",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P02-01",
+        "P02-03"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 2
+    },
+    {
+      "id": "P02-07",
+      "phase": 2,
+      "phaseTitle": "Package and runtime foundation",
+      "title": "Implement streaming and cache ownership",
+      "done": "Content-addressed bundles support demand loading, cancellation, bounded memory and eviction.",
+      "owner": "graphics",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P02-01"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 2
+    },
+    {
+      "id": "P02-08",
+      "phase": 2,
+      "phaseTitle": "Package and runtime foundation",
+      "title": "Implement quiesce and activation transactions",
+      "done": "Dependency closures activate/deactivate safely; restart-required changes remain explicit.",
+      "owner": "runtime",
+      "status": "planned-not-started",
+      "taskKind": "review-gate",
+      "dependsOn": [
+        "P02-02",
+        "P02-03",
+        "P02-04",
+        "P02-05",
+        "P02-06",
+        "P02-07"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 2
+    },
+    {
+      "id": "P03-01",
+      "phase": 3,
+      "phaseTitle": "Tooling and animation foundation",
+      "title": "Implement reference replay and state comparisons",
+      "done": "Action traces reproduce fixtures and emit requirement-linked state differences.",
+      "owner": "qa",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P02-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 3
+    },
+    {
+      "id": "P03-02",
+      "phase": 3,
+      "phaseTitle": "Tooling and animation foundation",
+      "title": "Implement catalog and asset validation",
+      "done": "Missing parents/resources, unsupported formats, collisions and conditional variants report per source ID.",
+      "owner": "tooling",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P02-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 3
+    },
+    {
+      "id": "P03-03",
+      "phase": 3,
+      "phaseTitle": "Tooling and animation foundation",
+      "title": "Implement the asset tester",
+      "done": "Use the actual runtime loader/renderer for views, UV/material/audio checks and deterministic screenshots.",
+      "owner": "tooling",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P03-02"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 3
+    },
+    {
+      "id": "P03-04",
+      "phase": 3,
+      "phaseTitle": "Tooling and animation foundation",
+      "title": "Implement animation contracts and inspection",
+      "done": "Build on existing eligible custom-model/mixer/player hooks; make rigs/clips/procedural graphs, authoritative event/time sampling, ownership and both renderer-backend paths inspectable. Unsupported source formats need explicit adapters.",
+      "owner": "animation",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P02-01",
+        "P01-09"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 3
+    },
+    {
+      "id": "P03-05",
+      "phase": 3,
+      "phaseTitle": "Tooling and animation foundation",
+      "title": "Implement source-format conversion samples",
+      "done": "One valid sample per actual format and Java-generated geometry path retains provenance and editable source.",
+      "owner": "tooling",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P03-02",
+        "P03-04"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 3
+    },
+    {
+      "id": "P03-06",
+      "phase": 3,
+      "phaseTitle": "Tooling and animation foundation",
+      "title": "Implement performance and lifecycle telemetry",
+      "done": "Extend existing worker/mesher/cache/benchmark hooks with reliable frame/tick percentiles, resource ownership, queues and actual capacity thresholds; repair measurement sampling before treating reported FPS as acceptance.",
+      "owner": "performance",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P02-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 3
+    },
+    {
+      "id": "P03-07",
+      "phase": 3,
+      "phaseTitle": "Tooling and animation foundation",
+      "title": "Implement multiplayer and save conformance fixtures",
+      "done": "Container races, reconnect, chunk reload and round-trip persistence produce reproducible assertions.",
+      "owner": "qa",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P03-01",
+        "P02-06"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 3
+    },
+    {
+      "id": "P03-08",
+      "phase": 3,
+      "phaseTitle": "Tooling and animation foundation",
+      "title": "Review tooling gate",
+      "done": "A representative fixture from every content/animation format fails and passes for the correct reason.",
+      "owner": "qa",
+      "status": "planned-not-started",
+      "taskKind": "review-gate",
+      "dependsOn": [
+        "P03-01",
+        "P03-03",
+        "P03-04",
+        "P03-05",
+        "P03-06",
+        "P03-07"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 3
+    },
+    {
+      "id": "P04-01",
+      "phase": 4,
+      "phaseTitle": "Shared gameplay primitives",
+      "title": "Close profile-specific vanilla gaps",
+      "done": "Record and implement required legacy/modern inventory, combat, world and physics baselines independently.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P03-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 4
+    },
+    {
+      "id": "P04-02",
+      "phase": 4,
+      "phaseTitle": "Shared gameplay primitives",
+      "title": "Implement atomic inventories and recipes",
+      "done": "Transactions, outputs, byproducts, full buffers and cancellation conserve resources.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P04-01"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 4
+    },
+    {
+      "id": "P04-03",
+      "phase": 4,
+      "phaseTitle": "Shared gameplay primitives",
+      "title": "Implement energy fluid and gas networks",
+      "done": "Ports, units, conversions, topology changes and authoritative ordering are tested.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P04-02"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 4
+    },
+    {
+      "id": "P04-04",
+      "phase": 4,
+      "phaseTitle": "Shared gameplay primitives",
+      "title": "Implement equipment effects and entity hooks",
+      "done": "Slots, attributes, stacking, movement abilities and removal/death/reconnect are tested.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P04-03"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 4
+    },
+    {
+      "id": "P04-05",
+      "phase": 4,
+      "phaseTitle": "Shared gameplay primitives",
+      "title": "Implement multipart connections and redstone",
+      "done": "Placement, collision, covers, diagonal/connected states and propagation timing are tested.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P04-04"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 4
+    },
+    {
+      "id": "P04-06",
+      "phase": 4,
+      "phaseTitle": "Shared gameplay primitives",
+      "title": "Complete shared state world and persistence services",
+      "done": "World/dimension access and storage providers, commands/permissions and machine/entity serialization honor the frozen registry/save contracts; default overworld-only assumptions are removed where required.",
+      "owner": "runtime",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P04-05"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 4
+    },
+    {
+      "id": "P04-07",
+      "phase": 4,
+      "phaseTitle": "Shared gameplay primitives",
+      "title": "Complete player and world rendering primitives",
+      "done": "Skin/armor/accessory composition, particles, spatial audio and GUI/input hooks are available.",
+      "owner": "graphics",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P04-06"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 4
+    },
+    {
+      "id": "P04-08",
+      "phase": 4,
+      "phaseTitle": "Shared gameplay primitives",
+      "title": "Review primitive conformance",
+      "done": "Reference fixtures pass and downstream modules can use public APIs without global-engine patches.",
+      "owner": "qa",
+      "status": "planned-not-started",
+      "taskKind": "review-gate",
+      "dependsOn": [
+        "P04-07"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 4
+    },
+    {
+      "id": "P05-01",
+      "phase": 5,
+      "phaseTitle": "Voltz industry and storage",
+      "title": "Schedule Thermal and CoFH component closures",
+      "done": "Close all assigned Thermal/Foundation/Dynamics/CoFH objects, recipes, animation and settings.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 5
+    },
+    {
+      "id": "P05-02",
+      "phase": 5,
+      "phaseTitle": "Voltz industry and storage",
+      "title": "Schedule Mekanism patched closure",
+      "done": "Close installed patched processing, energy, gas/fluid, transport, equipment and active generators.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 5
+    },
+    {
+      "id": "P05-03",
+      "phase": 5,
+      "phaseTitle": "Voltz industry and storage",
+      "title": "Schedule AE2 and storage additions",
+      "done": "Close AE2/ExtraCells/WCT/AE2 Stuff/BDLib/library contracts including grids and autocrafting.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 5
+    },
+    {
+      "id": "P05-04",
+      "phase": 5,
+      "phaseTitle": "Voltz industry and storage",
+      "title": "Schedule MFR AOBD and factory integrations",
+      "done": "Close active machines, generated materials/recipes and integration consumers.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 5
+    },
+    {
+      "id": "P05-05",
+      "phase": 5,
+      "phaseTitle": "Voltz industry and storage",
+      "title": "Schedule Extra Utilities OpenBlocks and chests",
+      "done": "Close utility, movement, XP/fluid, storage and grave-related catalogs.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 5
+    },
+    {
+      "id": "P05-06",
+      "phase": 5,
+      "phaseTitle": "Voltz industry and storage",
+      "title": "Schedule all nuclear system closures",
+      "done": "Verify Big Reactors, NuclearCraft and Physica independently before their integrations.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 5
+    },
+    {
+      "id": "P05-07",
+      "phase": 5,
+      "phaseTitle": "Voltz industry and storage",
+      "title": "Validate factory conservation and workload",
+      "done": "Run splits/merges, blocked outputs, save/reload and declared factory capacities.",
+      "owner": "qa",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P05-01",
+        "P05-02",
+        "P05-03",
+        "P05-04",
+        "P05-05",
+        "P05-06"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 5
+    },
+    {
+      "id": "P05-08",
+      "phase": 5,
+      "phaseTitle": "Voltz industry and storage",
+      "title": "Review Voltz industry gate",
+      "done": "Every allocated component/object closes its required dimensions with traceable evidence.",
+      "owner": "lead",
+      "status": "planned-not-started",
+      "taskKind": "review-gate",
+      "dependsOn": [
+        "P05-07"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 5
+    },
+    {
+      "id": "P06-01",
+      "phase": 6,
+      "phaseTitle": "Voltz combat and vehicles",
+      "title": "Schedule ICBM content closure",
+      "done": "Each active payload, launcher, control and defensive interaction has a verified requirement.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P05-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 6
+    },
+    {
+      "id": "P06-02",
+      "phase": 6,
+      "phaseTitle": "Voltz combat and vehicles",
+      "title": "Schedule turret and forcefield closures",
+      "done": "Trust/targeting/energy/ammo/shapes and all active collisions/defense interactions pass.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P05-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 6
+    },
+    {
+      "id": "P06-03",
+      "phase": 6,
+      "phaseTitle": "Voltz combat and vehicles",
+      "title": "Schedule Vic firearm closure",
+      "done": "Each firearm/ammo/attachment has firing, reload, recoil, animation, save and network evidence.",
+      "owner": "animation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P05-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 6
+    },
+    {
+      "id": "P06-04",
+      "phase": 6,
+      "phaseTitle": "Voltz combat and vehicles",
+      "title": "Schedule powersuit closure",
+      "done": "All modules, heat/weight/energy, controls, colors and player poses pass.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P05-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 6
+    },
+    {
+      "id": "P06-05",
+      "phase": 6,
+      "phaseTitle": "Voltz combat and vehicles",
+      "title": "Resolve MCHeli runtime definitions",
+      "done": "112 vehicle-folder and 229 weapon candidates map to active IDs, variants and conditions.",
+      "owner": "reference",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P05-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 6
+    },
+    {
+      "id": "P06-06",
+      "phase": 6,
+      "phaseTitle": "Voltz combat and vehicles",
+      "title": "Schedule MCHeli vehicle and weapon batches",
+      "done": "Separate vehicle type/skin/rig/HUD/control batches pass per-object reference fixtures.",
+      "owner": "physics",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P05-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 6
+    },
+    {
+      "id": "P06-07",
+      "phase": 6,
+      "phaseTitle": "Voltz combat and vehicles",
+      "title": "Validate combat transport integrations",
+      "done": "Projectiles/fields/ships/passengers/cameras/damage and simultaneous clients converge.",
+      "owner": "qa",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P06-01",
+        "P06-02",
+        "P06-03",
+        "P06-04",
+        "P06-05",
+        "P06-06"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 6
+    },
+    {
+      "id": "P06-08",
+      "phase": 6,
+      "phaseTitle": "Voltz combat and vehicles",
+      "title": "Review Voltz combat gate",
+      "done": "No generic substitute hides missing vehicle or weapon behavior; capacity and lifecycle pass.",
+      "owner": "lead",
+      "status": "planned-not-started",
+      "taskKind": "review-gate",
+      "dependsOn": [
+        "P06-07"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 6
+    },
+    {
+      "id": "P07-01",
+      "phase": 7,
+      "phaseTitle": "Voltz space programming and experience",
+      "title": "Schedule Galacticraft Core closure",
+      "done": "Rockets, oxygen, equipment, machines, travel and interfaces pass.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P06-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 7
+    },
+    {
+      "id": "P07-02",
+      "phase": 7,
+      "phaseTitle": "Voltz space programming and experience",
+      "title": "Schedule Planets and ExtraPlanets closures",
+      "done": "Every enabled destination, environment, structure, resource and progression step passes.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P06-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 7
+    },
+    {
+      "id": "P07-03",
+      "phase": 7,
+      "phaseTitle": "Voltz space programming and experience",
+      "title": "Schedule OpenComputers hardware and software",
+      "done": "Component/robot/terminal/disk/program behavior and active machine integrations pass.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P06-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 7
+    },
+    {
+      "id": "P07-04",
+      "phase": 7,
+      "phaseTitle": "Voltz space programming and experience",
+      "title": "Schedule ProjectRed multipart and building",
+      "done": "ProjectRed, Chisel and Carpenter content closes all shared-space and visual states.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P06-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 7
+    },
+    {
+      "id": "P07-05",
+      "phase": 7,
+      "phaseTitle": "Voltz space programming and experience",
+      "title": "Schedule legacy biome and chunk loading",
+      "done": "Version-specific terrain/resources and required chunk-ticket simulation pass.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P06-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 7
+    },
+    {
+      "id": "P07-06",
+      "phase": 7,
+      "phaseTitle": "Voltz space programming and experience",
+      "title": "Schedule legacy HUD quests and pack customization",
+      "done": "NEI/Waila/inventory/minimap/menu/auth/quest and configuration capabilities close individually.",
+      "owner": "ui",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P06-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 7
+    },
+    {
+      "id": "P07-07",
+      "phase": 7,
+      "phaseTitle": "Voltz space programming and experience",
+      "title": "Validate complete Voltz progression",
+      "done": "Recorded acquisition-to-endgame scenarios cover all quest/dimension/tech prerequisites.",
+      "owner": "qa",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P07-01",
+        "P07-02",
+        "P07-03",
+        "P07-04",
+        "P07-05",
+        "P07-06"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 7
+    },
+    {
+      "id": "P07-08",
+      "phase": 7,
+      "phaseTitle": "Voltz space programming and experience",
+      "title": "Review Voltz profile gate",
+      "done": "All allocated component closures pass; unresolved server/service/rights dimensions remain visible.",
+      "owner": "lead",
+      "status": "planned-not-started",
+      "taskKind": "review-gate",
+      "dependsOn": [
+        "P07-07"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 7
+    },
+    {
+      "id": "P08-01",
+      "phase": 8,
+      "phaseTitle": "Create core and industrial additions",
+      "title": "Schedule core kinetic networks",
+      "done": "Power, stress/speed/direction, topology and machinery controls pass.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08",
+        "P01-09",
+        "P03-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 8
+    },
+    {
+      "id": "P08-02",
+      "phase": 8,
+      "phaseTitle": "Create core and industrial additions",
+      "title": "Schedule core processing and transport",
+      "done": "Belts/items/fluids/recipes/sequencing and side effects pass.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08",
+        "P01-09",
+        "P03-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 8
+    },
+    {
+      "id": "P08-03",
+      "phase": 8,
+      "phaseTitle": "Create core and industrial additions",
+      "title": "Schedule core contraptions trains and schematics",
+      "done": "Assembly, movement, rail controls, save data and schematic acquisition/use pass.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08",
+        "P01-09",
+        "P03-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 8
+    },
+    {
+      "id": "P08-04",
+      "phase": 8,
+      "phaseTitle": "Create core and industrial additions",
+      "title": "Schedule core instruction and animation content",
+      "done": "Every active Ponder scene and machinery animation/event timeline is accounted for.",
+      "owner": "animation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08",
+        "P01-09",
+        "P03-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 8
+    },
+    {
+      "id": "P08-05",
+      "phase": 8,
+      "phaseTitle": "Create core and industrial additions",
+      "title": "Schedule Connected and historical expansion add-ons",
+      "done": "Connected, Dreams and Desires, Stuff and Misc additions close by pinned catalog.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08",
+        "P01-09",
+        "P03-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 8
+    },
+    {
+      "id": "P08-06",
+      "phase": 8,
+      "phaseTitle": "Create core and industrial additions",
+      "title": "Schedule material electric and fuel add-ons",
+      "done": "Alloyed, Crafts and Additions, Crystal Clear, Diesel and Liquid Fuel closures pass.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08",
+        "P01-09",
+        "P03-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 8
+    },
+    {
+      "id": "P08-07",
+      "phase": 8,
+      "phaseTitle": "Create core and industrial additions",
+      "title": "Validate Create factory and train workloads",
+      "done": "Reference stress/recipe/transport and declared dynamic-render capacities pass.",
+      "owner": "qa",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P08-01",
+        "P08-02",
+        "P08-03",
+        "P08-04",
+        "P08-05",
+        "P08-06"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 8
+    },
+    {
+      "id": "P08-08",
+      "phase": 8,
+      "phaseTitle": "Create core and industrial additions",
+      "title": "Review Create industry gate",
+      "done": "No add-on inherits a pass from core Create; all allocated closure evidence is complete.",
+      "owner": "lead",
+      "status": "planned-not-started",
+      "taskKind": "review-gate",
+      "dependsOn": [
+        "P08-07"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 8
+    },
+    {
+      "id": "P09-01",
+      "phase": 9,
+      "phaseTitle": "Create physics transport and artillery",
+      "title": "Schedule Valkyrien Skies capability closure",
+      "done": "Persistent ship-local voxels/meshes, rotation/transforms, bounds/picking/collision/passengers and replication pass reference fixtures; translation-only section objects and global static buffers are not treated as complete moving-body support.",
+      "owner": "physics",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P08-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 9
+    },
+    {
+      "id": "P09-02",
+      "phase": 9,
+      "phaseTitle": "Create physics transport and artillery",
+      "title": "Schedule Eureka and Clockwork closures",
+      "done": "Pinned assembly/stabilization/propulsion/control and animation catalogs pass.",
+      "owner": "physics",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P08-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 9
+    },
+    {
+      "id": "P09-03",
+      "phase": 9,
+      "phaseTitle": "Create physics transport and artillery",
+      "title": "Schedule moving storage compatibility",
+      "done": "Storage coordinates, transactions, GUIs and saves remain correct on moving structures.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P08-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 9
+    },
+    {
+      "id": "P09-04",
+      "phase": 9,
+      "phaseTitle": "Create physics transport and artillery",
+      "title": "Schedule Immersive Aircraft closure",
+      "done": "Vehicle/upgrade/control/fuel/rig/expression behavior passes for every active type.",
+      "owner": "physics",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P08-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 9
+    },
+    {
+      "id": "P09-05",
+      "phase": 9,
+      "phaseTitle": "Create physics transport and artillery",
+      "title": "Schedule Big Cannons and projectile contracts",
+      "done": "Manufacture/assembly/loading/fuzes/recoil/penetration/failure and networking pass.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P08-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 9
+    },
+    {
+      "id": "P09-06",
+      "phase": 9,
+      "phaseTitle": "Create physics transport and artillery",
+      "title": "Schedule CGM Alloyed Guns and rail add-ons",
+      "done": "Effective gun overrides plus Steam Rails/Interiors/Bells and Whistles close independently.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P08-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 9
+    },
+    {
+      "id": "P09-07",
+      "phase": 9,
+      "phaseTitle": "Create physics transport and artillery",
+      "title": "Validate crewed moving factory scenarios",
+      "done": "Shipboard storage, mechanisms, cannons, passengers and reconnect work together.",
+      "owner": "qa",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P09-01",
+        "P09-02",
+        "P09-03",
+        "P09-04",
+        "P09-05",
+        "P09-06"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 9
+    },
+    {
+      "id": "P09-08",
+      "phase": 9,
+      "phaseTitle": "Create physics transport and artillery",
+      "title": "Review Create transport gate",
+      "done": "Transforms, physics, visuals, lifecycle and supported capacity match declared reference obligations.",
+      "owner": "lead",
+      "status": "planned-not-started",
+      "taskKind": "review-gate",
+      "dependsOn": [
+        "P09-07"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 9
+    },
+    {
+      "id": "P10-01",
+      "phase": 10,
+      "phaseTitle": "Food farming and experience",
+      "title": "Schedule Farmer Delight food and devices",
+      "done": "Crops, soils, tools, cooking/cutting and food effects pass.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08",
+        "P08-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 10
+    },
+    {
+      "id": "P10-02",
+      "phase": 10,
+      "phaseTitle": "Food farming and experience",
+      "title": "Schedule Respite and Nether Delight",
+      "done": "Brewing, Nether ingredients/processing and cross-mod acquisition pass.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08",
+        "P08-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 10
+    },
+    {
+      "id": "P10-03",
+      "phase": 10,
+      "phaseTitle": "Food farming and experience",
+      "title": "Schedule Central Kitchen and Slice Dice",
+      "done": "Every active food integration recipe and tool/container side effect passes.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08",
+        "P08-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 10
+    },
+    {
+      "id": "P10-04",
+      "phase": 10,
+      "phaseTitle": "Food farming and experience",
+      "title": "Schedule historical Garnished content",
+      "done": "All pinned plants/materials/processing/food/building variants pass.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08",
+        "P08-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 10
+    },
+    {
+      "id": "P10-05",
+      "phase": 10,
+      "phaseTitle": "Food farming and experience",
+      "title": "Schedule villager farming behavior",
+      "done": "Crop choice, replanting, seeds/inventory and settings pass.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08",
+        "P08-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 10
+    },
+    {
+      "id": "P10-06",
+      "phase": 10,
+      "phaseTitle": "Food farming and experience",
+      "title": "Schedule XP and enchantment automation",
+      "done": "Enchantment Industry fluids/devices/books/printing and quantities pass.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08",
+        "P08-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 10
+    },
+    {
+      "id": "P10-07",
+      "phase": 10,
+      "phaseTitle": "Food farming and experience",
+      "title": "Validate automated processing loops",
+      "done": "No item/tool/fluid/XP duplication or loss across full buffers and reload.",
+      "owner": "qa",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P10-01",
+        "P10-02",
+        "P10-03",
+        "P10-04",
+        "P10-05",
+        "P10-06"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 10
+    },
+    {
+      "id": "P10-08",
+      "phase": 10,
+      "phaseTitle": "Food farming and experience",
+      "title": "Review food and XP gate",
+      "done": "All active recipes, effects, animations and integrations close with evidence.",
+      "owner": "lead",
+      "status": "planned-not-started",
+      "taskKind": "review-gate",
+      "dependsOn": [
+        "P10-07"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 10
+    },
+    {
+      "id": "P11-01",
+      "phase": 11,
+      "phaseTitle": "World building and possessions",
+      "title": "Schedule modern biomes and blending",
+      "done": "BOP/TerraBlender terrain, colors, resources and generation settings pass.",
+      "owner": "worldgen",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08",
+        "P08-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 11
+    },
+    {
+      "id": "P11-02",
+      "phase": 11,
+      "phaseTitle": "World building and possessions",
+      "title": "Schedule all seven YUNG structure closures",
+      "done": "Every active piece/family/placement/loot/progression requirement passes.",
+      "owner": "worldgen",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08",
+        "P08-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 11
+    },
+    {
+      "id": "P11-03",
+      "phase": 11,
+      "phaseTitle": "World building and possessions",
+      "title": "Schedule Alex Mobs species batches",
+      "done": "Each species/variant has AI, interaction, animation, spawn/drop and persistence evidence.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08",
+        "P08-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 11
+    },
+    {
+      "id": "P11-04",
+      "phase": 11,
+      "phaseTitle": "World building and possessions",
+      "title": "Schedule Quark and Supplementaries modules",
+      "done": "Every enabled module and dynamic material variant closes individually.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08",
+        "P08-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 11
+    },
+    {
+      "id": "P11-05",
+      "phase": 11,
+      "phaseTitle": "World building and possessions",
+      "title": "Schedule decorative and furniture families",
+      "done": "Macaw/diagonal/Rechiseled/Create Deco/Design Decor/furniture variants and devices pass.",
+      "owner": "graphics",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08",
+        "P08-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 11
+    },
+    {
+      "id": "P11-06",
+      "phase": 11,
+      "phaseTitle": "World building and possessions",
+      "title": "Schedule inventories death search and leaves",
+      "done": "Backpacks/storage/corpse/compass/farm-build tools and distinct leaf behaviors pass.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08",
+        "P08-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 11
+    },
+    {
+      "id": "P11-07",
+      "phase": 11,
+      "phaseTitle": "World building and possessions",
+      "title": "Validate exploration building and recovery",
+      "done": "Generation, connected/diagonal/multipart visuals, possessions and death recovery coexist.",
+      "owner": "qa",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P11-01",
+        "P11-02",
+        "P11-03",
+        "P11-04",
+        "P11-05",
+        "P11-06"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 11
+    },
+    {
+      "id": "P11-08",
+      "phase": 11,
+      "phaseTitle": "World building and possessions",
+      "title": "Review world catalog gate",
+      "done": "All generated variants and disabled-module placeholders remain accounted for.",
+      "owner": "lead",
+      "status": "planned-not-started",
+      "taskKind": "review-gate",
+      "dependsOn": [
+        "P11-07"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 11
+    },
+    {
+      "id": "P12-01",
+      "phase": 12,
+      "phaseTitle": "Equipment presentation and services",
+      "title": "Schedule every Artifacts candidate",
+      "done": "All active accessories/foods/mimic/loot/effect and slot requirements pass.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08",
+        "P03-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 12
+    },
+    {
+      "id": "P12-02",
+      "phase": 12,
+      "phaseTitle": "Equipment presentation and services",
+      "title": "Schedule skin armor and accessory composition",
+      "done": "Legacy/slim/classic/3D layers/corpses/backpacks/powersuits and overrides pass.",
+      "owner": "animation",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08",
+        "P03-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 12
+    },
+    {
+      "id": "P12-03",
+      "phase": 12,
+      "phaseTitle": "Equipment presentation and services",
+      "title": "Schedule inventory HUD recipes and maps",
+      "done": "JEI/NEI gestures/HUD/minimaps/world-map modes and profiles pass.",
+      "owner": "ui",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08",
+        "P03-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 12
+    },
+    {
+      "id": "P12-04",
+      "phase": 12,
+      "phaseTitle": "Equipment presentation and services",
+      "title": "Schedule ambience acoustics and visual packs",
+      "done": "Context audio, reverb, resource packs and each optional shader profile pass.",
+      "owner": "graphics",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08",
+        "P03-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 12
+    },
+    {
+      "id": "P12-05",
+      "phase": 12,
+      "phaseTitle": "Equipment presentation and services",
+      "title": "Schedule original service or replacement tracks",
+      "done": "Voice/social/presence/auth have distinct functionality and interoperability results.",
+      "owner": "network",
+      "status": "planned-not-started",
+      "taskKind": "expandable-work-package",
+      "dependsOn": [
+        "P04-08",
+        "P03-08",
+        "P01-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 12
+    },
+    {
+      "id": "P12-06",
+      "phase": 12,
+      "phaseTitle": "Equipment presentation and services",
+      "title": "Validate motion accessibility and device controls",
+      "done": "Touch/controller/key conflicts, reduced cosmetic motion and network-driven animation work correctly.",
+      "owner": "ui",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P04-08",
+        "P03-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 12
+    },
+    {
+      "id": "P12-07",
+      "phase": 12,
+      "phaseTitle": "Equipment presentation and services",
+      "title": "Validate optional profile loading",
+      "done": "Presentation/service modules add no hidden authoritative changes and release resources when disabled.",
+      "owner": "qa",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P12-01",
+        "P12-02",
+        "P12-03",
+        "P12-04",
+        "P12-05",
+        "P12-06"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 12
+    },
+    {
+      "id": "P12-08",
+      "phase": 12,
+      "phaseTitle": "Equipment presentation and services",
+      "title": "Review presentation and service gate",
+      "done": "Rights/entitlement/remote-service and exact-visual gaps cannot count as verified parity.",
+      "owner": "lead",
+      "status": "planned-not-started",
+      "taskKind": "review-gate",
+      "dependsOn": [
+        "P12-07"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 12
+    },
+    {
+      "id": "P13-01",
+      "phase": 13,
+      "phaseTitle": "Complete integrations",
+      "title": "Freeze active integration edges",
+      "done": "Every activated dependency/compatibility/resource override edge has endpoints and conditions.",
+      "owner": "reference",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P07-08",
+        "P08-08",
+        "P09-08",
+        "P10-08",
+        "P11-08",
+        "P12-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 13
+    },
+    {
+      "id": "P13-02",
+      "phase": 13,
+      "phaseTitle": "Complete integrations",
+      "title": "Validate shared resources and conversions",
+      "done": "Energy/material/ore/tag/food/XP recipes and gun overrides use the effective rules.",
+      "owner": "qa",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P13-01"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 13
+    },
+    {
+      "id": "P13-03",
+      "phase": 13,
+      "phaseTitle": "Complete integrations",
+      "title": "Validate moving systems together",
+      "done": "Ships/cannons/storage/machines/passengers and world queries share correct transforms.",
+      "owner": "qa",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P13-01"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 13
+    },
+    {
+      "id": "P13-04",
+      "phase": 13,
+      "phaseTitle": "Complete integrations",
+      "title": "Validate player systems together",
+      "done": "Armor/artifacts/skins/flight/swimming/death/movement and animation layers compose.",
+      "owner": "qa",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P13-01"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 13
+    },
+    {
+      "id": "P13-05",
+      "phase": 13,
+      "phaseTitle": "Complete integrations",
+      "title": "Validate automation defense and computers",
+      "done": "Computers/nuclear control/fields/turrets/explosives/networks preserve ordering and permissions.",
+      "owner": "qa",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P13-01"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 13
+    },
+    {
+      "id": "P13-06",
+      "phase": 13,
+      "phaseTitle": "Complete integrations",
+      "title": "Validate world generation and progress providers",
+      "done": "Biomes/structures/loot/quests/recipe hints and enabled dimensions agree.",
+      "owner": "qa",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P13-01"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 13
+    },
+    {
+      "id": "P13-07",
+      "phase": 13,
+      "phaseTitle": "Complete integrations",
+      "title": "Validate required combined-world configurations",
+      "done": "Both collections work together in one world, including recipe/ID/resource conflicts and supported checkbox combinations. No not-requested disposition is allowed for combined content.",
+      "owner": "qa",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P13-02",
+        "P13-03",
+        "P13-04",
+        "P13-05",
+        "P13-06"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "applicability": "Required by user: both collections are additions to the same game/world.",
+      "acceptedDispositions": [
+        "verified"
+      ],
+      "recommendedSequence": 13
+    },
+    {
+      "id": "P13-08",
+      "phase": 13,
+      "phaseTitle": "Complete integrations",
+      "title": "Review integration closure",
+      "done": "Every required active edge and named multi-system scenario passes without broad pairwise assumptions.",
+      "owner": "lead",
+      "status": "planned-not-started",
+      "taskKind": "review-gate",
+      "dependsOn": [
+        "P13-02",
+        "P13-03",
+        "P13-04",
+        "P13-05",
+        "P13-06",
+        "P13-07"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 13
+    },
+    {
+      "id": "P14-01",
+      "phase": 14,
+      "phaseTitle": "Continuous performance and resilience",
+      "title": "Pin benchmark devices and workloads",
+      "done": "Named hardware/browser/settings/network/scene manifests and baseline traces exist.",
+      "owner": "performance",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P03-06",
+        "P00-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 14
+    },
+    {
+      "id": "P14-02",
+      "phase": 14,
+      "phaseTitle": "Continuous performance and resilience",
+      "title": "Optimize transfer decode and content caches",
+      "done": "Measure bundle/streaming/audio/texture costs and preserve exact required appearance.",
+      "owner": "graphics",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P14-01"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 14
+    },
+    {
+      "id": "P14-03",
+      "phase": 14,
+      "phaseTitle": "Continuous performance and resilience",
+      "title": "Optimize rendering and animation evaluation",
+      "done": "Batch/instance, cull and use safe LOD; preserve authoritative events and motion timing.",
+      "owner": "graphics",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P14-02"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 14
+    },
+    {
+      "id": "P14-04",
+      "phase": 14,
+      "phaseTitle": "Continuous performance and resilience",
+      "title": "Optimize simulation networks and AI",
+      "done": "Topology, sleep/wake, navigation and generation changes preserve fixtures.",
+      "owner": "simulation",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P14-03"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 14
+    },
+    {
+      "id": "P14-05",
+      "phase": 14,
+      "phaseTitle": "Continuous performance and resilience",
+      "title": "Optimize physics explosions and replication",
+      "done": "Measured broadphase/collider/delta/backpressure work preserves outcomes and ordering.",
+      "owner": "physics",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P14-04"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 14
+    },
+    {
+      "id": "P14-06",
+      "phase": 14,
+      "phaseTitle": "Continuous performance and resilience",
+      "title": "Validate repeated module lifecycle",
+      "done": "Twenty cycles expose no unbounded memory, listeners, animation/audio or worker growth.",
+      "owner": "qa",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P14-05"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 14
+    },
+    {
+      "id": "P14-07",
+      "phase": 14,
+      "phaseTitle": "Continuous performance and resilience",
+      "title": "Validate failure and background recovery",
+      "done": "Offline/quota/corruption/worker/context loss/background resume preserve progress.",
+      "owner": "qa",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P14-06"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 14
+    },
+    {
+      "id": "P14-08",
+      "phase": 14,
+      "phaseTitle": "Continuous performance and resilience",
+      "title": "Run sustained soak and interrupted-save trials",
+      "done": "After short fixtures pass, run pinned 8-hour minimum mixed workloads plus chunk churn, growing saves, interrupted writes and old-save upgrades. Retain traces/recovery results and freeze duration/device matrix beforehand.",
+      "owner": "qa",
+      "status": "planned-not-started",
+      "taskKind": "long-duration-test-with-bounded-checkpoints",
+      "dependsOn": [
+        "P14-06",
+        "P14-07",
+        "P13-08"
+      ],
+      "activeWorkBudget": "8-hour minimum capture after setup; setup/analysis are separate tasks. Agents need not remain occupied during capture.",
+      "recommendedSequence": 14
+    },
+    {
+      "id": "P14-09",
+      "phase": 14,
+      "phaseTitle": "Continuous performance and resilience",
+      "title": "Review performance envelopes",
+      "done": "All claimed device/scenario budgets pass; unsupported workloads are labelled rather than silently simplified.",
+      "owner": "lead",
+      "status": "planned-not-started",
+      "taskKind": "review-gate",
+      "dependsOn": [
+        "P14-08",
+        "P13-08"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 14
+    },
+    {
+      "id": "P15-01",
+      "phase": 15,
+      "phaseTitle": "Release and extension support",
+      "title": "Audit full requirement and rights closure",
+      "done": "No unknown/failed/blocked item remains in a claimed complete parity dimension.",
+      "owner": "qa",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P07-08",
+        "P12-08",
+        "P13-08",
+        "P14-09"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 15
+    },
+    {
+      "id": "P15-02",
+      "phase": 15,
+      "phaseTitle": "Release and extension support",
+      "title": "Validate clean installs updates and rollback",
+      "done": "The expanded offline game and its supported feature configurations pass install/native save/export/import where supported/upgrade/remove/restore, preserving original data and same launch flow.",
+      "owner": "qa",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P15-01"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 15
+    },
+    {
+      "id": "P15-03",
+      "phase": 15,
+      "phaseTitle": "Release and extension support",
+      "title": "Validate complete multiplayer release suite",
+      "done": "Joining/rejoining/permissions/convergence and services pass under declared capacity.",
+      "owner": "network",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P15-02"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 15
+    },
+    {
+      "id": "P15-04",
+      "phase": 15,
+      "phaseTitle": "Release and extension support",
+      "title": "Complete public extension documentation",
+      "done": "Schemas/APIs/formats/config/animation/events/migrations/tests/budgets are documented.",
+      "owner": "tooling",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P15-03"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 15
+    },
+    {
+      "id": "P15-05",
+      "phase": 15,
+      "phaseTitle": "Release and extension support",
+      "title": "Validate a new independent extension",
+      "done": "A fresh module adds content through public APIs and unloads without base-engine edits.",
+      "owner": "qa",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P15-04"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 15
+    },
+    {
+      "id": "P15-06",
+      "phase": 15,
+      "phaseTitle": "Release and extension support",
+      "title": "Record support matrix and confidence",
+      "done": "Separate functional/visual/assets/server/save/service/performance claims match evidence.",
+      "owner": "lead",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P15-05"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 15
+    },
+    {
+      "id": "P15-07",
+      "phase": 15,
+      "phaseTitle": "Release and extension support",
+      "title": "Package evidence and optional demonstrations",
+      "done": "Raw in-engine proof is linked; any edited/video explainer is labelled and kept outside game bundles.",
+      "owner": "qa",
+      "status": "planned-not-started",
+      "taskKind": "bounded-task-or-split-before-dispatch",
+      "dependsOn": [
+        "P15-06"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 15
+    },
+    {
+      "id": "P15-08",
+      "phase": 15,
+      "phaseTitle": "Release and extension support",
+      "title": "Review and publish only when authorized",
+      "done": "Release artifact, provenance, changelog and rollback are reviewable; deployment remains separately authorized.",
+      "owner": "lead",
+      "status": "planned-not-started",
+      "taskKind": "review-gate",
+      "dependsOn": [
+        "P15-07"
+      ],
+      "activeWorkBudget": "Discovery/review 20-45 minutes; bounded engineering 45-120 minutes; split larger work before dispatch, never claim a whole mod fits this budget.",
+      "recommendedSequence": 15
+    }
+  ],
+  "repositoryReassessment": "2026-11-28 static source audit narrows extension assumptions; original planning statuses remain not-started.",
+  "productDirection": "Confirmed: existing app/launch, complete local offline play, combined content, game-level feature-set toggles. Earlier optional-hybrid/server-assisted defaults superseded."
+}

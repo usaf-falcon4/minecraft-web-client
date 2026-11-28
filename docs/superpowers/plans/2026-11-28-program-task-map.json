@@ -1,0 +1,1760 @@
+{
+  "scope": "Each original work package has one accountable subsystem task, its verbatim acceptance criterion and its own future evidence receipt. The owner test indexes receipts. Actual-device, original-runtime or later integration evidence is attached when available. All receipts are checked again at V5.",
+  "tasks": [
+    {
+      "programTaskId": "P00-01",
+      "title": "Confirm the target and audit host capabilities",
+      "planTaskIds": [
+        "R5"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "R5",
+      "acceptance": "Record checkout/reference versions; use the source audit as partial static evidence, then execute isolated baseline checks for registries, persistent containers, dimensions, save codecs, renderer/animation and ownership before architecture commitment.",
+      "evidenceId": "program/P00-01",
+      "ownerTest": "src/parity/reference/host-matrix.test.ts"
+    },
+    {
+      "programTaskId": "P00-02",
+      "title": "Record confirmed product direction and review defaults",
+      "planTaskIds": [
+        "P5"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "P5",
+      "acceptance": "All eight visual-review choices accepted for detailed planning; preserve current launch/offline/combined-world scope, reversible toggles and safe-copy native-world support. Prove actual host/version coverage in R5/F7 rather than reopening settled product choices.",
+      "evidenceId": "program/P00-02",
+      "ownerTest": "src/parity/packages/feature-preferences.test.ts"
+    },
+    {
+      "programTaskId": "P00-03",
+      "title": "Specify isolated reference capture",
+      "planTaskIds": [
+        "R2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "R2",
+      "acceptance": "Define disposable copies, new test worlds, capture format and no-mutation checks.",
+      "evidenceId": "program/P00-03",
+      "ownerTest": "src/parity/reference/sealed-capture.test.ts"
+    },
+    {
+      "programTaskId": "P00-04",
+      "title": "Capture both initialized registries",
+      "planTaskIds": [
+        "R2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "R2",
+      "acceptance": "Future reference dumps cover enabled modules, object IDs, recipes, tags, dimensions, controls, containers and channels.",
+      "evidenceId": "program/P00-04",
+      "ownerTest": "src/parity/reference/sealed-capture.test.ts"
+    },
+    {
+      "programTaskId": "P00-05",
+      "title": "Reconcile configuration and duplicate resources",
+      "planTaskIds": [
+        "R3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "R3",
+      "acceptance": "Resolve global/world/server precedence, 587 overlapping paths and quest selection; retain disabled/stale dispositions.",
+      "evidenceId": "program/P00-05",
+      "ownerTest": "src/parity/reference/dependency-decisions.test.ts"
+    },
+    {
+      "programTaskId": "P00-06",
+      "title": "Resolve dependency selection and rights",
+      "planTaskIds": [
+        "R3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "R3",
+      "acceptance": "Record selected nested versions, active optional consumers, legacy hooks and per-component distribution decisions.",
+      "evidenceId": "program/P00-06",
+      "ownerTest": "src/parity/reference/dependency-decisions.test.ts"
+    },
+    {
+      "programTaskId": "P00-07",
+      "title": "Expand objects and freeze requirement IDs",
+      "planTaskIds": [
+        "R4"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "R4",
+      "acceptance": "Convert candidates into runtime-confirmed object/state/animation/integration IDs with evidence links and named gaps.",
+      "evidenceId": "program/P00-07",
+      "ownerTest": "src/parity/reference/requirement-ledger.test.ts"
+    },
+    {
+      "programTaskId": "P00-08",
+      "title": "Review the reference gate",
+      "planTaskIds": [
+        "R4"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "R4",
+      "acceptance": "Allow downstream scope only when denominators and unavailable obligations are explicit; no automatic scope reduction.",
+      "evidenceId": "program/P00-08",
+      "ownerTest": "src/parity/reference/requirement-ledger.test.ts"
+    },
+    {
+      "programTaskId": "P01-01",
+      "title": "Create moving-body reference fixtures",
+      "planTaskIds": [
+        "S3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "S3",
+      "acceptance": "Define buoyancy, stabilization, transforms, contacts and passenger/raycast traces with tolerances before candidate work.",
+      "evidenceId": "program/P01-01",
+      "ownerTest": "src/parity/simulation/moving-body-gate.test.ts"
+    },
+    {
+      "programTaskId": "P01-02",
+      "title": "Evaluate physics backends in bounded experiments",
+      "planTaskIds": [
+        "S3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "S3",
+      "acceptance": "Measure one body, one collision, one buoyancy fixture and one passenger fixture separately; retain backend decision evidence.",
+      "evidenceId": "program/P01-02",
+      "ownerTest": "src/parity/simulation/moving-body-gate.test.ts"
+    },
+    {
+      "programTaskId": "P01-03",
+      "title": "Evaluate executable computer compatibility",
+      "planTaskIds": [
+        "S5"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "S5",
+      "acceptance": "Test language semantics, coroutine/event ordering, one component call and save/resume in separate experiments.",
+      "evidenceId": "program/P01-03",
+      "ownerTest": "src/parity/simulation/computer-gate.test.ts"
+    },
+    {
+      "programTaskId": "P01-04",
+      "title": "Evaluate authoritative registration and containers",
+      "planTaskIds": [
+        "F2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "F2",
+      "acceptance": "First prove a real persistent vanilla container with atomic transactions, two-client access and save/reload; then prove custom block/entity/item/container identity, replication and reconnect without duplication. The existing default chest handler is not sufficient.",
+      "evidenceId": "program/P01-04",
+      "ownerTest": "src/parity/authority/container-transactions.test.ts"
+    },
+    {
+      "programTaskId": "P01-05",
+      "title": "Evaluate staged module removal",
+      "planTaskIds": [
+        "P4"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "P4",
+      "acceptance": "One running machine/container checkpoints, becomes inert and restores without state loss; cancel pending work and release styles/UI/channels/animation/workers through owned handles or an explicit restart boundary.",
+      "evidenceId": "program/P01-05",
+      "ownerTest": "src/parity/packages/lifecycle-transition.test.ts"
+    },
+    {
+      "programTaskId": "P01-06",
+      "title": "Evaluate explosion and projectile workloads",
+      "planTaskIds": [
+        "S4"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "S4",
+      "acceptance": "Measure bounded destruction and projectile-to-moving-body collision with deterministic outcomes.",
+      "evidenceId": "program/P01-06",
+      "ownerTest": "src/parity/simulation/combat-conservation.test.ts"
+    },
+    {
+      "programTaskId": "P01-07",
+      "title": "Prove a thin end-to-end gameplay slice",
+      "planTaskIds": [
+        "F6"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "F6",
+      "acceptance": "One reference-confirmed processor and transfer connects real UI, authority, animation events, save/reload, two clients and checkpoint/disable/reactivation. Baseline container and unknown-data/dimension fixtures must pass; isolated or visual-only demos do not pass.",
+      "evidenceId": "program/P01-07",
+      "ownerTest": "src/parity/authority/processor-slice.test.ts"
+    },
+    {
+      "programTaskId": "P01-08",
+      "title": "Prove complete offline closure and applicable LAN services",
+      "planTaskIds": [
+        "P6"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "P6",
+      "acceptance": "Verify local code/assets/runtime closure, identity without online sign-in, disconnected-LAN joining and proximity voice. Original Forge/Java-save interchange remain separate future tracks, not remote fallbacks.",
+      "evidenceId": "program/P01-08",
+      "ownerTest": "src/parity/offline/offline-closure.test.ts"
+    },
+    {
+      "programTaskId": "P01-AN01",
+      "title": "Probe gun aim reload and interruption",
+      "planTaskIds": [
+        "A3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "A3",
+      "acceptance": "One pinned firearm samples aim/reload/recoil and cancellation, first/third-person poses and exactly-once authoritative ammo/event timing.",
+      "evidenceId": "program/P01-AN01",
+      "ownerTest": "src/parity/presentation/animation-events.test.ts"
+    },
+    {
+      "programTaskId": "P01-AN02",
+      "title": "Probe mob locomotion and attack blending",
+      "planTaskIds": [
+        "A3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "A3",
+      "acceptance": "One pinned creature samples idle/locomotion/attack/hurt transitions, skeletal attachment and authoritative contact/event timing.",
+      "evidenceId": "program/P01-AN02",
+      "ownerTest": "src/parity/presentation/animation-events.test.ts"
+    },
+    {
+      "programTaskId": "P01-AN03",
+      "title": "Probe machinery procedural motion",
+      "planTaskIds": [
+        "A3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "A3",
+      "acceptance": "One shaft/piston processing cycle derives motion phase from simulation state, survives frame-rate changes and preserves resource timing.",
+      "evidenceId": "program/P01-AN03",
+      "ownerTest": "src/parity/presentation/animation-events.test.ts"
+    },
+    {
+      "programTaskId": "P01-AN04",
+      "title": "Probe rotor turret and mounted attachments",
+      "planTaskIds": [
+        "A5"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "A5",
+      "acceptance": "One rotor/turret uses correct source pivots, phase, aim/attachment spaces and sound/event triggers under render-rate variation.",
+      "evidenceId": "program/P01-AN04",
+      "ownerTest": "src/parity/presentation/equipment-composition.test.ts"
+    },
+    {
+      "programTaskId": "P01-AN05",
+      "title": "Probe passenger pose on a moving body",
+      "planTaskIds": [
+        "A5"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "A5",
+      "acceptance": "One seated passenger retains pose, equipment and camera/raycast attachment through body movement, correction and save/rejoin.",
+      "evidenceId": "program/P01-AN05",
+      "ownerTest": "src/parity/presentation/equipment-composition.test.ts"
+    },
+    {
+      "programTaskId": "P01-09",
+      "title": "Review feasibility and confidence",
+      "planTaskIds": [
+        "R5"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "R5",
+      "acceptance": "Update subsystem confidence from raw traces; stop bulk authoring for any failed foundational capability.",
+      "evidenceId": "program/P01-09",
+      "ownerTest": "src/parity/reference/host-matrix.test.ts"
+    },
+    {
+      "programTaskId": "P02-01",
+      "title": "Specify public package and service contracts",
+      "planTaskIds": [
+        "P1"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "P1",
+      "acceptance": "Versioned manifests, capability IDs, scopes, ownership and typed API contracts pass design review.",
+      "evidenceId": "program/P02-01",
+      "ownerTest": "src/parity/packages/manifest-validation.test.ts"
+    },
+    {
+      "programTaskId": "P02-02",
+      "title": "Implement dependency and profile resolution",
+      "planTaskIds": [
+        "P2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "P2",
+      "acceptance": "Required/optional/order/range/side/conflict handling produces a deterministic lock and actionable errors.",
+      "evidenceId": "program/P02-02",
+      "ownerTest": "src/parity/packages/dependency-graph.test.ts"
+    },
+    {
+      "programTaskId": "P02-03",
+      "title": "Implement staged registry ownership",
+      "planTaskIds": [
+        "P3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "P3",
+      "acceptance": "Register/rollback profile-qualified IDs and aliases atomically; no world corruption on failure.",
+      "evidenceId": "program/P02-03",
+      "ownerTest": "src/parity/packages/owned-runtime.test.ts"
+    },
+    {
+      "programTaskId": "P02-04",
+      "title": "Implement config and ruleset negotiation",
+      "planTaskIds": [
+        "P5"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "P5",
+      "acceptance": "Client/common/server/world settings and digest mismatches behave predictably.",
+      "evidenceId": "program/P02-04",
+      "ownerTest": "src/parity/packages/feature-preferences.test.ts"
+    },
+    {
+      "programTaskId": "P02-05",
+      "title": "Implement authoritative module hosting",
+      "planTaskIds": [
+        "F5"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "F5",
+      "acceptance": "Local and remote hosts use the same rules and message contracts.",
+      "evidenceId": "program/P02-05",
+      "ownerTest": "src/parity/authority/host-session.test.ts"
+    },
+    {
+      "programTaskId": "P02-06",
+      "title": "Implement save schemas and unknown-content retention",
+      "planTaskIds": [
+        "F3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "F3",
+      "acceptance": "Define native save schemas, coordinate all dimension providers, and preserve unknown logical IDs/NBT/opaque data with backup/rollback. Original 1.7.10 and 1.19.2 save interchange have separate codec/registry gates; do not rely on the current legacy serializer.",
+      "evidenceId": "program/P02-06",
+      "ownerTest": "src/parity/worlds/checkpoint-store.test.ts"
+    },
+    {
+      "programTaskId": "P02-07",
+      "title": "Implement streaming and cache ownership",
+      "planTaskIds": [
+        "P6"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "P6",
+      "acceptance": "Content-addressed bundles support demand loading, cancellation, bounded memory and eviction.",
+      "evidenceId": "program/P02-07",
+      "ownerTest": "src/parity/offline/offline-closure.test.ts"
+    },
+    {
+      "programTaskId": "P02-08",
+      "title": "Implement quiesce and activation transactions",
+      "planTaskIds": [
+        "P4"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "P4",
+      "acceptance": "Dependency closures activate/deactivate safely; restart-required changes remain explicit.",
+      "evidenceId": "program/P02-08",
+      "ownerTest": "src/parity/packages/lifecycle-transition.test.ts"
+    },
+    {
+      "programTaskId": "P03-01",
+      "title": "Implement reference replay and state comparisons",
+      "planTaskIds": [
+        "R2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "R2",
+      "acceptance": "Action traces reproduce fixtures and emit requirement-linked state differences.",
+      "evidenceId": "program/P03-01",
+      "ownerTest": "src/parity/reference/sealed-capture.test.ts"
+    },
+    {
+      "programTaskId": "P03-02",
+      "title": "Implement catalog and asset validation",
+      "planTaskIds": [
+        "A1"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "A1",
+      "acceptance": "Missing parents/resources, unsupported formats, collisions and conditional variants report per source ID.",
+      "evidenceId": "program/P03-02",
+      "ownerTest": "src/parity/presentation/asset-provenance.test.ts"
+    },
+    {
+      "programTaskId": "P03-03",
+      "title": "Implement the asset tester",
+      "planTaskIds": [
+        "A6"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "A6",
+      "acceptance": "Use the actual runtime loader/renderer for views, UV/material/audio checks and deterministic screenshots.",
+      "evidenceId": "program/P03-03",
+      "ownerTest": "src/parity/presentation/asset-tester.test.ts"
+    },
+    {
+      "programTaskId": "P03-04",
+      "title": "Implement animation contracts and inspection",
+      "planTaskIds": [
+        "A3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "A3",
+      "acceptance": "Build on existing eligible custom-model/mixer/player hooks; make rigs/clips/procedural graphs, authoritative event/time sampling, ownership and both renderer-backend paths inspectable. Unsupported source formats need explicit adapters.",
+      "evidenceId": "program/P03-04",
+      "ownerTest": "src/parity/presentation/animation-events.test.ts"
+    },
+    {
+      "programTaskId": "P03-05",
+      "title": "Implement source-format conversion samples",
+      "planTaskIds": [
+        "A2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "A2",
+      "acceptance": "One valid sample per actual format and Java-generated geometry path retains provenance and editable source.",
+      "evidenceId": "program/P03-05",
+      "ownerTest": "src/parity/presentation/model-conversion.test.ts"
+    },
+    {
+      "programTaskId": "P03-06",
+      "title": "Implement performance and lifecycle telemetry",
+      "planTaskIds": [
+        "V1"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "V1",
+      "acceptance": "Extend existing worker/mesher/cache/benchmark hooks with reliable frame/tick percentiles, resource ownership, queues and actual capacity thresholds; repair measurement sampling before treating reported FPS as acceptance.",
+      "evidenceId": "program/P03-06",
+      "ownerTest": "src/parity/verification/run-telemetry.test.ts"
+    },
+    {
+      "programTaskId": "P03-07",
+      "title": "Implement multiplayer and save conformance fixtures",
+      "planTaskIds": [
+        "F7"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "F7",
+      "acceptance": "Container races, reconnect, chunk reload and round-trip persistence produce reproducible assertions.",
+      "evidenceId": "program/P03-07",
+      "ownerTest": "src/parity/worlds/native-world-conformance.test.ts"
+    },
+    {
+      "programTaskId": "P03-08",
+      "title": "Review tooling gate",
+      "planTaskIds": [
+        "A6"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "A6",
+      "acceptance": "A representative fixture from every content/animation format fails and passes for the correct reason.",
+      "evidenceId": "program/P03-08",
+      "ownerTest": "src/parity/presentation/asset-tester.test.ts"
+    },
+    {
+      "programTaskId": "P04-01",
+      "title": "Close profile-specific vanilla gaps",
+      "planTaskIds": [
+        "F7"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "F7",
+      "acceptance": "Record and implement required legacy/modern inventory, combat, world and physics baselines independently.",
+      "evidenceId": "program/P04-01",
+      "ownerTest": "src/parity/worlds/native-world-conformance.test.ts"
+    },
+    {
+      "programTaskId": "P04-02",
+      "title": "Implement atomic inventories and recipes",
+      "planTaskIds": [
+        "F2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "F2",
+      "acceptance": "Transactions, outputs, byproducts, full buffers and cancellation conserve resources.",
+      "evidenceId": "program/P04-02",
+      "ownerTest": "src/parity/authority/container-transactions.test.ts"
+    },
+    {
+      "programTaskId": "P04-03",
+      "title": "Implement energy fluid and gas networks",
+      "planTaskIds": [
+        "S1"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "S1",
+      "acceptance": "Ports, units, conversions, topology changes and authoritative ordering are tested.",
+      "evidenceId": "program/P04-03",
+      "ownerTest": "src/parity/simulation/resource-transactions.test.ts"
+    },
+    {
+      "programTaskId": "P04-04",
+      "title": "Implement equipment effects and entity hooks",
+      "planTaskIds": [
+        "S6"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "S6",
+      "acceptance": "Slots, attributes, stacking, movement abilities and removal/death/reconnect are tested.",
+      "evidenceId": "program/P04-04",
+      "ownerTest": "src/parity/simulation/environment-state.test.ts"
+    },
+    {
+      "programTaskId": "P04-05",
+      "title": "Implement multipart connections and redstone",
+      "planTaskIds": [
+        "S2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "S2",
+      "acceptance": "Placement, collision, covers, diagonal/connected states and propagation timing are tested.",
+      "evidenceId": "program/P04-05",
+      "ownerTest": "src/parity/simulation/network-topology.test.ts"
+    },
+    {
+      "programTaskId": "P04-06",
+      "title": "Complete shared state world and persistence services",
+      "planTaskIds": [
+        "F3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "F3",
+      "acceptance": "World/dimension access and storage providers, commands/permissions and machine/entity serialization honor the frozen registry/save contracts; default overworld-only assumptions are removed where required.",
+      "evidenceId": "program/P04-06",
+      "ownerTest": "src/parity/worlds/checkpoint-store.test.ts"
+    },
+    {
+      "programTaskId": "P04-07",
+      "title": "Complete player and world rendering primitives",
+      "planTaskIds": [
+        "A4"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "A4",
+      "acceptance": "Skin/armor/accessory composition, particles, spatial audio and GUI/input hooks are available.",
+      "evidenceId": "program/P04-07",
+      "ownerTest": "src/parity/presentation/renderer-bridge.test.ts"
+    },
+    {
+      "programTaskId": "P04-08",
+      "title": "Review primitive conformance",
+      "planTaskIds": [
+        "F7"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "F7",
+      "acceptance": "Reference fixtures pass and downstream modules can use public APIs without global-engine patches.",
+      "evidenceId": "program/P04-08",
+      "ownerTest": "src/parity/worlds/native-world-conformance.test.ts"
+    },
+    {
+      "programTaskId": "P05-01",
+      "title": "Schedule Thermal and CoFH component closures",
+      "planTaskIds": [
+        "C2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C2",
+      "acceptance": "Close all assigned Thermal/Foundation/Dynamics/CoFH objects, recipes, animation and settings.",
+      "evidenceId": "program/P05-01",
+      "ownerTest": "src/parity/content/voltz-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P05-02",
+      "title": "Schedule Mekanism patched closure",
+      "planTaskIds": [
+        "C2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C2",
+      "acceptance": "Close installed patched processing, energy, gas/fluid, transport, equipment and active generators.",
+      "evidenceId": "program/P05-02",
+      "ownerTest": "src/parity/content/voltz-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P05-03",
+      "title": "Schedule AE2 and storage additions",
+      "planTaskIds": [
+        "C2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C2",
+      "acceptance": "Close AE2/ExtraCells/WCT/AE2 Stuff/BDLib/library contracts including grids and autocrafting.",
+      "evidenceId": "program/P05-03",
+      "ownerTest": "src/parity/content/voltz-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P05-04",
+      "title": "Schedule MFR AOBD and factory integrations",
+      "planTaskIds": [
+        "C2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C2",
+      "acceptance": "Close active machines, generated materials/recipes and integration consumers.",
+      "evidenceId": "program/P05-04",
+      "ownerTest": "src/parity/content/voltz-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P05-05",
+      "title": "Schedule Extra Utilities OpenBlocks and chests",
+      "planTaskIds": [
+        "C2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C2",
+      "acceptance": "Close utility, movement, XP/fluid, storage and grave-related catalogs.",
+      "evidenceId": "program/P05-05",
+      "ownerTest": "src/parity/content/voltz-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P05-06",
+      "title": "Schedule all nuclear system closures",
+      "planTaskIds": [
+        "C2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C2",
+      "acceptance": "Verify Big Reactors, NuclearCraft and Physica independently before their integrations.",
+      "evidenceId": "program/P05-06",
+      "ownerTest": "src/parity/content/voltz-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P05-07",
+      "title": "Validate factory conservation and workload",
+      "planTaskIds": [
+        "V2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "V2",
+      "acceptance": "Run splits/merges, blocked outputs, save/reload and declared factory capacities.",
+      "evidenceId": "program/P05-07",
+      "ownerTest": "src/parity/verification/performance-gates.test.ts"
+    },
+    {
+      "programTaskId": "P05-08",
+      "title": "Review Voltz industry gate",
+      "planTaskIds": [
+        "C2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C2",
+      "acceptance": "Every allocated component/object closes its required dimensions with traceable evidence.",
+      "evidenceId": "program/P05-08",
+      "ownerTest": "src/parity/content/voltz-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P06-01",
+      "title": "Schedule ICBM content closure",
+      "planTaskIds": [
+        "C2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C2",
+      "acceptance": "Each active payload, launcher, control and defensive interaction has a verified requirement.",
+      "evidenceId": "program/P06-01",
+      "ownerTest": "src/parity/content/voltz-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P06-02",
+      "title": "Schedule turret and forcefield closures",
+      "planTaskIds": [
+        "C2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C2",
+      "acceptance": "Trust/targeting/energy/ammo/shapes and all active collisions/defense interactions pass.",
+      "evidenceId": "program/P06-02",
+      "ownerTest": "src/parity/content/voltz-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P06-03",
+      "title": "Schedule Vic firearm closure",
+      "planTaskIds": [
+        "C2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C2",
+      "acceptance": "Each firearm/ammo/attachment has firing, reload, recoil, animation, save and network evidence.",
+      "evidenceId": "program/P06-03",
+      "ownerTest": "src/parity/content/voltz-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P06-04",
+      "title": "Schedule powersuit closure",
+      "planTaskIds": [
+        "C2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C2",
+      "acceptance": "All modules, heat/weight/energy, controls, colors and player poses pass.",
+      "evidenceId": "program/P06-04",
+      "ownerTest": "src/parity/content/voltz-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P06-05",
+      "title": "Resolve MCHeli runtime definitions",
+      "planTaskIds": [
+        "R2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "R2",
+      "acceptance": "112 vehicle-folder and 229 weapon candidates map to active IDs, variants and conditions.",
+      "evidenceId": "program/P06-05",
+      "ownerTest": "src/parity/reference/sealed-capture.test.ts"
+    },
+    {
+      "programTaskId": "P06-06",
+      "title": "Schedule MCHeli vehicle and weapon batches",
+      "planTaskIds": [
+        "C2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C2",
+      "acceptance": "Separate vehicle type/skin/rig/HUD/control batches pass per-object reference fixtures.",
+      "evidenceId": "program/P06-06",
+      "ownerTest": "src/parity/content/voltz-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P06-07",
+      "title": "Validate combat transport integrations",
+      "planTaskIds": [
+        "C4"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C4",
+      "acceptance": "Projectiles/fields/ships/passengers/cameras/damage and simultaneous clients converge.",
+      "evidenceId": "program/P06-07",
+      "ownerTest": "src/parity/content/combined-integrations.test.ts"
+    },
+    {
+      "programTaskId": "P06-08",
+      "title": "Review Voltz combat gate",
+      "planTaskIds": [
+        "C2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C2",
+      "acceptance": "No generic substitute hides missing vehicle or weapon behavior; capacity and lifecycle pass.",
+      "evidenceId": "program/P06-08",
+      "ownerTest": "src/parity/content/voltz-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P07-01",
+      "title": "Schedule Galacticraft Core closure",
+      "planTaskIds": [
+        "C2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C2",
+      "acceptance": "Rockets, oxygen, equipment, machines, travel and interfaces pass.",
+      "evidenceId": "program/P07-01",
+      "ownerTest": "src/parity/content/voltz-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P07-02",
+      "title": "Schedule Planets and ExtraPlanets closures",
+      "planTaskIds": [
+        "C2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C2",
+      "acceptance": "Every enabled destination, environment, structure, resource and progression step passes.",
+      "evidenceId": "program/P07-02",
+      "ownerTest": "src/parity/content/voltz-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P07-03",
+      "title": "Schedule OpenComputers hardware and software",
+      "planTaskIds": [
+        "S5"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "S5",
+      "acceptance": "Component/robot/terminal/disk/program behavior and active machine integrations pass.",
+      "evidenceId": "program/P07-03",
+      "ownerTest": "src/parity/simulation/computer-gate.test.ts"
+    },
+    {
+      "programTaskId": "P07-04",
+      "title": "Schedule ProjectRed multipart and building",
+      "planTaskIds": [
+        "S2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "S2",
+      "acceptance": "ProjectRed, Chisel and Carpenter content closes all shared-space and visual states.",
+      "evidenceId": "program/P07-04",
+      "ownerTest": "src/parity/simulation/network-topology.test.ts"
+    },
+    {
+      "programTaskId": "P07-05",
+      "title": "Schedule legacy biome and chunk loading",
+      "planTaskIds": [
+        "S7"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "S7",
+      "acceptance": "Version-specific terrain/resources and required chunk-ticket simulation pass.",
+      "evidenceId": "program/P07-05",
+      "ownerTest": "src/parity/simulation/world-and-creatures.test.ts"
+    },
+    {
+      "programTaskId": "P07-06",
+      "title": "Schedule legacy HUD quests and pack customization",
+      "planTaskIds": [
+        "C5"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C5",
+      "acceptance": "NEI/Waila/inventory/minimap/menu/auth/quest and configuration capabilities close individually.",
+      "evidenceId": "program/P07-06",
+      "ownerTest": "src/parity/content/config-and-service-closure.test.ts"
+    },
+    {
+      "programTaskId": "P07-07",
+      "title": "Validate complete Voltz progression",
+      "planTaskIds": [
+        "C2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C2",
+      "acceptance": "Recorded acquisition-to-endgame scenarios cover all quest/dimension/tech prerequisites.",
+      "evidenceId": "program/P07-07",
+      "ownerTest": "src/parity/content/voltz-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P07-08",
+      "title": "Review Voltz profile gate",
+      "planTaskIds": [
+        "C2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C2",
+      "acceptance": "All allocated component closures pass; unresolved server/service/rights dimensions remain visible.",
+      "evidenceId": "program/P07-08",
+      "ownerTest": "src/parity/content/voltz-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P08-01",
+      "title": "Schedule core kinetic networks",
+      "planTaskIds": [
+        "S2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "S2",
+      "acceptance": "Power, stress/speed/direction, topology and machinery controls pass.",
+      "evidenceId": "program/P08-01",
+      "ownerTest": "src/parity/simulation/network-topology.test.ts"
+    },
+    {
+      "programTaskId": "P08-02",
+      "title": "Schedule core processing and transport",
+      "planTaskIds": [
+        "C3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C3",
+      "acceptance": "Belts/items/fluids/recipes/sequencing and side effects pass.",
+      "evidenceId": "program/P08-02",
+      "ownerTest": "src/parity/content/create-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P08-03",
+      "title": "Schedule core contraptions trains and schematics",
+      "planTaskIds": [
+        "C3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C3",
+      "acceptance": "Assembly, movement, rail controls, save data and schematic acquisition/use pass.",
+      "evidenceId": "program/P08-03",
+      "ownerTest": "src/parity/content/create-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P08-04",
+      "title": "Schedule core instruction and animation content",
+      "planTaskIds": [
+        "A3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "A3",
+      "acceptance": "Every active Ponder scene and machinery animation/event timeline is accounted for.",
+      "evidenceId": "program/P08-04",
+      "ownerTest": "src/parity/presentation/animation-events.test.ts"
+    },
+    {
+      "programTaskId": "P08-05",
+      "title": "Schedule Connected and historical expansion add-ons",
+      "planTaskIds": [
+        "C3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C3",
+      "acceptance": "Connected, Dreams and Desires, Stuff and Misc additions close by pinned catalog.",
+      "evidenceId": "program/P08-05",
+      "ownerTest": "src/parity/content/create-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P08-06",
+      "title": "Schedule material electric and fuel add-ons",
+      "planTaskIds": [
+        "C3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C3",
+      "acceptance": "Alloyed, Crafts and Additions, Crystal Clear, Diesel and Liquid Fuel closures pass.",
+      "evidenceId": "program/P08-06",
+      "ownerTest": "src/parity/content/create-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P08-07",
+      "title": "Validate Create factory and train workloads",
+      "planTaskIds": [
+        "V2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "V2",
+      "acceptance": "Reference stress/recipe/transport and declared dynamic-render capacities pass.",
+      "evidenceId": "program/P08-07",
+      "ownerTest": "src/parity/verification/performance-gates.test.ts"
+    },
+    {
+      "programTaskId": "P08-08",
+      "title": "Review Create industry gate",
+      "planTaskIds": [
+        "C3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C3",
+      "acceptance": "No add-on inherits a pass from core Create; all allocated closure evidence is complete.",
+      "evidenceId": "program/P08-08",
+      "ownerTest": "src/parity/content/create-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P09-01",
+      "title": "Schedule Valkyrien Skies capability closure",
+      "planTaskIds": [
+        "S3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "S3",
+      "acceptance": "Persistent ship-local voxels/meshes, rotation/transforms, bounds/picking/collision/passengers and replication pass reference fixtures; translation-only section objects and global static buffers are not treated as complete moving-body support.",
+      "evidenceId": "program/P09-01",
+      "ownerTest": "src/parity/simulation/moving-body-gate.test.ts"
+    },
+    {
+      "programTaskId": "P09-02",
+      "title": "Schedule Eureka and Clockwork closures",
+      "planTaskIds": [
+        "C3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C3",
+      "acceptance": "Pinned assembly/stabilization/propulsion/control and animation catalogs pass.",
+      "evidenceId": "program/P09-02",
+      "ownerTest": "src/parity/content/create-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P09-03",
+      "title": "Schedule moving storage compatibility",
+      "planTaskIds": [
+        "C4"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C4",
+      "acceptance": "Storage coordinates, transactions, GUIs and saves remain correct on moving structures.",
+      "evidenceId": "program/P09-03",
+      "ownerTest": "src/parity/content/combined-integrations.test.ts"
+    },
+    {
+      "programTaskId": "P09-04",
+      "title": "Schedule Immersive Aircraft closure",
+      "planTaskIds": [
+        "C3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C3",
+      "acceptance": "Vehicle/upgrade/control/fuel/rig/expression behavior passes for every active type.",
+      "evidenceId": "program/P09-04",
+      "ownerTest": "src/parity/content/create-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P09-05",
+      "title": "Schedule Big Cannons and projectile contracts",
+      "planTaskIds": [
+        "S4"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "S4",
+      "acceptance": "Manufacture/assembly/loading/fuzes/recoil/penetration/failure and networking pass.",
+      "evidenceId": "program/P09-05",
+      "ownerTest": "src/parity/simulation/combat-conservation.test.ts"
+    },
+    {
+      "programTaskId": "P09-06",
+      "title": "Schedule CGM Alloyed Guns and rail add-ons",
+      "planTaskIds": [
+        "C3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C3",
+      "acceptance": "Effective gun overrides plus Steam Rails/Interiors/Bells and Whistles close independently.",
+      "evidenceId": "program/P09-06",
+      "ownerTest": "src/parity/content/create-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P09-07",
+      "title": "Validate crewed moving factory scenarios",
+      "planTaskIds": [
+        "C4"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C4",
+      "acceptance": "Shipboard storage, mechanisms, cannons, passengers and reconnect work together.",
+      "evidenceId": "program/P09-07",
+      "ownerTest": "src/parity/content/combined-integrations.test.ts"
+    },
+    {
+      "programTaskId": "P09-08",
+      "title": "Review Create transport gate",
+      "planTaskIds": [
+        "C3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C3",
+      "acceptance": "Transforms, physics, visuals, lifecycle and supported capacity match declared reference obligations.",
+      "evidenceId": "program/P09-08",
+      "ownerTest": "src/parity/content/create-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P10-01",
+      "title": "Schedule Farmer Delight food and devices",
+      "planTaskIds": [
+        "C3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C3",
+      "acceptance": "Crops, soils, tools, cooking/cutting and food effects pass.",
+      "evidenceId": "program/P10-01",
+      "ownerTest": "src/parity/content/create-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P10-02",
+      "title": "Schedule Respite and Nether Delight",
+      "planTaskIds": [
+        "C3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C3",
+      "acceptance": "Brewing, Nether ingredients/processing and cross-mod acquisition pass.",
+      "evidenceId": "program/P10-02",
+      "ownerTest": "src/parity/content/create-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P10-03",
+      "title": "Schedule Central Kitchen and Slice Dice",
+      "planTaskIds": [
+        "C3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C3",
+      "acceptance": "Every active food integration recipe and tool/container side effect passes.",
+      "evidenceId": "program/P10-03",
+      "ownerTest": "src/parity/content/create-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P10-04",
+      "title": "Schedule historical Garnished content",
+      "planTaskIds": [
+        "C3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C3",
+      "acceptance": "All pinned plants/materials/processing/food/building variants pass.",
+      "evidenceId": "program/P10-04",
+      "ownerTest": "src/parity/content/create-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P10-05",
+      "title": "Schedule villager farming behavior",
+      "planTaskIds": [
+        "S7"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "S7",
+      "acceptance": "Crop choice, replanting, seeds/inventory and settings pass.",
+      "evidenceId": "program/P10-05",
+      "ownerTest": "src/parity/simulation/world-and-creatures.test.ts"
+    },
+    {
+      "programTaskId": "P10-06",
+      "title": "Schedule XP and enchantment automation",
+      "planTaskIds": [
+        "S6"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "S6",
+      "acceptance": "Enchantment Industry fluids/devices/books/printing and quantities pass.",
+      "evidenceId": "program/P10-06",
+      "ownerTest": "src/parity/simulation/environment-state.test.ts"
+    },
+    {
+      "programTaskId": "P10-07",
+      "title": "Validate automated processing loops",
+      "planTaskIds": [
+        "S1"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "S1",
+      "acceptance": "No item/tool/fluid/XP duplication or loss across full buffers and reload.",
+      "evidenceId": "program/P10-07",
+      "ownerTest": "src/parity/simulation/resource-transactions.test.ts"
+    },
+    {
+      "programTaskId": "P10-08",
+      "title": "Review food and XP gate",
+      "planTaskIds": [
+        "C3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C3",
+      "acceptance": "All active recipes, effects, animations and integrations close with evidence.",
+      "evidenceId": "program/P10-08",
+      "ownerTest": "src/parity/content/create-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P11-01",
+      "title": "Schedule modern biomes and blending",
+      "planTaskIds": [
+        "S7"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "S7",
+      "acceptance": "BOP/TerraBlender terrain, colors, resources and generation settings pass.",
+      "evidenceId": "program/P11-01",
+      "ownerTest": "src/parity/simulation/world-and-creatures.test.ts"
+    },
+    {
+      "programTaskId": "P11-02",
+      "title": "Schedule all seven YUNG structure closures",
+      "planTaskIds": [
+        "S7"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "S7",
+      "acceptance": "Every active piece/family/placement/loot/progression requirement passes.",
+      "evidenceId": "program/P11-02",
+      "ownerTest": "src/parity/simulation/world-and-creatures.test.ts"
+    },
+    {
+      "programTaskId": "P11-03",
+      "title": "Schedule Alex Mobs species batches",
+      "planTaskIds": [
+        "S7"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "S7",
+      "acceptance": "Each species/variant has AI, interaction, animation, spawn/drop and persistence evidence.",
+      "evidenceId": "program/P11-03",
+      "ownerTest": "src/parity/simulation/world-and-creatures.test.ts"
+    },
+    {
+      "programTaskId": "P11-04",
+      "title": "Schedule Quark and Supplementaries modules",
+      "planTaskIds": [
+        "C3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C3",
+      "acceptance": "Every enabled module and dynamic material variant closes individually.",
+      "evidenceId": "program/P11-04",
+      "ownerTest": "src/parity/content/create-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P11-05",
+      "title": "Schedule decorative and furniture families",
+      "planTaskIds": [
+        "C3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C3",
+      "acceptance": "Macaw/diagonal/Rechiseled/Create Deco/Design Decor/furniture variants and devices pass.",
+      "evidenceId": "program/P11-05",
+      "ownerTest": "src/parity/content/create-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P11-06",
+      "title": "Schedule inventories death search and leaves",
+      "planTaskIds": [
+        "C3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C3",
+      "acceptance": "Backpacks/storage/corpse/compass/farm-build tools and distinct leaf behaviors pass.",
+      "evidenceId": "program/P11-06",
+      "ownerTest": "src/parity/content/create-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P11-07",
+      "title": "Validate exploration building and recovery",
+      "planTaskIds": [
+        "C3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C3",
+      "acceptance": "Generation, connected/diagonal/multipart visuals, possessions and death recovery coexist.",
+      "evidenceId": "program/P11-07",
+      "ownerTest": "src/parity/content/create-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P11-08",
+      "title": "Review world catalog gate",
+      "planTaskIds": [
+        "C3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C3",
+      "acceptance": "All generated variants and disabled-module placeholders remain accounted for.",
+      "evidenceId": "program/P11-08",
+      "ownerTest": "src/parity/content/create-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P12-01",
+      "title": "Schedule every Artifacts candidate",
+      "planTaskIds": [
+        "C3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C3",
+      "acceptance": "All active accessories/foods/mimic/loot/effect and slot requirements pass.",
+      "evidenceId": "program/P12-01",
+      "ownerTest": "src/parity/content/create-family-closure.test.ts"
+    },
+    {
+      "programTaskId": "P12-02",
+      "title": "Schedule skin armor and accessory composition",
+      "planTaskIds": [
+        "A5"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "A5",
+      "acceptance": "Legacy/slim/classic/3D layers/corpses/backpacks/powersuits and overrides pass.",
+      "evidenceId": "program/P12-02",
+      "ownerTest": "src/parity/presentation/equipment-composition.test.ts"
+    },
+    {
+      "programTaskId": "P12-03",
+      "title": "Schedule inventory HUD recipes and maps",
+      "planTaskIds": [
+        "C5"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C5",
+      "acceptance": "JEI/NEI gestures/HUD/minimaps/world-map modes and profiles pass.",
+      "evidenceId": "program/P12-03",
+      "ownerTest": "src/parity/content/config-and-service-closure.test.ts"
+    },
+    {
+      "programTaskId": "P12-04",
+      "title": "Schedule ambience acoustics and visual packs",
+      "planTaskIds": [
+        "A6"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "A6",
+      "acceptance": "Context audio, reverb, resource packs and each optional shader profile pass.",
+      "evidenceId": "program/P12-04",
+      "ownerTest": "src/parity/presentation/asset-tester.test.ts"
+    },
+    {
+      "programTaskId": "P12-05",
+      "title": "Schedule original service or replacement tracks",
+      "planTaskIds": [
+        "C5"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C5",
+      "acceptance": "Voice/social/presence/auth have distinct functionality and interoperability results.",
+      "evidenceId": "program/P12-05",
+      "ownerTest": "src/parity/content/config-and-service-closure.test.ts"
+    },
+    {
+      "programTaskId": "P12-06",
+      "title": "Validate motion accessibility and device controls",
+      "planTaskIds": [
+        "P5"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "P5",
+      "acceptance": "Touch/controller/key conflicts, reduced cosmetic motion and network-driven animation work correctly.",
+      "evidenceId": "program/P12-06",
+      "ownerTest": "src/parity/packages/feature-preferences.test.ts"
+    },
+    {
+      "programTaskId": "P12-07",
+      "title": "Validate optional profile loading",
+      "planTaskIds": [
+        "P4"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "P4",
+      "acceptance": "Presentation/service modules add no hidden authoritative changes and release resources when disabled.",
+      "evidenceId": "program/P12-07",
+      "ownerTest": "src/parity/packages/lifecycle-transition.test.ts"
+    },
+    {
+      "programTaskId": "P12-08",
+      "title": "Review presentation and service gate",
+      "planTaskIds": [
+        "C5"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C5",
+      "acceptance": "Rights/entitlement/remote-service and exact-visual gaps cannot count as verified parity.",
+      "evidenceId": "program/P12-08",
+      "ownerTest": "src/parity/content/config-and-service-closure.test.ts"
+    },
+    {
+      "programTaskId": "P13-01",
+      "title": "Freeze active integration edges",
+      "planTaskIds": [
+        "C4"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C4",
+      "acceptance": "Every activated dependency/compatibility/resource override edge has endpoints and conditions.",
+      "evidenceId": "program/P13-01",
+      "ownerTest": "src/parity/content/combined-integrations.test.ts"
+    },
+    {
+      "programTaskId": "P13-02",
+      "title": "Validate shared resources and conversions",
+      "planTaskIds": [
+        "S1"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "S1",
+      "acceptance": "Energy/material/ore/tag/food/XP recipes and gun overrides use the effective rules.",
+      "evidenceId": "program/P13-02",
+      "ownerTest": "src/parity/simulation/resource-transactions.test.ts"
+    },
+    {
+      "programTaskId": "P13-03",
+      "title": "Validate moving systems together",
+      "planTaskIds": [
+        "S3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "S3",
+      "acceptance": "Ships/cannons/storage/machines/passengers and world queries share correct transforms.",
+      "evidenceId": "program/P13-03",
+      "ownerTest": "src/parity/simulation/moving-body-gate.test.ts"
+    },
+    {
+      "programTaskId": "P13-04",
+      "title": "Validate player systems together",
+      "planTaskIds": [
+        "S6"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "S6",
+      "acceptance": "Armor/artifacts/skins/flight/swimming/death/movement and animation layers compose.",
+      "evidenceId": "program/P13-04",
+      "ownerTest": "src/parity/simulation/environment-state.test.ts"
+    },
+    {
+      "programTaskId": "P13-05",
+      "title": "Validate automation defense and computers",
+      "planTaskIds": [
+        "S5"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "S5",
+      "acceptance": "Computers/nuclear control/fields/turrets/explosives/networks preserve ordering and permissions.",
+      "evidenceId": "program/P13-05",
+      "ownerTest": "src/parity/simulation/computer-gate.test.ts"
+    },
+    {
+      "programTaskId": "P13-06",
+      "title": "Validate world generation and progress providers",
+      "planTaskIds": [
+        "S7"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "S7",
+      "acceptance": "Biomes/structures/loot/quests/recipe hints and enabled dimensions agree.",
+      "evidenceId": "program/P13-06",
+      "ownerTest": "src/parity/simulation/world-and-creatures.test.ts"
+    },
+    {
+      "programTaskId": "P13-07",
+      "title": "Validate required combined-world configurations",
+      "planTaskIds": [
+        "C4"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C4",
+      "acceptance": "Both collections work together in one world, including recipe/ID/resource conflicts and supported checkbox combinations. No not-requested disposition is allowed for combined content.",
+      "evidenceId": "program/P13-07",
+      "ownerTest": "src/parity/content/combined-integrations.test.ts"
+    },
+    {
+      "programTaskId": "P13-08",
+      "title": "Review integration closure",
+      "planTaskIds": [
+        "C4"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "C4",
+      "acceptance": "Every required active edge and named multi-system scenario passes without broad pairwise assumptions.",
+      "evidenceId": "program/P13-08",
+      "ownerTest": "src/parity/content/combined-integrations.test.ts"
+    },
+    {
+      "programTaskId": "P14-01",
+      "title": "Pin benchmark devices and workloads",
+      "planTaskIds": [
+        "V1"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "V1",
+      "acceptance": "Named hardware/browser/settings/network/scene manifests and baseline traces exist.",
+      "evidenceId": "program/P14-01",
+      "ownerTest": "src/parity/verification/run-telemetry.test.ts"
+    },
+    {
+      "programTaskId": "P14-02",
+      "title": "Optimize transfer decode and content caches",
+      "planTaskIds": [
+        "P6"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "P6",
+      "acceptance": "Measure bundle/streaming/audio/texture costs and preserve exact required appearance.",
+      "evidenceId": "program/P14-02",
+      "ownerTest": "src/parity/offline/offline-closure.test.ts"
+    },
+    {
+      "programTaskId": "P14-03",
+      "title": "Optimize rendering and animation evaluation",
+      "planTaskIds": [
+        "A4"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "A4",
+      "acceptance": "Batch/instance, cull and use safe LOD; preserve authoritative events and motion timing.",
+      "evidenceId": "program/P14-03",
+      "ownerTest": "src/parity/presentation/renderer-bridge.test.ts"
+    },
+    {
+      "programTaskId": "P14-04",
+      "title": "Optimize simulation networks and AI",
+      "planTaskIds": [
+        "S2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "S2",
+      "acceptance": "Topology, sleep/wake, navigation and generation changes preserve fixtures.",
+      "evidenceId": "program/P14-04",
+      "ownerTest": "src/parity/simulation/network-topology.test.ts"
+    },
+    {
+      "programTaskId": "P14-05",
+      "title": "Optimize physics explosions and replication",
+      "planTaskIds": [
+        "S3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "S3",
+      "acceptance": "Measured broadphase/collider/delta/backpressure work preserves outcomes and ordering.",
+      "evidenceId": "program/P14-05",
+      "ownerTest": "src/parity/simulation/moving-body-gate.test.ts"
+    },
+    {
+      "programTaskId": "P14-06",
+      "title": "Validate repeated module lifecycle",
+      "planTaskIds": [
+        "P3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "P3",
+      "acceptance": "Twenty cycles expose no unbounded memory, listeners, animation/audio or worker growth.",
+      "evidenceId": "program/P14-06",
+      "ownerTest": "src/parity/packages/owned-runtime.test.ts"
+    },
+    {
+      "programTaskId": "P14-07",
+      "title": "Validate failure and background recovery",
+      "planTaskIds": [
+        "F3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "F3",
+      "acceptance": "Offline/quota/corruption/worker/context loss/background resume preserve progress.",
+      "evidenceId": "program/P14-07",
+      "ownerTest": "src/parity/worlds/checkpoint-store.test.ts"
+    },
+    {
+      "programTaskId": "P14-08",
+      "title": "Run sustained soak and interrupted-save trials",
+      "planTaskIds": [
+        "V2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "V2",
+      "acceptance": "After short fixtures pass, run pinned 8-hour minimum mixed workloads plus chunk churn, growing saves, interrupted writes and old-save upgrades. Retain traces/recovery results and freeze duration/device matrix beforehand.",
+      "evidenceId": "program/P14-08",
+      "ownerTest": "src/parity/verification/performance-gates.test.ts"
+    },
+    {
+      "programTaskId": "P14-09",
+      "title": "Review performance envelopes",
+      "planTaskIds": [
+        "V2"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "V2",
+      "acceptance": "All claimed device/scenario budgets pass; unsupported workloads are labelled rather than silently simplified.",
+      "evidenceId": "program/P14-09",
+      "ownerTest": "src/parity/verification/performance-gates.test.ts"
+    },
+    {
+      "programTaskId": "P15-01",
+      "title": "Audit full requirement and rights closure",
+      "planTaskIds": [
+        "V5"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "V5",
+      "acceptance": "No unknown/failed/blocked item remains in a claimed complete parity dimension.",
+      "evidenceId": "program/P15-01",
+      "ownerTest": "src/parity/verification/release-gate.test.ts"
+    },
+    {
+      "programTaskId": "P15-02",
+      "title": "Validate clean installs updates and rollback",
+      "planTaskIds": [
+        "V5"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "V5",
+      "acceptance": "The expanded offline game and its supported feature configurations pass install/native save/export/import where supported/upgrade/remove/restore, preserving original data and same launch flow.",
+      "evidenceId": "program/P15-02",
+      "ownerTest": "src/parity/verification/release-gate.test.ts"
+    },
+    {
+      "programTaskId": "P15-03",
+      "title": "Validate complete multiplayer release suite",
+      "planTaskIds": [
+        "V3"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "V3",
+      "acceptance": "Joining/rejoining/permissions/convergence and services pass under declared capacity.",
+      "evidenceId": "program/P15-03",
+      "ownerTest": "src/parity/verification/local-multiplayer.test.ts"
+    },
+    {
+      "programTaskId": "P15-04",
+      "title": "Complete public extension documentation",
+      "planTaskIds": [
+        "V6"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "V6",
+      "acceptance": "Schemas/APIs/formats/config/animation/events/migrations/tests/budgets are documented.",
+      "evidenceId": "program/P15-04",
+      "ownerTest": "src/parity/verification/extension-conformance.test.ts"
+    },
+    {
+      "programTaskId": "P15-05",
+      "title": "Validate a new independent extension",
+      "planTaskIds": [
+        "V6"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "V6",
+      "acceptance": "A fresh module adds content through public APIs and unloads without base-engine edits.",
+      "evidenceId": "program/P15-05",
+      "ownerTest": "src/parity/verification/extension-conformance.test.ts"
+    },
+    {
+      "programTaskId": "P15-06",
+      "title": "Record support matrix and confidence",
+      "planTaskIds": [
+        "R5"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "R5",
+      "acceptance": "Separate functional/visual/assets/server/save/service/performance claims match evidence.",
+      "evidenceId": "program/P15-06",
+      "ownerTest": "src/parity/reference/host-matrix.test.ts"
+    },
+    {
+      "programTaskId": "P15-07",
+      "title": "Package evidence and optional demonstrations",
+      "planTaskIds": [
+        "V5"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "V5",
+      "acceptance": "Raw in-engine proof is linked; any edited/video explainer is labelled and kept outside game bundles.",
+      "evidenceId": "program/P15-07",
+      "ownerTest": "src/parity/verification/release-gate.test.ts"
+    },
+    {
+      "programTaskId": "P15-08",
+      "title": "Review and publish only when authorized",
+      "planTaskIds": [
+        "V5"
+      ],
+      "mappingKind": "acceptance-owner",
+      "remainingExpansion": "Runtime-confirmed object/state/config/animation/integration packets via C1 where applicable; not execution evidence.",
+      "primaryOwnerTask": "V5",
+      "acceptance": "Release artifact, provenance, changelog and rollback are reviewable; deployment remains separately authorized.",
+      "evidenceId": "program/P15-08",
+      "ownerTest": "src/parity/verification/release-gate.test.ts"
+    }
+  ]
+}

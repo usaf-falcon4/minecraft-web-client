@@ -1,0 +1,544 @@
+{
+  "source": "Fresh integrated-server level.dat after orderly Save and Quit",
+  "levelDatSha256": "0a71fbd0a5fd770b7ea2fba3a2a66ba4e204c398e4617b6b30e4b28164079eec",
+  "dataVersion": 3120,
+  "version": "1.19.2",
+  "seed": "20261128",
+  "generateFeatures": 1,
+  "bonusChest": 0,
+  "mode": 0,
+  "allowCommands": 0,
+  "difficulty": 2,
+  "spawn": [
+    0,
+    71,
+    0
+  ],
+  "player": {
+    "position": [
+      -7.5,
+      70,
+      8.5
+    ],
+    "health": 20,
+    "food": 20,
+    "inventory": [
+      {
+        "Slot": 0,
+        "id": "alexsmobs:animal_dictionary",
+        "Count": 1
+      }
+    ]
+  },
+  "dataPacks": {
+    "Disabled": [],
+    "Enabled": [
+      "vanilla",
+      "mod:betterdungeons",
+      "mod:create_things_and_misc",
+      "mod:supermartijn642configlib",
+      "mod:betteroceanmonuments",
+      "mod:mcwwindows",
+      "mod:immersive_aircraft",
+      "mod:sophisticatedcore",
+      "mod:rubidium",
+      "mod:ritchiesprojectilelib",
+      "mod:xaeroworldmap",
+      "mod:citadel",
+      "mod:alexsmobs",
+      "mod:yungsapi",
+      "mod:mixinextras",
+      "mod:sophisticatedbackpacks",
+      "mod:create_dragon_lib",
+      "mod:createdieselgenerators",
+      "mod:mcwdoors",
+      "mod:betterfortresses",
+      "mod:cloth_config",
+      "mod:corpse",
+      "mod:create_connected",
+      "mod:farmersdelight",
+      "mod:ambientsounds",
+      "mod:mcwfences",
+      "mod:diagonalwindows",
+      "mod:supermartijn642corelib",
+      "mod:lightspeed",
+      "mod:curios",
+      "mod:alloyedguns",
+      "mod:betterstrongholds",
+      "mod:createliquidfuel",
+      "mod:architectury",
+      "mod:refurbished_furniture",
+      "mod:betterendisland",
+      "mod:framework",
+      "mod:fastleafdecay",
+      "mod:bettermineshafts",
+      "mod:geckolib3",
+      "mod:sliceanddice",
+      "mod:essential",
+      "mod:bellsandwhistles",
+      "mod:createbigcannons",
+      "mod:cgm",
+      "mod:rechiseled",
+      "mod:sophisticatedstorage",
+      "mod:jei",
+      "mod:fallingleaves",
+      "mod:comforts",
+      "mod:naturescompass",
+      "mod:artifacts",
+      "mod:design_decor",
+      "mod:rechiseledcreate",
+      "mod:betterdeserttemples",
+      "mod:fusion",
+      "mod:skinlayers3d",
+      "mod:forge",
+      "mod:voicechat",
+      "mod:sound_physics_remastered",
+      "mod:railways",
+      "mod:terrablender",
+      "mod:biomesoplenty",
+      "mod:moonlight",
+      "mod:smarterfarmers",
+      "mod:mousetweaks",
+      "mod:creativecore",
+      "mod:spectrelib",
+      "mod:nethersdelight",
+      "mod:valkyrienskies_sophisticatedstorage_compat",
+      "mod:garnished",
+      "mod:kotlinforforge",
+      "mod:farmersrespite",
+      "mod:flywheel",
+      "mod:effortlessbuilding",
+      "mod:alloyed",
+      "mod:create",
+      "mod:create_dd",
+      "mod:createdeco",
+      "mod:create_central_kitchen",
+      "mod:interiors",
+      "mod:create_crystal_clear",
+      "mod:xaerominimap",
+      "mod:create_sa",
+      "mod:autoreglib",
+      "mod:quark",
+      "mod:supplementaries",
+      "mod:diagonalfences",
+      "mod:canary",
+      "mod:appleskin",
+      "mod:puzzleslib",
+      "mod:valkyrienskies",
+      "mod:vs_eureka",
+      "mod:vs_clockwork",
+      "mod:expandability",
+      "mod:create_enchantment_industry",
+      "mod:createaddition",
+      "Supplementaries Generated Pack",
+      "create_central_kitchen:farmersdelight",
+      "create_central_kitchen:farmersrespite"
+    ]
+  },
+  "modList": [
+    {
+      "ModId": "betterdungeons",
+      "ModVersion": "1.19.2-Forge-3.2.2"
+    },
+    {
+      "ModId": "create_things_and_misc",
+      "ModVersion": "1.0.0"
+    },
+    {
+      "ModId": "supermartijn642configlib",
+      "ModVersion": "1.1.8"
+    },
+    {
+      "ModId": "betteroceanmonuments",
+      "ModVersion": "1.19.2-Forge-2.1.1"
+    },
+    {
+      "ModId": "mcwwindows",
+      "ModVersion": "2.3.0"
+    },
+    {
+      "ModId": "immersive_aircraft",
+      "ModVersion": "0.7.9+1.19.2"
+    },
+    {
+      "ModId": "sophisticatedcore",
+      "ModVersion": "1.19.2-0.6.4.605"
+    },
+    {
+      "ModId": "rubidium",
+      "ModVersion": "0.6.2c"
+    },
+    {
+      "ModId": "ritchiesprojectilelib",
+      "ModVersion": "2.0.0-dev+mc.1.19.2-forge-build.181"
+    },
+    {
+      "ModId": "xaeroworldmap",
+      "ModVersion": "1.39.0"
+    },
+    {
+      "ModId": "citadel",
+      "ModVersion": "2.1.4"
+    },
+    {
+      "ModId": "alexsmobs",
+      "ModVersion": "1.21.1"
+    },
+    {
+      "ModId": "yungsapi",
+      "ModVersion": "1.19.2-Forge-3.8.10"
+    },
+    {
+      "ModId": "mixinextras",
+      "ModVersion": "0.2.0"
+    },
+    {
+      "ModId": "sophisticatedbackpacks",
+      "ModVersion": "1.19.2-3.20.2.1035"
+    },
+    {
+      "ModId": "create_dragon_lib",
+      "ModVersion": "1.4.3"
+    },
+    {
+      "ModId": "createdieselgenerators",
+      "ModVersion": "1.19.2-1.2h"
+    },
+    {
+      "ModId": "mcwdoors",
+      "ModVersion": "1.1.1"
+    },
+    {
+      "ModId": "betterfortresses",
+      "ModVersion": "1.19.2-Forge-1.0.6"
+    },
+    {
+      "ModId": "cloth_config",
+      "ModVersion": "8.3.134"
+    },
+    {
+      "ModId": "corpse",
+      "ModVersion": "1.19.2-1.0.14"
+    },
+    {
+      "ModId": "create_connected",
+      "ModVersion": "0.8.2-mc1.19.2"
+    },
+    {
+      "ModId": "farmersdelight",
+      "ModVersion": "1.19.2-1.2.4"
+    },
+    {
+      "ModId": "ambientsounds",
+      "ModVersion": "5.3.9"
+    },
+    {
+      "ModId": "mcwfences",
+      "ModVersion": "1.1.2"
+    },
+    {
+      "ModId": "diagonalwindows",
+      "ModVersion": "4.0.2"
+    },
+    {
+      "ModId": "supermartijn642corelib",
+      "ModVersion": "1.1.17+a"
+    },
+    {
+      "ModId": "lightspeed",
+      "ModVersion": "1.19.2-1.1.0"
+    },
+    {
+      "ModId": "curios",
+      "ModVersion": "1.19.2-5.1.6.3"
+    },
+    {
+      "ModId": "alloyedguns",
+      "ModVersion": "1.1.0"
+    },
+    {
+      "ModId": "betterstrongholds",
+      "ModVersion": "1.19.2-Forge-3.2.0"
+    },
+    {
+      "ModId": "createliquidfuel",
+      "ModVersion": "2.1.1-1.19.2"
+    },
+    {
+      "ModId": "architectury",
+      "ModVersion": "6.6.92"
+    },
+    {
+      "ModId": "refurbished_furniture",
+      "ModVersion": "1.0.6"
+    },
+    {
+      "ModId": "betterendisland",
+      "ModVersion": "1.19.2-Forge-1.0"
+    },
+    {
+      "ModId": "framework",
+      "ModVersion": "0.7.12"
+    },
+    {
+      "ModId": "fastleafdecay",
+      "ModVersion": "30"
+    },
+    {
+      "ModId": "bettermineshafts",
+      "ModVersion": "1.19.2-Forge-3.2.1"
+    },
+    {
+      "ModId": "geckolib3",
+      "ModVersion": "3.1.40"
+    },
+    {
+      "ModId": "sliceanddice",
+      "ModVersion": "2.4.0"
+    },
+    {
+      "ModId": "essential",
+      "ModVersion": "1.3.4.1"
+    },
+    {
+      "ModId": "bellsandwhistles",
+      "ModVersion": "0.4.4"
+    },
+    {
+      "ModId": "createbigcannons",
+      "ModVersion": "5.5.1+mc.1.19.2-forge"
+    },
+    {
+      "ModId": "cgm",
+      "ModVersion": "1.3.7"
+    },
+    {
+      "ModId": "rechiseled",
+      "ModVersion": "1.1.6"
+    },
+    {
+      "ModId": "sophisticatedstorage",
+      "ModVersion": "1.19.2-0.9.7.765"
+    },
+    {
+      "ModId": "jei",
+      "ModVersion": "11.6.0.1019"
+    },
+    {
+      "ModId": "fallingleaves",
+      "ModVersion": "1.3.1"
+    },
+    {
+      "ModId": "comforts",
+      "ModVersion": "6.0.7+1.19.2"
+    },
+    {
+      "ModId": "naturescompass",
+      "ModVersion": "1.19.2-1.10.0-forge"
+    },
+    {
+      "ModId": "artifacts",
+      "ModVersion": "1.19.2-5.0.6"
+    },
+    {
+      "ModId": "design_decor",
+      "ModVersion": "0.4.0"
+    },
+    {
+      "ModId": "rechiseledcreate",
+      "ModVersion": "1.0.2"
+    },
+    {
+      "ModId": "betterdeserttemples",
+      "ModVersion": "1.19.2-Forge-2.2.2"
+    },
+    {
+      "ModId": "fusion",
+      "ModVersion": "1.1.1"
+    },
+    {
+      "ModId": "skinlayers3d",
+      "ModVersion": "1.6.7"
+    },
+    {
+      "ModId": "forge",
+      "ModVersion": "43.4.0"
+    },
+    {
+      "ModId": "minecraft",
+      "ModVersion": "1.19.2"
+    },
+    {
+      "ModId": "voicechat",
+      "ModVersion": "1.19.2-2.5.22"
+    },
+    {
+      "ModId": "sound_physics_remastered",
+      "ModVersion": "1.19.2-1.4.5"
+    },
+    {
+      "ModId": "railways",
+      "ModVersion": "1.6.5+forge-mc1.19.2"
+    },
+    {
+      "ModId": "terrablender",
+      "ModVersion": "2.0.1.136"
+    },
+    {
+      "ModId": "biomesoplenty",
+      "ModVersion": "17.1.1.162"
+    },
+    {
+      "ModId": "moonlight",
+      "ModVersion": "1.19.2-2.3.7"
+    },
+    {
+      "ModId": "smarterfarmers",
+      "ModVersion": "1.19.2-1.7.1"
+    },
+    {
+      "ModId": "mousetweaks",
+      "ModVersion": "2.23"
+    },
+    {
+      "ModId": "creativecore",
+      "ModVersion": "2.11.28"
+    },
+    {
+      "ModId": "spectrelib",
+      "ModVersion": "0.12.8+1.19.2"
+    },
+    {
+      "ModId": "nethersdelight",
+      "ModVersion": "1.19-3.1"
+    },
+    {
+      "ModId": "valkyrienskies_sophisticatedstorage_compat",
+      "ModVersion": "1.19.2-1.0.2-SS0.8"
+    },
+    {
+      "ModId": "garnished",
+      "ModVersion": "1.9.8+1.19.2-forge"
+    },
+    {
+      "ModId": "kotlinforforge",
+      "ModVersion": "3.12.0"
+    },
+    {
+      "ModId": "farmersrespite",
+      "ModVersion": "1.19-2.0"
+    },
+    {
+      "ModId": "flywheel",
+      "ModVersion": "0.6.11-22"
+    },
+    {
+      "ModId": "effortlessbuilding",
+      "ModVersion": "3.5"
+    },
+    {
+      "ModId": "alloyed",
+      "ModVersion": "1.19.2"
+    },
+    {
+      "ModId": "create",
+      "ModVersion": "0.5.1.h"
+    },
+    {
+      "ModId": "create_dd",
+      "ModVersion": "0.1c.Release-Early-Dev"
+    },
+    {
+      "ModId": "createdeco",
+      "ModVersion": "1.3.3-1.19.2"
+    },
+    {
+      "ModId": "create_central_kitchen",
+      "ModVersion": "1.3.11.c"
+    },
+    {
+      "ModId": "interiors",
+      "ModVersion": "0.5.6"
+    },
+    {
+      "ModId": "create_crystal_clear",
+      "ModVersion": "1.19.2-0.2.a"
+    },
+    {
+      "ModId": "xaerominimap",
+      "ModVersion": "24.4.0"
+    },
+    {
+      "ModId": "create_sa",
+      "ModVersion": "2.0.4."
+    },
+    {
+      "ModId": "autoreglib",
+      "ModVersion": "1.8.2-55"
+    },
+    {
+      "ModId": "quark",
+      "ModVersion": "3.4-418"
+    },
+    {
+      "ModId": "supplementaries",
+      "ModVersion": "1.19.2-2.4.20"
+    },
+    {
+      "ModId": "diagonalfences",
+      "ModVersion": "4.2.6"
+    },
+    {
+      "ModId": "canary",
+      "ModVersion": "0.3.3"
+    },
+    {
+      "ModId": "appleskin",
+      "ModVersion": "2.4.2+mc1.19"
+    },
+    {
+      "ModId": "puzzleslib",
+      "ModVersion": "4.4.3"
+    },
+    {
+      "ModId": "valkyrienskies",
+      "ModVersion": "2.1.2-beta.1"
+    },
+    {
+      "ModId": "vs_eureka",
+      "ModVersion": "1.5.1-beta.2"
+    },
+    {
+      "ModId": "vs_clockwork",
+      "ModVersion": "1.19.2-0.1.13-forge-4621aeec07"
+    },
+    {
+      "ModId": "expandability",
+      "ModVersion": "7.0.0"
+    },
+    {
+      "ModId": "create_enchantment_industry",
+      "ModVersion": "1.2.9.e"
+    },
+    {
+      "ModId": "createaddition",
+      "ModVersion": "1.19.2-1.2.3"
+    }
+  ],
+  "registryCounts": {
+    "minecraft:block": 8299,
+    "minecraft:enchantment": 66,
+    "minecraft:entity_type": 345,
+    "minecraft:fluid": 167,
+    "minecraft:item": 9966,
+    "minecraft:memory_module_type": 92,
+    "minecraft:mob_effect": 82,
+    "minecraft:painting_variant": 34,
+    "minecraft:point_of_interest_type": 25,
+    "minecraft:potion": 69,
+    "minecraft:sound_event": 1900,
+    "minecraft:stat_type": 9,
+    "minecraft:villager_profession": 15,
+    "minecraft:worldgen/biome": 130
+  }
+}

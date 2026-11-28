@@ -1,0 +1,525 @@
+{
+  "basis": "Historical installation logs. Values are dated only by their source file and its digest.",
+  "limits": "A marker records what the named log reported. It does not identify all active content, certify current pack bytes or verify fresh Survival progression.",
+  "packs": {
+    "voltz": {
+      "source": "logs/latest.log",
+      "sourceSha256": "e1b99eb38662c03b1bea819d86cdf798f445bf3b0f864d0907730303689b2cbc",
+      "markers": {
+        "forgeVersion": [
+          {
+            "line": 99,
+            "value": "10.13.4.1614"
+          }
+        ],
+        "loaderSuccessMods": [
+          {
+            "line": 1147,
+            "value": "104"
+          }
+        ],
+        "integratedServerVersion": [
+          {
+            "line": 1347,
+            "value": "1.7.10"
+          }
+        ],
+        "dimensionLoad": [
+          {
+            "line": 1355,
+            "value": "0"
+          },
+          {
+            "line": 1356,
+            "value": "-100"
+          },
+          {
+            "line": 1357,
+            "value": "1"
+          },
+          {
+            "line": 1358,
+            "value": "-1"
+          },
+          {
+            "line": 1359,
+            "value": "-112"
+          },
+          {
+            "line": 1366,
+            "value": "-30"
+          },
+          {
+            "line": 1368,
+            "value": "-20"
+          },
+          {
+            "line": 1370,
+            "value": "-21"
+          },
+          {
+            "line": 1372,
+            "value": "-15"
+          },
+          {
+            "line": 1374,
+            "value": "-22"
+          },
+          {
+            "line": 1376,
+            "value": "-29"
+          },
+          {
+            "line": 1378,
+            "value": "-13"
+          },
+          {
+            "line": 1380,
+            "value": "-18"
+          },
+          {
+            "line": 1382,
+            "value": "-19"
+          },
+          {
+            "line": 1384,
+            "value": "-16"
+          },
+          {
+            "line": 1386,
+            "value": "-17"
+          },
+          {
+            "line": 1388,
+            "value": "-14"
+          },
+          {
+            "line": 1390,
+            "value": "-37"
+          },
+          {
+            "line": 1392,
+            "value": "-35"
+          },
+          {
+            "line": 1394,
+            "value": "-34"
+          },
+          {
+            "line": 1396,
+            "value": "-38"
+          },
+          {
+            "line": 1398,
+            "value": "-43"
+          },
+          {
+            "line": 1400,
+            "value": "-31"
+          },
+          {
+            "line": 1402,
+            "value": "-28"
+          },
+          {
+            "line": 1404,
+            "value": "-41"
+          },
+          {
+            "line": 1406,
+            "value": "-33"
+          },
+          {
+            "line": 1408,
+            "value": "-39"
+          },
+          {
+            "line": 1410,
+            "value": "-40"
+          },
+          {
+            "line": 1412,
+            "value": "-42"
+          },
+          {
+            "line": 1414,
+            "value": "-36"
+          }
+        ],
+        "stopRequested": [
+          {
+            "line": 1626,
+            "value": "Stopping server"
+          }
+        ]
+      },
+      "jeiRegistrationFirstLineByStage": {}
+    },
+    "create-guns-boats": {
+      "source": "logs/latest.log",
+      "sourceSha256": "10eeb11eea8cbaa6004a5a8956332456dc3a02fed9690ce8daf6e37ccb4c915d",
+      "markers": {
+        "forgeVersion": [
+          {
+            "line": 252,
+            "value": "43.4.0"
+          }
+        ],
+        "recipeLogValue": [
+          {
+            "line": 4046,
+            "value": "66"
+          },
+          {
+            "line": 7150,
+            "value": "66"
+          },
+          {
+            "line": 10215,
+            "value": "66"
+          }
+        ],
+        "recipeAdvancementsRemoved": [
+          {
+            "line": 4048,
+            "value": "6297"
+          },
+          {
+            "line": 7152,
+            "value": "6297"
+          },
+          {
+            "line": 10217,
+            "value": "6297"
+          }
+        ],
+        "advancementLogValue": [
+          {
+            "line": 4049,
+            "value": "533"
+          },
+          {
+            "line": 4918,
+            "value": "221"
+          },
+          {
+            "line": 7153,
+            "value": "533"
+          },
+          {
+            "line": 8022,
+            "value": "123"
+          },
+          {
+            "line": 10218,
+            "value": "533"
+          },
+          {
+            "line": 11089,
+            "value": "123"
+          },
+          {
+            "line": 11157,
+            "value": "126"
+          }
+        ],
+        "chiselingRecipes": [
+          {
+            "line": 4050,
+            "value": "64"
+          },
+          {
+            "line": 7154,
+            "value": "64"
+          },
+          {
+            "line": 10219,
+            "value": "64"
+          }
+        ],
+        "integratedServerVersion": [
+          {
+            "line": 4065,
+            "value": "1.19.2"
+          },
+          {
+            "line": 7169,
+            "value": "1.19.2"
+          },
+          {
+            "line": 10235,
+            "value": "1.19.2"
+          }
+        ],
+        "overworldPreparation": [
+          {
+            "line": 4071,
+            "value": "minecraft:overworld"
+          },
+          {
+            "line": 7174,
+            "value": "minecraft:overworld"
+          },
+          {
+            "line": 10240,
+            "value": "minecraft:overworld"
+          }
+        ],
+        "jeiIngredientLogValue": [
+          {
+            "line": 4811,
+            "value": "11049"
+          },
+          {
+            "line": 7907,
+            "value": "11049"
+          },
+          {
+            "line": 10974,
+            "value": "11049"
+          }
+        ],
+        "stopRequested": [
+          {
+            "line": 5071,
+            "value": "Stopping server"
+          },
+          {
+            "line": 8136,
+            "value": "Stopping server"
+          },
+          {
+            "line": 11273,
+            "value": "Stopping server"
+          }
+        ]
+      },
+      "jeiRegistrationFirstLineByStage": {
+        "alexsmobs:alexsmobs": {
+          "item subtypes": 4129,
+          "fluid subtypes": 4193,
+          "ingredients": 4257,
+          "categories": 4322,
+          "recipes": 4580
+        },
+        "artifacts:main": {
+          "item subtypes": 4161,
+          "fluid subtypes": 4225,
+          "ingredients": 4290,
+          "categories": 4354,
+          "recipes": 4612
+        },
+        "cgm:crafting": {
+          "item subtypes": 4149,
+          "fluid subtypes": 4213,
+          "ingredients": 4277,
+          "categories": 4342,
+          "recipes": 4600
+        },
+        "corpse:corpse": {
+          "item subtypes": 4135,
+          "fluid subtypes": 4199,
+          "ingredients": 4263,
+          "categories": 4328,
+          "recipes": 4586
+        },
+        "create:jei_plugin": {
+          "item subtypes": 4171,
+          "fluid subtypes": 4235,
+          "ingredients": 4300,
+          "categories": 4364,
+          "recipes": 4622
+        },
+        "create_central_kitchen:jei_plugin": {
+          "item subtypes": 4175,
+          "fluid subtypes": 4239,
+          "ingredients": 4304,
+          "categories": 4368,
+          "recipes": 4626
+        },
+        "create_connected:jei_plugin": {
+          "item subtypes": 4137,
+          "fluid subtypes": 4201,
+          "ingredients": 4265,
+          "categories": 4330,
+          "recipes": 4588
+        },
+        "create_dd:jei_plugin": {
+          "item subtypes": 4173,
+          "fluid subtypes": 4237,
+          "ingredients": 4302,
+          "categories": 4366,
+          "recipes": 4624
+        },
+        "create_enchantment_industry:jei_plugin": {
+          "item subtypes": 4181,
+          "fluid subtypes": 4245,
+          "ingredients": 4310,
+          "categories": 4374,
+          "recipes": 4633
+        },
+        "createaddition:jei_plugin": {
+          "item subtypes": 4183,
+          "fluid subtypes": 4247,
+          "ingredients": 4312,
+          "categories": 4376,
+          "recipes": 4635
+        },
+        "createbigcannons:jei_plugin": {
+          "item subtypes": 4147,
+          "fluid subtypes": 4211,
+          "ingredients": 4275,
+          "categories": 4340,
+          "recipes": 4598
+        },
+        "createdieselgenerators:jei_plugin": {
+          "item subtypes": 4133,
+          "fluid subtypes": 4197,
+          "ingredients": 4261,
+          "categories": 4326,
+          "recipes": 4584
+        },
+        "curios:curios": {
+          "item subtypes": 4141,
+          "fluid subtypes": 4205,
+          "ingredients": 4269,
+          "categories": 4334,
+          "recipes": 4592
+        },
+        "design_decor:jei_plugin": {
+          "item subtypes": 4163,
+          "fluid subtypes": 4227,
+          "ingredients": 4292,
+          "categories": 4356,
+          "recipes": 4614
+        },
+        "farmersdelight:jei_plugin": {
+          "item subtypes": 4139,
+          "fluid subtypes": 4203,
+          "ingredients": 4267,
+          "categories": 4332,
+          "recipes": 4590
+        },
+        "farmersrespite:jei_plugin": {
+          "item subtypes": 4169,
+          "fluid subtypes": 4233,
+          "ingredients": 4298,
+          "categories": 4362,
+          "recipes": 4620
+        },
+        "garnished:jei_plugin": {
+          "item subtypes": 4167,
+          "fluid subtypes": 4231,
+          "ingredients": 4296,
+          "categories": 4360,
+          "recipes": 4618
+        },
+        "immersive_aircraft:extended_storage": {
+          "item subtypes": 4125,
+          "fluid subtypes": 4189,
+          "ingredients": 4253,
+          "categories": 4318,
+          "recipes": 4576
+        },
+        "jei:debug": {
+          "item subtypes": 4157,
+          "fluid subtypes": 4221,
+          "ingredients": 4285,
+          "categories": 4350,
+          "recipes": 4608
+        },
+        "jei:forge_gui": {
+          "item subtypes": 4159,
+          "fluid subtypes": 4223,
+          "ingredients": 4288,
+          "categories": 4352,
+          "recipes": 4610
+        },
+        "jei:gui": {
+          "item subtypes": 4155,
+          "fluid subtypes": 4219,
+          "ingredients": 4283,
+          "categories": 4348,
+          "recipes": 4606
+        },
+        "jei:internal": {
+          "item subtypes": 4185,
+          "fluid subtypes": 4249,
+          "ingredients": 4314,
+          "categories": 4378,
+          "recipes": 4637
+        },
+        "jei:minecraft": {
+          "item subtypes": 4123,
+          "fluid subtypes": 4187,
+          "ingredients": 4251,
+          "categories": 4316,
+          "recipes": 4574
+        },
+        "nethersdelight:jei_plugin": {
+          "item subtypes": 4165,
+          "fluid subtypes": 4229,
+          "ingredients": 4294,
+          "categories": 4358,
+          "recipes": 4616
+        },
+        "quark:quark": {
+          "item subtypes": 4177,
+          "fluid subtypes": 4241,
+          "ingredients": 4306,
+          "categories": 4370,
+          "recipes": 4628
+        },
+        "rechiseled:chiseling_plugin": {
+          "item subtypes": 4151,
+          "fluid subtypes": 4215,
+          "ingredients": 4279,
+          "categories": 4344,
+          "recipes": 4602
+        },
+        "refurbished_furniture:plugin": {
+          "item subtypes": 4143,
+          "fluid subtypes": 4207,
+          "ingredients": 4271,
+          "categories": 4336,
+          "recipes": 4594
+        },
+        "sliceanddice:jei": {
+          "item subtypes": 4145,
+          "fluid subtypes": 4209,
+          "ingredients": 4273,
+          "categories": 4338,
+          "recipes": 4596
+        },
+        "sophisticatedbackpacks:default": {
+          "item subtypes": 4131,
+          "fluid subtypes": 4195,
+          "ingredients": 4259,
+          "categories": 4324,
+          "recipes": 4582
+        },
+        "sophisticatedcore:default": {
+          "item subtypes": 4127,
+          "fluid subtypes": 4191,
+          "ingredients": 4255,
+          "categories": 4320,
+          "recipes": 4578
+        },
+        "sophisticatedstorage:default": {
+          "item subtypes": 4153,
+          "fluid subtypes": 4217,
+          "ingredients": 4281,
+          "categories": 4346,
+          "recipes": 4604
+        },
+        "supplementaries:jei_plugin": {
+          "item subtypes": 4179,
+          "fluid subtypes": 4243,
+          "ingredients": 4308,
+          "categories": 4372,
+          "recipes": 4631
+        }
+      }
+    }
+  }
+}

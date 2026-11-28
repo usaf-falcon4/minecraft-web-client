@@ -1,0 +1,4361 @@
+[
+  {
+    "id": "D-001",
+    "pack": "voltz",
+    "container": "mods/1.7.10/CodeChickenLib-1.7.10-1.1.3.141-universal.jar",
+    "parent": null,
+    "metadataIds": [],
+    "decision": "capability",
+    "requiredOutcome": "Legacy rendering, items, containers, world and event services consumed by the ChickenBones ecosystem.",
+    "topLevelCoverageId": "V-001",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-002",
+    "pack": "voltz",
+    "container": "mods/1.7.10/CodingLib-0.2.8b51.jar",
+    "parent": null,
+    "metadataIds": [],
+    "decision": "capability",
+    "requiredOutcome": "Pinned shared multipart/redstone utilities; resolve consumed API and observable outcomes.",
+    "topLevelCoverageId": "V-002",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-003",
+    "pack": "voltz",
+    "container": "mods/1.7.10/ForgeMultipart-1.7.10-1.2.0.345-universal.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "ForgeMultipart",
+        "version": "1.2.0.345"
+      },
+      {
+        "id": "McMultipart",
+        "version": "1.2.0.345"
+      },
+      {
+        "id": "ForgeMicroblock",
+        "version": "1.2.0.345"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Multipart and Microblocks IDs, shapes/covers, shared-space placement/collision, occlusion and redstone.",
+    "topLevelCoverageId": "V-003",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-004",
+    "pack": "voltz",
+    "container": "mods/1.7.10/MrTJPCore-1.1.0.33-universal.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "MrTJPCoreMod",
+        "version": "1.1.0.33"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "ProjectRed common math/config, network and support APIs.",
+    "topLevelCoverageId": "V-004",
+    "dependencyEdgeCount": 1,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-005",
+    "pack": "voltz",
+    "container": "mods/ae2stuff-rv3-0.5.1.9-mc1.7.10.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "ae2stuff",
+        "version": "0.5.1.9"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "AE2 machines, processing utilities, patterns and network integrations; preserve device recipes, power, storage and persistence.",
+    "topLevelCoverageId": "V-005",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-006",
+    "pack": "voltz",
+    "container": "mods/AOBD-2.9.2.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "aobd",
+        "version": "2.9.2"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Dynamically generated ore-dictionary materials, dusts, tints and processing recipes for installed metals.",
+    "topLevelCoverageId": "V-006",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-007",
+    "pack": "voltz",
+    "container": "mods/appliedenergistics2-rv3-beta-6.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "appliedenergistics2",
+        "version": "rv3-beta-6"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "ME power/channels, grids, terminals, storage cells, patterns, crafting CPUs, security and registered spatial systems.",
+    "topLevelCoverageId": "V-007",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-008",
+    "pack": "voltz",
+    "container": "mods/bdlib-1.7.10-1.9.8-GTNH.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "bdlib",
+        "version": "1.9.8-GTNH"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "AE2 Stuff machine/UI/network/config support from the installed GTNH-labelled build.",
+    "topLevelCoverageId": "V-008",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-009",
+    "pack": "voltz",
+    "container": "mods/BetterInvalidSession-1.7.10-1.0.3.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "BetterInvalidSession",
+        "version": "1.0.3"
+      }
+    ],
+    "decision": "session",
+    "requiredOutcome": "Session failure messages, ReAuth-aware recovery and settings through the supported web identity path.",
+    "topLevelCoverageId": "V-009",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-010",
+    "pack": "voltz",
+    "container": "mods/BetterQuesting-3.0.328.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "betterquesting",
+        "version": "3.0.328"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Quest editor, graph, tasks, rewards, parties, repeat/visibility rules and progress; resolve active default database and stale references.",
+    "topLevelCoverageId": "V-010",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-011",
+    "pack": "voltz",
+    "container": "mods/BigReactors-0.4.3A.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "BigReactors",
+        "version": "0.4.3A"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Reactor/turbine multiblocks, fuels, cooling, control rods, waste, ports, computer integration and destruction/rebuild in 0.4.3A.",
+    "topLevelCoverageId": "V-011",
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-012",
+    "pack": "voltz",
+    "container": "mods/BiomesOPlenty-1.7.10-2.1.0.2308-universal.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "BiomesOPlenty",
+        "version": "2.1.0"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Version-specific biomes, terrain, plants, materials, colors, structures, recipes and generation; legacy and modern catalogs remain distinct.",
+    "topLevelCoverageId": "V-012",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-013",
+    "pack": "voltz",
+    "container": "mods/Carpenter's Blocks v3.3.8.2 - MC 1.7.10.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "CarpentersBlocks",
+        "version": "3.3.8.2"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Shapes, coverings, overlays, dyes, doors/beds, per-face state, collision and selection.",
+    "topLevelCoverageId": "V-013",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-014",
+    "pack": "voltz",
+    "container": "mods/ChickenChunks-1.7.10-1.3.4.19-universal.jar",
+    "parent": null,
+    "metadataIds": [],
+    "decision": "content",
+    "requiredOutcome": "Chunk loaders, ownership, radius, tickets and persistent/offline simulation rules.",
+    "topLevelCoverageId": "V-015",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-015",
+    "pack": "voltz",
+    "container": "mods/Chisel-2.9.5.11.jar",
+    "parent": null,
+    "metadataIds": [],
+    "decision": "content",
+    "requiredOutcome": "All registered carving groups, tools, metadata variants, recipes, connected textures and block geometry.",
+    "topLevelCoverageId": "V-016",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-016",
+    "pack": "voltz",
+    "container": "mods/CodeChickenCore-1.7.10-1.0.7.48-universal.jar",
+    "parent": null,
+    "metadataIds": [],
+    "decision": "reference",
+    "requiredOutcome": "Legacy loading/utilities; preserve consumed NEI/ChickenBones outcomes while replacing JVM patch machinery.",
+    "topLevelCoverageId": "V-017",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-017",
+    "pack": "voltz",
+    "container": "mods/CoFHCore-[1.7.10]3.1.4-329.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "CoFHCore",
+        "version": "3.1.4"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "Registered materials, generation, energy conventions and shared machine/config capabilities consumed by Thermal/MFR.",
+    "topLevelCoverageId": "V-018",
+    "dependencyEdgeCount": 1,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-018",
+    "pack": "voltz",
+    "container": "mods/CraftPresence-Forge-1.7.10-Release-1.9.6.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "craftpresence",
+        "version": "1.9.6"
+      }
+    ],
+    "decision": "service",
+    "requiredOutcome": "Presence text/state/images and controls; desktop Discord IPC needs an explicit supported companion or alternative.",
+    "topLevelCoverageId": "V-019",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [
+      "lib/amd64-OpenBSD-clang/jni/libjunixsocket-native-2.5.1.so",
+      "lib/amd64-NetBSD-clang/jni/libjunixsocket-native-2.5.1.so",
+      "lib/aarch64-Windows10-clang/jni/junixsocket-native-2.5.1.dll",
+      "lib/amd64-Windows10-clang/jni/junixsocket-native-2.5.1.dll",
+      "lib/riscv64-Linux-clang/jni/libjunixsocket-native-2.5.1.so",
+      "lib/riscv64-Linux-clang/jni/libjunixsocket-native-2.5.1.nodeps.so",
+      "lib/s390x-Linux-clang/jni/libjunixsocket-native-2.5.1.so",
+      "lib/s390x-Linux-clang/jni/libjunixsocket-native-2.5.1.nodeps.so",
+      "lib/ppc64le-Linux-clang/jni/libjunixsocket-native-2.5.1.so",
+      "lib/ppc64le-Linux-clang/jni/libjunixsocket-native-2.5.1.nodeps.so",
+      "lib/amd64-DragonFlyBSD-clang/jni/libjunixsocket-native-2.5.1.so",
+      "lib/amd64-FreeBSD-clang/jni/libjunixsocket-native-2.5.1.so",
+      "lib/amd64-FreeBSD-clang/jni/libjunixsocket-native-2.5.1.nodeps.so",
+      "lib/amd64-SunOS-clang/jni/libjunixsocket-native-2.5.1.so",
+      "lib/aarch64-Linux-clang/jni/libjunixsocket-native-2.5.1.so",
+      "lib/aarch64-Linux-clang/jni/libjunixsocket-native-2.5.1.nodeps.so",
+      "lib/arm-Linux-clang/jni/libjunixsocket-native-2.5.1.so",
+      "lib/arm-Linux-clang/jni/libjunixsocket-native-2.5.1.nodeps.so",
+      "lib/amd64-Linux-clang/jni/libjunixsocket-native-2.5.1.so",
+      "lib/amd64-Linux-clang/jni/libjunixsocket-native-2.5.1.nodeps.so",
+      "lib/aarch64-MacOSX-clang/jni/libjunixsocket-native-2.5.1.dylib",
+      "lib/x86_64-MacOSX-clang/jni/libjunixsocket-native-2.5.1.dylib"
+    ],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-019",
+    "pack": "voltz",
+    "container": "mods/CraftTweaker-1.7.10-3.1.0-legacy.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "MineTweaker3",
+        "version": "1.7.10-3.1.0"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "Effective recipes and an extensible recipe-patch contract; no loose scripts observed, but generated/default handlers remain relevant.",
+    "topLevelCoverageId": "V-020",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-020",
+    "pack": "voltz",
+    "container": "mods/CustomMainMenu-MC1.7.10-1.9.2.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "CustomMainMenu",
+        "version": "1.9.2"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Configured menu layout, button actions, texts, images, scaling and the three local menu images.",
+    "topLevelCoverageId": "V-021",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-021",
+    "pack": "voltz",
+    "container": "mods/Dynamic Lights-1.3.9a-MC1.7.10.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "DynamicLights",
+        "version": "1.3.9a-MC1.7.10"
+      }
+    ],
+    "decision": "visual",
+    "requiredOutcome": "Configured held/dropped/equipped light sources, brightness, water behavior, updates and toggles.",
+    "topLevelCoverageId": "V-022",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-022",
+    "pack": "voltz",
+    "container": "mods/ExtraCells-1.7.10-2.3.14b200.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "extracells",
+        "version": "2.3.14"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Expanded AE2 item/fluid storage, buses, terminals, capacities and crafting integration.",
+    "topLevelCoverageId": "V-023",
+    "dependencyEdgeCount": 1,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-023",
+    "pack": "voltz",
+    "container": "mods/ExtraPlanets-1.7.10-2.1.3.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "ExtraPlanets",
+        "version": "1.7.10-2.1.3"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Registered dimensions, rockets, environments, suits, resources, machines, mobs, structures and progression.",
+    "topLevelCoverageId": "V-024",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-024",
+    "pack": "voltz",
+    "container": "mods/extrautilities-1.2.12.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "ExtraUtilities",
+        "version": "1.2.12"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Registered generators, pipes/nodes/filters, utility blocks, tools/items and world/dimensional mechanics.",
+    "topLevelCoverageId": "V-025",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-025",
+    "pack": "voltz",
+    "container": "mods/Galacticraft-Planets-1.7-3.0.12.504.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "GalacticraftMars",
+        "version": "3.0.12"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Planet destinations, rocket tiers, landers, environmental rules, mobs/dungeons and progression.",
+    "topLevelCoverageId": "V-026",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-026",
+    "pack": "voltz",
+    "container": "mods/GalacticraftCore-1.7-3.0.12.504.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "GalacticraftCore",
+        "version": "3.0.12"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Rocket travel, navigation, oxygen, equipment, vehicles, machines, dimensions, GUIs and energy integration.",
+    "topLevelCoverageId": "V-027",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-027",
+    "pack": "voltz",
+    "container": "mods/ICBM-classic-1.7.10-2.16.4b3.jar",
+    "parent": null,
+    "metadataIds": [],
+    "decision": "content",
+    "requiredOutcome": "Every missile, explosive, launcher, targeting/radar/control device and defense interaction; freeze damage, range, costs and persistence.",
+    "topLevelCoverageId": "V-028",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-028",
+    "pack": "voltz",
+    "container": "mods/InventoryTweaks-1.59-dev-152.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "inventorytweaks",
+        "version": "1.59-dev-152-cf6e263"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Sorting, refill, rules, hotkeys and stack transactions across every installed container.",
+    "topLevelCoverageId": "V-029",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-029",
+    "pack": "voltz",
+    "container": "mods/ironchest-1.7.10-6.0.62.742-universal.jar",
+    "parent": null,
+    "metadataIds": [],
+    "decision": "content",
+    "requiredOutcome": "Chest tiers/capacities, upgrades, GUIs/models, drop contents and transfer integrations.",
+    "topLevelCoverageId": "V-030",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-030",
+    "pack": "voltz",
+    "container": "mods/itlt-1.7.x-1.0.3.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "itlt",
+        "version": "1.7.x-1.0.3"
+      }
+    ],
+    "decision": "visual",
+    "requiredOutcome": "Configured branding/title/icon, startup messages and welcome/settings behavior applicable to web deployment.",
+    "topLevelCoverageId": "V-031",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-031",
+    "pack": "voltz",
+    "container": "mods/Mekanism-1.7.10-9.1.2-kmecpp.3.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "Mekanism",
+        "version": "9.1.2-kmecpp"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Patched machine tiers, ore processing, gases/fluids, transport, energy, storage, tools and registered generators; retain patch differences.",
+    "topLevelCoverageId": "V-032",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-032",
+    "pack": "voltz",
+    "container": "mods/MicdoodleCore-1.7-3.0.12.504.jar",
+    "parent": null,
+    "metadataIds": [],
+    "decision": "capability",
+    "requiredOutcome": "Galacticraft player/world/travel effects; replace loading and bytecode-transform implementations.",
+    "topLevelCoverageId": "V-033",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-033",
+    "pack": "voltz",
+    "container": "mods/MineFactoryReloaded-[1.7.10]2.8.1-174.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "MineFactoryReloaded",
+        "version": "2.8.1"
+      },
+      {
+        "id": "MineFactoryReloaded|CompatAppliedEnergistics",
+        "version": "2.8.1"
+      },
+      {
+        "id": "MineFactoryReloaded|CompatAtum",
+        "version": "2.8.1"
+      },
+      {
+        "id": "MineFactoryReloaded|CompatBackTools",
+        "version": "2.8.1"
+      },
+      {
+        "id": "MineFactoryReloaded|CompatBuildCraft",
+        "version": "2.8.1"
+      },
+      {
+        "id": "MineFactoryReloaded|CompatChococraft",
+        "version": "2.8.1"
+      },
+      {
+        "id": "MineFactoryReloaded|CompatExtraBiomes",
+        "version": "2.8.1"
+      },
+      {
+        "id": "MineFactoryReloaded|CompatForestry",
+        "version": "2.8.1"
+      },
+      {
+        "id": "MineFactoryReloaded|CompatForestryPre",
+        "version": "2.8.1"
+      },
+      {
+        "id": "MineFactoryReloaded|CompatForgeMicroblock",
+        "version": "2.8.1"
+      },
+      {
+        "id": "MineFactoryReloaded|CompatIC2",
+        "version": "2.8.1"
+      },
+      {
+        "id": "MineFactoryReloaded|CompatMagicalCrops",
+        "version": "2.8.1"
+      },
+      {
+        "id": "MineFactoryReloaded|CompatMystcraft",
+        "version": "2.8.1"
+      },
+      {
+        "id": "MineFactoryReloaded|CompatPams",
+        "version": "2.8.1"
+      },
+      {
+        "id": "MineFactoryReloaded|CompatRailcraft",
+        "version": "2.8.1"
+      },
+      {
+        "id": "MineFactoryReloaded|CompatRP2",
+        "version": "2.8.1"
+      },
+      {
+        "id": "MineFactoryReloaded|CompatSufficientBiomes",
+        "version": "2.8.1"
+      },
+      {
+        "id": "MineFactoryReloaded|CompatThaumcraft",
+        "version": "2.8.1"
+      },
+      {
+        "id": "MineFactoryReloaded|CompatThermalExpansion",
+        "version": "2.8.1"
+      },
+      {
+        "id": "MineFactoryReloaded|CompatTwilightForest",
+        "version": "2.8.1"
+      },
+      {
+        "id": "MineFactoryReloaded|CompatVanilla",
+        "version": "2.8.1"
+      },
+      {
+        "id": "MineFactoryReloaded|CompatXyCraft",
+        "version": "2.8.1"
+      },
+      {
+        "id": "MFR Compat Extra Trees",
+        "version": "2.8.1"
+      },
+      {
+        "id": "MineFactoryReloaded|CompatProjRed",
+        "version": "2.8.1"
+      },
+      {
+        "id": "MFR Compat Forestry Trees",
+        "version": "2.8.1"
+      },
+      {
+        "id": "MineFactoryReloaded|CompatTConstruct",
+        "version": "2.8.1"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Farming/animal/mob/processing machines, fluids, power, RedNet, range upgrades and activated integrations.",
+    "topLevelCoverageId": "V-034",
+    "dependencyEdgeCount": 25,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-034",
+    "pack": "voltz",
+    "container": "mods/ModTweaker2-0.9.6.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "modtweaker2",
+        "version": "0.9.6"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "Installed custom-machine recipe handlers, ordering and conditions through declarative web recipe adapters.",
+    "topLevelCoverageId": "V-035",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-035",
+    "pack": "voltz",
+    "container": "mods/ModularPowersuits-1.7.10-0.11.1.117.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "powersuits",
+        "version": "1.7.10-0.11.1.117"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Armor/tool modules, energy/heat/weight, movement/flight, upgrades, colors, glow/transparency and animations.",
+    "topLevelCoverageId": "V-036",
+    "dependencyEdgeCount": 18,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-036",
+    "pack": "voltz",
+    "container": "mods/mw-1.11.7.7_mc1.7.10.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "mw",
+        "version": "1.11.7.7"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Vic firearms, ammo/magazines, attachments, reload phases, aiming/recoil, sounds, poses and configured damage.",
+    "topLevelCoverageId": "V-037",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-037",
+    "pack": "voltz",
+    "container": "mods/neiaddons-1.12.14.40-mc1.7.10.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "NEIAddons",
+        "version": "1.12.14.40"
+      },
+      {
+        "id": "NEIAddons|Forestry",
+        "version": "1.12.14.40"
+      },
+      {
+        "id": "NEIAddons|CraftingTables",
+        "version": "1.12.14.40"
+      },
+      {
+        "id": "NEIAddons|AE",
+        "version": "1.12.14.40"
+      },
+      {
+        "id": "NEIAddons|ExtraBees",
+        "version": "1.12.14.40"
+      },
+      {
+        "id": "NEIAddons|MiscPeripherals",
+        "version": "1.12.14.40"
+      },
+      {
+        "id": "NEIAddons|ExNihilo",
+        "version": "1.12.14.40"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Activated NEI recipe handlers, pattern/transfer shortcuts and installed integrations; absent consumers stay inactive.",
+    "topLevelCoverageId": "V-038",
+    "dependencyEdgeCount": 6,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-038",
+    "pack": "voltz",
+    "container": "mods/NoMoreRecipeConflict-0.3(1.7.10).jar",
+    "parent": null,
+    "metadataIds": [],
+    "decision": "content",
+    "requiredOutcome": "Multiple crafting outcomes, cycling/selection UI and deterministic server-confirmed recipe choice.",
+    "topLevelCoverageId": "V-039",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-039",
+    "pack": "voltz",
+    "container": "mods/NotEnoughItems-1.7.10-1.0.5.120-universal.jar",
+    "parent": null,
+    "metadataIds": [],
+    "decision": "content",
+    "requiredOutcome": "Catalog/search, recipe/use views, overlays, installed handlers, controls and permitted utility actions.",
+    "topLevelCoverageId": "V-040",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-040",
+    "pack": "voltz",
+    "container": "mods/NotEnoughResources-1.7.10-0.1.0-122.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "neresources",
+        "version": ""
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Ore/resource distributions and drop-information displays for the actual profile and world.",
+    "topLevelCoverageId": "V-041",
+    "dependencyEdgeCount": 1,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-041",
+    "pack": "voltz",
+    "container": "mods/NuclearCraft-1.9g--1.7.10.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "NuclearCraft",
+        "version": "1.9g"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Legacy 1.9g materials, nuclear/processing machinery, recipes, heat, energy and active hazards.",
+    "topLevelCoverageId": "V-042",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-042",
+    "pack": "voltz",
+    "container": "mods/Numina-0.4.1.0-kmecpp-3.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "numina",
+        "version": "0.4.1.0"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "Patched powersuit configuration/player/render support and corrected animations.",
+    "topLevelCoverageId": "V-043",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-043",
+    "pack": "voltz",
+    "container": "mods/OpenBlocks-1.7.10-1.6.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "OpenBlocks",
+        "version": "1.6"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Every enabled utility, movement, tank/XP, grave, painting and automation object with config and persistence.",
+    "topLevelCoverageId": "V-044",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-044",
+    "pack": "voltz",
+    "container": "mods/OpenComputers-MC1.7.10-1.7.5.1356-universal-kmecpp.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "OpenComputers",
+        "version": "1.7.5.1290"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Executable Lua computers/robots, components, terminals/input, power, boot media, virtual disks, timers/events and installed adapters.",
+    "topLevelCoverageId": "V-045",
+    "dependencyEdgeCount": 12,
+    "nativePaths": [
+      "assets/opencomputers/lib/lua52/native.32.arm.so",
+      "assets/opencomputers/lib/lua52/native.32.bsd.so",
+      "assets/opencomputers/lib/lua52/native.32.dll",
+      "assets/opencomputers/lib/lua52/native.32.dylib",
+      "assets/opencomputers/lib/lua52/native.32.so",
+      "assets/opencomputers/lib/lua52/native.64.bsd.so",
+      "assets/opencomputers/lib/lua52/native.64.dll",
+      "assets/opencomputers/lib/lua52/native.64.dylib",
+      "assets/opencomputers/lib/lua52/native.64.so",
+      "assets/opencomputers/lib/lua53/native.32.bsd.so",
+      "assets/opencomputers/lib/lua53/native.32.dll",
+      "assets/opencomputers/lib/lua53/native.32.dylib",
+      "assets/opencomputers/lib/lua53/native.32.so",
+      "assets/opencomputers/lib/lua53/native.64.bsd.so",
+      "assets/opencomputers/lib/lua53/native.64.dll",
+      "assets/opencomputers/lib/lua53/native.64.dylib",
+      "assets/opencomputers/lib/lua53/native.64.so"
+    ],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-045",
+    "pack": "voltz",
+    "container": "mods/OpenModsLib-1.7.10-0.10.1.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "OpenMods",
+        "version": "0.10.1"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "OpenBlocks event, inventory, fluid, GUI, rendering and persistence support.",
+    "topLevelCoverageId": "V-046",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-046",
+    "pack": "voltz",
+    "container": "mods/OpenModularTurrets-1.7.10-2.2.11-245.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "openmodularturrets",
+        "version": "2.2.11-245"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Turret tiers/heads/bases, upgrades, ammo/energy, targeting/trust, animation, damage and defense interactions.",
+    "topLevelCoverageId": "V-047",
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-047",
+    "pack": "voltz",
+    "container": "mods/OptiFineFixer-1.7.10-1.0.2.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "OptiFineFixer",
+        "version": "1.0.2"
+      }
+    ],
+    "decision": "reference",
+    "requiredOutcome": "Observable patch outcome if activated; no OptiFine JAR was observed and Java patch injection need not be ported.",
+    "topLevelCoverageId": "V-048",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-048",
+    "pack": "voltz",
+    "container": "mods/p455w0rdslib-1.7.10-1.0.4.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "p455w0rdlib",
+        "version": "1.7.10-0.0.1a"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "Wireless Crafting Terminal support, config/UI and integration contracts.",
+    "topLevelCoverageId": "V-049",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-049",
+    "pack": "voltz",
+    "container": "mods/PhysicaCore-1.7.10-1.5.6-0.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "physica",
+        "version": "1.7.10-1.5.6-0"
+      },
+      {
+        "id": "physicaforcefields",
+        "version": "1.7.10-1.5.6-0"
+      },
+      {
+        "id": "physicanuclearphysics",
+        "version": "1.7.10-1.5.6-0"
+      },
+      {
+        "id": "physicamissiles",
+        "version": "1.7.10-1.5.6-0"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Actual electrical/material/machine/network registrations; reconcile multiple declared Physica modules against runtime ownership.",
+    "topLevelCoverageId": "V-050",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-050",
+    "pack": "voltz",
+    "container": "mods/PhysicaForcefield-1.7.10-1.5.6-0.jar",
+    "parent": null,
+    "metadataIds": [],
+    "decision": "content",
+    "requiredOutcome": "Field projectors/shapes/modules, permissions, consumption and entity/projectile/explosion interaction.",
+    "topLevelCoverageId": "V-051",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-051",
+    "pack": "voltz",
+    "container": "mods/PhysicaNuclearPhysics-1.7.10-1.5.6-0.jar",
+    "parent": null,
+    "metadataIds": [],
+    "decision": "content",
+    "requiredOutcome": "Nuclear devices/reactions/fuels, heat/hazards where active, output, GUIs, multiblocks and material chains.",
+    "topLevelCoverageId": "V-052",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-052",
+    "pack": "voltz",
+    "container": "mods/PlayerAPI-1.7.10-1.4.jar",
+    "parent": null,
+    "metadataIds": [],
+    "decision": "capability",
+    "requiredOutcome": "Consumed player/render/movement hook outcomes through explicit web services.",
+    "topLevelCoverageId": "V-053",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-053",
+    "pack": "voltz",
+    "container": "mods/ProjectRed-1.7.10-4.7.0pre12.95-Base.jar",
+    "parent": null,
+    "metadataIds": [],
+    "decision": "content",
+    "requiredOutcome": "Core materials/tools and visible registrations/recipes shared by installed ProjectRed modules.",
+    "topLevelCoverageId": "V-054",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-054",
+    "pack": "voltz",
+    "container": "mods/ProjectRed-1.7.10-4.7.0pre12.95-Integration.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "ProjRed|Transmission",
+        "version": "4.7.0pre12.95"
+      },
+      {
+        "id": "ProjRed|Integration",
+        "version": "4.7.0pre12.95"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Logic gates, timers/latches, colored/bundled transmission, propagation timing and multipart connections.",
+    "topLevelCoverageId": "V-055",
+    "dependencyEdgeCount": 7,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-055",
+    "pack": "voltz",
+    "container": "mods/ProjectRed-1.7.10-4.7.0pre12.95-Lighting.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "ProjRed|Illumination",
+        "version": "4.7.0pre12.95"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "All lamp/colors/inversion/redstone states, placement, multipart interaction and emitted lighting.",
+    "topLevelCoverageId": "V-056",
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-056",
+    "pack": "voltz",
+    "container": "mods/ReAuth-1.7.10-Forge-4.0.3.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "reauth",
+        "version": "4.0.3"
+      }
+    ],
+    "decision": "session",
+    "requiredOutcome": "Expiry detection, supported reauthentication and reconnect; replace legacy Java credential UI.",
+    "topLevelCoverageId": "V-057",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-057",
+    "pack": "voltz",
+    "container": "mods/ResourceLoader-MC1.7.10-1.3.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "ResourceLoader",
+        "version": "1.3"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "Loose resource domains, override precedence, reload and menu resource behavior.",
+    "topLevelCoverageId": "V-058",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-058",
+    "pack": "voltz",
+    "container": "mods/StandardExpansion-3.0.181.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "bq_standard",
+        "version": "3.0.181"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Active quest task/reward/import/theme types, loot tiers, commands, consumption and detection rules.",
+    "topLevelCoverageId": "V-059",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-059",
+    "pack": "voltz",
+    "container": "mods/ThermalDynamics-[1.7.10]1.2.1-172.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "ThermalDynamics",
+        "version": "1.2.1"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Item/fluid/energy ducts, servos/retrievers, filters, routing, throughput, modes and network rebuild/save.",
+    "topLevelCoverageId": "V-060",
+    "dependencyEdgeCount": 1,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-060",
+    "pack": "voltz",
+    "container": "mods/ThermalExpansion-[1.7.10]4.1.5-248.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "ThermalExpansion",
+        "version": "4.1.5"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Machines, dynamos, augments, side colors/config, redstone modes, portable resources/tools and recipes in 4.1.5.",
+    "topLevelCoverageId": "V-061",
+    "dependencyEdgeCount": 1,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-061",
+    "pack": "voltz",
+    "container": "mods/ThermalFoundation-[1.7.10]1.2.6-118.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "ThermalFoundation",
+        "version": "1.2.6"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Metals, ores, materials, fluids, tools/equipment, recipes and configured generation.",
+    "topLevelCoverageId": "V-062",
+    "dependencyEdgeCount": 1,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-062",
+    "pack": "voltz",
+    "container": "mods/VoltzCommunityModpack-1.0.8.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "voltz-community-modpack",
+        "version": "1.0.8"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Default settings/server-list seeding without overwriting user choices on pack update.",
+    "topLevelCoverageId": "V-063",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-063",
+    "pack": "voltz",
+    "container": "mods/VoltzEngine-1.7.10-1.11.0b491.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "VoltzEngine",
+        "version": "1.7.10-1.11.0b491"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "Conditionally registered materials/content and shared ICBM engine effects; retain actual outputs before replacing infrastructure.",
+    "topLevelCoverageId": "V-064",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-064",
+    "pack": "voltz",
+    "container": "mods/Waila-1.5.10_1.7.10.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "waila",
+        "version": "1.5.10_1.7.10"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Target overlays and installed identity/machine/inventory/fluid providers with permissions and server sync.",
+    "topLevelCoverageId": "V-065",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-065",
+    "pack": "voltz",
+    "container": "mods/WirelessCraftingTerminal-1.7.10-rv3-1.8.7.9b.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "ae2wct",
+        "version": "1.7.10-rv3-1.8.7.5b"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Wireless crafting UI, linking, charge/range/dimension rules and item-state persistence; reconcile internal/filename versions.",
+    "topLevelCoverageId": "V-066",
+    "dependencyEdgeCount": 1,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-066",
+    "pack": "voltz",
+    "container": "mods/Xaeros_Minimap_FP21.10.27_Forge_1.7.10.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "XaeroMinimapFair",
+        "version": "21.10.27"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Fair-play minimap, terrain, waypoints and enforced restrictions; preserve separation from full-edition radar/caves.",
+    "topLevelCoverageId": "V-067",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-067",
+    "pack": "create-guns-boats",
+    "container": "mods/alexsmobs-1.21.1.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "alexsmobs",
+        "version": "1.21.1"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Each species/variant, spawning, AI, tame/breed/interact behavior, animations, drops/effects and biome integrations.",
+    "topLevelCoverageId": "C-001",
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-068",
+    "pack": "create-guns-boats",
+    "container": "mods/alloyed-1.19.2-v1.5a.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "alloyed",
+        "version": "1.19.2"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Bronze/steel processing, materials/tools/decor, exact recipes/proportions and food-mod integrations.",
+    "topLevelCoverageId": "C-002",
+    "dependencyEdgeCount": 5,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-069",
+    "pack": "create-guns-boats",
+    "container": "mods/alloyedguns-1.1.0-1.19.2.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "alloyedguns",
+        "version": "1.1.0"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Flintlock/musket and CGM gun/recipe/model/texture overrides; freeze selected resource precedence and effective stats.",
+    "topLevelCoverageId": "C-003",
+    "dependencyEdgeCount": 6,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-070",
+    "pack": "create-guns-boats",
+    "container": "mods/AmbientSounds_FORGE_v5.3.9_mc1.19.2.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "ambientsounds",
+        "version": "5.3.9"
+      }
+    ],
+    "decision": "visual",
+    "requiredOutcome": "Contextual ambience selection, layering, fades, attenuation, settings and bounded audio loading.",
+    "topLevelCoverageId": "C-004",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-071",
+    "pack": "create-guns-boats",
+    "container": "mods/appleskin-forge-mc1.19-2.4.2.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "appleskin",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "visual",
+    "requiredOutcome": "Hunger/saturation/exhaustion and food-preview HUD/tooltips with server-supported values.",
+    "topLevelCoverageId": "C-005",
+    "dependencyEdgeCount": 1,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-072",
+    "pack": "create-guns-boats",
+    "container": "mods/architectury-6.6.92-forge.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "architectury",
+        "version": "6.6.92"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "Consumed cross-loader registration, events, data and network services.",
+    "topLevelCoverageId": "C-006",
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-073",
+    "pack": "create-guns-boats",
+    "container": "mods/artifacts-1.19.2-5.0.6.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "artifacts",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "All accessory/food/mimic candidates, Curios slots, effects, equipped models, campsites, loot and stacking/unequip cleanup.",
+    "topLevelCoverageId": "C-007",
+    "dependencyEdgeCount": 4,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-074",
+    "pack": "create-guns-boats",
+    "container": "mods/artifacts-1.19.2-5.0.6.jar!/META-INF/jarjar/expandability-forge-7.0.0.jar",
+    "parent": "mods/artifacts-1.19.2-5.0.6.jar",
+    "metadataIds": [
+      {
+        "id": "expandability",
+        "version": "7.0.0"
+      }
+    ],
+    "decision": "replace-ability-capability",
+    "requiredOutcome": "Preserve movement/fluid/player effect hooks consumed by Artifacts and their equip/unequip cleanup.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-075",
+    "pack": "create-guns-boats",
+    "container": "mods/artifacts-1.19.2-5.0.6.jar!/META-INF/jarjar/expandability-forge-7.0.0.jar!/META-INF/jars/MixinExtras-0.1.0-rc5.jar",
+    "parent": "mods/artifacts-1.19.2-5.0.6.jar!/META-INF/jarjar/expandability-forge-7.0.0.jar",
+    "metadataIds": [],
+    "decision": "reference-only",
+    "requiredOutcome": "Do not port bytecode injection; preserve the final patched behavior and ordering in explicit services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-076",
+    "pack": "create-guns-boats",
+    "container": "mods/artifacts-1.19.2-5.0.6.jar!/META-INF/jarjar/MixinExtras-0.1.0-rc5.jar",
+    "parent": "mods/artifacts-1.19.2-5.0.6.jar",
+    "metadataIds": [],
+    "decision": "reference-only",
+    "requiredOutcome": "Do not port bytecode injection; preserve the final patched behavior and ordering in explicit services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-077",
+    "pack": "create-guns-boats",
+    "container": "mods/AutoRegLib-1.8.2-55.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "autoreglib",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "Quark 1.19.2 registration/config and shared support; no current Zeta expansion.",
+    "topLevelCoverageId": "C-008",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-078",
+    "pack": "create-guns-boats",
+    "container": "mods/bellsandwhistles-v0.4.4-1.19.2.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "bellsandwhistles",
+        "version": "0.4.4"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Installed industrial/rail fittings, signs, bells/whistles, variants, sounds and interactions.",
+    "topLevelCoverageId": "C-009",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-079",
+    "pack": "create-guns-boats",
+    "container": "mods/BiomesOPlenty-1.19.2-17.1.1.162.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "biomesoplenty",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Version-specific biomes, terrain, plants, materials, colors, structures, recipes and generation; legacy and modern catalogs remain distinct.",
+    "topLevelCoverageId": "C-010",
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-080",
+    "pack": "create-guns-boats",
+    "container": "mods/canary-mc1.19.2-0.3.3.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "canary",
+        "version": "0.3.3"
+      }
+    ],
+    "decision": "reference",
+    "requiredOutcome": "Correct simulation and measured efficiency; replace Java patch implementation.",
+    "topLevelCoverageId": "C-011",
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-081",
+    "pack": "create-guns-boats",
+    "container": "mods/cgm-forge-1.19.2-1.3.7.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "cgm",
+        "version": "1.3.7"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Weapons/ammo/grenades, workbench, attachments, controls, enchantments, aim/reload/recoil and authoritative firing with Alloyed overrides.",
+    "topLevelCoverageId": "C-012",
+    "dependencyEdgeCount": 5,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-082",
+    "pack": "create-guns-boats",
+    "container": "mods/citadel-2.1.4-1.19.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "citadel",
+        "version": "2.1.4"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "Consumed entity models/animations and persistent-property services, especially Alex's Mobs.",
+    "topLevelCoverageId": "C-013",
+    "dependencyEdgeCount": 1,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-083",
+    "pack": "create-guns-boats",
+    "container": "mods/clockwork-1.19.2-0.1.13-forge-4621aeec07.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "vs_clockwork",
+        "version": "1.19.2-0.1.13-forge-4621aeec07"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Pinned 0.1.13 wings/flaps, propellers, bearings, controls/seats, gyro/altimeter and registered resources/components.",
+    "topLevelCoverageId": "C-014",
+    "dependencyEdgeCount": 4,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-084",
+    "pack": "create-guns-boats",
+    "container": "mods/clockwork-1.19.2-0.1.13-forge-4621aeec07.jar!/META-INF/jars/mixinextras-forge-0.2.1.jar",
+    "parent": "mods/clockwork-1.19.2-0.1.13-forge-4621aeec07.jar",
+    "metadataIds": [
+      {
+        "id": "mixinextras",
+        "version": "0.2.1"
+      }
+    ],
+    "decision": "reference-only",
+    "requiredOutcome": "Do not port bytecode injection; preserve the final patched behavior and ordering in explicit services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-085",
+    "pack": "create-guns-boats",
+    "container": "mods/clockwork-1.19.2-0.1.13-forge-4621aeec07.jar!/META-INF/jars/mixinextras-forge-0.2.1.jar!/META-INF/jars/MixinExtras-0.2.1.jar",
+    "parent": "mods/clockwork-1.19.2-0.1.13-forge-4621aeec07.jar!/META-INF/jars/mixinextras-forge-0.2.1.jar",
+    "metadataIds": [],
+    "decision": "reference-only",
+    "requiredOutcome": "Do not port bytecode injection; preserve the final patched behavior and ordering in explicit services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-086",
+    "pack": "create-guns-boats",
+    "container": "mods/cloth-config-8.3.134-forge.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "cloth_config",
+        "version": "8.3.134"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "Equivalent config values/ranges/scopes/widgets and persistence consumed by installed mods.",
+    "topLevelCoverageId": "C-015",
+    "dependencyEdgeCount": 1,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-087",
+    "pack": "create-guns-boats",
+    "container": "mods/comforts-forge-6.0.7+1.19.2.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "comforts",
+        "version": "6.0.7+1.19.2"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Sleeping bags/hammocks, colors, placement, day/night sleep, spawn behavior, multiplayer rules and save state.",
+    "topLevelCoverageId": "C-016",
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-088",
+    "pack": "create-guns-boats",
+    "container": "mods/comforts-forge-6.0.7+1.19.2.jar!/META-INF/jarjar/spectrelib-forge-0.12.8+1.19.2.jar",
+    "parent": "mods/comforts-forge-6.0.7+1.19.2.jar",
+    "metadataIds": [
+      {
+        "id": "spectrelib",
+        "version": "0.12.8+1.19.2"
+      }
+    ],
+    "decision": "replace-config-capability",
+    "requiredOutcome": "Preserve consumed config values, validation, widgets, reload/sync and defaults through the host config service.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-089",
+    "pack": "create-guns-boats",
+    "container": "mods/corpse-forge-1.19.2-1.0.14.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "corpse",
+        "version": "1.19.2-1.0.14"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Death storage, ownership/recovery, skin, decay/skeleton/permissions where active, dimensions and item conservation.",
+    "topLevelCoverageId": "C-017",
+    "dependencyEdgeCount": 4,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-090",
+    "pack": "create-guns-boats",
+    "container": "mods/create-1.19.2-0.5.1.h.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "create",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Core 0.5.1.h kinetics, stress/speed, machines, transport, fluids, contraptions, railways, schematics, recipes and Ponder.",
+    "topLevelCoverageId": "C-018",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-091",
+    "pack": "create-guns-boats",
+    "container": "mods/create-1.19.2-0.5.1.h.jar!/META-INF/jarjar/flywheel-forge-1.19.2-0.6.11-22.jar",
+    "parent": "mods/create-1.19.2-0.5.1.h.jar",
+    "metadataIds": [
+      {
+        "id": "flywheel",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "replace-rendering-capability",
+    "requiredOutcome": "Retain efficient instanced/batched dynamic machinery rendering; resolve the original selected Flywheel version and compare output.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-092",
+    "pack": "create-guns-boats",
+    "container": "mods/create-1.19.2-0.5.1.h.jar!/META-INF/jarjar/Registrate-MC1.19-1.1.5.jar",
+    "parent": "mods/create-1.19.2-0.5.1.h.jar",
+    "metadataIds": [],
+    "decision": "reference-only",
+    "requiredOutcome": "Java/build-time registration helpers need no runtime port; preserve emitted registries, generated resources and conditions.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-093",
+    "pack": "create-guns-boats",
+    "container": "mods/Create-DnDesire-1.19.2-0.1c.Release-Early-Dev.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "create_dd",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "All historical Dreams & Desires machines/materials/fluids/processing and decor; pin early-release behavior.",
+    "topLevelCoverageId": "C-019",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-094",
+    "pack": "create-guns-boats",
+    "container": "mods/Create-DnDesire-1.19.2-0.1c.Release-Early-Dev.jar!/META-INF/jarjar/mixinextras-forge-0.3.5.jar",
+    "parent": "mods/Create-DnDesire-1.19.2-0.1c.Release-Early-Dev.jar",
+    "metadataIds": [
+      {
+        "id": "mixinextras",
+        "version": "0.3.5"
+      }
+    ],
+    "decision": "reference-only",
+    "requiredOutcome": "Do not port bytecode injection; preserve the final patched behavior and ordering in explicit services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-095",
+    "pack": "create-guns-boats",
+    "container": "mods/Create-DnDesire-1.19.2-0.1c.Release-Early-Dev.jar!/META-INF/jarjar/mixinextras-forge-0.3.5.jar!/META-INF/jars/MixinExtras-0.3.5.jar",
+    "parent": "mods/Create-DnDesire-1.19.2-0.1c.Release-Early-Dev.jar!/META-INF/jarjar/mixinextras-forge-0.3.5.jar",
+    "metadataIds": [],
+    "decision": "reference-only",
+    "requiredOutcome": "Do not port bytecode injection; preserve the final patched behavior and ordering in explicit services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-096",
+    "pack": "create-guns-boats",
+    "container": "mods/create-stuff-additions1.19.2_v2.0.4a.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "create_sa",
+        "version": "2.0.4."
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Registered wearable/movement, utility/tool/machine additions, resources, controls and animations in 2.0.4a.",
+    "topLevelCoverageId": "C-020",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-097",
+    "pack": "create-guns-boats",
+    "container": "mods/create_central_kitchen-1.19.2-for-create-0.5.1.f-1.3.11.c.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "create_central_kitchen",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Installed food-processing automation, containers/tools, fluids and active food-mod recipe integrations.",
+    "topLevelCoverageId": "C-021",
+    "dependencyEdgeCount": 5,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-098",
+    "pack": "create-guns-boats",
+    "container": "mods/create_central_kitchen-1.19.2-for-create-0.5.1.f-1.3.11.c.jar!/META-INF/jarjar/create_dragon_lib-1.19.2-1.4.3.jar",
+    "parent": "mods/create_central_kitchen-1.19.2-for-create-0.5.1.f-1.3.11.c.jar",
+    "metadataIds": [
+      {
+        "id": "create_dragon_lib",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "replace-shared-recipe-capability",
+    "requiredOutcome": "Preserve consumed recipe/fluid/config/integration utilities and reconcile duplicated 1.4.3/1.4.4 versions.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-099",
+    "pack": "create-guns-boats",
+    "container": "mods/create_central_kitchen-1.19.2-for-create-0.5.1.f-1.3.11.c.jar!/META-INF/jarjar/mixinextras-forge-0.2.0.jar",
+    "parent": "mods/create_central_kitchen-1.19.2-for-create-0.5.1.f-1.3.11.c.jar",
+    "metadataIds": [
+      {
+        "id": "mixinextras",
+        "version": "0.2.0"
+      }
+    ],
+    "decision": "reference-only",
+    "requiredOutcome": "Do not port bytecode injection; preserve the final patched behavior and ordering in explicit services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-100",
+    "pack": "create-guns-boats",
+    "container": "mods/create_central_kitchen-1.19.2-for-create-0.5.1.f-1.3.11.c.jar!/META-INF/jarjar/mixinextras-forge-0.2.0.jar!/META-INF/jars/MixinExtras-0.2.0.jar",
+    "parent": "mods/create_central_kitchen-1.19.2-for-create-0.5.1.f-1.3.11.c.jar!/META-INF/jarjar/mixinextras-forge-0.2.0.jar",
+    "metadataIds": [],
+    "decision": "reference-only",
+    "requiredOutcome": "Do not port bytecode injection; preserve the final patched behavior and ordering in explicit services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-101",
+    "pack": "create-guns-boats",
+    "container": "mods/create_connected-0.8.2-mc1.19.2-all.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "create_connected",
+        "version": "0.8.2-mc1.19.2"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Each registered kinetic/utility/processing/copycat addition, settings and collision/material-copy behavior in 0.8.2.",
+    "topLevelCoverageId": "C-022",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-102",
+    "pack": "create-guns-boats",
+    "container": "mods/create_connected-0.8.2-mc1.19.2-all.jar!/META-INF/jarjar/mixinextras-forge-0.3.5.jar",
+    "parent": "mods/create_connected-0.8.2-mc1.19.2-all.jar",
+    "metadataIds": [
+      {
+        "id": "mixinextras",
+        "version": "0.3.5"
+      }
+    ],
+    "decision": "reference-only",
+    "requiredOutcome": "Do not port bytecode injection; preserve the final patched behavior and ordering in explicit services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-103",
+    "pack": "create-guns-boats",
+    "container": "mods/create_connected-0.8.2-mc1.19.2-all.jar!/META-INF/jarjar/mixinextras-forge-0.3.5.jar!/META-INF/jars/MixinExtras-0.3.5.jar",
+    "parent": "mods/create_connected-0.8.2-mc1.19.2-all.jar!/META-INF/jarjar/mixinextras-forge-0.3.5.jar",
+    "metadataIds": [],
+    "decision": "reference-only",
+    "requiredOutcome": "Do not port bytecode injection; preserve the final patched behavior and ordering in explicit services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-104",
+    "pack": "create-guns-boats",
+    "container": "mods/create_crystal_clear-0.2.1-1.19.2.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "create_crystal_clear",
+        "version": "1.19.2-0.2.a"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Transparent glass casings/variants, connected faces, collision, interactions and rendering compatibility.",
+    "topLevelCoverageId": "C-023",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-105",
+    "pack": "create-guns-boats",
+    "container": "mods/create_enchantment_industry-1.19.2-for-create-0.5.1.f-1.2.9.e.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "create_enchantment_industry",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Installed XP-fluid, enchanting/disenchanting/printing and automation with exact item metadata/quantity semantics.",
+    "topLevelCoverageId": "C-024",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-106",
+    "pack": "create-guns-boats",
+    "container": "mods/create_enchantment_industry-1.19.2-for-create-0.5.1.f-1.2.9.e.jar!/META-INF/jarjar/create_dragon_lib-1.19.2-1.4.4.jar",
+    "parent": "mods/create_enchantment_industry-1.19.2-for-create-0.5.1.f-1.2.9.e.jar",
+    "metadataIds": [
+      {
+        "id": "create_dragon_lib",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "replace-shared-recipe-capability",
+    "requiredOutcome": "Preserve consumed recipe/fluid/config/integration utilities and reconcile duplicated 1.4.3/1.4.4 versions.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-107",
+    "pack": "create-guns-boats",
+    "container": "mods/create_misc_and_things_ 1.19.2_4.0A.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "create_things_and_misc",
+        "version": "1.0.0"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Every historical registered miscellaneous device/tool/decor/procedure, controls, interaction and recipe.",
+    "topLevelCoverageId": "C-025",
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-108",
+    "pack": "create-guns-boats",
+    "container": "mods/createaddition-1.19.2-1.2.3.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "createaddition",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Motors/alternators, electric-kinetic conversion, wires/connectors/storage and processing recipes.",
+    "topLevelCoverageId": "C-026",
+    "dependencyEdgeCount": 6,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-109",
+    "pack": "create-guns-boats",
+    "container": "mods/createbigcannons-5.5.1-mc.1.19.2-forge.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "createbigcannons",
+        "version": "5.5.1+mc.1.19.2-forge"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Cannon/autocannon segments/materials, manufacture, breeches/mounts, loading/aiming, ammo/propellant/fuzes and projectile/recoil/failure effects.",
+    "topLevelCoverageId": "C-027",
+    "dependencyEdgeCount": 6,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-110",
+    "pack": "create-guns-boats",
+    "container": "mods/createbigcannons-5.5.1-mc.1.19.2-forge.jar!/META-INF/jars/mixinextras-forge-0.3.5.jar",
+    "parent": "mods/createbigcannons-5.5.1-mc.1.19.2-forge.jar",
+    "metadataIds": [
+      {
+        "id": "mixinextras",
+        "version": "0.3.5"
+      }
+    ],
+    "decision": "reference-only",
+    "requiredOutcome": "Do not port bytecode injection; preserve the final patched behavior and ordering in explicit services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-111",
+    "pack": "create-guns-boats",
+    "container": "mods/createbigcannons-5.5.1-mc.1.19.2-forge.jar!/META-INF/jars/mixinextras-forge-0.3.5.jar!/META-INF/jars/MixinExtras-0.3.5.jar",
+    "parent": "mods/createbigcannons-5.5.1-mc.1.19.2-forge.jar!/META-INF/jars/mixinextras-forge-0.3.5.jar",
+    "metadataIds": [],
+    "decision": "reference-only",
+    "requiredOutcome": "Do not port bytecode injection; preserve the final patched behavior and ordering in explicit services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-112",
+    "pack": "create-guns-boats",
+    "container": "mods/createbigcannons-5.5.1-mc.1.19.2-forge.jar!/META-INF/jars/ritchiesprojectilelib-2.0.0-dev+mc.1.19.2-forge-build.181.jar",
+    "parent": "mods/createbigcannons-5.5.1-mc.1.19.2-forge.jar",
+    "metadataIds": [
+      {
+        "id": "ritchiesprojectilelib",
+        "version": "2.0.0-dev+mc.1.19.2-forge-build.181"
+      }
+    ],
+    "decision": "replace-projectile-capability",
+    "requiredOutcome": "Preserve installed projectile collision, movement, penetration/damage and serialization/event semantics through the authoritative projectile service.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-113",
+    "pack": "create-guns-boats",
+    "container": "mods/createdeco-1.3.3-1.19.2.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "createdeco",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "All installed industrial block/material/color families, signs/doors/panels, recipes and states.",
+    "topLevelCoverageId": "C-028",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-114",
+    "pack": "create-guns-boats",
+    "container": "mods/createdieselgenerators-1.19.2-1.2h.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "createdieselgenerators",
+        "version": "1.19.2-1.2h"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Generators/engines, fuel production/properties/consumption, stress/output, exhaust/audio and settings.",
+    "topLevelCoverageId": "C-029",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-115",
+    "pack": "create-guns-boats",
+    "container": "mods/createliquidfuel-2.1.1-1.19.2.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "createliquidfuel",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Burner liquid-fuel feeding, accepted fluids, heat/fuel rates and automated/persistent behavior.",
+    "topLevelCoverageId": "C-030",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-116",
+    "pack": "create-guns-boats",
+    "container": "mods/CreativeCore_FORGE_v2.11.28_mc1.19.2.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "creativecore",
+        "version": "2.11.28"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "AmbientSounds and other consumed shared config/UI/event contracts.",
+    "topLevelCoverageId": "C-031",
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-117",
+    "pack": "create-guns-boats",
+    "container": "mods/curios-forge-1.19.2-5.1.6.3.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "curios",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "Slots, validation, GUI, equipped models, attributes, synchronization and persistence.",
+    "topLevelCoverageId": "C-032",
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-118",
+    "pack": "create-guns-boats",
+    "container": "mods/design_decor-0.4-1.19.2.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "design_decor",
+        "version": "0.4.0"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "All installed decor and functional device variants, materials/colors, connection appearance, interactions and recipes.",
+    "topLevelCoverageId": "C-033",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-119",
+    "pack": "create-guns-boats",
+    "container": "mods/DiagonalFences-v4.2.6-1.19.2-Forge.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "diagonalfences",
+        "version": "4.2.6"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "Diagonal adjacency geometry/collision, supported modded fences and exclusion/connection tags.",
+    "topLevelCoverageId": "C-034",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-120",
+    "pack": "create-guns-boats",
+    "container": "mods/DiagonalWindows-v4.0.2-1.19.2-Forge.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "diagonalwindows",
+        "version": "4.0.2"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "Diagonal panes/bars/windows geometry, collision, exclusions and connected-material interactions.",
+    "topLevelCoverageId": "C-035",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-121",
+    "pack": "create-guns-boats",
+    "container": "mods/effortlessbuilding-1.19.2-3.5-all.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "effortlessbuilding",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Build modes/previews/mirrors/arrays, material consumption, reach, undo and authoritative permissions.",
+    "topLevelCoverageId": "C-036",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-122",
+    "pack": "create-guns-boats",
+    "container": "mods/effortlessbuilding-1.19.2-3.5-all.jar!/META-INF/jarjar/flywheel-forge-1.19.2-0.6.10-20.jar",
+    "parent": "mods/effortlessbuilding-1.19.2-3.5-all.jar",
+    "metadataIds": [
+      {
+        "id": "flywheel",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "replace-rendering-capability",
+    "requiredOutcome": "Retain efficient instanced/batched dynamic machinery rendering; resolve the original selected Flywheel version and compare output.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-123",
+    "pack": "create-guns-boats",
+    "container": "mods/essential_1-3-4-1_forge_1-19-2.jar",
+    "parent": null,
+    "metadataIds": [],
+    "decision": "service",
+    "requiredOutcome": "Attainable hosting/invites, friends/social, screenshots and cosmetic/skin functionality with explicit remote-service boundaries.",
+    "topLevelCoverageId": "C-037",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-124",
+    "pack": "create-guns-boats",
+    "container": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-loader-stage2-modlauncher9-1.6.3.jar",
+    "parent": "mods/essential_1-3-4-1_forge_1-19-2.jar",
+    "metadataIds": [],
+    "decision": "replace-browser-or-service-capability",
+    "requiredOutcome": "Desktop native/bootstrap/transport implementation is unnecessary; specify any used clipboard, screenshot, sharing/presence or network outcome through browser/service APIs.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-125",
+    "pack": "create-guns-boats",
+    "container": "mods/essential_1-3-4-1_forge_1-19-2.jar!/gg/essential/loader/stage0/stage1.jar",
+    "parent": "mods/essential_1-3-4-1_forge_1-19-2.jar",
+    "metadataIds": [],
+    "decision": "replace-browser-or-service-capability",
+    "requiredOutcome": "Desktop native/bootstrap/transport implementation is unnecessary; specify any used clipboard, screenshot, sharing/presence or network outcome through browser/service APIs.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-126",
+    "pack": "create-guns-boats",
+    "container": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar",
+    "parent": "mods/essential_1-3-4-1_forge_1-19-2.jar",
+    "metadataIds": [
+      {
+        "id": "essential",
+        "version": "1.3.4.1"
+      }
+    ],
+    "decision": "replace-service-and-content",
+    "requiredOutcome": "Preserve attainable Essential functionality and content, with explicit account/service/cosmetics boundaries; Java rendering/network/desktop glue stays reference only.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 1,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-127",
+    "pack": "create-guns-boats",
+    "container": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar!/META-INF/jars/kotlin-for-forge-3.6.0-slim.jar",
+    "parent": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar",
+    "metadataIds": [],
+    "decision": "reference-only-with-data-contract",
+    "requiredOutcome": "Do not ship JVM support libraries; preserve consumed algorithms, async/order behavior, schemas/serialization and externally visible formats using browser-native services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-128",
+    "pack": "create-guns-boats",
+    "container": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar!/META-INF/jars/kotlin-reflect-1.9.23.jar",
+    "parent": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar",
+    "metadataIds": [],
+    "decision": "reference-only-with-data-contract",
+    "requiredOutcome": "Do not ship JVM support libraries; preserve consumed algorithms, async/order behavior, schemas/serialization and externally visible formats using browser-native services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-129",
+    "pack": "create-guns-boats",
+    "container": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar!/META-INF/jars/kotlin-stdlib-1.9.23.jar",
+    "parent": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar",
+    "metadataIds": [],
+    "decision": "reference-only-with-data-contract",
+    "requiredOutcome": "Do not ship JVM support libraries; preserve consumed algorithms, async/order behavior, schemas/serialization and externally visible formats using browser-native services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-130",
+    "pack": "create-guns-boats",
+    "container": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar!/META-INF/jars/kotlin-stdlib-jdk7-1.9.23.jar",
+    "parent": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar",
+    "metadataIds": [],
+    "decision": "reference-only-with-data-contract",
+    "requiredOutcome": "Do not ship JVM support libraries; preserve consumed algorithms, async/order behavior, schemas/serialization and externally visible formats using browser-native services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-131",
+    "pack": "create-guns-boats",
+    "container": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar!/META-INF/jars/kotlin-stdlib-jdk8-1.9.23.jar",
+    "parent": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar",
+    "metadataIds": [],
+    "decision": "reference-only-with-data-contract",
+    "requiredOutcome": "Do not ship JVM support libraries; preserve consumed algorithms, async/order behavior, schemas/serialization and externally visible formats using browser-native services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-132",
+    "pack": "create-guns-boats",
+    "container": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar!/META-INF/jars/kotlinx-coroutines-core-jvm-1.8.0.jar",
+    "parent": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar",
+    "metadataIds": [],
+    "decision": "reference-only-with-data-contract",
+    "requiredOutcome": "Do not ship JVM support libraries; preserve consumed algorithms, async/order behavior, schemas/serialization and externally visible formats using browser-native services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-133",
+    "pack": "create-guns-boats",
+    "container": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar!/META-INF/jars/kotlinx-coroutines-jdk8-1.8.0.jar",
+    "parent": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar",
+    "metadataIds": [],
+    "decision": "reference-only-with-data-contract",
+    "requiredOutcome": "Do not ship JVM support libraries; preserve consumed algorithms, async/order behavior, schemas/serialization and externally visible formats using browser-native services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-134",
+    "pack": "create-guns-boats",
+    "container": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar!/META-INF/jars/kotlinx-serialization-core-jvm-1.6.3.jar",
+    "parent": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar",
+    "metadataIds": [],
+    "decision": "reference-only-with-data-contract",
+    "requiredOutcome": "Do not ship JVM support libraries; preserve consumed algorithms, async/order behavior, schemas/serialization and externally visible formats using browser-native services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-135",
+    "pack": "create-guns-boats",
+    "container": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar!/META-INF/jars/kotlinx-serialization-json-jvm-1.6.3.jar",
+    "parent": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar",
+    "metadataIds": [],
+    "decision": "reference-only-with-data-contract",
+    "requiredOutcome": "Do not ship JVM support libraries; preserve consumed algorithms, async/order behavior, schemas/serialization and externally visible formats using browser-native services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-136",
+    "pack": "create-guns-boats",
+    "container": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar!/gg/essential/gui/screenshot/image/clipboard.jar",
+    "parent": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar",
+    "metadataIds": [],
+    "decision": "replace-browser-or-service-capability",
+    "requiredOutcome": "Desktop native/bootstrap/transport implementation is unnecessary; specify any used clipboard, screenshot, sharing/presence or network outcome through browser/service APIs.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [
+      "com/sun/jna/darwin-aarch64/libjnidispatch.jnilib",
+      "com/sun/jna/darwin-x86-64/libjnidispatch.jnilib",
+      "com/sun/jna/freebsd-x86-64/libjnidispatch.so",
+      "com/sun/jna/freebsd-x86/libjnidispatch.so",
+      "com/sun/jna/linux-aarch64/libjnidispatch.so",
+      "com/sun/jna/linux-arm/libjnidispatch.so",
+      "com/sun/jna/linux-armel/libjnidispatch.so",
+      "com/sun/jna/linux-loongarch64/libjnidispatch.so",
+      "com/sun/jna/linux-mips64el/libjnidispatch.so",
+      "com/sun/jna/linux-ppc/libjnidispatch.so",
+      "com/sun/jna/linux-ppc64le/libjnidispatch.so",
+      "com/sun/jna/linux-riscv64/libjnidispatch.so",
+      "com/sun/jna/linux-s390x/libjnidispatch.so",
+      "com/sun/jna/linux-x86-64/libjnidispatch.so",
+      "com/sun/jna/linux-x86/libjnidispatch.so",
+      "com/sun/jna/openbsd-x86-64/libjnidispatch.so",
+      "com/sun/jna/openbsd-x86/libjnidispatch.so",
+      "com/sun/jna/sunos-sparc/libjnidispatch.so",
+      "com/sun/jna/sunos-sparcv9/libjnidispatch.so",
+      "com/sun/jna/sunos-x86-64/libjnidispatch.so",
+      "com/sun/jna/sunos-x86/libjnidispatch.so",
+      "com/sun/jna/win32-aarch64/jnidispatch.dll",
+      "com/sun/jna/win32-x86-64/jnidispatch.dll",
+      "com/sun/jna/win32-x86/jnidispatch.dll"
+    ],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-137",
+    "pack": "create-guns-boats",
+    "container": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar!/gg/essential/loader-stage1.jar",
+    "parent": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar",
+    "metadataIds": [],
+    "decision": "replace-browser-or-service-capability",
+    "requiredOutcome": "Desktop native/bootstrap/transport implementation is unnecessary; specify any used clipboard, screenshot, sharing/presence or network outcome through browser/service APIs.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-138",
+    "pack": "create-guns-boats",
+    "container": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar!/gg/essential/sps/quic/jvm/netty.jar",
+    "parent": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar",
+    "metadataIds": [],
+    "decision": "replace-browser-or-service-capability",
+    "requiredOutcome": "Desktop native/bootstrap/transport implementation is unnecessary; specify any used clipboard, screenshot, sharing/presence or network outcome through browser/service APIs.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [
+      "META-INF/native/libnetty_quiche_linux_x86_64.so",
+      "META-INF/native/libnetty_quiche_osx_x86_64.jnilib",
+      "META-INF/native/libnetty_quiche_osx_aarch_64.jnilib",
+      "META-INF/native/netty_quiche_windows_x86_64.dll"
+    ],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-139",
+    "pack": "create-guns-boats",
+    "container": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar!/gg/essential/util/kdiscordipc/bundle.jar",
+    "parent": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar",
+    "metadataIds": [],
+    "decision": "replace-desktop-presence-capability",
+    "requiredOutcome": "Discord desktop IPC has no direct browser equivalent. Keep a supported presence integration as an optional companion/service requirement; the native Java IPC bundle is reference only.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [
+      "lib/aarch64-Linux-clang/jni/libjunixsocket-native-2.6.2.nodeps.so",
+      "lib/aarch64-Linux-clang/jni/libjunixsocket-native-2.6.2.so",
+      "lib/aarch64-MacOSX-clang/jni/libjunixsocket-native-2.6.2.dylib",
+      "lib/aarch64-Windows10-clang/jni/junixsocket-native-2.6.2.dll",
+      "lib/amd64-DragonFlyBSD-clang/jni/libjunixsocket-native-2.6.2.so",
+      "lib/amd64-FreeBSD-clang/jni/libjunixsocket-native-2.6.2.nodeps.so",
+      "lib/amd64-FreeBSD-clang/jni/libjunixsocket-native-2.6.2.so",
+      "lib/amd64-Linux-clang/jni/libjunixsocket-native-2.6.2.nodeps.so",
+      "lib/amd64-Linux-clang/jni/libjunixsocket-native-2.6.2.so",
+      "lib/amd64-NetBSD-clang/jni/libjunixsocket-native-2.6.2.so",
+      "lib/amd64-OpenBSD-clang/jni/libjunixsocket-native-2.6.2.so",
+      "lib/amd64-SunOS-clang/jni/libjunixsocket-native-2.6.2.so",
+      "lib/amd64-Windows10-clang/jni/junixsocket-native-2.6.2.dll",
+      "lib/arm-Linux-clang/jni/libjunixsocket-native-2.6.2.nodeps.so",
+      "lib/arm-Linux-clang/jni/libjunixsocket-native-2.6.2.so",
+      "lib/ppc64le-Linux-clang/jni/libjunixsocket-native-2.6.2.nodeps.so",
+      "lib/ppc64le-Linux-clang/jni/libjunixsocket-native-2.6.2.so",
+      "lib/riscv64-Linux-clang/jni/libjunixsocket-native-2.6.2.nodeps.so",
+      "lib/riscv64-Linux-clang/jni/libjunixsocket-native-2.6.2.so",
+      "lib/s390x-Linux-clang/jni/libjunixsocket-native-2.6.2.nodeps.so",
+      "lib/s390x-Linux-clang/jni/libjunixsocket-native-2.6.2.so",
+      "lib/x86_64-MacOSX-clang/jni/libjunixsocket-native-2.6.2.dylib"
+    ],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-140",
+    "pack": "create-guns-boats",
+    "container": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar!/gg/essential/util/lwjgl3/bundle.jar",
+    "parent": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar",
+    "metadataIds": [],
+    "decision": "replace-rendering-platform",
+    "requiredOutcome": "LWJGL/OpenGL desktop glue is reference only. Recreate consumed rendering/screenshot behavior through the existing browser graphics services; retain visual conformance.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [
+      "linux/x64/org/lwjgl/tinyfd/liblwjgl_tinyfd.so",
+      "macos/x64/org/lwjgl/tinyfd/liblwjgl_tinyfd.dylib",
+      "macos/arm64/org/lwjgl/tinyfd/liblwjgl_tinyfd.dylib",
+      "windows/x64/org/lwjgl/tinyfd/lwjgl_tinyfd.dll",
+      "windows/x86/org/lwjgl/tinyfd/lwjgl_tinyfd.dll",
+      "linux/x64/org/lwjgl/nanovg/liblwjgl_nanovg.so",
+      "macos/x64/org/lwjgl/nanovg/liblwjgl_nanovg.dylib",
+      "macos/arm64/org/lwjgl/nanovg/liblwjgl_nanovg.dylib",
+      "windows/x64/org/lwjgl/nanovg/lwjgl_nanovg.dll",
+      "windows/x86/org/lwjgl/nanovg/lwjgl_nanovg.dll",
+      "linux/x64/org/lwjgl/stb/liblwjgl_stb.so",
+      "macos/x64/org/lwjgl/stb/liblwjgl_stb.dylib",
+      "macos/arm64/org/lwjgl/stb/liblwjgl_stb.dylib",
+      "windows/x64/org/lwjgl/stb/lwjgl_stb.dll",
+      "windows/x86/org/lwjgl/stb/lwjgl_stb.dll",
+      "linux/x64/org/lwjgl/liblwjgl.so",
+      "macos/x64/org/lwjgl/liblwjgl.dylib",
+      "macos/arm64/org/lwjgl/liblwjgl.dylib",
+      "windows/x64/org/lwjgl/lwjgl.dll",
+      "windows/x86/org/lwjgl/lwjgl.dll"
+    ],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-141",
+    "pack": "create-guns-boats",
+    "container": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar!/pinned/essential-loader-stage2-modlauncher9-1.6.3.jar",
+    "parent": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar",
+    "metadataIds": [],
+    "decision": "replace-browser-or-service-capability",
+    "requiredOutcome": "Desktop native/bootstrap/transport implementation is unnecessary; specify any used clipboard, screenshot, sharing/presence or network outcome through browser/service APIs.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-142",
+    "pack": "create-guns-boats",
+    "container": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar!/pinned/gg/essential/loader/stage0/stage1.jar",
+    "parent": "mods/essential_1-3-4-1_forge_1-19-2.jar!/essential-39feea0d31d1b3bb1b51a33e0916acf0.jar",
+    "metadataIds": [],
+    "decision": "replace-browser-or-service-capability",
+    "requiredOutcome": "Desktop native/bootstrap/transport implementation is unnecessary; specify any used clipboard, screenshot, sharing/presence or network outcome through browser/service APIs.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-143",
+    "pack": "create-guns-boats",
+    "container": "mods/eureka-1192-1.5.1-beta.2.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "vs_eureka",
+        "version": "1.5.1-beta.2"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Helm, assembly/disassembly, registered flotation/engine parts, tuned stabilizing forces, passengers and persistence.",
+    "topLevelCoverageId": "C-038",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-144",
+    "pack": "create-guns-boats",
+    "container": "mods/eureka-1192-1.5.1-beta.2.jar!/META-INF/jars/mixinextras-forge-0.2.0.jar",
+    "parent": "mods/eureka-1192-1.5.1-beta.2.jar",
+    "metadataIds": [
+      {
+        "id": "mixinextras",
+        "version": "0.2.0"
+      }
+    ],
+    "decision": "reference-only",
+    "requiredOutcome": "Do not port bytecode injection; preserve the final patched behavior and ordering in explicit services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-145",
+    "pack": "create-guns-boats",
+    "container": "mods/eureka-1192-1.5.1-beta.2.jar!/META-INF/jars/mixinextras-forge-0.2.0.jar!/META-INF/jars/MixinExtras-0.2.0.jar",
+    "parent": "mods/eureka-1192-1.5.1-beta.2.jar!/META-INF/jars/mixinextras-forge-0.2.0.jar",
+    "metadataIds": [],
+    "decision": "reference-only",
+    "requiredOutcome": "Do not port bytecode injection; preserve the final patched behavior and ordering in explicit services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-146",
+    "pack": "create-guns-boats",
+    "container": "mods/Fallingleaves-1.19.1-1.3.1.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "fallingleaves",
+        "version": "1.3.1"
+      }
+    ],
+    "decision": "visual",
+    "requiredOutcome": "Leaf particle types/rate/lifespan/size and toggles independently from server decay.",
+    "topLevelCoverageId": "C-039",
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-147",
+    "pack": "create-guns-boats",
+    "container": "mods/FarmersDelight-1.19.2-1.2.4.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "farmersdelight",
+        "version": "1.19.2-1.2.4"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Crops/soil, knives/tools, cutting/cooking/frying devices, foods/effects, container returns and automation.",
+    "topLevelCoverageId": "C-040",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-148",
+    "pack": "create-guns-boats",
+    "container": "mods/FarmersRespite-1.19-2.0.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "farmersrespite",
+        "version": "1.19-2.0"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Tea/brewing plants/devices/recipes and drink effects with installed food/automation integration.",
+    "topLevelCoverageId": "C-041",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-149",
+    "pack": "create-guns-boats",
+    "container": "mods/FastLeafDecay-30.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "fastleafdecay",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Authoritative decay schedule, supporting logs/leaves, drops and configured timing.",
+    "topLevelCoverageId": "C-042",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-150",
+    "pack": "create-guns-boats",
+    "container": "mods/framework-forge-1.19.2-0.7.12.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "framework",
+        "version": "0.7.12"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "MrCrayfish model extensions, registration and authoritative network/data contracts.",
+    "topLevelCoverageId": "C-043",
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-151",
+    "pack": "create-guns-boats",
+    "container": "mods/fusion-1.1.1-forge-mc1.19.2.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "fusion",
+        "version": "1.1.1"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "Connected-texture/model capabilities consumed by installed packs; retain face/material grouping semantics.",
+    "topLevelCoverageId": "C-044",
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-152",
+    "pack": "create-guns-boats",
+    "container": "mods/garnished-1.9.8+1.19.2-forge.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "garnished",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Every registered historical crop/food/material/processing/building feature and recipe in 1.9.8.",
+    "topLevelCoverageId": "C-045",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-153",
+    "pack": "create-guns-boats",
+    "container": "mods/geckolib-forge-1.19-3.1.40.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "geckolib3",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "Used rigs/animations, transitions/interpolation and animation sound/particle events.",
+    "topLevelCoverageId": "C-046",
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-154",
+    "pack": "create-guns-boats",
+    "container": "mods/immersive_aircraft-0.7.9+1.19.2-forge.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "immersive_aircraft",
+        "version": "0.7.9+1.19.2"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "All 0.7.9 aircraft/components/upgrades, recipes, controls/flight/fuel/damage, passengers and expression-driven tuning.",
+    "topLevelCoverageId": "C-047",
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-155",
+    "pack": "create-guns-boats",
+    "container": "mods/immersive_aircraft-0.7.9+1.19.2-forge.jar!/META-INF/jars/MathParser.org-mXparser-5.2.1.jar",
+    "parent": "mods/immersive_aircraft-0.7.9+1.19.2-forge.jar",
+    "metadataIds": [],
+    "decision": "investigate-expression-capability",
+    "requiredOutcome": "Inventory actual aircraft expressions and grammar/functions/precision, plus exact license; replace only with a proven compatible expression service.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-156",
+    "pack": "create-guns-boats",
+    "container": "mods/interiors-0.5.6+forge-mc1.19.2-build.105.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "interiors",
+        "version": "0.5.6"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "All interior/train seat and decor variants, seating behavior and transformed placement.",
+    "topLevelCoverageId": "C-048",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-157",
+    "pack": "create-guns-boats",
+    "container": "mods/interiors-0.5.6+forge-mc1.19.2-build.105.jar!/META-INF/jars/mixinextras-forge-0.3.5.jar",
+    "parent": "mods/interiors-0.5.6+forge-mc1.19.2-build.105.jar",
+    "metadataIds": [
+      {
+        "id": "mixinextras",
+        "version": "0.3.5"
+      }
+    ],
+    "decision": "reference-only",
+    "requiredOutcome": "Do not port bytecode injection; preserve the final patched behavior and ordering in explicit services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-158",
+    "pack": "create-guns-boats",
+    "container": "mods/interiors-0.5.6+forge-mc1.19.2-build.105.jar!/META-INF/jars/mixinextras-forge-0.3.5.jar!/META-INF/jars/MixinExtras-0.3.5.jar",
+    "parent": "mods/interiors-0.5.6+forge-mc1.19.2-build.105.jar!/META-INF/jars/mixinextras-forge-0.3.5.jar",
+    "metadataIds": [],
+    "decision": "reference-only",
+    "requiredOutcome": "Do not port bytecode injection; preserve the final patched behavior and ordering in explicit services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-159",
+    "pack": "create-guns-boats",
+    "container": "mods/jei-1.19.2-forge-11.6.0.1019.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "jei",
+        "version": "11.6.0.1019"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Search syntax, item/recipe/use categories, plugins, ingredient displays, transfer controls and permissions.",
+    "topLevelCoverageId": "C-049",
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-160",
+    "pack": "create-guns-boats",
+    "container": "mods/kotlinforforge-3.12.0-all.jar",
+    "parent": null,
+    "metadataIds": [],
+    "decision": "reference",
+    "requiredOutcome": "Kotlin/JVM language and loader infrastructure; preserve required algorithms/data semantics through web services.",
+    "topLevelCoverageId": "C-050",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-161",
+    "pack": "create-guns-boats",
+    "container": "mods/kotlinforforge-3.12.0-all.jar!/META-INF/jarjar/kffmod-3.12.0.jar",
+    "parent": "mods/kotlinforforge-3.12.0-all.jar",
+    "metadataIds": [
+      {
+        "id": "kotlinforforge",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "reference-only-with-data-contract",
+    "requiredOutcome": "Do not ship JVM support libraries; preserve consumed algorithms, async/order behavior, schemas/serialization and externally visible formats using browser-native services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-162",
+    "pack": "create-guns-boats",
+    "container": "mods/kotlinforforge-3.12.0-all.jar!/META-INF/jarjar/kfflang-3.12.0.jar",
+    "parent": "mods/kotlinforforge-3.12.0-all.jar",
+    "metadataIds": [],
+    "decision": "reference-only-with-data-contract",
+    "requiredOutcome": "Do not ship JVM support libraries; preserve consumed algorithms, async/order behavior, schemas/serialization and externally visible formats using browser-native services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-163",
+    "pack": "create-guns-boats",
+    "container": "mods/kotlinforforge-3.12.0-all.jar!/META-INF/jarjar/kfflib-3.12.0.jar",
+    "parent": "mods/kotlinforforge-3.12.0-all.jar",
+    "metadataIds": [],
+    "decision": "reference-only-with-data-contract",
+    "requiredOutcome": "Do not ship JVM support libraries; preserve consumed algorithms, async/order behavior, schemas/serialization and externally visible formats using browser-native services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-164",
+    "pack": "create-guns-boats",
+    "container": "mods/lightspeed-1.19.2-1.0.5.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "lightspeed",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "reference",
+    "requiredOutcome": "Startup-performance goal; Java class/model loading patches do not belong in browser runtime.",
+    "topLevelCoverageId": "C-051",
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-165",
+    "pack": "create-guns-boats",
+    "container": "mods/mcw-doors-1.1.1forge-mc1.19.2.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "mcwdoors",
+        "version": "1.1.1"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Door styles/materials/states, placement, collision, redstone, sounds and recipes.",
+    "topLevelCoverageId": "C-052",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-166",
+    "pack": "create-guns-boats",
+    "container": "mods/mcw-fences-1.1.2-mc1.19.2forge.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "mcwfences",
+        "version": "1.1.2"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Fence/wall/gate materials/styles, connections/collision, state and diagonal integration.",
+    "topLevelCoverageId": "C-053",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-167",
+    "pack": "create-guns-boats",
+    "container": "mods/mcw-windows-2.3.0-mc1.19.2forge.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "mcwwindows",
+        "version": "2.3.0"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Window/pane/shutter styles/materials, states, interactions, transparency, collision and connections.",
+    "topLevelCoverageId": "C-054",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-168",
+    "pack": "create-guns-boats",
+    "container": "mods/moonlight-1.19.2-2.3.7-forge.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "moonlight",
+        "version": "1.19.2-2.3.7"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "Supplementaries config, dynamic variants, models, recipes and integration support.",
+    "topLevelCoverageId": "C-055",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-169",
+    "pack": "create-guns-boats",
+    "container": "mods/MouseTweaks-forge-mc1.19-2.23.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "mousetweaks",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Drag/click/scroll gestures, modifiers and server-confirmed inventory stack transactions.",
+    "topLevelCoverageId": "C-056",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-170",
+    "pack": "create-guns-boats",
+    "container": "mods/NaturesCompass-1.19.2-1.10.0-forge.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "naturescompass",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Biome search filters/radius/steps, progress/results, UI and background-search correctness.",
+    "topLevelCoverageId": "C-057",
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-171",
+    "pack": "create-guns-boats",
+    "container": "mods/NethersDelight-1.19-3.1.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "nethersdelight",
+        "version": "1.19-3.1"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Nether plants/resources/food/effects, processing/devices and world generation.",
+    "topLevelCoverageId": "C-058",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-172",
+    "pack": "create-guns-boats",
+    "container": "mods/oculus-mc1.19.2-1.6.9.jar.disabled",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "oculus",
+        "version": "1.6.9"
+      }
+    ],
+    "decision": "optional",
+    "requiredOutcome": "Preserve disabled state; optional shader compatibility requires explicit activation and web rendering support.",
+    "topLevelCoverageId": "C-059",
+    "dependencyEdgeCount": 1,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-173",
+    "pack": "create-guns-boats",
+    "container": "mods/PuzzlesLib-v4.4.3-1.19.2-Forge.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "puzzleslib",
+        "version": "4.4.3"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "Diagonal-block shared configuration, connection/tag/placement and networking contracts.",
+    "topLevelCoverageId": "C-060",
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-174",
+    "pack": "create-guns-boats",
+    "container": "mods/Quark-3.4-418.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "quark",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Every enabled 3.4-418 module and setting across building/automation/world/mobs/client behavior; decompose individually.",
+    "topLevelCoverageId": "C-061",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-175",
+    "pack": "create-guns-boats",
+    "container": "mods/Quark-3.4-418.jar!/META-INF/jarjar/mixinextras-forge-0.2.0-beta.9.jar",
+    "parent": "mods/Quark-3.4-418.jar",
+    "metadataIds": [
+      {
+        "id": "mixinextras",
+        "version": "0.2.0-beta.9"
+      }
+    ],
+    "decision": "reference-only",
+    "requiredOutcome": "Do not port bytecode injection; preserve the final patched behavior and ordering in explicit services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-176",
+    "pack": "create-guns-boats",
+    "container": "mods/Quark-3.4-418.jar!/META-INF/jarjar/mixinextras-forge-0.2.0-beta.9.jar!/META-INF/jars/MixinExtras-0.2.0-beta.9.jar",
+    "parent": "mods/Quark-3.4-418.jar!/META-INF/jarjar/mixinextras-forge-0.2.0-beta.9.jar",
+    "metadataIds": [],
+    "decision": "reference-only",
+    "requiredOutcome": "Do not port bytecode injection; preserve the final patched behavior and ordering in explicit services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-177",
+    "pack": "create-guns-boats",
+    "container": "mods/rechiseled-1.1.6-forge-mc1.19.2.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "rechiseled",
+        "version": "1.1.6"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "All chiseling groups/generated variants, connected textures, tool/UI and recipes.",
+    "topLevelCoverageId": "C-062",
+    "dependencyEdgeCount": 5,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-178",
+    "pack": "create-guns-boats",
+    "container": "mods/rechiseledcreate-1.0.2-forge-mc1.19.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "rechiseledcreate",
+        "version": "1.0.2"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Create chiseling groups/variants, connected materials and cross-mod recipes.",
+    "topLevelCoverageId": "C-063",
+    "dependencyEdgeCount": 5,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-179",
+    "pack": "create-guns-boats",
+    "container": "mods/refurbished_furniture-forge-1.19.2-1.0.6.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "refurbished_furniture",
+        "version": "1.0.6"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Furniture/appliance devices, variants/materials/colors, power/fluid interactions where active, storage, animations and recipes.",
+    "topLevelCoverageId": "C-064",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-180",
+    "pack": "create-guns-boats",
+    "container": "mods/rubidium-mc1.19.2-0.6.2c.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "rubidium",
+        "version": "0.6.2c"
+      }
+    ],
+    "decision": "reference",
+    "requiredOutcome": "Rendering correctness and performance goal; replace Java/OpenGL patches with browser batching/culling.",
+    "topLevelCoverageId": "C-065",
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-181",
+    "pack": "create-guns-boats",
+    "container": "mods/skinlayers3d-forge-1.6.7-mc1.19.2.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "skinlayers3d",
+        "version": "1.6.7"
+      }
+    ],
+    "decision": "visual",
+    "requiredOutcome": "Second-layer 3D skin geometry/alpha, body types, toggles, distance fallback and armor/accessory composition.",
+    "topLevelCoverageId": "C-066",
+    "dependencyEdgeCount": 1,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-182",
+    "pack": "create-guns-boats",
+    "container": "mods/sliceanddice-forge-2.4.0.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "sliceanddice",
+        "version": "2.4.0"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Slicer recipes, tools/durability, heat/fluid/routing conditions and cutting-board automation.",
+    "topLevelCoverageId": "C-067",
+    "dependencyEdgeCount": 4,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-183",
+    "pack": "create-guns-boats",
+    "container": "mods/smarterfarmers-1.19.2-1.7.1.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "smarterfarmers",
+        "version": "1.19.2-1.7.1"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Villager crop choice, harvesting/replanting, inventory/seeds and mob-griefing dependencies.",
+    "topLevelCoverageId": "C-068",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-184",
+    "pack": "create-guns-boats",
+    "container": "mods/sophisticatedbackpacks-1.19.2-3.20.2.1035.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "sophisticatedbackpacks",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Tiers/capacities/colors, placement/wearable rendering, upgrades/filters/automation and Curios integration.",
+    "topLevelCoverageId": "C-069",
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-185",
+    "pack": "create-guns-boats",
+    "container": "mods/sophisticatedcore-1.19.2-0.6.4.605.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "sophisticatedcore",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "Shared upgrades/inventory/filter/UI and experience-fluid services.",
+    "topLevelCoverageId": "C-070",
+    "dependencyEdgeCount": 1,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-186",
+    "pack": "create-guns-boats",
+    "container": "mods/sophisticatedstorage-1.19.2-0.9.7.765.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "sophisticatedstorage",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Storage tiers/capacities, colors/materials, upgrades/controllers, transactions and on-ship state.",
+    "topLevelCoverageId": "C-071",
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-187",
+    "pack": "create-guns-boats",
+    "container": "mods/sound-physics-remastered-forge-1.19.2-1.4.5.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "sound_physics_remastered",
+        "version": "1.19.2-1.4.5"
+      }
+    ],
+    "decision": "visual",
+    "requiredOutcome": "Occlusion, reverb/attenuation/absorption, config and active voice integration with bounded raycasts.",
+    "topLevelCoverageId": "C-072",
+    "dependencyEdgeCount": 4,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-188",
+    "pack": "create-guns-boats",
+    "container": "mods/Steam_Rails-1.6.5+forge-mc1.19.2.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "railways",
+        "version": "1.6.5+forge-mc1.19.2"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Installed track/material/gauge/bogey variants, switches, signals, controls/schedules and Create train integrations.",
+    "topLevelCoverageId": "C-073",
+    "dependencyEdgeCount": 5,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-189",
+    "pack": "create-guns-boats",
+    "container": "mods/Steam_Rails-1.6.5+forge-mc1.19.2.jar!/META-INF/jars/mixinextras-forge-0.3.5.jar",
+    "parent": "mods/Steam_Rails-1.6.5+forge-mc1.19.2.jar",
+    "metadataIds": [
+      {
+        "id": "mixinextras",
+        "version": "0.3.5"
+      }
+    ],
+    "decision": "reference-only",
+    "requiredOutcome": "Do not port bytecode injection; preserve the final patched behavior and ordering in explicit services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-190",
+    "pack": "create-guns-boats",
+    "container": "mods/Steam_Rails-1.6.5+forge-mc1.19.2.jar!/META-INF/jars/mixinextras-forge-0.3.5.jar!/META-INF/jars/MixinExtras-0.3.5.jar",
+    "parent": "mods/Steam_Rails-1.6.5+forge-mc1.19.2.jar!/META-INF/jars/mixinextras-forge-0.3.5.jar",
+    "metadataIds": [],
+    "decision": "reference-only",
+    "requiredOutcome": "Do not port bytecode injection; preserve the final patched behavior and ordering in explicit services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-191",
+    "pack": "create-guns-boats",
+    "container": "mods/supermartijn642configlib-1.1.8-forge-mc1.19.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "supermartijn642configlib",
+        "version": "1.1.8"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "Config schemas/ranges, persistence, scoped reload and server synchronization.",
+    "topLevelCoverageId": "C-074",
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-192",
+    "pack": "create-guns-boats",
+    "container": "mods/supermartijn642corelib-1.1.17a-forge-mc1.19.2.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "supermartijn642corelib",
+        "version": "1.1.17+a"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "Shared model/GUI/block/entity/network registration consumed by installed content.",
+    "topLevelCoverageId": "C-075",
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-193",
+    "pack": "create-guns-boats",
+    "container": "mods/supplementaries-1.19.2-2.4.20.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "supplementaries",
+        "version": "1.19.2-2.4.20"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Every enabled utility/decor/automation/world feature and generated material/color variant in 2.4.20.",
+    "topLevelCoverageId": "C-076",
+    "dependencyEdgeCount": 6,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-194",
+    "pack": "create-guns-boats",
+    "container": "mods/supplementaries-1.19.2-2.4.20.jar!/META-INF/jars/mixinextras-forge-0.2.0-rc.5.jar",
+    "parent": "mods/supplementaries-1.19.2-2.4.20.jar",
+    "metadataIds": [
+      {
+        "id": "mixinextras",
+        "version": "0.2.0-rc.5"
+      }
+    ],
+    "decision": "reference-only",
+    "requiredOutcome": "Do not port bytecode injection; preserve the final patched behavior and ordering in explicit services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-195",
+    "pack": "create-guns-boats",
+    "container": "mods/supplementaries-1.19.2-2.4.20.jar!/META-INF/jars/mixinextras-forge-0.2.0-rc.5.jar!/META-INF/jars/MixinExtras-0.2.0-rc.5.jar",
+    "parent": "mods/supplementaries-1.19.2-2.4.20.jar!/META-INF/jars/mixinextras-forge-0.2.0-rc.5.jar",
+    "metadataIds": [],
+    "decision": "reference-only",
+    "requiredOutcome": "Do not port bytecode injection; preserve the final patched behavior and ordering in explicit services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-196",
+    "pack": "create-guns-boats",
+    "container": "mods/TerraBlender-forge-1.19.2-2.0.1.136.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "terrablender",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "Biome placement/blending needed by modern Biomes O' Plenty terrain.",
+    "topLevelCoverageId": "C-077",
+    "dependencyEdgeCount": 1,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-197",
+    "pack": "create-guns-boats",
+    "container": "mods/valkyrienskies-119-2.1.2-beta.1.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "valkyrienskies",
+        "version": "2.1.2-beta.1"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "Moving block physics, transforms, mass/inertia/buoyancy/contacts, collision/raycasting, passengers and replication; replace Krunch JNI.",
+    "topLevelCoverageId": "C-078",
+    "dependencyEdgeCount": 2,
+    "nativePaths": [
+      "KrunchJni64.dll",
+      "libKrunchJni64.dylib",
+      "libKrunchJni64.so",
+      "libKrunchJniarm64.so"
+    ],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-198",
+    "pack": "create-guns-boats",
+    "container": "mods/valkyrienskies-119-2.1.2-beta.1.jar!/META-INF/jars/api-1.1.0+b19b27c4a4.jar",
+    "parent": "mods/valkyrienskies-119-2.1.2-beta.1.jar",
+    "metadataIds": [],
+    "decision": "investigate-physics-api-capability",
+    "requiredOutcome": "Inspect the Valkyrien shared API/utilities against the native physics boundary; preserve required transforms, data models and serialization before replacing support code.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-199",
+    "pack": "create-guns-boats",
+    "container": "mods/valkyrienskies-119-2.1.2-beta.1.jar!/META-INF/jars/classmate-1.5.1.jar",
+    "parent": "mods/valkyrienskies-119-2.1.2-beta.1.jar",
+    "metadataIds": [],
+    "decision": "reference-only-with-data-contract",
+    "requiredOutcome": "Do not ship JVM support libraries; preserve consumed algorithms, async/order behavior, schemas/serialization and externally visible formats using browser-native services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-200",
+    "pack": "create-guns-boats",
+    "container": "mods/valkyrienskies-119-2.1.2-beta.1.jar!/META-INF/jars/cloth-config-forge-8.3.103.jar",
+    "parent": "mods/valkyrienskies-119-2.1.2-beta.1.jar",
+    "metadataIds": [
+      {
+        "id": "cloth_config",
+        "version": "8.3.103"
+      }
+    ],
+    "decision": "replace-config-capability",
+    "requiredOutcome": "Preserve consumed config values, validation, widgets, reload/sync and defaults through the host config service.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 1,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-201",
+    "pack": "create-guns-boats",
+    "container": "mods/valkyrienskies-119-2.1.2-beta.1.jar!/META-INF/jars/commons-collections4-4.3.jar",
+    "parent": "mods/valkyrienskies-119-2.1.2-beta.1.jar",
+    "metadataIds": [],
+    "decision": "reference-only-with-data-contract",
+    "requiredOutcome": "Do not ship JVM support libraries; preserve consumed algorithms, async/order behavior, schemas/serialization and externally visible formats using browser-native services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-202",
+    "pack": "create-guns-boats",
+    "container": "mods/valkyrienskies-119-2.1.2-beta.1.jar!/META-INF/jars/commons-math3-3.6.1.jar",
+    "parent": "mods/valkyrienskies-119-2.1.2-beta.1.jar",
+    "metadataIds": [],
+    "decision": "replace-math-capability",
+    "requiredOutcome": "Preserve coordinate conventions, precision, transformations and numerical algorithms needed by the installed consumer; do not import the Java implementation.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-203",
+    "pack": "create-guns-boats",
+    "container": "mods/valkyrienskies-119-2.1.2-beta.1.jar!/META-INF/jars/dagger-2.43.2.jar",
+    "parent": "mods/valkyrienskies-119-2.1.2-beta.1.jar",
+    "metadataIds": [],
+    "decision": "reference-only-with-data-contract",
+    "requiredOutcome": "Do not ship JVM support libraries; preserve consumed algorithms, async/order behavior, schemas/serialization and externally visible formats using browser-native services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-204",
+    "pack": "create-guns-boats",
+    "container": "mods/valkyrienskies-119-2.1.2-beta.1.jar!/META-INF/jars/itu-1.7.0.jar",
+    "parent": "mods/valkyrienskies-119-2.1.2-beta.1.jar",
+    "metadataIds": [],
+    "decision": "reference-only-with-data-contract",
+    "requiredOutcome": "Do not ship JVM support libraries; preserve consumed algorithms, async/order behavior, schemas/serialization and externally visible formats using browser-native services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-205",
+    "pack": "create-guns-boats",
+    "container": "mods/valkyrienskies-119-2.1.2-beta.1.jar!/META-INF/jars/jackson-annotations-2.14.0.jar",
+    "parent": "mods/valkyrienskies-119-2.1.2-beta.1.jar",
+    "metadataIds": [],
+    "decision": "reference-only-with-data-contract",
+    "requiredOutcome": "Do not ship JVM support libraries; preserve consumed algorithms, async/order behavior, schemas/serialization and externally visible formats using browser-native services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-206",
+    "pack": "create-guns-boats",
+    "container": "mods/valkyrienskies-119-2.1.2-beta.1.jar!/META-INF/jars/jackson-core-2.14.0.jar",
+    "parent": "mods/valkyrienskies-119-2.1.2-beta.1.jar",
+    "metadataIds": [],
+    "decision": "reference-only-with-data-contract",
+    "requiredOutcome": "Do not ship JVM support libraries; preserve consumed algorithms, async/order behavior, schemas/serialization and externally visible formats using browser-native services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-207",
+    "pack": "create-guns-boats",
+    "container": "mods/valkyrienskies-119-2.1.2-beta.1.jar!/META-INF/jars/jackson-databind-2.14.0.jar",
+    "parent": "mods/valkyrienskies-119-2.1.2-beta.1.jar",
+    "metadataIds": [],
+    "decision": "reference-only-with-data-contract",
+    "requiredOutcome": "Do not ship JVM support libraries; preserve consumed algorithms, async/order behavior, schemas/serialization and externally visible formats using browser-native services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-208",
+    "pack": "create-guns-boats",
+    "container": "mods/valkyrienskies-119-2.1.2-beta.1.jar!/META-INF/jars/jackson-dataformat-cbor-2.14.0.jar",
+    "parent": "mods/valkyrienskies-119-2.1.2-beta.1.jar",
+    "metadataIds": [],
+    "decision": "reference-only-with-data-contract",
+    "requiredOutcome": "Do not ship JVM support libraries; preserve consumed algorithms, async/order behavior, schemas/serialization and externally visible formats using browser-native services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-209",
+    "pack": "create-guns-boats",
+    "container": "mods/valkyrienskies-119-2.1.2-beta.1.jar!/META-INF/jars/jackson-kotlin-dsl-1.2.0.jar",
+    "parent": "mods/valkyrienskies-119-2.1.2-beta.1.jar",
+    "metadataIds": [],
+    "decision": "reference-only-with-data-contract",
+    "requiredOutcome": "Do not ship JVM support libraries; preserve consumed algorithms, async/order behavior, schemas/serialization and externally visible formats using browser-native services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-210",
+    "pack": "create-guns-boats",
+    "container": "mods/valkyrienskies-119-2.1.2-beta.1.jar!/META-INF/jars/jackson-module-kotlin-2.14.0-rubyfork.jar",
+    "parent": "mods/valkyrienskies-119-2.1.2-beta.1.jar",
+    "metadataIds": [],
+    "decision": "reference-only-with-data-contract",
+    "requiredOutcome": "Do not ship JVM support libraries; preserve consumed algorithms, async/order behavior, schemas/serialization and externally visible formats using browser-native services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-211",
+    "pack": "create-guns-boats",
+    "container": "mods/valkyrienskies-119-2.1.2-beta.1.jar!/META-INF/jars/jackson-module-parameter-names-2.14.0.jar",
+    "parent": "mods/valkyrienskies-119-2.1.2-beta.1.jar",
+    "metadataIds": [],
+    "decision": "reference-only-with-data-contract",
+    "requiredOutcome": "Do not ship JVM support libraries; preserve consumed algorithms, async/order behavior, schemas/serialization and externally visible formats using browser-native services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-212",
+    "pack": "create-guns-boats",
+    "container": "mods/valkyrienskies-119-2.1.2-beta.1.jar!/META-INF/jars/javax.inject-1.jar",
+    "parent": "mods/valkyrienskies-119-2.1.2-beta.1.jar",
+    "metadataIds": [],
+    "decision": "reference-only-with-data-contract",
+    "requiredOutcome": "Do not ship JVM support libraries; preserve consumed algorithms, async/order behavior, schemas/serialization and externally visible formats using browser-native services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-213",
+    "pack": "create-guns-boats",
+    "container": "mods/valkyrienskies-119-2.1.2-beta.1.jar!/META-INF/jars/joml-1.10.4.jar",
+    "parent": "mods/valkyrienskies-119-2.1.2-beta.1.jar",
+    "metadataIds": [],
+    "decision": "replace-math-capability",
+    "requiredOutcome": "Preserve coordinate conventions, precision, transformations and numerical algorithms needed by the installed consumer; do not import the Java implementation.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-214",
+    "pack": "create-guns-boats",
+    "container": "mods/valkyrienskies-119-2.1.2-beta.1.jar!/META-INF/jars/joml-primitives-1.10.0.jar",
+    "parent": "mods/valkyrienskies-119-2.1.2-beta.1.jar",
+    "metadataIds": [],
+    "decision": "replace-math-capability",
+    "requiredOutcome": "Preserve coordinate conventions, precision, transformations and numerical algorithms needed by the installed consumer; do not import the Java implementation.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-215",
+    "pack": "create-guns-boats",
+    "container": "mods/valkyrienskies-119-2.1.2-beta.1.jar!/META-INF/jars/json-schema-validator-1.0.71.jar",
+    "parent": "mods/valkyrienskies-119-2.1.2-beta.1.jar",
+    "metadataIds": [],
+    "decision": "reference-only-with-data-contract",
+    "requiredOutcome": "Do not ship JVM support libraries; preserve consumed algorithms, async/order behavior, schemas/serialization and externally visible formats using browser-native services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-216",
+    "pack": "create-guns-boats",
+    "container": "mods/valkyrienskies-119-2.1.2-beta.1.jar!/META-INF/jars/jsonschema-generator-4.25.0.jar",
+    "parent": "mods/valkyrienskies-119-2.1.2-beta.1.jar",
+    "metadataIds": [],
+    "decision": "reference-only-with-data-contract",
+    "requiredOutcome": "Do not ship JVM support libraries; preserve consumed algorithms, async/order behavior, schemas/serialization and externally visible formats using browser-native services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-217",
+    "pack": "create-guns-boats",
+    "container": "mods/valkyrienskies-119-2.1.2-beta.1.jar!/META-INF/jars/jsonschema-module-jackson-4.25.0.jar",
+    "parent": "mods/valkyrienskies-119-2.1.2-beta.1.jar",
+    "metadataIds": [],
+    "decision": "reference-only-with-data-contract",
+    "requiredOutcome": "Do not ship JVM support libraries; preserve consumed algorithms, async/order behavior, schemas/serialization and externally visible formats using browser-native services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-218",
+    "pack": "create-guns-boats",
+    "container": "mods/valkyrienskies-119-2.1.2-beta.1.jar!/META-INF/jars/mixinextras-forge-0.2.0.jar",
+    "parent": "mods/valkyrienskies-119-2.1.2-beta.1.jar",
+    "metadataIds": [
+      {
+        "id": "mixinextras",
+        "version": "0.2.0"
+      }
+    ],
+    "decision": "reference-only",
+    "requiredOutcome": "Do not port bytecode injection; preserve the final patched behavior and ordering in explicit services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-219",
+    "pack": "create-guns-boats",
+    "container": "mods/valkyrienskies-119-2.1.2-beta.1.jar!/META-INF/jars/mixinextras-forge-0.2.0.jar!/META-INF/jars/MixinExtras-0.2.0.jar",
+    "parent": "mods/valkyrienskies-119-2.1.2-beta.1.jar!/META-INF/jars/mixinextras-forge-0.2.0.jar",
+    "metadataIds": [],
+    "decision": "reference-only",
+    "requiredOutcome": "Do not port bytecode injection; preserve the final patched behavior and ordering in explicit services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-220",
+    "pack": "create-guns-boats",
+    "container": "mods/valkyrienskies-119-2.1.2-beta.1.jar!/META-INF/jars/util-1.1.0+b19b27c4a4.jar",
+    "parent": "mods/valkyrienskies-119-2.1.2-beta.1.jar",
+    "metadataIds": [],
+    "decision": "investigate-physics-api-capability",
+    "requiredOutcome": "Inspect the Valkyrien shared API/utilities against the native physics boundary; preserve required transforms, data models and serialization before replacing support code.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-221",
+    "pack": "create-guns-boats",
+    "container": "mods/valkyrienskies-119-2.1.2-beta.1.jar!/META-INF/jars/zjsonpatch-0.4.11.jar",
+    "parent": "mods/valkyrienskies-119-2.1.2-beta.1.jar",
+    "metadataIds": [],
+    "decision": "reference-only-with-data-contract",
+    "requiredOutcome": "Do not ship JVM support libraries; preserve consumed algorithms, async/order behavior, schemas/serialization and externally visible formats using browser-native services.",
+    "topLevelCoverageId": null,
+    "dependencyEdgeCount": 0,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-222",
+    "pack": "create-guns-boats",
+    "container": "mods/valkyrienskies_sophisticatedstorage_compat-1.19.2-1.0.2-SS0.8.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "valkyrienskies_sophisticatedstorage_compat",
+        "version": "1.19.2-1.0.2-SS0.8"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "On-ship storage coordinates, GUIs, inventory transactions, replication and save consistency.",
+    "topLevelCoverageId": "C-079",
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-223",
+    "pack": "create-guns-boats",
+    "container": "mods/voicechat-forge-1.19.2-2.5.22.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "voicechat",
+        "version": "1.19.2-2.5.22"
+      }
+    ],
+    "decision": "service",
+    "requiredOutcome": "Proximity/group voice, controls/devices/mutes/range, reconnect and explicit original-server protocol/gateway requirements.",
+    "topLevelCoverageId": "C-080",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [
+      "natives/linux-aarch64/liblame4j.so",
+      "natives/linux-aarch64/libopus4j.so",
+      "natives/linux-aarch64/librnnoise4j.so",
+      "natives/linux-x64/liblame4j.so",
+      "natives/linux-x64/libopus4j.so",
+      "natives/linux-x64/librnnoise4j.so",
+      "natives/linux-x86/liblame4j.so",
+      "natives/linux-x86/libopus4j.so",
+      "natives/linux-x86/librnnoise4j.so",
+      "natives/mac-aarch64/liblame4j.dylib",
+      "natives/mac-aarch64/libopus4j.dylib",
+      "natives/mac-aarch64/librnnoise4j.dylib",
+      "natives/mac-x64/liblame4j.dylib",
+      "natives/mac-x64/libopus4j.dylib",
+      "natives/mac-x64/librnnoise4j.dylib",
+      "natives/win32-x86-64/libopus.dll",
+      "natives/win32-x86-64/rnnoise.dll",
+      "natives/windows-x64/lame4j.dll",
+      "natives/windows-x64/opus4j.dll",
+      "natives/windows-x64/rnnoise4j.dll",
+      "natives/windows-x86/lame4j.dll",
+      "natives/windows-x86/opus4j.dll",
+      "natives/windows-x86/rnnoise4j.dll"
+    ],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-224",
+    "pack": "create-guns-boats",
+    "container": "mods/Xaeros_Minimap_24.4.0_Forge_1.19.1.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "xaerominimap",
+        "version": "24.4.0"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Full-edition minimap, waypoints and enabled radar/cave/server options for this profile.",
+    "topLevelCoverageId": "C-081",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-225",
+    "pack": "create-guns-boats",
+    "container": "mods/XaerosWorldMap_1.39.0_Forge_1.19.1.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "xaeroworldmap",
+        "version": "1.39.0"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "Exploration map, dimension caches, zoom, waypoints, controls/exports where present and minimap integration.",
+    "topLevelCoverageId": "C-082",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-226",
+    "pack": "create-guns-boats",
+    "container": "mods/YungsApi-1.19.2-Forge-3.8.10.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "yungsapi",
+        "version": "${file.jarVersion}"
+      }
+    ],
+    "decision": "capability",
+    "requiredOutcome": "Shared template, placement and generation services for all seven YUNG overhauls.",
+    "topLevelCoverageId": "C-083",
+    "dependencyEdgeCount": 2,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-227",
+    "pack": "create-guns-boats",
+    "container": "mods/YungsBetterDesertTemples-1.19.2-Forge-2.2.2.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "betterdeserttemples",
+        "version": "1.19.2-Forge-2.2.2"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "All temple pieces/traps/loot, placement and configured generation.",
+    "topLevelCoverageId": "C-084",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-228",
+    "pack": "create-guns-boats",
+    "container": "mods/YungsBetterDungeons-1.19.2-Forge-3.2.2.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "betterdungeons",
+        "version": "1.19.2-Forge-3.2.2"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "All dungeon families/pieces/spawners/loot, placement and configured generation.",
+    "topLevelCoverageId": "C-085",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-229",
+    "pack": "create-guns-boats",
+    "container": "mods/YungsBetterEndIsland-1.19.2-Forge-1.0.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "betterendisland",
+        "version": "1.19.2-Forge-1.0"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "End island pieces, pillars/gateways/portal/spawn and dragon trigger/progression.",
+    "topLevelCoverageId": "C-086",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-230",
+    "pack": "create-guns-boats",
+    "container": "mods/YungsBetterMineshafts-1.19.2-Forge-3.2.1.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "bettermineshafts",
+        "version": "1.19.2-Forge-3.2.1"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "All mineshaft families/pieces, support/placement, loot/spawners and biome rules.",
+    "topLevelCoverageId": "C-087",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-231",
+    "pack": "create-guns-boats",
+    "container": "mods/YungsBetterNetherFortresses-1.19.2-Forge-1.0.6.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "betterfortresses",
+        "version": "1.19.2-Forge-1.0.6"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "All fortress pieces/connectors, terrain placement, spawners/loot and progression.",
+    "topLevelCoverageId": "C-088",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-232",
+    "pack": "create-guns-boats",
+    "container": "mods/YungsBetterOceanMonuments-1.19.2-Forge-2.1.1.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "betteroceanmonuments",
+        "version": "1.19.2-Forge-2.1.1"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "All monument pieces, water/biome placement, guardian encounters and loot.",
+    "topLevelCoverageId": "C-089",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  },
+  {
+    "id": "D-233",
+    "pack": "create-guns-boats",
+    "container": "mods/YungsBetterStrongholds-1.19.2-Forge-3.2.0.jar",
+    "parent": null,
+    "metadataIds": [
+      {
+        "id": "betterstrongholds",
+        "version": "1.19.2-Forge-3.2.0"
+      }
+    ],
+    "decision": "content",
+    "requiredOutcome": "All stronghold pieces/locator/generation rules, portal progression, mobs/loot and settings.",
+    "topLevelCoverageId": "C-090",
+    "dependencyEdgeCount": 3,
+    "nativePaths": [],
+    "versionResolution": "unverified",
+    "acceptanceStatus": "not-implemented-not-tested"
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-28",
+  "source": "User pasted all eight visual-review decisions as agree in this chat.",
+  "design": "docs/superpowers/specs/2026-11-28-offline-modpack-extension-design.md",
+  "scope": "Approval of the eight proposed design choices as the basis for detailed planning. No game implementation authorization.",
+  "decisions": [
+    {
+      "id": 1,
+      "title": "Defaults and grouping",
+      "decision": "agree",
+      "notes": null
+    },
+    {
+      "id": 2,
+      "title": "Reversible disabling",
+      "decision": "agree",
+      "notes": null
+    },
+    {
+      "id": 3,
+      "title": "Safe application of changes",
+      "decision": "agree",
+      "notes": null
+    },
+    {
+      "id": 4,
+      "title": "Preferences and saves",
+      "decision": "agree",
+      "notes": null
+    },
+    {
+      "id": 5,
+      "title": "New and existing web worlds",
+      "decision": "agree",
+      "notes": null
+    },
+    {
+      "id": 6,
+      "title": "Incremental technical approach",
+      "decision": "agree",
+      "notes": null
+    },
+    {
+      "id": 7,
+      "title": "Scope boundary",
+      "decision": "agree",
+      "notes": null
+    },
+    {
+      "id": 8,
+      "title": "Local delivery and multiplayer",
+      "decision": "agree",
+      "notes": null
+    }
+  ],
+  "implementationAuthorized": false,
+  "reviewedDesignSha256": "dabce8973f328e1d8f3dd8fcff4490df315018edc411e1c01f2379a4f666f245",
+  "approvalMeaning": "All eight choices accepted as the basis for detailed planning; exported disclaimer preserves no implementation authorization."
+}

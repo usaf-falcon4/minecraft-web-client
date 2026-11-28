@@ -96,7 +96,7 @@ const enableMetrics = process.env.ENABLE_METRICS === 'true'
 // base options are in ./rsbuildSharedConfig.ts
 const appConfig = defineConfig({
     html: {
-        template: './index.html',
+        template: ({ entryName }) => (entryName === 'asset-viewer' ? './src/modpackViewer/index.html' : './index.html'),
         inject: 'body',
         tags: [
             ...SINGLE_FILE_BUILD ? [] : [
@@ -218,6 +218,26 @@ const appConfig = defineConfig({
     },
     plugins: [
         pluginTypedCSSModules(),
+        {
+            // Dev-only modpack asset viewer (scripts/modpipe); gated on the rsbuild command so production builds never include it.
+            name: 'modpack-asset-viewer',
+            setup(api: RsbuildPluginAPI) {
+                api.modifyRsbuildConfig((config, { mergeRsbuildConfig }) => {
+                    if (api.context.action !== 'dev') return config
+                    return mergeRsbuildConfig(config, {
+                        source: { entry: { 'asset-viewer': './src/modpackViewer/index.ts' } },
+                        dev: {
+                            setupMiddlewares: [
+                                (middlewares) => {
+                                    const { modpackViewerMiddleware } = require('./scripts/modpipe/viewerServer') as typeof import('./scripts/modpipe/viewerServer')
+                                    middlewares.unshift(modpackViewerMiddleware())
+                                },
+                            ],
+                        },
+                    })
+                })
+            },
+        },
         {
             name: 'test',
             setup(build: RsbuildPluginAPI) {

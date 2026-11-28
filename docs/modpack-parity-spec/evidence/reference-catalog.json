@@ -1,0 +1,2792 @@
+[
+  {
+    "id": "CF-227048-2694951",
+    "pack": "voltz",
+    "name": "[DEAD] Voltz Engine",
+    "projectId": 227048,
+    "fileId": 2694951,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/voltz-engine",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/voltz-engine/files/2694951",
+    "installedArtifacts": [
+      {
+        "path": "mods/VoltzEngine-1.7.10-1.11.0b491.jar",
+        "sha256": "4f324811672ea16849e1111a2e08a48b1842cc760f8a4d816e7324fc4dbbe3fb"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-225194-2270295",
+    "pack": "voltz",
+    "name": "AE2 Stuff",
+    "projectId": 225194,
+    "fileId": 2270295,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/ae2-stuff",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/ae2-stuff/files/2270295",
+    "installedArtifacts": [
+      {
+        "path": "mods/ae2stuff-rv3-0.5.1.9-mc1.7.10.jar",
+        "sha256": "a5510034f1a36ce7eb2c4fc1827742c89c53eb38b282d373612b258d60f80375"
+      }
+    ],
+    "pageRetrievalStatus": "unavailable",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-221863-2305237",
+    "pack": "voltz",
+    "name": "Another One Bites the Dust",
+    "projectId": 221863,
+    "fileId": 2305237,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/another-one-bites-the-dust",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/another-one-bites-the-dust/files/2305237",
+    "installedArtifacts": [
+      {
+        "path": "mods/AOBD-2.9.2.jar",
+        "sha256": "814be9fcddf80d6b35f13b96bbdacc366ca71656300b26968b190215bde62e0c"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-223794-2296430",
+    "pack": "voltz",
+    "name": "Applied Energistics 2",
+    "projectId": 223794,
+    "fileId": 2296430,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2/files/2296430",
+    "installedArtifacts": [
+      {
+        "path": "mods/appliedenergistics2-rv3-beta-6.jar",
+        "sha256": "0ec8cd1ede7f7bbbf73030eba8b06ebcc0583045ff4cc9aec080b1736581da71"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-324881-2781339",
+    "pack": "voltz",
+    "name": "Better Invalid Session (Also works as ReAuth Addon)",
+    "projectId": 324881,
+    "fileId": 2781339,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/better-invalid-session",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/better-invalid-session/files/2781339",
+    "installedArtifacts": [
+      {
+        "path": "mods/BetterInvalidSession-1.7.10-1.0.3.jar",
+        "sha256": "79beca3cb33f9cde15eca1b08e6988693c8bf78e38e55fd64ab7d18fe92635d5"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-238856-2950244",
+    "pack": "voltz",
+    "name": "Better Questing",
+    "projectId": 238856,
+    "fileId": 2950244,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/better-questing",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/better-questing/files/2950244",
+    "installedArtifacts": [
+      {
+        "path": "mods/BetterQuesting-3.0.328.jar",
+        "sha256": "1be0bdcdeb916d1a47d4cc89a4c3accddf58329b60b58baeddc06f41c156d363"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-238857-2950287",
+    "pack": "voltz",
+    "name": "Better Questing - Standard Expansion",
+    "projectId": 238857,
+    "fileId": 2950287,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/better-questing-standard-expansion",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/better-questing-standard-expansion/files/2950287",
+    "installedArtifacts": [
+      {
+        "path": "mods/StandardExpansion-3.0.181.jar",
+        "sha256": "ee25aa11d3fd1cda5e8a1366591fe4d3a917136b866b173e0505410c55b99ffb"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-241994-2282591",
+    "pack": "voltz",
+    "name": "Big Reactors",
+    "projectId": 241994,
+    "fileId": 2282591,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/big-reactors",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/big-reactors/files/2282591",
+    "installedArtifacts": [
+      {
+        "path": "mods/BigReactors-0.4.3A.jar",
+        "sha256": "771df443516a2356c15c8131a15530298d56fe758a549b0d5ba043230b97c27b"
+      }
+    ],
+    "pageRetrievalStatus": "unavailable",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-220318-2499612",
+    "pack": "voltz",
+    "name": "Biomes O' Plenty",
+    "projectId": 220318,
+    "fileId": 2499612,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/biomes-o-plenty",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/biomes-o-plenty/files/2499612",
+    "installedArtifacts": [
+      {
+        "path": "mods/BiomesOPlenty-1.7.10-2.1.0.2308-universal.jar",
+        "sha256": "5382d1c156c871c896b6cebd036b80f58ceaff36b09d416b113f32884b7b4a2a"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-228932-2719376",
+    "pack": "voltz",
+    "name": "Carpenter's Blocks",
+    "projectId": 228932,
+    "fileId": 2719376,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/carpenters-blocks",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/carpenters-blocks/files/2719376",
+    "installedArtifacts": [
+      {
+        "path": "mods/Carpenter's Blocks v3.3.8.2 - MC 1.7.10.jar",
+        "sha256": "79b419918ad6771df72f28bc8fb8aeefad3d09247238f4ce3b5b993d7cdc79da"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-229316-2233250",
+    "pack": "voltz",
+    "name": "ChickenChunks",
+    "projectId": 229316,
+    "fileId": 2233250,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/chickenchunks",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/chickenchunks/files/2233250",
+    "installedArtifacts": [
+      {
+        "path": "mods/ChickenChunks-1.7.10-1.3.4.19-universal.jar",
+        "sha256": "4bf193e3b9a91bceef65e82f6a27ee5c050d29552ef7e1606f222a79571fc44e"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-235279-2287442",
+    "pack": "voltz",
+    "name": "Chisel",
+    "projectId": 235279,
+    "fileId": 2287442,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/chisel",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/chisel/files/2287442",
+    "installedArtifacts": [
+      {
+        "path": "mods/Chisel-2.9.5.11.jar",
+        "sha256": "68c8a4f4c7785f939d8fa2e7df56c76afa37dfd2574f738a07d3dfd80d6257a6"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-222213-3293859",
+    "pack": "voltz",
+    "name": "CodeChickenCore",
+    "projectId": 222213,
+    "fileId": 3293859,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/codechickencore",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/codechickencore/files/3293859",
+    "installedArtifacts": [
+      {
+        "path": "mods/CodeChickenCore-1.7.10-1.0.7.48-universal.jar",
+        "sha256": "98b33b39c05e83fe76d7bfedda76db686acccd53c0e996c11da75838b15a1399"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-69162-2388750",
+    "pack": "voltz",
+    "name": "CoFH Core",
+    "projectId": 69162,
+    "fileId": 2388750,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/cofh-core",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/cofh-core/files/2388750",
+    "installedArtifacts": [
+      {
+        "path": "mods/CoFHCore-[1.7.10]3.1.4-329.jar",
+        "sha256": "acefa71392eff745dcfd6d6d5e49b6586e2e4e103d1260f4674f622152ef6f60"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-297038-4076976",
+    "pack": "voltz",
+    "name": "CraftPresence",
+    "projectId": 297038,
+    "fileId": 4076976,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/craftpresence",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/craftpresence/files/4076976",
+    "installedArtifacts": [
+      {
+        "path": "mods/CraftPresence-Forge-1.7.10-Release-1.9.6.jar",
+        "sha256": "7f204a1db7e3c57c938b89b5f0a457fa0888b46648ba7ffa1ca550c68c907d0f"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-239197-2838720",
+    "pack": "voltz",
+    "name": "CraftTweaker",
+    "projectId": 239197,
+    "fileId": 2838720,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/crafttweaker",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/crafttweaker/files/2838720",
+    "installedArtifacts": [
+      {
+        "path": "mods/CraftTweaker-1.7.10-3.1.0-legacy.jar",
+        "sha256": "4eacf3356cee806bfc8085665a02d17191ab9a5199d517305c1e35205ba499b6"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-620436-3919875",
+    "pack": "voltz",
+    "name": "ctm dma",
+    "projectId": 620436,
+    "fileId": 3919875,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/ctm-dma",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/ctm-dma/files/3919875",
+    "installedArtifacts": [
+      {
+        "path": "mods/MicdoodleCore-1.7-3.0.12.504.jar",
+        "sha256": "b3a1f3ce504aa4236e571a73da6a6cb639e43da8a1f08c30972dfa2b86c9ea6c"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-226406-2264779",
+    "pack": "voltz",
+    "name": "Custom Main Menu",
+    "projectId": 226406,
+    "fileId": 2264779,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/custom-main-menu",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/custom-main-menu/files/2264779",
+    "installedArtifacts": [
+      {
+        "path": "mods/CustomMainMenu-MC1.7.10-1.9.2.jar",
+        "sha256": "6bf9159226ee1fd21741c72ede559bcc26045bf538d66cba398807fcb2187bbf"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-227874-2337326",
+    "pack": "voltz",
+    "name": "Dynamic Lights",
+    "projectId": 227874,
+    "fileId": 2337326,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/dynamic-lights",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/dynamic-lights/files/2337326",
+    "installedArtifacts": [
+      {
+        "path": "mods/Dynamic Lights-1.3.9a-MC1.7.10.jar",
+        "sha256": "c70d65a62800d1ef334715e9208b4b1fa1b24dcc9408c66d4ce207ed8fbf68de"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-316867-3040163",
+    "pack": "voltz",
+    "name": "Electrodynamics",
+    "projectId": 316867,
+    "fileId": 3040163,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/electrodynamics",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/electrodynamics/files/3040163",
+    "installedArtifacts": [
+      {
+        "path": "mods/PhysicaCore-1.7.10-1.5.6-0.jar",
+        "sha256": "8ab99c3ebcf573effcd9dc6996cb6d3996aa89c725afa791ba97eaa182c6b17f"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-225561-2264383",
+    "pack": "voltz",
+    "name": "Extra Utilities",
+    "projectId": 225561,
+    "fileId": 2264383,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/extra-utilities",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/extra-utilities/files/2264383",
+    "installedArtifacts": [
+      {
+        "path": "mods/extrautilities-1.2.12.jar",
+        "sha256": "a1941ee4d4b965c4d2ddc6ec0e0b1eb3f3ff8c8b492a18a25b5fcf27c67ba58b"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-325789-2733380",
+    "pack": "voltz",
+    "name": "ExtraCells 2 Patched",
+    "projectId": 325789,
+    "fileId": 2733380,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/extra-cells-2-patched",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/extra-cells-2-patched/files/2733380",
+    "installedArtifacts": [
+      {
+        "path": "mods/ExtraCells-1.7.10-2.3.14b200.jar",
+        "sha256": "ebc20d8966645fc0dd3e414ef5a24dcaab8d4e1d81cbc4084d0376a83c85b2b4"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-241291-2856037",
+    "pack": "voltz",
+    "name": "ExtraPlanets",
+    "projectId": 241291,
+    "fileId": 2856037,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/extraplanets",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/extraplanets/files/2856037",
+    "installedArtifacts": [
+      {
+        "path": "mods/ExtraPlanets-1.7.10-2.1.3.jar",
+        "sha256": "957008ea5e3ddedc274d408378be96515f01eca658294c95fcb4f81ba5e9cd87"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-244451-2723628",
+    "pack": "voltz",
+    "name": "ICBM - Interconnected Block Missiles",
+    "projectId": 244451,
+    "fileId": 2723628,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/icbm",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/icbm/files/2723628",
+    "installedArtifacts": [
+      {
+        "path": "mods/ICBM-classic-1.7.10-2.16.4b3.jar",
+        "sha256": "b7753b406d908fe38523f2fa04eba640added850bf4e6d52046f677349ca57aa"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-223094-2210792",
+    "pack": "voltz",
+    "name": "Inventory Tweaks [1.12 only] ",
+    "projectId": 223094,
+    "fileId": 2210792,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/inventory-tweaks",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/inventory-tweaks/files/2210792",
+    "installedArtifacts": [
+      {
+        "path": "mods/InventoryTweaks-1.59-dev-152.jar",
+        "sha256": "03aa8f9a012c2a34748648b8556c4391ca985bce744c4a589001c222f978ba04"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-228756-2230908",
+    "pack": "voltz",
+    "name": "Iron Chests",
+    "projectId": 228756,
+    "fileId": 2230908,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/iron-chests",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/iron-chests/files/2230908",
+    "installedArtifacts": [
+      {
+        "path": "mods/ironchest-1.7.10-6.0.62.742-universal.jar",
+        "sha256": "a300fcf2c43ab26eb1eb380a13efdcc6c1c46f0a502da219a4b58337df52ef7b"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-232791-3335234",
+    "pack": "voltz",
+    "name": "It's the little things",
+    "projectId": 232791,
+    "fileId": 3335234,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/its-the-little-things",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/its-the-little-things/files/3335234",
+    "installedArtifacts": [
+      {
+        "path": "mods/itlt-1.7.x-1.0.3.jar",
+        "sha256": "22d67d13ba4ac7a93a42776437b9a1232d0094e6774b7cd65bba196e1b0ef309"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-313628-3149568",
+    "pack": "voltz",
+    "name": "Mekanism Patched",
+    "projectId": 313628,
+    "fileId": 3149568,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/mekanism-patched",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/mekanism-patched/files/3149568",
+    "installedArtifacts": [
+      {
+        "path": "mods/Mekanism-1.7.10-9.1.2-kmecpp.3.jar",
+        "sha256": "cc152cd9fe9d1536ef93554bd539ca2ea180d13b81fabcabfc53f502a7d6ed52"
+      }
+    ],
+    "pageRetrievalStatus": "unavailable",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-66672-2277485",
+    "pack": "voltz",
+    "name": "Minefactory Reloaded",
+    "projectId": 66672,
+    "fileId": 2277485,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/minefactory-reloaded",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/minefactory-reloaded/files/2277485",
+    "installedArtifacts": [
+      {
+        "path": "mods/MineFactoryReloaded-[1.7.10]2.8.1-174.jar",
+        "sha256": "d59fb424c6fcdb312b7910691df81e0e6d781779358ac368ddb6da706d25adc0"
+      }
+    ],
+    "pageRetrievalStatus": "unavailable",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-220954-2313730",
+    "pack": "voltz",
+    "name": "ModTweaker",
+    "projectId": 220954,
+    "fileId": 2313730,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/modtweaker",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/modtweaker/files/2313730",
+    "installedArtifacts": [
+      {
+        "path": "mods/ModTweaker2-0.9.6.jar",
+        "sha256": "dee791c989e12cda1a32cb65081e24d40d727b9b6d99a38750fe6b9478983669"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-322896-3040168",
+    "pack": "voltz",
+    "name": "Modular Force Fields Systems",
+    "projectId": 322896,
+    "fileId": 3040168,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/modular-forcefields",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/modular-forcefields/files/3040168",
+    "installedArtifacts": [
+      {
+        "path": "mods/PhysicaForcefield-1.7.10-1.5.6-0.jar",
+        "sha256": "927613948382d6e76b20a0b84c652473420df2f5bd4c8bfee85539a9edfae4fd"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-235442-2666986",
+    "pack": "voltz",
+    "name": "Modular Powersuits",
+    "projectId": 235442,
+    "fileId": 2666986,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/modular-powersuits",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/modular-powersuits/files/2666986",
+    "installedArtifacts": [
+      {
+        "path": "mods/ModularPowersuits-1.7.10-0.11.1.117.jar",
+        "sha256": "4cdca8885e73257db3b60f701a090ec15873955708aae10a7d1906f6e0ee1fe0"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-63352-2262120",
+    "pack": "voltz",
+    "name": "NEI Addons",
+    "projectId": 63352,
+    "fileId": 2262120,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/nei-addons",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/nei-addons/files/2262120",
+    "installedArtifacts": [
+      {
+        "path": "mods/neiaddons-1.12.14.40-mc1.7.10.jar",
+        "sha256": "3b8af893c22fc9d0a2c8e66923bceecc7835ca851f1859fedc304568931c3ae5"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-222211-2302312",
+    "pack": "voltz",
+    "name": "NotEnoughItems",
+    "projectId": 222211,
+    "fileId": 2302312,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/notenoughitems",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/notenoughitems/files/2302312",
+    "installedArtifacts": [
+      {
+        "path": "mods/NotEnoughItems-1.7.10-1.0.5.120-universal.jar",
+        "sha256": "3ebbc2f82b61812aa158375005a47da4d450bec870860fcbf015a64de74cde1c"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-225815-2272500",
+    "pack": "voltz",
+    "name": "NotEnoughResources",
+    "projectId": 225815,
+    "fileId": 2272500,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/notenoughresources",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/notenoughresources/files/2272500",
+    "installedArtifacts": [
+      {
+        "path": "mods/NotEnoughResources-1.7.10-0.1.0-122.jar",
+        "sha256": "d199b1a70a6b4bb67b1e289df40cb8a446191638d70eee8b379d42eb9e016f34"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-318646-3040165",
+    "pack": "voltz",
+    "name": "Nuclear Science",
+    "projectId": 318646,
+    "fileId": 3040165,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/nuclear-science",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/nuclear-science/files/3040165",
+    "installedArtifacts": [
+      {
+        "path": "mods/PhysicaNuclearPhysics-1.7.10-1.5.6-0.jar",
+        "sha256": "afb99ce80e37705feda78fc5fff89389880f33f06139e5f9946aad5972c99e50"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-226254-2568943",
+    "pack": "voltz",
+    "name": "NuclearCraft",
+    "projectId": 226254,
+    "fileId": 2568943,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/nuclearcraft-mod",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/nuclearcraft-mod/files/2568943",
+    "installedArtifacts": [
+      {
+        "path": "mods/NuclearCraft-1.9g--1.7.10.jar",
+        "sha256": "76c86adc138e629a81f83004b87027e5e3d9af90858d1b016815097507f981db"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-313632-3040151",
+    "pack": "voltz",
+    "name": "Numina Patched",
+    "projectId": 313632,
+    "fileId": 3040151,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/numina-patched",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/numina-patched/files/3040151",
+    "installedArtifacts": [
+      {
+        "path": "mods/Numina-0.4.1.0-kmecpp-3.jar",
+        "sha256": "40f902b728582b508af19f547fe1f2db80242e47abeab7838ad8f72884ef12e9"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-424289-3149485",
+    "pack": "voltz",
+    "name": "OC Patched",
+    "projectId": 424289,
+    "fileId": 3149485,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/oc-patched",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/oc-patched/files/3149485",
+    "installedArtifacts": [
+      {
+        "path": "mods/OpenComputers-MC1.7.10-1.7.5.1356-universal-kmecpp.jar",
+        "sha256": "ac841761cc8d9fda57957ba3049593eb5ce57d9b4cefbbf6e6aae68f90cace6d"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-384955-2978164",
+    "pack": "voltz",
+    "name": "OMT Patched",
+    "projectId": 384955,
+    "fileId": 2978164,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/openmodularturrets-patched",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/openmodularturrets-patched/files/2978164",
+    "installedArtifacts": [
+      {
+        "path": "mods/OpenModularTurrets-1.7.10-2.2.11-245.jar",
+        "sha256": "ba49e48d784ff7a9cf4956d5ccea9a48e1f3740703b78febfaca82a8c50a21f3"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-228816-2386733",
+    "pack": "voltz",
+    "name": "OpenBlocks",
+    "projectId": 228816,
+    "fileId": 2386733,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/openblocks",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/openblocks/files/2386733",
+    "installedArtifacts": [
+      {
+        "path": "mods/OpenBlocks-1.7.10-1.6.jar",
+        "sha256": "a75ea97c1977e11942df8189d184caf96afe464fefe4b28337a7fb7f00e74300"
+      }
+    ],
+    "pageRetrievalStatus": "unavailable",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-228815-2765573",
+    "pack": "voltz",
+    "name": "OpenModsLib",
+    "projectId": 228815,
+    "fileId": 2765573,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/openmodslib",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/openmodslib/files/2765573",
+    "installedArtifacts": [
+      {
+        "path": "mods/OpenModsLib-1.7.10-0.10.1.jar",
+        "sha256": "8fba16715cbfd665d4760863d25dc4e094ba7ef713daafc312eac410ee265945"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-356704-2919396",
+    "pack": "voltz",
+    "name": "OptiFine Fixer",
+    "projectId": 356704,
+    "fileId": 2919396,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/optifine-fixer",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/optifine-fixer/files/2919396",
+    "installedArtifacts": [
+      {
+        "path": "mods/OptiFineFixer-1.7.10-1.0.2.jar",
+        "sha256": "c02d2797d7a9f3b48457b24734f862eede6078a629a970fcb490e7b161350c10"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-255232-2359471",
+    "pack": "voltz",
+    "name": "p455w0rd's Library",
+    "projectId": 255232,
+    "fileId": 2359471,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/p455w0rds-library",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/p455w0rds-library/files/2359471",
+    "installedArtifacts": [
+      {
+        "path": "mods/p455w0rdslib-1.7.10-1.0.4.jar",
+        "sha256": "c3b4a59984b117c6e212b6284219021cc19d6321e626028a0c92f24c18a13982"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-228969-2248928",
+    "pack": "voltz",
+    "name": "Player API",
+    "projectId": 228969,
+    "fileId": 2248928,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/player-api",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/player-api/files/2248928",
+    "installedArtifacts": [
+      {
+        "path": "mods/PlayerAPI-1.7.10-1.4.jar",
+        "sha256": "a46d9a24cd195767cbaf3752ecebc9ecf5484c526dcc5b23d06431fdfcd1a259"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-228702-2280728",
+    "pack": "voltz",
+    "name": "Project Red - Core",
+    "projectId": 228702,
+    "fileId": 2280728,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/project-red-core",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/project-red-core/files/2280728",
+    "installedArtifacts": [
+      {
+        "path": "mods/ProjectRed-1.7.10-4.7.0pre12.95-Base.jar",
+        "sha256": "deed2cf71c90829729d764bdaa1a09a64dec97f7e98655f1f4c87ec90f19c465"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-229046-2280733",
+    "pack": "voltz",
+    "name": "Project Red - Illumination",
+    "projectId": 229046,
+    "fileId": 2280733,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/project-red-illumination",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/project-red-illumination/files/2280733",
+    "installedArtifacts": [
+      {
+        "path": "mods/ProjectRed-1.7.10-4.7.0pre12.95-Lighting.jar",
+        "sha256": "d1f96e4d0e100a7c44e1c063acf897a12588953fb355544ee3de9ef1970bbd5e"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-229045-2280731",
+    "pack": "voltz",
+    "name": "Project Red - Integration",
+    "projectId": 229045,
+    "fileId": 2280731,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/project-red-integration",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/project-red-integration/files/2280731",
+    "installedArtifacts": [
+      {
+        "path": "mods/ProjectRed-1.7.10-4.7.0pre12.95-Integration.jar",
+        "sha256": "534d95523c092d6c5036538328fbe022448546dc77fadaf039308d2a9455d546"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-237701-3826275",
+    "pack": "voltz",
+    "name": "ReAuth",
+    "projectId": 237701,
+    "fileId": 3826275,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/reauth",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/reauth/files/3826275",
+    "installedArtifacts": [
+      {
+        "path": "mods/ReAuth-1.7.10-Forge-4.0.3.jar",
+        "sha256": "169751b2f8821ba6052e5facb70af6b8fa3e1beb77f03c73eccd10375f61b666"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-226447-2292845",
+    "pack": "voltz",
+    "name": "Resource Loader",
+    "projectId": 226447,
+    "fileId": 2292845,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/resource-loader",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/resource-loader/files/2292845",
+    "installedArtifacts": [
+      {
+        "path": "mods/ResourceLoader-MC1.7.10-1.3.jar",
+        "sha256": "3c0c928be271565d79154f3b18cc0d6ed3d3a923107e84078018bb63a6c0387a"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-566828-3603153",
+    "pack": "voltz",
+    "name": "RN Volts Galacticraft Reup",
+    "projectId": 566828,
+    "fileId": 3603153,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/rn-volts-galacticraft-reup",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/rn-volts-galacticraft-reup/files/3603153",
+    "installedArtifacts": [
+      {
+        "path": "mods/Galacticraft-Planets-1.7-3.0.12.504.jar",
+        "sha256": "8723802044dbae1eacad7436209885a450fdec4a52579f14cb2b148e962e609b"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-326856-2738315",
+    "pack": "voltz",
+    "name": "Space Explore!!!!",
+    "projectId": 326856,
+    "fileId": 2738315,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/space-explore",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/space-explore/files/2738315",
+    "installedArtifacts": [
+      {
+        "path": "mods/GalacticraftCore-1.7-3.0.12.504.jar",
+        "sha256": "ef3b2de44c99abae166466b101237075b93c433488c63e9a2210059a37e5ba43"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-238123-2267374",
+    "pack": "voltz",
+    "name": "stimmedcow : NoMoreRecipeConflict",
+    "projectId": 238123,
+    "fileId": 2267374,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/stimmedcow-nomorerecipeconflict",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/stimmedcow-nomorerecipeconflict/files/2267374",
+    "installedArtifacts": [
+      {
+        "path": "mods/NoMoreRecipeConflict-0.3(1.7.10).jar",
+        "sha256": "6c235689f1053249347a2cb9cfe1aa73b47fd2a2263a014371246a09750fb7e1"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-227443-2388756",
+    "pack": "voltz",
+    "name": "Thermal Dynamics",
+    "projectId": 227443,
+    "fileId": 2388756,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/thermal-dynamics",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/thermal-dynamics/files/2388756",
+    "installedArtifacts": [
+      {
+        "path": "mods/ThermalDynamics-[1.7.10]1.2.1-172.jar",
+        "sha256": "f35ff1bb6d436fb37fcbcd9632107424989e1116a096f23f07c58d7ef8755a66"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-69163-2388758",
+    "pack": "voltz",
+    "name": "Thermal Expansion",
+    "projectId": 69163,
+    "fileId": 2388758,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/thermal-expansion",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/thermal-expansion/files/2388758",
+    "installedArtifacts": [
+      {
+        "path": "mods/ThermalExpansion-[1.7.10]4.1.5-248.jar",
+        "sha256": "cbfeebd28c8e48ac41e88f08957dc2f99a1160a0c641bbd95eff232071e884d0"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-222880-2388752",
+    "pack": "voltz",
+    "name": "Thermal Foundation",
+    "projectId": 222880,
+    "fileId": 2388752,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/thermal-foundation",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/thermal-foundation/files/2388752",
+    "installedArtifacts": [
+      {
+        "path": "mods/ThermalFoundation-[1.7.10]1.2.6-118.jar",
+        "sha256": "2e78538d2db2e924b9455e6521c89b6633f2c3f171a3b5b8f1208ce4eaca4206"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-405151-4085298",
+    "pack": "voltz",
+    "name": "VCM",
+    "projectId": 405151,
+    "fileId": 4085298,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/vcm",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/vcm/files/4085298",
+    "installedArtifacts": [
+      {
+        "path": "mods/VoltzCommunityModpack-1.0.8.jar",
+        "sha256": "8d67907bf50d8b9ecd90d00e4fea9a5352fdea5192537a31835d5faf02c1855c"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-243788-2604855",
+    "pack": "voltz",
+    "name": "Vic's Modern Warfare Mod [Discontinued]",
+    "projectId": 243788,
+    "fileId": 2604855,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/vics-modern-warfare-mod",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/vics-modern-warfare-mod/files/2604855",
+    "installedArtifacts": [
+      {
+        "path": "mods/mw-1.11.7.7_mc1.7.10.jar",
+        "sha256": "37ce3d3b4e9ae01f9398aafee8add4cd74b95f5774ffcb5ba010e0313901a4e4"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-73488-2230518",
+    "pack": "voltz",
+    "name": "Waila",
+    "projectId": 73488,
+    "fileId": 2230518,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/waila",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/waila/files/2230518",
+    "installedArtifacts": [
+      {
+        "path": "mods/Waila-1.5.10_1.7.10.jar",
+        "sha256": "44423d7c43bde9274e1dbc1b00d6bd14ec7cb2572326eeefa9c6dd6fab47930b"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-244559-2460354",
+    "pack": "voltz",
+    "name": "Wireless Crafting Terminal",
+    "projectId": 244559,
+    "fileId": 2460354,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/wireless-crafting-terminal",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/wireless-crafting-terminal/files/2460354",
+    "installedArtifacts": [
+      {
+        "path": "mods/WirelessCraftingTerminal-1.7.10-rv3-1.8.7.9b.jar",
+        "sha256": "78d6e562802a93d5531121e924bbb13836c8367a9607021c806d507144a972a4"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-263466-3897952",
+    "pack": "voltz",
+    "name": "Xaero's Minimap (Fair-play Edition)",
+    "projectId": 263466,
+    "fileId": 3897952,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/xaeros-minimap-fair-play-edition",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/xaeros-minimap-fair-play-edition/files/3897952",
+    "installedArtifacts": [
+      {
+        "path": "mods/Xaeros_Minimap_FP21.10.27_Forge_1.7.10.jar",
+        "sha256": "ae12653963163ceb712bab0f7557240f15d2172e097bff55e1e2c5b9cd0fe8cf"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-426558-4159154",
+    "pack": "create-guns-boats",
+    "name": "Alex's Mobs",
+    "projectId": 426558,
+    "fileId": 4159154,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/alexs-mobs",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/alexs-mobs/files/4159154",
+    "installedArtifacts": [
+      {
+        "path": "mods/alexsmobs-1.21.1.jar",
+        "sha256": "dd772255576069a82bee3f01da16f17fb19d77fe4145758a3ae88280200947c5"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-254284-5491930",
+    "pack": "create-guns-boats",
+    "name": "AmbientSounds 6",
+    "projectId": 254284,
+    "fileId": 5491930,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/ambientsounds",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/ambientsounds/files/5491930",
+    "installedArtifacts": [
+      {
+        "path": "mods/AmbientSounds_FORGE_v5.3.9_mc1.19.2.jar",
+        "sha256": "257d29cdcbef4c1d45c4f337af4f9f537dd8ca5ad9bb20fcc19f5fc1652b8f65"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-248787-3872808",
+    "pack": "create-guns-boats",
+    "name": "AppleSkin",
+    "projectId": 248787,
+    "fileId": 3872808,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/appleskin",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/appleskin/files/3872808",
+    "installedArtifacts": [
+      {
+        "path": "mods/appleskin-forge-mc1.19-2.4.2.jar",
+        "sha256": "3a7c90665e5324ea5b5493862afa1655965bb1876d21f387a6f7283b43bb696e"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-419699-5137942",
+    "pack": "create-guns-boats",
+    "name": "Architectury API",
+    "projectId": 419699,
+    "fileId": 5137942,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/architectury-api",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/architectury-api/files/5137942",
+    "installedArtifacts": [
+      {
+        "path": "mods/architectury-6.6.92-forge.jar",
+        "sha256": "61c2482c0bfaa8a917f042edd7b8d73107005602115bcdbb4638ec817dd56fa7"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-312353-5384768",
+    "pack": "create-guns-boats",
+    "name": "Artifacts",
+    "projectId": 312353,
+    "fileId": 5384768,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/artifacts",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/artifacts/files/5384768",
+    "installedArtifacts": [
+      {
+        "path": "mods/artifacts-1.19.2-5.0.6.jar",
+        "sha256": "3a1af2d263a7279183bc6f65f279799eb3f5ee9a028f178dba956976cd56a2ad"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-250363-4100299",
+    "pack": "create-guns-boats",
+    "name": "AutoRegLib",
+    "projectId": 250363,
+    "fileId": 4100299,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/autoreglib",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/autoreglib/files/4100299",
+    "installedArtifacts": [
+      {
+        "path": "mods/AutoRegLib-1.8.2-55.jar",
+        "sha256": "a6e61dd9ba08d375146cf850d3c8c30f6478c9c898fda7245a507732368fd377"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-220318-4034263",
+    "pack": "create-guns-boats",
+    "name": "Biomes O' Plenty",
+    "projectId": 220318,
+    "fileId": 4034263,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/biomes-o-plenty",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/biomes-o-plenty/files/4034263",
+    "installedArtifacts": [
+      {
+        "path": "mods/BiomesOPlenty-1.19.2-17.1.1.162.jar",
+        "sha256": "efe7ea5b15ba321dd02adbb60d404ce1d5049b22ad7dd5ad09432377dc06528b"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-322506-5412364",
+    "pack": "create-guns-boats",
+    "name": "BSL Shaders",
+    "projectId": 322506,
+    "fileId": 5412364,
+    "projectURL": "https://www.curseforge.com/minecraft/shaders/bsl-shaders",
+    "versionFileURL": "https://www.curseforge.com/minecraft/shaders/bsl-shaders/files/5412364",
+    "installedArtifacts": [
+      {
+        "path": "shaderpacks/BSL_v8.2.09.zip",
+        "sha256": "b9f9e70c83f04830007ec06e6d7c3e0fafe90c6af53355e4248ab0a59ca1cf48"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-665658-5089969",
+    "pack": "create-guns-boats",
+    "name": "Canary",
+    "projectId": 665658,
+    "fileId": 5089969,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/canary",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/canary/files/5089969",
+    "installedArtifacts": [
+      {
+        "path": "mods/canary-mc1.19.2-0.3.3.jar",
+        "sha256": "d48d454fc72c83fd3e9cedd8fa71c156e5848024b3d16489a5e9d514d7782103"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-331936-4556677",
+    "pack": "create-guns-boats",
+    "name": "Citadel",
+    "projectId": 331936,
+    "fileId": 4556677,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/citadel",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/citadel/files/4556677",
+    "installedArtifacts": [
+      {
+        "path": "mods/citadel-2.1.4-1.19.jar",
+        "sha256": "3f733191150aefbd5c73e18127d8d9df81e714c05b87adf2eab3559f2907ea5d"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-348521-5729096",
+    "pack": "create-guns-boats",
+    "name": "Cloth Config API (Fabric/Forge/NeoForge)",
+    "projectId": 348521,
+    "fileId": 5729096,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/cloth-config",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/cloth-config/files/5729096",
+    "installedArtifacts": [
+      {
+        "path": "mods/cloth-config-8.3.134-forge.jar",
+        "sha256": "350519f45e3b477b0255342e33952cdb55ccdc2485ffafdd100a3cd716dcf68a"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-276951-4977779",
+    "pack": "create-guns-boats",
+    "name": "Comforts",
+    "projectId": 276951,
+    "fileId": 4977779,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/comforts",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/comforts/files/4977779",
+    "installedArtifacts": [
+      {
+        "path": "mods/comforts-forge-6.0.7+1.19.2.jar",
+        "sha256": "56f7e3cc69dc7dd18b2eb73c8c9281387976f1bb930cabb9560c3340dca2fb4d"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-627557-5507475",
+    "pack": "create-guns-boats",
+    "name": "Complementary Shaders - Reimagined",
+    "projectId": 627557,
+    "fileId": 5507475,
+    "projectURL": "https://www.curseforge.com/minecraft/shaders/complementary-reimagined",
+    "versionFileURL": "https://www.curseforge.com/minecraft/shaders/complementary-reimagined/files/5507475",
+    "installedArtifacts": [
+      {
+        "path": "shaderpacks/ComplementaryReimagined_r5.2.2.zip",
+        "sha256": "3b0cd5c36afebdcd74521a447ca5f2b0d6f9c1c8c8416a9f20d9bedc271a8e1c"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-316582-5661472",
+    "pack": "create-guns-boats",
+    "name": "Corpse",
+    "projectId": 316582,
+    "fileId": 5661472,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/corpse",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/corpse/files/5661472",
+    "installedArtifacts": [
+      {
+        "path": "mods/corpse-forge-1.19.2-1.0.14.jar",
+        "sha256": "93d9fdd23fed5698495159c225dc0c03878fb017852376fafb45151ca8aa27a8"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-328085-5689513",
+    "pack": "create-guns-boats",
+    "name": "Create",
+    "projectId": 328085,
+    "fileId": 5689513,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/create",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/create/files/5689513",
+    "installedArtifacts": [
+      {
+        "path": "mods/create-1.19.2-0.5.1.h.jar",
+        "sha256": "755462648f3cb5f725406c8656f9e52d6e043ed1db59c0324f612fd268e7e83c"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-652202-4735325",
+    "pack": "create-guns-boats",
+    "name": "Create : Misc & Things [update 6 ✓]",
+    "projectId": 652202,
+    "fileId": 4735325,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/create-misc-and-things",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/create-misc-and-things/files/4735325",
+    "installedArtifacts": [
+      {
+        "path": "mods/create_misc_and_things_ 1.19.2_4.0A.jar",
+        "sha256": "ed1254f396a1db84d1b415679968be0f5e05988263dd5ce3c5c9691f8c87729e"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-646668-5598844",
+    "pack": "create-guns-boats",
+    "name": "Create Big Cannons",
+    "projectId": 646668,
+    "fileId": 5598844,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/create-big-cannons",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/create-big-cannons/files/5598844",
+    "installedArtifacts": [
+      {
+        "path": "mods/createbigcannons-5.5.1-mc.1.19.2-forge.jar",
+        "sha256": "c19d79c94b8cf80e46fe01ab178659a3e39e9536e589a5055a6ba809c8f8239e"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-439890-5099757",
+    "pack": "create-guns-boats",
+    "name": "Create Crafts & Additions",
+    "projectId": 439890,
+    "fileId": 5099757,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/createaddition",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/createaddition/files/5099757",
+    "installedArtifacts": [
+      {
+        "path": "mods/createaddition-1.19.2-1.2.3.jar",
+        "sha256": "aeb560904b3ccdc395ffd989ef9e1435f9f42c4b12925ddbb6b533df8ce5d46a"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-509285-4554164",
+    "pack": "create-guns-boats",
+    "name": "Create Deco",
+    "projectId": 509285,
+    "fileId": 4554164,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/create-deco",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/create-deco/files/4554164",
+    "installedArtifacts": [
+      {
+        "path": "mods/createdeco-1.3.3-1.19.2.jar",
+        "sha256": "7c7be83eb7268edfae93700cf4fb6d6e017a5d9bf50fd21c71b2d23edd344c27"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-659674-5736626",
+    "pack": "create-guns-boats",
+    "name": "Create Slice & Dice",
+    "projectId": 659674,
+    "fileId": 5736626,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/slice-and-dice",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/slice-and-dice/files/5736626",
+    "installedArtifacts": [
+      {
+        "path": "mods/sliceanddice-forge-2.4.0.jar",
+        "sha256": "6425ee47778075083c31c83e3de09a68816c91abae39cf2f02c150328af68801"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-466792-4703283",
+    "pack": "create-guns-boats",
+    "name": "Create Stuff 'N Additions",
+    "projectId": 466792,
+    "fileId": 4703283,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/create-stuff-additions",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/create-stuff-additions/files/4703283",
+    "installedArtifacts": [
+      {
+        "path": "mods/create-stuff-additions1.19.2_v2.0.4a.jar",
+        "sha256": "a0d88c86a706a9d43a5537c9ffcb9566cc5a698d82c833d4e33791f802bff1fd"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-564792-4591571",
+    "pack": "create-guns-boats",
+    "name": "Create: Alloyed",
+    "projectId": 564792,
+    "fileId": 4591571,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/create-alloyed",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/create-alloyed/files/4591571",
+    "installedArtifacts": [
+      {
+        "path": "mods/alloyed-1.19.2-v1.5a.jar",
+        "sha256": "1035954bb50a9ae9f1a1ff69eda57f283ebf37d1790a91a52d6da76ac3f9a70b"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-757052-4722487",
+    "pack": "create-guns-boats",
+    "name": "Create: Alloyed Guns",
+    "projectId": 757052,
+    "fileId": 4722487,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/create-alloyed-guns",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/create-alloyed-guns/files/4722487",
+    "installedArtifacts": [
+      {
+        "path": "mods/alloyedguns-1.1.0-1.19.2.jar",
+        "sha256": "0a9fc166c6eacee4659613a1ffa24c6a89b01bd29aee6a5ac63c787fc34b49fc"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-905040-4876115",
+    "pack": "create-guns-boats",
+    "name": "Create: Bells & Whistles",
+    "projectId": 905040,
+    "fileId": 4876115,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/bellsandwhistles",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/bellsandwhistles/files/4876115",
+    "installedArtifacts": [
+      {
+        "path": "mods/bellsandwhistles-v0.4.4-1.19.2.jar",
+        "sha256": "9db5d80d4e4fc452c63969b237abcf4d5685ffa3745bd7dddbfa102c79f5ee65"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-820977-5232209",
+    "pack": "create-guns-boats",
+    "name": "Create: Central Kitchen",
+    "projectId": 820977,
+    "fileId": 5232209,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/create-central-kitchen",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/create-central-kitchen/files/5232209",
+    "installedArtifacts": [
+      {
+        "path": "mods/create_central_kitchen-1.19.2-for-create-0.5.1.f-1.3.11.c.jar",
+        "sha256": "8c1d56a88672a919cd65542eae6d4d84e43abd532455a035c4d74d664bb5a583"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-947914-5381719",
+    "pack": "create-guns-boats",
+    "name": "Create: Connected",
+    "projectId": 947914,
+    "fileId": 5381719,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/create-connected",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/create-connected/files/5381719",
+    "installedArtifacts": [
+      {
+        "path": "mods/create_connected-0.8.2-mc1.19.2-all.jar",
+        "sha256": "d85a2f2cc83aba2836eec4e9c0a9274943455282256e3b05f381a8dc162cc062"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-669724-4554249",
+    "pack": "create-guns-boats",
+    "name": "Create: Crystal Clear",
+    "projectId": 669724,
+    "fileId": 4554249,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/create-crystal-clear",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/create-crystal-clear/files/4554249",
+    "installedArtifacts": [
+      {
+        "path": "mods/create_crystal_clear-0.2.1-1.19.2.jar",
+        "sha256": "eafe0f96f1b01e929ca3afb2ded201f0b5c494deb17183f67587ee1cc6ebfb49"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-923238-5291629",
+    "pack": "create-guns-boats",
+    "name": "Create: Design n' Decor [ARCHIVED] \"new update soon\"",
+    "projectId": 923238,
+    "fileId": 5291629,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/create-design-n-decor",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/create-design-n-decor/files/5291629",
+    "installedArtifacts": [
+      {
+        "path": "mods/design_decor-0.4-1.19.2.jar",
+        "sha256": "2af06da0c509a6bcf27b2237e70382cde89823c6558d4e759050581f2bd5419e"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-869316-5089750",
+    "pack": "create-guns-boats",
+    "name": "Create: Diesel Generators",
+    "projectId": 869316,
+    "fileId": 5089750,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/create-diesel-generators",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/create-diesel-generators/files/5089750",
+    "installedArtifacts": [
+      {
+        "path": "mods/createdieselgenerators-1.19.2-1.2h.jar",
+        "sha256": "279c083759be19b24855088e89e4694c7365c9ff4d1df5895a1fde7e12d874ab"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-864781-5453018",
+    "pack": "create-guns-boats",
+    "name": "Create: Dreams n' Desires",
+    "projectId": 864781,
+    "fileId": 5453018,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/create-dreams-desires",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/create-dreams-desires/files/5453018",
+    "installedArtifacts": [
+      {
+        "path": "mods/Create-DnDesire-1.19.2-0.1c.Release-Early-Dev.jar",
+        "sha256": "3a282a5a23419df75d55600e7dc1a925c2d19202dd8859c7b76d1f8d7f1ac486"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-688768-5342348",
+    "pack": "create-guns-boats",
+    "name": "Create: Enchantment Industry",
+    "projectId": 688768,
+    "fileId": 5342348,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/create-enchantment-industry",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/create-enchantment-industry/files/5342348",
+    "installedArtifacts": [
+      {
+        "path": "mods/create_enchantment_industry-1.19.2-for-create-0.5.1.f-1.2.9.e.jar",
+        "sha256": "9d74747a77c7adb7487ae21d9eb29477d8c115bb071abb0bd3daa9a7f66d212e"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-923277-5657608",
+    "pack": "create-guns-boats",
+    "name": "Create: Garnished",
+    "projectId": 923277,
+    "fileId": 5657608,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/garnished",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/garnished/files/5657608",
+    "installedArtifacts": [
+      {
+        "path": "mods/garnished-1.9.8+1.19.2-forge.jar",
+        "sha256": "a49a971392b0bb603218e2b99a541bf32bedaef67e73ca3fb0dda03df80c2983"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-906239-5694661",
+    "pack": "create-guns-boats",
+    "name": "Create: Interiors",
+    "projectId": 906239,
+    "fileId": 5694661,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/interiors",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/interiors/files/5694661",
+    "installedArtifacts": [
+      {
+        "path": "mods/interiors-0.5.6+forge-mc1.19.2-build.105.jar",
+        "sha256": "ba096b39e568ca293cdd60c0de236215800058f907195fb0a821ad422664fdb2"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-840734-5217311",
+    "pack": "create-guns-boats",
+    "name": "Create: Liquid Fuel",
+    "projectId": 840734,
+    "fileId": 5217311,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/create-liquid-fuel",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/create-liquid-fuel/files/5217311",
+    "installedArtifacts": [
+      {
+        "path": "mods/createliquidfuel-2.1.1-1.19.2.jar",
+        "sha256": "acda974ca72ab9b546f6eac93d40a660755f89c6934c6bcd4c55b41aba7eeafe"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-688231-5689716",
+    "pack": "create-guns-boats",
+    "name": "Create: Steam 'n' Rails",
+    "projectId": 688231,
+    "fileId": 5689716,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/create-steam-n-rails",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/create-steam-n-rails/files/5689716",
+    "installedArtifacts": [
+      {
+        "path": "mods/Steam_Rails-1.6.5+forge-mc1.19.2.jar",
+        "sha256": "ccbf71a747602f619fc896e91ceece5ea071327cd6ffae33f0d7759a1dd0874b"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-257814-5491926",
+    "pack": "create-guns-boats",
+    "name": "CreativeCore",
+    "projectId": 257814,
+    "fileId": 5491926,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/creativecore",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/creativecore/files/5491926",
+    "installedArtifacts": [
+      {
+        "path": "mods/CreativeCore_FORGE_v2.11.28_mc1.19.2.jar",
+        "sha256": "c9fe181e7d6180a1d89a5d9e933e35cbd184fa70683a104d4f776191bcc80fd5"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-309927-5494603",
+    "pack": "create-guns-boats",
+    "name": "Curios API (Forge/NeoForge)",
+    "projectId": 309927,
+    "fileId": 5494603,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/curios",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/curios/files/5494603",
+    "installedArtifacts": [
+      {
+        "path": "mods/curios-forge-1.19.2-5.1.6.3.jar",
+        "sha256": "641d0fbabb0df8b9c3f192615e1d99f29e153346701ae1bbfea2619682b1151c"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-458048-4658720",
+    "pack": "create-guns-boats",
+    "name": "Diagonal Fences [Forge & Fabric]",
+    "projectId": 458048,
+    "fileId": 4658720,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/diagonal-fences",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/diagonal-fences/files/4658720",
+    "installedArtifacts": [
+      {
+        "path": "mods/DiagonalFences-v4.2.6-1.19.2-Forge.jar",
+        "sha256": "1fee6a5c0012b6164c3d7b002a1e1d98ceeae17911ac2d4b2be36253dce6fe9a"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-891328-4660580",
+    "pack": "create-guns-boats",
+    "name": "Diagonal Windows [Forge & Fabric]",
+    "projectId": 891328,
+    "fileId": 4660580,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/diagonal-windows",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/diagonal-windows/files/4660580",
+    "installedArtifacts": [
+      {
+        "path": "mods/DiagonalWindows-v4.0.2-1.19.2-Forge.jar",
+        "sha256": "d85db2a57257163ceeb3d1bd8305fccfece32d6ca5bfd4849f7ff91126a86419"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-302113-4810762",
+    "pack": "create-guns-boats",
+    "name": "Effortless Building",
+    "projectId": 302113,
+    "fileId": 4810762,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/effortless-building",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/effortless-building/files/4810762",
+    "installedArtifacts": [
+      {
+        "path": "mods/effortlessbuilding-1.19.2-3.5-all.jar",
+        "sha256": "50d5766c56f8db6134154a545bcc5f43163c78ca0b02ba0cb28018d5ab65df73"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-546670-5672140",
+    "pack": "create-guns-boats",
+    "name": "Essential Mod",
+    "projectId": 546670,
+    "fileId": 5672140,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/essential-mod",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/essential-mod/files/5672140",
+    "installedArtifacts": [
+      {
+        "path": "mods/essential_1-3-4-1_forge_1-19-2.jar",
+        "sha256": "09cc5f4116e1208e6ebf713f260ccc8c7fd00f2264a5240c3bd5dc719a472ff7"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-654384-5321628",
+    "pack": "create-guns-boats",
+    "name": "Eureka! Ships! for Valkyrien Skies (Forge/Fabric)",
+    "projectId": 654384,
+    "fileId": 5321628,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/eureka-ships",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/eureka-ships/files/5321628",
+    "installedArtifacts": [
+      {
+        "path": "mods/eureka-1192-1.5.1-beta.2.jar",
+        "sha256": "1e1c901eedbda043608bc7d73547664f7bc3d484d46b6b2642936b718430e38f"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-463155-3965374",
+    "pack": "create-guns-boats",
+    "name": "Falling Leaves (NeoForge/Forge)",
+    "projectId": 463155,
+    "fileId": 3965374,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/falling-leaves-forge",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/falling-leaves-forge/files/3965374",
+    "installedArtifacts": [
+      {
+        "path": "mods/Fallingleaves-1.19.1-1.3.1.jar",
+        "sha256": "4558b1f6d9b11460d8bedea29252c6596a0ff545719c0f8527589c34fae50869"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-398521-5051241",
+    "pack": "create-guns-boats",
+    "name": "Farmer's Delight",
+    "projectId": 398521,
+    "fileId": 5051241,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/farmers-delight",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/farmers-delight/files/5051241",
+    "installedArtifacts": [
+      {
+        "path": "mods/FarmersDelight-1.19.2-1.2.4.jar",
+        "sha256": "a766849a5f61b9520c1c2aba86a9652a392c9e276faf5bb388b989bd65477f5f"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-551453-4081312",
+    "pack": "create-guns-boats",
+    "name": "Farmer's Respite",
+    "projectId": 551453,
+    "fileId": 4081312,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/farmers-respite",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/farmers-respite/files/4081312",
+    "installedArtifacts": [
+      {
+        "path": "mods/FarmersRespite-1.19-2.0.jar",
+        "sha256": "1006d45a1b2fe80968c21f013592d871479298ea75dd2a629115596f57d208df"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-230976-3894512",
+    "pack": "create-guns-boats",
+    "name": "Fast Leaf Decay",
+    "projectId": 230976,
+    "fileId": 3894512,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/fast-leaf-decay",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/fast-leaf-decay/files/3894512",
+    "installedArtifacts": [
+      {
+        "path": "mods/FastLeafDecay-30.jar",
+        "sha256": "fab9ef7b1997b8e859e494dcbff78d0ba108e67ff8c0aec2aac5dbd4f26bc546"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-549225-5692394",
+    "pack": "create-guns-boats",
+    "name": "Framework",
+    "projectId": 549225,
+    "fileId": 5692394,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/framework",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/framework/files/5692394",
+    "installedArtifacts": [
+      {
+        "path": "mods/framework-forge-1.19.2-0.7.12.jar",
+        "sha256": "ff2445ef6e45e92856125fd37c5734fbdc836ccc8046538bc234fd8f040bda99"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-854949-5129280",
+    "pack": "create-guns-boats",
+    "name": "Fusion (Connected Textures)",
+    "projectId": 854949,
+    "fileId": 5129280,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/fusion-connected-textures",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/fusion-connected-textures/files/5129280",
+    "installedArtifacts": [
+      {
+        "path": "mods/fusion-1.1.1-forge-mc1.19.2.jar",
+        "sha256": "026e4ff34ceb2aa617b812ca5c017d1fa4bc4cf57525049d70890ff1d9c28ee9"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-388172-4407241",
+    "pack": "create-guns-boats",
+    "name": "GeckoLib",
+    "projectId": 388172,
+    "fileId": 4407241,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/geckolib",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/geckolib/files/4407241",
+    "installedArtifacts": [
+      {
+        "path": "mods/geckolib-forge-1.19-3.1.40.jar",
+        "sha256": "b4fd4aba01943d4cc62bba9e2d0fb41d85c871a95fad972fbb2248d3d826ea02"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-666014-5323434",
+    "pack": "create-guns-boats",
+    "name": "Immersive Aircraft [Fabric/Forge]",
+    "projectId": 666014,
+    "fileId": 5323434,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/immersive-aircraft",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/immersive-aircraft/files/5323434",
+    "installedArtifacts": [
+      {
+        "path": "mods/immersive_aircraft-0.7.9+1.19.2-forge.jar",
+        "sha256": "8ae788453e765257783673783cfbc3ba44257f24c3997578bee06c6ba54b9ddf"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-238222-5106178",
+    "pack": "create-guns-boats",
+    "name": "Just Enough Items (JEI)",
+    "projectId": 238222,
+    "fileId": 5106178,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/jei",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/jei/files/5106178",
+    "installedArtifacts": [
+      {
+        "path": "mods/jei-1.19.2-forge-11.6.0.1019.jar",
+        "sha256": "205e87c5817f0a4efa2822c71b09c05da5ba6e164c31e97715755e409aa36375"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-351264-4513187",
+    "pack": "create-guns-boats",
+    "name": "Kotlin for Forge",
+    "projectId": 351264,
+    "fileId": 4513187,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/kotlin-for-forge",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/kotlin-for-forge/files/4513187",
+    "installedArtifacts": [
+      {
+        "path": "mods/kotlinforforge-3.12.0-all.jar",
+        "sha256": "a42d10a97afd3313af57ecc88f531fffb048d89b2aa2fd01c586d67c161fdcca"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-821790-4594804",
+    "pack": "create-guns-boats",
+    "name": "Lightspeed - Launch optimizations",
+    "projectId": 821790,
+    "fileId": 4594804,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/lightspeedmod",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/lightspeedmod/files/4594804",
+    "installedArtifacts": [
+      {
+        "path": "mods/lightspeed-1.19.2-1.0.5.jar",
+        "sha256": "57f86e7681439ddc01cb033f36db15ea94a9696d76115d4e3db6eb2934b4268a"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-378646-5439218",
+    "pack": "create-guns-boats",
+    "name": "Macaw's Doors",
+    "projectId": 378646,
+    "fileId": 5439218,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/macaws-doors",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/macaws-doors/files/5439218",
+    "installedArtifacts": [
+      {
+        "path": "mods/mcw-doors-1.1.1forge-mc1.19.2.jar",
+        "sha256": "75fd7cf9e23eaadf33590ba089698a6a1de93758a22acdbed6c5669a93f60e85"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-453925-5442213",
+    "pack": "create-guns-boats",
+    "name": "Macaw's Fences and Walls",
+    "projectId": 453925,
+    "fileId": 5442213,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/macaws-fences-and-walls",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/macaws-fences-and-walls/files/5442213",
+    "installedArtifacts": [
+      {
+        "path": "mods/mcw-fences-1.1.2-mc1.19.2forge.jar",
+        "sha256": "2ed1361ccb77b3f676ec3d7a9d293364d6ec86515d970113e859dbb7ff428843"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-363569-5589359",
+    "pack": "create-guns-boats",
+    "name": "Macaw's Windows",
+    "projectId": 363569,
+    "fileId": 5589359,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/macaws-windows",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/macaws-windows/files/5589359",
+    "installedArtifacts": [
+      {
+        "path": "mods/mcw-windows-2.3.0-mc1.19.2forge.jar",
+        "sha256": "22bde9c5fa3bedea323be4f0d6db6e55dcea5a0f1edc95a7ded5784288cbb410"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-499980-5567102",
+    "pack": "create-guns-boats",
+    "name": "Moonlight Lib",
+    "projectId": 499980,
+    "fileId": 5567102,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/selene",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/selene/files/5567102",
+    "installedArtifacts": [
+      {
+        "path": "mods/moonlight-1.19.2-2.3.7-forge.jar",
+        "sha256": "4811d325e2c24d0dd9c1a527c58f3bd6da2a8ac56c9c2a93f0b311b64a60eafc"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-60089-3871353",
+    "pack": "create-guns-boats",
+    "name": "Mouse Tweaks",
+    "projectId": 60089,
+    "fileId": 3871353,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/mouse-tweaks",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/mouse-tweaks/files/3871353",
+    "installedArtifacts": [
+      {
+        "path": "mods/MouseTweaks-forge-mc1.19-2.23.jar",
+        "sha256": "bf918fbaee669121d431c295337bd24ad90d2f9cb5e88bc46a241991ab401f81"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-897116-5651931",
+    "pack": "create-guns-boats",
+    "name": "MrCrayfish's Furniture Mod: Refurbished",
+    "projectId": 897116,
+    "fileId": 5651931,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/refurbished-furniture",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/refurbished-furniture/files/5651931",
+    "installedArtifacts": [
+      {
+        "path": "mods/refurbished_furniture-forge-1.19.2-1.0.6.jar",
+        "sha256": "c80d6395344fc8c876e855cd7041e3ad5d23c89e97c7a07ea6fad158d96191b1"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-289479-4718583",
+    "pack": "create-guns-boats",
+    "name": "MrCrayfish's Gun Mod",
+    "projectId": 289479,
+    "fileId": 4718583,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/mrcrayfishs-gun-mod",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/mrcrayfishs-gun-mod/files/4718583",
+    "installedArtifacts": [
+      {
+        "path": "mods/cgm-forge-1.19.2-1.3.7.jar",
+        "sha256": "a1cd84b8bf08f058e7de3502e2db8b032f467ee6d43f53040b8418d9ede2a933"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-252848-4118390",
+    "pack": "create-guns-boats",
+    "name": "Nature's Compass",
+    "projectId": 252848,
+    "fileId": 4118390,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/natures-compass",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/natures-compass/files/4118390",
+    "installedArtifacts": [
+      {
+        "path": "mods/NaturesCompass-1.19.2-1.10.0-forge.jar",
+        "sha256": "acb09e6bd7ec02faf5759158646c41e90304d2759959af8dcfd91ce8b2d841b5"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-496394-4731072",
+    "pack": "create-guns-boats",
+    "name": "Nether's Delight",
+    "projectId": 496394,
+    "fileId": 4731072,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/nethers-delight",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/nethers-delight/files/4731072",
+    "installedArtifacts": [
+      {
+        "path": "mods/NethersDelight-1.19-3.1.jar",
+        "sha256": "69b4dced3dad5ad78208b04bca2615501dffbcbefa6287e8ad3610a35e190031"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-581495-4763262",
+    "pack": "create-guns-boats",
+    "name": "Oculus",
+    "projectId": 581495,
+    "fileId": 4763262,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/oculus",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/oculus/files/4763262",
+    "installedArtifacts": [
+      {
+        "path": "mods/oculus-mc1.19.2-1.6.9.jar.disabled",
+        "sha256": "6d5891bea6c62c0389e2c2dcee16fa9e2d08e371ab4f1055164ca1e2516ec1e8"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-467280-4584380",
+    "pack": "create-guns-boats",
+    "name": "Potato Shader",
+    "projectId": 467280,
+    "fileId": 4584380,
+    "projectURL": "https://www.curseforge.com/minecraft/shaders/potato-shaders",
+    "versionFileURL": "https://www.curseforge.com/minecraft/shaders/potato-shaders/files/4584380",
+    "installedArtifacts": [
+      {
+        "path": "shaderpacks/PotatoShaders_v1.0d.zip",
+        "sha256": "55aa21562dbc2860fd466719908437a8bc22ad358a673fb3c119e4bcdf1616af"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-495476-4600775",
+    "pack": "create-guns-boats",
+    "name": "Puzzles Lib",
+    "projectId": 495476,
+    "fileId": 4600775,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/puzzles-lib",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/puzzles-lib/files/4600775",
+    "installedArtifacts": [
+      {
+        "path": "mods/PuzzlesLib-v4.4.3-1.19.2-Forge.jar",
+        "sha256": "bb95c2854dd24d60f0bf93c7f3e45e79661067920618ed590e140000cc67210d"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-243121-4812006",
+    "pack": "create-guns-boats",
+    "name": "Quark",
+    "projectId": 243121,
+    "fileId": 4812006,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/quark",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/quark/files/4812006",
+    "installedArtifacts": [
+      {
+        "path": "mods/Quark-3.4-418.jar",
+        "sha256": "88802b12b343afa9a70483459eba6bc360007a8c40fe18f9c49ea1f5704dd131"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-558998-5286283",
+    "pack": "create-guns-boats",
+    "name": "Rechiseled",
+    "projectId": 558998,
+    "fileId": 5286283,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/rechiseled",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/rechiseled/files/5286283",
+    "installedArtifacts": [
+      {
+        "path": "mods/rechiseled-1.1.6-forge-mc1.19.2.jar",
+        "sha256": "1e122ec575fcb5c73a3ce72bc782161118cc0ecfc464f73e181439244c245c8f"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-888624-5093215",
+    "pack": "create-guns-boats",
+    "name": "Rechiseled: Create",
+    "projectId": 888624,
+    "fileId": 5093215,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/rechiseled-create",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/rechiseled-create/files/5093215",
+    "installedArtifacts": [
+      {
+        "path": "mods/rechiseledcreate-1.0.2-forge-mc1.19.jar",
+        "sha256": "b1ac841c865e8a4e843f44903fd34ebb4210ad88e5ef57d7dc5aaf7f464421e2"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-574856-4763255",
+    "pack": "create-guns-boats",
+    "name": "Rubidium",
+    "projectId": 574856,
+    "fileId": 4763255,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/rubidium",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/rubidium/files/4763255",
+    "installedArtifacts": [
+      {
+        "path": "mods/rubidium-mc1.19.2-0.6.2c.jar",
+        "sha256": "fc500860374072a77a0e61f45f1d4c59237b897872d60b68e36fe07de723a468"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-544096-4019719",
+    "pack": "create-guns-boats",
+    "name": "Sildur's Vibrant shaders",
+    "projectId": 544096,
+    "fileId": 4019719,
+    "projectURL": "https://www.curseforge.com/minecraft/shaders/sildurs-vibrant-shaders",
+    "versionFileURL": "https://www.curseforge.com/minecraft/shaders/sildurs-vibrant-shaders/files/4019719",
+    "installedArtifacts": [
+      {
+        "path": "shaderpacks/Sildur's Vibrant Shaders v1.41 Extreme-VL.zip",
+        "sha256": "87c7b4abfae7aef6feab191d0b40d6c1431f17d34e8cb8fad845e7535e8ebe7f"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-416089-5716526",
+    "pack": "create-guns-boats",
+    "name": "Simple Voice Chat",
+    "projectId": 416089,
+    "fileId": 5716526,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/simple-voice-chat",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/simple-voice-chat/files/5716526",
+    "installedArtifacts": [
+      {
+        "path": "mods/voicechat-forge-1.19.2-2.5.22.jar",
+        "sha256": "84667665cc0e2745b3d5493647be09c8a2e8cca227cbd10e6b655785b736551b"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-521480-5647083",
+    "pack": "create-guns-boats",
+    "name": "Skin Layers 3D",
+    "projectId": 521480,
+    "fileId": 5647083,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/skin-layers-3d",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/skin-layers-3d/files/5647083",
+    "installedArtifacts": [
+      {
+        "path": "mods/skinlayers3d-forge-1.6.7-mc1.19.2.jar",
+        "sha256": "2cb5f07caa109b04f77df1b57d1db34327e4058723429e815e2374f78eef940e"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-491290-4381343",
+    "pack": "create-guns-boats",
+    "name": "Smarter Farmers (farmers replant)",
+    "projectId": 491290,
+    "fileId": 4381343,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/smarter-farmers-farmers-replant",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/smarter-farmers-farmers-replant/files/4381343",
+    "installedArtifacts": [
+      {
+        "path": "mods/smarterfarmers-1.19.2-1.7.1.jar",
+        "sha256": "4aec9a9e133f60217ef1b873325493defa5b91d01fcffa21c12157f2e826d006"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-422301-5194759",
+    "pack": "create-guns-boats",
+    "name": "Sophisticated Backpacks",
+    "projectId": 422301,
+    "fileId": 5194759,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-backpacks",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-backpacks/files/5194759",
+    "installedArtifacts": [
+      {
+        "path": "mods/sophisticatedbackpacks-1.19.2-3.20.2.1035.jar",
+        "sha256": "7d4c249cc03c833cdb22857b3e5241cce06ec29e68d1243af92847449f5560c4"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-618298-5296313",
+    "pack": "create-guns-boats",
+    "name": "Sophisticated Core",
+    "projectId": 618298,
+    "fileId": 5296313,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-core",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-core/files/5296313",
+    "installedArtifacts": [
+      {
+        "path": "mods/sophisticatedcore-1.19.2-0.6.4.605.jar",
+        "sha256": "1b5a53016207b56d6c508ce28e04d2eaf7d45cf8391e5c2777f9978cff95f51f"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-619320-5194750",
+    "pack": "create-guns-boats",
+    "name": "Sophisticated Storage",
+    "projectId": 619320,
+    "fileId": 5194750,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-storage",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-storage/files/5194750",
+    "installedArtifacts": [
+      {
+        "path": "mods/sophisticatedstorage-1.19.2-0.9.7.765.jar",
+        "sha256": "684d90c70480b14fbe9e789732403fbdaaa86d39f33b2f3babc510b48718ff71"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-535489-5525251",
+    "pack": "create-guns-boats",
+    "name": "Sound Physics Remastered",
+    "projectId": 535489,
+    "fileId": 5525251,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/sound-physics-remastered",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/sound-physics-remastered/files/5525251",
+    "installedArtifacts": [
+      {
+        "path": "mods/sound-physics-remastered-forge-1.19.2-1.4.5.jar",
+        "sha256": "951264d2305ca1aa9f7f6c7091ede8d03e82238e31ed03b1624c83ed3e3a159f"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-438332-4715406",
+    "pack": "create-guns-boats",
+    "name": "SuperMartijn642's Config Lib",
+    "projectId": 438332,
+    "fileId": 4715406,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-config-lib",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-config-lib/files/4715406",
+    "installedArtifacts": [
+      {
+        "path": "mods/supermartijn642configlib-1.1.8-forge-mc1.19.jar",
+        "sha256": "506814fe38e5fb97cb41d9c94cbd8ce7b24d1d8cd5edd29498bc1fadf2a2bc6a"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-454372-5668843",
+    "pack": "create-guns-boats",
+    "name": "SuperMartijn642's Core Lib",
+    "projectId": 454372,
+    "fileId": 5668843,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-core-lib",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-core-lib/files/5668843",
+    "installedArtifacts": [
+      {
+        "path": "mods/supermartijn642corelib-1.1.17a-forge-mc1.19.2.jar",
+        "sha256": "ab7e197f6beab01e478e69140768d830917bce1ab547489040275c97a41cb33c"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-412082-5152602",
+    "pack": "create-guns-boats",
+    "name": "Supplementaries",
+    "projectId": 412082,
+    "fileId": 5152602,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/supplementaries",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/supplementaries/files/5152602",
+    "installedArtifacts": [
+      {
+        "path": "mods/supplementaries-1.19.2-2.4.20.jar",
+        "sha256": "51369047cad85764f6f48788ffc73672d33232e9138e0d9df38983423e37fca1"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-563928-4205732",
+    "pack": "create-guns-boats",
+    "name": "TerraBlender (Forge)",
+    "projectId": 563928,
+    "fileId": 4205732,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/terrablender",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/terrablender/files/4205732",
+    "installedArtifacts": [
+      {
+        "path": "mods/TerraBlender-forge-1.19.2-2.0.1.136.jar",
+        "sha256": "0f40e4770501e243925d0c3b621863683d82334ebcfcca6b02af25213c8a1027"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-258371-4994898",
+    "pack": "create-guns-boats",
+    "name": "Valkyrien Skies (Forge/Fabric)",
+    "projectId": 258371,
+    "fileId": 4994898,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/valkyrien-skies",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/valkyrien-skies/files/4994898",
+    "installedArtifacts": [
+      {
+        "path": "mods/valkyrienskies-119-2.1.2-beta.1.jar",
+        "sha256": "453cf1e81845a83dcf44ada15d380a03f7338ad928f556b4c6becd3e9ebc159b"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-963106-5073500",
+    "pack": "create-guns-boats",
+    "name": "Valkyrien Storage - Sophisticated Compatibility",
+    "projectId": 963106,
+    "fileId": 5073500,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/valkyrienskiessophisticatedstoragecompat",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/valkyrienskiessophisticatedstoragecompat/files/5073500",
+    "installedArtifacts": [
+      {
+        "path": "mods/valkyrienskies_sophisticatedstorage_compat-1.19.2-1.0.2-SS0.8.jar",
+        "sha256": "735f0247e1c541b83bafa27417f70ed9a8a4f92e5f9a116c98696976074f244e"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-807792-5171528",
+    "pack": "create-guns-boats",
+    "name": "VS: Clockwork",
+    "projectId": 807792,
+    "fileId": 5171528,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/create-clockwork",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/create-clockwork/files/5171528",
+    "installedArtifacts": [
+      {
+        "path": "mods/clockwork-1.19.2-0.1.13-forge-4621aeec07.jar",
+        "sha256": "46cfa28685593a27bb6ce020b49fd80496cdf8a115cff6bef0589199a6f85788"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-263420-5685651",
+    "pack": "create-guns-boats",
+    "name": "Xaero's Minimap",
+    "projectId": 263420,
+    "fileId": 5685651,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/xaeros-minimap",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/xaeros-minimap/files/5685651",
+    "installedArtifacts": [
+      {
+        "path": "mods/Xaeros_Minimap_24.4.0_Forge_1.19.1.jar",
+        "sha256": "893df16a4fd496e65c9b62f681051b7f3faa29195f11789e297f7c93ba014757"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-317780-5658219",
+    "pack": "create-guns-boats",
+    "name": "Xaero's World Map",
+    "projectId": 317780,
+    "fileId": 5658219,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/xaeros-world-map",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/xaeros-world-map/files/5658219",
+    "installedArtifacts": [
+      {
+        "path": "mods/XaerosWorldMap_1.39.0_Forge_1.19.1.jar",
+        "sha256": "530214fa39016738a3dbe00da862250ad3561e7c60660ea3b84744662359fd09"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-421850-4876062",
+    "pack": "create-guns-boats",
+    "name": "YUNG's API (Forge/NeoForge)",
+    "projectId": 421850,
+    "fileId": 4876062,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/yungs-api",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/yungs-api/files/4876062",
+    "installedArtifacts": [
+      {
+        "path": "mods/YungsApi-1.19.2-Forge-3.8.10.jar",
+        "sha256": "da0e8682b0be608c2df0758bb188a4eafb138f308ff62e94ec6335ba6fadeb51"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-631016-4419320",
+    "pack": "create-guns-boats",
+    "name": "YUNG's Better Desert Temples (Forge/NeoForge)",
+    "projectId": 631016,
+    "fileId": 4419320,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/yungs-better-desert-temples",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/yungs-better-desert-temples/files/4419320",
+    "installedArtifacts": [
+      {
+        "path": "mods/YungsBetterDesertTemples-1.19.2-Forge-2.2.2.jar",
+        "sha256": "df33053f2e10e1c29e29ab7d5ce22a68972adffd0d8ef6a524e2bde5e81c647d"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-510089-4073204",
+    "pack": "create-guns-boats",
+    "name": "YUNG's Better Dungeons (Forge/NeoForge)",
+    "projectId": 510089,
+    "fileId": 4073204,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/yungs-better-dungeons",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/yungs-better-dungeons/files/4073204",
+    "installedArtifacts": [
+      {
+        "path": "mods/YungsBetterDungeons-1.19.2-Forge-3.2.2.jar",
+        "sha256": "0ec801ccaa72b92ce696b9587736f4eb907e0fbf8077a6a3d7c4102ef0b89c41"
+      }
+    ],
+    "pageRetrievalStatus": "unavailable",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-901344-4752474",
+    "pack": "create-guns-boats",
+    "name": "YUNG's Better End Island (Forge/NeoForge)",
+    "projectId": 901344,
+    "fileId": 4752474,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/yungs-better-end-island",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/yungs-better-end-island/files/4752474",
+    "installedArtifacts": [
+      {
+        "path": "mods/YungsBetterEndIsland-1.19.2-Forge-1.0.jar",
+        "sha256": "549adae7a5306b6e7b416089d5d6713afde6dfdb26b1536d767f6ceed7465d05"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-389665-4876097",
+    "pack": "create-guns-boats",
+    "name": "YUNG's Better Mineshafts (Forge/NeoForge)",
+    "projectId": 389665,
+    "fileId": 4876097,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/yungs-better-mineshafts-forge",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/yungs-better-mineshafts-forge/files/4876097",
+    "installedArtifacts": [
+      {
+        "path": "mods/YungsBetterMineshafts-1.19.2-Forge-3.2.1.jar",
+        "sha256": "ef305173fa339d82f8ca10ed75c07e84ccdde887ba2354aacec5baaad20849c5"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-817651-4655719",
+    "pack": "create-guns-boats",
+    "name": "YUNG's Better Nether Fortresses (Forge/NeoForge)",
+    "projectId": 817651,
+    "fileId": 4655719,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/yungs-better-nether-fortresses",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/yungs-better-nether-fortresses/files/4655719",
+    "installedArtifacts": [
+      {
+        "path": "mods/YungsBetterNetherFortresses-1.19.2-Forge-1.0.6.jar",
+        "sha256": "3740a27ff72b5aed2f7a9839f469d20e8d7214bec661eb9f2bcf50ed6c4d4828"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-689238-4761151",
+    "pack": "create-guns-boats",
+    "name": "YUNG's Better Ocean Monuments (Forge/NeoForge)",
+    "projectId": 689238,
+    "fileId": 4761151,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/yungs-better-ocean-monuments",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/yungs-better-ocean-monuments/files/4761151",
+    "installedArtifacts": [
+      {
+        "path": "mods/YungsBetterOceanMonuments-1.19.2-Forge-2.1.1.jar",
+        "sha256": "49b1d19745b9468bf2a24513baf08feb1bdbcf219a1964424f02716fd1f1a4db"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  },
+  {
+    "id": "CF-465575-4031213",
+    "pack": "create-guns-boats",
+    "name": "YUNG's Better Strongholds (Forge/NeoForge)",
+    "projectId": 465575,
+    "fileId": 4031213,
+    "projectURL": "https://www.curseforge.com/minecraft/mc-mods/yungs-better-strongholds",
+    "versionFileURL": "https://www.curseforge.com/minecraft/mc-mods/yungs-better-strongholds/files/4031213",
+    "installedArtifacts": [
+      {
+        "path": "mods/YungsBetterStrongholds-1.19.2-Forge-3.2.0.jar",
+        "sha256": "d234a6eb1ea8850c8acd0e2f2280304e50817d96718773c5257879e16f14d72f"
+      }
+    ],
+    "pageRetrievalStatus": "retrieved",
+    "reviewedOn": "2026-11-28",
+    "fileURLStatus": "constructed from confirmed project URL and installed file ID; not separately HTTP-verified for every file"
+  }
+]

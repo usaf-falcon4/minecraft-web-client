@@ -1,0 +1,319 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "acceptance": {
+      "additionalProperties": false,
+      "properties": {
+        "changes": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "approvedBy": {
+                "type": "string"
+              },
+              "at": {
+                "type": "string"
+              },
+              "newDigest": {
+                "pattern": "^[\\da-f]{64}$",
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "at",
+              "reason",
+              "approvedBy",
+              "newDigest"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "checks": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "dimension": {
+                "enum": [
+                  "import",
+                  "counts",
+                  "references",
+                  "identity",
+                  "metadata",
+                  "provenance",
+                  "overlaps",
+                  "determinism",
+                  "layout",
+                  "acceptance",
+                  "appearance",
+                  "behavior"
+                ],
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "tier": {
+                "enum": [
+                  "exact",
+                  "conformant",
+                  "unknown"
+                ],
+                "type": "string"
+              },
+              "tolerance": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "tier",
+              "dimension"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "digest": {
+          "description": "sha256 of the checks array at creation",
+          "pattern": "^[\\da-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "checks",
+        "digest",
+        "changes"
+      ],
+      "type": "object"
+    },
+    "createdAt": {
+      "type": "string"
+    },
+    "denominator": {
+      "description": "Frozen selection size; never shrinks without a logged scope change",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "id": {
+      "pattern": "^\\d{8}-[\\da-z-]+$",
+      "type": "string"
+    },
+    "ownedScope": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "pack": {
+      "enum": [
+        "voltz",
+        "create-guns-boats"
+      ],
+      "type": "string"
+    },
+    "package": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "type": "object"
+    },
+    "precedence": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "winner": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "winner",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "requirementIds": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "rightsDefault": {
+      "enum": [
+        "unresolved",
+        "permitted",
+        "restricted",
+        "replaced"
+      ],
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "scopeChanges": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "approvedBy": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          },
+          "from": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "to": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "at",
+          "from",
+          "to",
+          "reason",
+          "approvedBy"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "selection": {
+      "additionalProperties": false,
+      "properties": {
+        "container": {
+          "type": "string"
+        },
+        "containerSha256": {
+          "pattern": "^[\\da-f]{64}$",
+          "type": "string"
+        },
+        "entries": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "bytes": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "sha256": {
+                "pattern": "^[\\da-f]{64}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "bytes",
+              "kind"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "include": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kinds": {
+          "items": {
+            "enum": [
+              "textures",
+              "models",
+              "blockstates",
+              "sounds",
+              "lang",
+              "recipes",
+              "loot",
+              "tags"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "limit": {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "container",
+        "containerSha256",
+        "kinds",
+        "include",
+        "entries"
+      ],
+      "type": "object"
+    },
+    "status": {
+      "enum": [
+        "open",
+        "extracted",
+        "validated",
+        "built",
+        "in-review",
+        "accepted",
+        "rejected",
+        "closed"
+      ],
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "title",
+    "createdAt",
+    "status",
+    "requirementIds",
+    "ownedScope",
+    "pack",
+    "selection",
+    "denominator",
+    "scopeChanges",
+    "acceptance",
+    "precedence",
+    "rightsDefault",
+    "package"
+  ],
+  "title": "modpipe job",
+  "type": "object"
+}

@@ -1,0 +1,182 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "checks": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "denominator": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "dimension": {
+            "enum": [
+              "import",
+              "counts",
+              "references",
+              "identity",
+              "metadata",
+              "provenance",
+              "overlaps",
+              "determinism",
+              "layout",
+              "acceptance",
+              "appearance",
+              "behavior"
+            ],
+            "type": "string"
+          },
+          "failures": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "message": {
+                  "type": "string"
+                },
+                "subject": {
+                  "type": "string"
+                },
+                "waived": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "subject",
+                "message"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "id": {
+            "type": "string"
+          },
+          "passed": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail",
+              "waived"
+            ],
+            "type": "string"
+          },
+          "tier": {
+            "enum": [
+              "exact",
+              "conformant",
+              "unknown"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "tier",
+          "dimension",
+          "denominator",
+          "passed",
+          "status",
+          "failures"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "generatedAt": {
+      "type": "string"
+    },
+    "jobId": {
+      "type": "string"
+    },
+    "objects": {
+      "additionalProperties": {
+        "enum": [
+          "pass",
+          "fail",
+          "waived"
+        ],
+        "type": "string"
+      },
+      "description": "Per canonical object status, used by the asset viewer",
+      "type": "object"
+    },
+    "passed": {
+      "type": "boolean"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "scorecard": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "denominator": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "dimension": {
+            "enum": [
+              "import",
+              "counts",
+              "references",
+              "identity",
+              "metadata",
+              "provenance",
+              "overlaps",
+              "determinism",
+              "layout",
+              "acceptance",
+              "appearance",
+              "behavior"
+            ],
+            "type": "string"
+          },
+          "passed": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail",
+              "waived"
+            ],
+            "type": "string"
+          },
+          "tier": {
+            "enum": [
+              "exact",
+              "conformant",
+              "unknown"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "dimension",
+          "tier",
+          "passed",
+          "denominator",
+          "status"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "jobId",
+    "generatedAt",
+    "passed",
+    "checks",
+    "scorecard",
+    "objects"
+  ],
+  "title": "modpipe report",
+  "type": "object"
+}

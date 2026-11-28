@@ -27,7 +27,11 @@
     "start-experiments": "vite --config experiments/vite.config.ts --host",
     "update-git-deps": "tsx scripts/updateGitDeps.ts",
     "request-data": "tsx scripts/requestData.ts",
-    "check-bundled-duplicates": "node scripts/findBundledDuplicateDeps.mjs"
+    "check-bundled-duplicates": "node scripts/findBundledDuplicateDeps.mjs",
+    "modpipe": "tsx scripts/modpipe/cli.ts",
+    "test-modpipe": "vitest run --config scripts/modpipe/vitest.config.ts",
+    "agents:sync": "tsx scripts/syncAgentConfigs.ts",
+    "agents:check": "tsx scripts/syncAgentConfigs.ts --check"
   },
   "keywords": [
     "prismarine",

@@ -1,0 +1,178 @@
+{
+  "captures": [
+    {
+      "buildDigest": "5dd67fc9f1ac7aff800b3754900ab58812be2dcb6e4d33fae97715ef2c7ef1f6",
+      "file": "voltz_microblock_model-obj_saw__default.png",
+      "objectId": "voltz:microblock/model-obj/saw",
+      "packageRef": "voltz.forgemultipart-1-7-10-1-2-0-345-universal@0.1.0",
+      "settings": {
+        "camera": {
+          "position": [
+            2,
+            1.6,
+            2
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "type": "orthographic",
+          "zoom": 1
+        },
+        "pose": "iso",
+        "renderer": "minecraft-renderer renderBlockThree",
+        "size": 512,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "view": "default"
+      },
+      "sha256": "2a3cf0218ba04eab1f385ba58d4571b836f4f355649f3acfe4e113526c16c28a",
+      "view": "default"
+    },
+    {
+      "buildDigest": "5dd67fc9f1ac7aff800b3754900ab58812be2dcb6e4d33fae97715ef2c7ef1f6",
+      "file": "voltz_microblock_texture_items_saw__default.png",
+      "objectId": "voltz:microblock/texture/items/saw",
+      "packageRef": "voltz.forgemultipart-1-7-10-1-2-0-345-universal@0.1.0",
+      "settings": {
+        "camera": {
+          "position": [
+            0,
+            0,
+            3
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "type": "orthographic",
+          "zoom": 1.5
+        },
+        "pose": "front",
+        "renderer": "minecraft-renderer renderBlockThree",
+        "size": 512,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "view": "default"
+      },
+      "sha256": "b5e707350d3502dacd851319f0d169565ccd663801f7d055ca7020c66171afad",
+      "view": "default"
+    },
+    {
+      "buildDigest": "5dd67fc9f1ac7aff800b3754900ab58812be2dcb6e4d33fae97715ef2c7ef1f6",
+      "file": "voltz_microblock_texture_items_sawDiamond__default.png",
+      "objectId": "voltz:microblock/texture/items/sawDiamond",
+      "packageRef": "voltz.forgemultipart-1-7-10-1-2-0-345-universal@0.1.0",
+      "settings": {
+        "camera": {
+          "position": [
+            0,
+            0,
+            3
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "type": "orthographic",
+          "zoom": 1.5
+        },
+        "pose": "front",
+        "renderer": "minecraft-renderer renderBlockThree",
+        "size": 512,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "view": "default"
+      },
+      "sha256": "e96f0d060300a99078c8e1ca12804cd37b727b1d299ff0091e3038f842297784",
+      "view": "default"
+    },
+    {
+      "buildDigest": "5dd67fc9f1ac7aff800b3754900ab58812be2dcb6e4d33fae97715ef2c7ef1f6",
+      "file": "voltz_microblock_texture_items_sawIron__default.png",
+      "objectId": "voltz:microblock/texture/items/sawIron",
+      "packageRef": "voltz.forgemultipart-1-7-10-1-2-0-345-universal@0.1.0",
+      "settings": {
+        "camera": {
+          "position": [
+            0,
+            0,
+            3
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "type": "orthographic",
+          "zoom": 1.5
+        },
+        "pose": "front",
+        "renderer": "minecraft-renderer renderBlockThree",
+        "size": 512,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "view": "default"
+      },
+      "sha256": "8aad2723d2d19a7b41ee2da01cfe4d02b26ef9beaf722d5ce7ea217dea5be7d1",
+      "view": "default"
+    },
+    {
+      "buildDigest": "5dd67fc9f1ac7aff800b3754900ab58812be2dcb6e4d33fae97715ef2c7ef1f6",
+      "file": "voltz_microblock_texture_items_sawStone__default.png",
+      "objectId": "voltz:microblock/texture/items/sawStone",
+      "packageRef": "voltz.forgemultipart-1-7-10-1-2-0-345-universal@0.1.0",
+      "settings": {
+        "camera": {
+          "position": [
+            0,
+            0,
+            3
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "type": "orthographic",
+          "zoom": 1.5
+        },
+        "pose": "front",
+        "renderer": "minecraft-renderer renderBlockThree",
+        "size": 512,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "view": "default"
+      },
+      "sha256": "8600728249670c6263a1bc2adf953bc970121393740cdd10c4ab71d4d5fedc9b",
+      "view": "default"
+    },
+    {
+      "buildDigest": "5dd67fc9f1ac7aff800b3754900ab58812be2dcb6e4d33fae97715ef2c7ef1f6",
+      "file": "voltz_microblock_texture_items_stoneRod__default.png",
+      "objectId": "voltz:microblock/texture/items/stoneRod",
+      "packageRef": "voltz.forgemultipart-1-7-10-1-2-0-345-universal@0.1.0",
+      "settings": {
+        "camera": {
+          "position": [
+            0,
+            0,
+            3
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "type": "orthographic",
+          "zoom": 1.5
+        },
+        "pose": "front",
+        "renderer": "minecraft-renderer renderBlockThree",
+        "size": 512,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "view": "default"
+      },
+      "sha256": "7d3d996f645a2b828dea992dda680b8eb71d2a4ba563661d5c9ff454bbbe7ded",
+      "view": "default"
+    }
+  ]
+}

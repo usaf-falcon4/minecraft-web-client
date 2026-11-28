@@ -1,0 +1,113 @@
+{
+  "researchDate": "2026-11-28",
+  "status": "pass",
+  "scope": "Document and static research integrity checks only; no engine tests, runtime reference capture or performance benchmarks run.",
+  "checks": {
+    "sourceFilesRehashed": 2660,
+    "sourceFileChanges": 0,
+    "physicalComponentsCovered": 163,
+    "recursiveJarNodesCovered": 233,
+    "dependencyDeclarations": 339,
+    "nativeLibraryPaths": 136,
+    "nestedJarOccurrences": 77,
+    "bootstrapBinariesHashAliased": 14,
+    "nonpackageArtifacts": 787,
+    "unclassifiedPackages": 0,
+    "internalLinksValid": true,
+    "inventoryRecords": {
+      "archive-resources.jsonl": {
+        "total": 108043,
+        "byPack": {
+          "voltz": 15692,
+          "create-guns-boats": 92351
+        }
+      },
+      "source-files.jsonl": {
+        "total": 2660,
+        "byPack": {
+          "voltz": 1975,
+          "create-guns-boats": 685
+        }
+      },
+      "content-candidates.jsonl": {
+        "total": 52312,
+        "byPack": {
+          "voltz": 7217,
+          "create-guns-boats": 45095
+        }
+      }
+    },
+    "documentReviewAfterFinalEdits": {
+      "documents": 7,
+      "allComponentHeadingsFound": true,
+      "allDependencyHeadingsFound": true,
+      "onlyMarkdownJsonJsonlArtifacts": true,
+      "textEncodingReviewed": true,
+      "staticPerformanceInputsIncluded": true
+    }
+  },
+  "failures": [],
+  "planningUpdate": {
+    "date": "2026-11-28",
+    "programTasksAndWorkPackages": 135,
+    "componentClosureSteps": 1467,
+    "componentsWithNineSteps": 163,
+    "dagNodes": 1602,
+    "dagAcyclic": true,
+    "allPrerequisitesResolve": true,
+    "allStatusesPlannedNotStarted": true,
+    "allTaskHeadingsFound": true,
+    "independentPlanningReviewers": 2,
+    "fiveAnimationFixturesExplicit": true,
+    "conditionalHybridDispositionPresent": true,
+    "documentLinksChecked": true,
+    "gameImplementationPerformed": false,
+    "errors": []
+  },
+  "repositoryReassessment": {
+    "status": "pass",
+    "canonicalDirectory": "C:/Users/parke/Documents/github/minecraft-web-client/docs/modpack-parity-spec",
+    "oldResearchDirectoryAbsent": true,
+    "oldBundleAbsent": true,
+    "planningDocuments": 15,
+    "versionSpecificReferenceRows": 155,
+    "checkedCodeAnchors": 88,
+    "uniqueSourceFiles": 58,
+    "localDocumentAndSourceLinksChecked": 124,
+    "externalLinksRetained": 566,
+    "externalURLAvailability": "Historical page retrieval status retained; not every external URL rechecked live.",
+    "programTasks": 135,
+    "componentClosureSteps": 1467,
+    "dependencyGraphAcyclic": true,
+    "sourceDigestsMatch": true,
+    "trackedChanges": [
+      "README.MD"
+    ],
+    "implementationTestsOrBenchmarksRun": false,
+    "independentCodeAuditAgents": 3,
+    "independentPlanningReview": "accepted after correcting current Superpowers installation status",
+    "superpowersInstalledVersion": "7.0.1",
+    "errors": []
+  },
+  "brainstormingRecovery": {
+    "date": "2026-11-28",
+    "status": "pass",
+    "scope": "Recovery and planning artifact integrity, not gameplay validation.",
+    "recoveredPriorFiles": 36,
+    "priorFileHashMismatches": 0,
+    "formalDesign": "docs/superpowers/specs/2026-11-28-offline-modpack-extension-design.md",
+    "builderCheck": "completed; BC1 user scope pending; BC2-BC4 resolved from requirements/builder calls",
+    "confirmedUserRequirements": 5,
+    "sourceAnchorsRechecked": 88,
+    "localLinksChecked": 138,
+    "programTasks": 135,
+    "componentClosureSteps": 1467,
+    "taskGraphAcyclic": true,
+    "combinedGateRequired": true,
+    "designApproved": false,
+    "writingPlansStarted": false,
+    "gameImplementationStarted": false,
+    "errors": []
+  },
+  "currentProductScope": "Same app/launch, all local gameplay offline, combined collections required; previous optional-hybrid fields are historical."
+}

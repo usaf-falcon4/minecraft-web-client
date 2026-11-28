@@ -1,0 +1,55 @@
+---
+name: modpack-asset-viewer
+description: Open built modpack packages in the dev-only web asset viewer (library mode for a whole package, object mode for one asset), take deterministic headless screenshots with modpipe capture, and verify item sprites texel-for-texel against their source PNGs. Use when inspecting ported textures, models or blockstates visually, collecting visual evidence for a handoff or review, or screenshotting objects.
+---
+
+# Modpack asset viewer and captures
+
+The viewer renders through the game's own code path (`minecraft-renderer`'s `renderBlockThree`), so what it shows is what the web client would draw. It exists only in the dev server and reads built packages from `.modpack-work/packages/`.
+
+## Start it
+
+```bash
+pnpm start          # or pnpm dev-rsbuild; the viewer is at http://localhost:3000/asset-viewer.html
+pnpm modpipe view --package <id@ver> [--object <canonicalId>] [--open]   # prints (and opens) the URL
+```
+
+Without a dev server, the page offers "Open package folder…" (File System Access API). That mode is read-only, can't resolve `minecraft:` vanilla references and can't save captures.
+
+## Library mode
+
+`?package=<id@ver>`: every asset as a card with a thumbnail and its validation badge (`pass`, `fail`, `waived`, `unvalidated`), filterable by id or path, role and status. Use it to spot missing thumbnails, wrong-looking textures and failed objects at a glance.
+
+## Object mode
+
+`?package=<id@ver>&object=<canonicalId>`. What to check, by role:
+
+| Role | Look at |
+|---|---|
+| blockstate | Every variant in the picker: rotations (x/y), multipart parts, cutouts. The issues list must be empty; vanilla parents resolve through the dev server. |
+| model | Geometry, face UVs (the Textures and UVs panel outlines each face's UV rectangle), missing textures (magenta/black). |
+| texture | Block textures appear on a unit cube, item textures (`item/`, `items/`) as a flat front-facing sprite. `.mcmeta` animations play frame by frame with their frametime. |
+| model-obj | Geometry with normal shading only; MTL textures are not applied (say so in evidence). |
+| sound, lang, other | Playback, key/value table, raw JSON. |
+
+The Validation panel lists report failures attributed to the object; the Manifest record panel shows ids, hashes, image info and rights.
+
+## Deterministic captures (screenshots)
+
+```bash
+pnpm modpipe capture --package <id@ver> --all --repeat 2 --verify
+pnpm modpipe capture --package <id@ver> --object "<id>,<id>" --views all
+```
+
+- Requires the dev server. Drives the installed Chrome/Edge headless over the DevTools protocol (set `MODPIPE_BROWSER` to override), using SwiftShader software rendering so results don't depend on the GPU.
+- Each capture uses a fixed 512×512 canvas and a frozen orthographic pose (`iso` for 3D, `front` for flat sprites) at frame 0. It is saved through the viewer's own capture path to `docs/modpack-parity-spec/jobs/<job>/captures/`, and `capture.json` records the sha256, pose, settings and the package `buildDigest`.
+- `--views all` captures every blockstate variant; the default captures the first.
+- `--repeat N` re-captures N times and fails if any PNG hash differs. Use 2 for evidence.
+- `--verify` compares every flat item sprite with its source PNG at each texel centre (frame 0, max channel delta 1, alpha cutoff 26). Any mismatch fails the run. 3D views are not texel-verified; inspect them.
+- The capture PNGs are gitignored (they render mod art with unresolved rights). `capture.json` is committed, and anyone can regenerate the PNGs and compare hashes.
+
+The "save capture to job" button in object mode writes through the same endpoint.
+
+## Reporting
+
+In the handoff or review, cite the capture files and hashes from `capture.json`, the texel-parity result, the variants you inspected and anything that looked wrong. A wrong-looking render with all exact checks green is a `visual` finding.

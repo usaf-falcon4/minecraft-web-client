@@ -22,4 +22,8 @@ config.local.json
 logs/
 
 src/react/npmReactComponents.ts
+.modpack-work/
+# Viewer captures render mod art with unresolved rights; capture.json (hashes + settings) is committed instead.
+docs/modpack-parity-spec/jobs/*/captures/*.png
 .env*.local
+.tmp/
