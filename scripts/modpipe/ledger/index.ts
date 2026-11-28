@@ -1,3 +1,4 @@
+import { createHash } from 'crypto'
 import fs from 'fs'
 import path from 'path'
 import readline from 'readline'
@@ -59,6 +60,16 @@ export const loadContainerResources = async (pack: PackKey, container: string) =
   const rows: ArchiveResourceRow[] = []
   for await (const row of streamJsonl<ArchiveResourceRow>(archiveResourcesFile(), r => r.pack === pack && r.container === container)) rows.push(row)
   return rows
+}
+
+/**
+ * Loose files have no archive to hash, so their "container sha256" is a digest of the ledger's whole `loose-files` row set
+ * (sorted `path\0sha256` lines). It pins the ledger; every extracted file is still hash-verified against the real file.
+ */
+export const looseFilesDigest = async (pack: PackKey) => {
+  const rows = await loadContainerResources(pack, 'loose-files')
+  if (rows.length === 0) throw new Error(`no loose-files rows in the ledger for ${pack}`)
+  return createHash('sha256').update(rows.map(r => `${r.path}\0${r.sha256}\n`).sort().join('')).digest('hex')
 }
 
 /** Index of every resource path in a pack, used to tell "missing from pack" apart from "not in this batch". */

@@ -1,3 +1,5 @@
+import { entryStartTicks, frameAtTick, frameRect, planAnimation, type AnimationPlan, type McmetaAnimation } from '../../scripts/modpipe/animation'
+import { mqoPositions, parseMqo } from '../../scripts/modpipe/mqo'
 import type { ManifestAsset } from '../../scripts/modpipe/schema'
 import { ModelResolver, resolveScene, type ResolvedScene } from './modelResolver'
 import { CAPTURE_POSES, CAPTURE_SIZE, ObjectScene } from './scene'
@@ -13,6 +15,12 @@ interface ViewerAutomation {
   views: string[]
   objectIds: () => string[]
   captureAndSave: (view?: string) => Promise<CaptureRecord>
+  /** Set when the open object is an animated texture; ticks are game ticks (50 ms). */
+  animation?: { totalTicks: number, entryStartTicks: number[], frameWidth: number, frameHeight: number, sheetFrames: number, interpolate: boolean }
+  /** Renders one animation tick at 1 texel per pixel and saves it as a capture (view `t<tick>`). */
+  captureAnimationTick: (tick: number) => Promise<CaptureRecord>
+  /** Named parts of the open model (MQO objects), the names vehicle definitions animate. */
+  parts?: Array<{ name: string, visible: boolean, vertices: number, faces: number }>
 }
 
 declare global {
@@ -25,6 +33,9 @@ const automation: ViewerAutomation = {
   objectIds: () => [],
   async captureAndSave () {
     throw new Error('no object is open')
+  },
+  async captureAnimationTick () {
+    throw new Error('no animated texture is open')
   },
 }
 window.__modpackViewer = automation
@@ -92,7 +103,7 @@ const renderChooser = (message: string) => {
   }, 'Open package folder…'))))
 }
 
-const ROLE_ORDER = ['blockstate', 'model', 'model-obj', 'texture', 'texture-animation', 'model-mtl', 'sound', 'sound-index', 'lang', 'recipe', 'loot', 'tag']
+const ROLE_ORDER = ['blockstate', 'model', 'model-obj', 'model-mqo', 'model-tcn', 'model-meta', 'geo-model', 'animation', 'definition', 'texture', 'texture-mcmeta', 'model-mtl', 'particle', 'ponder', 'shader', 'sound', 'sound-index', 'lang', 'recipe', 'loot', 'tag']
 
 const lazyThumb = (pkg: ViewerPackage, asset: ManifestAsset) => {
   const thumb = h('div', { className: 'thumb' }, asset.role)
@@ -175,50 +186,89 @@ const uvPanel = (resolved: ResolvedScene) => {
   return panel('Textures and UVs', ...blocks)
 }
 
-const animationPanel = async (pkg: ViewerPackage, texturePath: string) => {
+const SOURCE_TICK_MS = 50
+
+/** Draws one tick of a texture animation into `ctx` at an integer `scale`; the same code path serves playback and capture. */
+const paintAnimation = (ctx: CanvasRenderingContext2D, bitmap: ImageBitmap, plan: AnimationPlan, tick: number, scale: number) => {
+  const { layout } = plan
+  const state = frameAtTick(plan, tick)
+  ctx.imageSmoothingEnabled = false
+  ctx.globalAlpha = 1
+  ctx.clearRect(0, 0, layout.frameWidth * scale, layout.frameHeight * scale)
+  const rect = frameRect(layout, state.index)
+  ctx.drawImage(bitmap, rect.x, rect.y, rect.width, rect.height, 0, 0, rect.width * scale, rect.height * scale)
+  if (state.blend && state.blend.amount > 0) {
+    const next = frameRect(layout, state.blend.next)
+    ctx.globalAlpha = state.blend.amount
+    ctx.drawImage(bitmap, next.x, next.y, next.width, next.height, 0, 0, next.width * scale, next.height * scale)
+    ctx.globalAlpha = 1
+  }
+  return state
+}
+
+const animationPanel = async (pkg: ViewerPackage, texturePath: string, asset: ManifestAsset) => {
   const mcmetaAsset = pkg.manifest.assets.find(a => a.path.toLowerCase() === `${texturePath}.mcmeta`.toLowerCase())
   if (!mcmetaAsset) return undefined
   const [strip, meta] = await Promise.all([source!.file(pkg.dir, texturePath), source!.file(pkg.dir, mcmetaAsset.path)])
   if (!strip || !meta) return panel('Animation', 'mcmeta or texture missing from package')
-  const bitmap = await createImageBitmap(strip)
-  const animation = (JSON.parse(await meta.text()) as { animation?: { frametime?: number, frames?: Array<number | { index: number, time?: number }> } }).animation ?? {}
-  const size = bitmap.width
-  const frameCount = Math.floor(bitmap.height / size)
-  const frames = (animation.frames ?? [...Array.from({ length: frameCount }).keys()]).map(f => (typeof f === 'number' ? { index: f, time: animation.frametime ?? 1 } : { index: f.index, time: f.time ?? animation.frametime ?? 1 }))
-  const scale = Math.max(2, Math.floor(192 / size))
+  // Keep source pixels untouched: no colour-space conversion and no premultiplication on decode.
+  const bitmap = await createImageBitmap(strip, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' })
+  const { animation } = JSON.parse(await meta.text()) as { animation?: McmetaAnimation }
+  if (!animation) return undefined
+  const planned = planAnimation(bitmap.width, bitmap.height, animation, pkg.manifest.layout)
+  if (!planned.ok) return panel('Animation (.mcmeta)', h('ul', { className: 'failures' }, ...planned.errors.map(e => h('li', {}, e))), h('pre', {}, JSON.stringify(animation, undefined, 2)))
+  const { plan } = planned
+  const { layout } = plan
+  const startTicks = entryStartTicks(plan)
+  automation.animation = { totalTicks: plan.totalTicks, entryStartTicks: startTicks, frameWidth: layout.frameWidth, frameHeight: layout.frameHeight, sheetFrames: layout.sheetFrames, interpolate: plan.interpolate }
+
+  const scale = Math.max(2, Math.floor(192 / Math.max(layout.frameWidth, layout.frameHeight)))
   const canvas = h('canvas', { className: 'pixel' })
-  canvas.width = size * scale
-  canvas.height = size * scale
+  canvas.width = layout.frameWidth * scale
+  canvas.height = layout.frameHeight * scale
   const ctx = canvas.getContext('2d')!
-  ctx.imageSmoothingEnabled = false
   const label = h('span', { className: 'muted' })
-  let current = 0
-  let timer: ReturnType<typeof setTimeout> | undefined
+  let tick = 0
+  let timer: ReturnType<typeof setInterval> | undefined
   const draw = () => {
-    const frame = frames[current]!
-    ctx.clearRect(0, 0, canvas.width, canvas.height)
-    ctx.drawImage(bitmap, 0, frame.index * size, size, size, 0, 0, canvas.width, canvas.height)
-    label.textContent = `frame ${current + 1}/${frames.length} (strip index ${frame.index}, ${frame.time} tick(s))`
-  }
-  const tick = () => {
-    current = (current + 1) % frames.length
-    draw()
-    timer = setTimeout(tick, frames[current]!.time * 50)
+    const state = paintAnimation(ctx, bitmap, plan, tick, scale)
+    label.textContent = `tick ${tick % plan.totalTicks}/${plan.totalTicks} · entry ${state.entry + 1}/${plan.sequence.length} (sheet frame ${state.index})${state.blend ? ` → ${state.blend.next} @ ${state.blend.amount.toFixed(2)}` : ''}`
   }
   const toggle = h('button', {
     onclick () {
       if (timer) {
-        clearTimeout(timer)
+        clearInterval(timer)
         timer = undefined
         toggle.textContent = 'play'
       } else {
         toggle.textContent = 'pause'
-        timer = setTimeout(tick, frames[current]!.time * 50)
+        timer = setInterval(() => {
+          tick++
+          draw()
+        }, SOURCE_TICK_MS)
       }
     },
   }, 'play')
+  const scrub = h('input', { type: 'range', min: 0, max: plan.totalTicks - 1, value: 0, oninput (e: Event) { tick = Number((e.target as HTMLInputElement).value); draw() } })
   draw()
-  return panel('Animation (.mcmeta)', h('div', { className: 'row' }, toggle, label), canvas, h('pre', {}, JSON.stringify(animation, undefined, 2)))
+
+  const capture = document.createElement('canvas')
+  capture.width = layout.frameWidth
+  capture.height = layout.frameHeight
+  const captureCtx = capture.getContext('2d')!
+  automation.captureAnimationTick = async captureTick => {
+    if (!source!.capture) throw new Error('capture needs the dev server')
+    const state = paintAnimation(captureCtx, bitmap, plan, captureTick, 1)
+    return source!.capture({
+      jobId: pkg.manifest.source.jobId,
+      objectId: asset.id,
+      packageRef: pkg.dir,
+      view: `t${String(captureTick).padStart(5, '0')}`,
+      pngBase64: capture.toDataURL('image/png'),
+      settings: { kind: 'texture-animation-frame', tick: captureTick, state, frameWidth: layout.frameWidth, frameHeight: layout.frameHeight, sheetFrames: layout.sheetFrames, totalTicks: plan.totalTicks, interpolate: plan.interpolate, scale: 1, renderer: 'canvas2d', userAgent: navigator.userAgent },
+    })
+  }
+  return panel('Animation (.mcmeta)', h('div', { className: 'row' }, toggle, scrub, label), canvas, h('p', { className: 'muted' }, `${layout.frameWidth}x${layout.frameHeight} frames, ${layout.columns}x${layout.rows} in the sheet, ${plan.sequence.length} sequence entries, loops every ${plan.totalTicks} ticks${plan.interpolate ? ', interpolated' : ''}`), h('pre', {}, JSON.stringify(animation, undefined, 2)))
 }
 
 const langPanel = async (blob: Blob, filePath: string) => {
@@ -230,6 +280,21 @@ const langPanel = async (blob: Blob, filePath: string) => {
 }
 
 const sanitizeView = (view: string) => view.replaceAll(/[^\w.=,-]+/g, '_') || 'default'
+
+/** Reset-camera and save-capture buttons for scenes with a single default view (OBJ and MQO). */
+const sceneControls = (scene: ObjectScene) => h('div', { className: 'row' }, h('button', { onclick: () => scene.resetCamera() }, 'reset camera'), source!.capture && h('button', {
+  async onclick (e: Event) {
+    const button = e.target as HTMLButtonElement
+    button.disabled = true
+    try {
+      button.textContent = `saved ${(await automation.captureAndSave('default')).file}`
+    } catch (err) {
+      button.textContent = `capture failed: ${err.message}`
+    } finally {
+      button.disabled = false
+    }
+  },
+}, 'save capture to job'))
 
 const renderObject = async (pkg: ViewerPackage, objectId: string) => {
   automation.mode = 'object'
@@ -320,15 +385,49 @@ const renderObject = async (pkg: ViewerPackage, objectId: string) => {
         issues), uvHolder)
       await showScene(params.get('view') ?? 'default')
       if (asset.role === 'texture') {
-        const anim = await animationPanel(pkg, asset.path)
+        const anim = await animationPanel(pkg, asset.path, asset)
         if (anim) left.append(anim)
       }
 
       break
     }
-    case 'texture-animation': {
-      const anim = await animationPanel(pkg, asset.path.replace(/\.mcmeta$/i, ''))
-      left.append(anim ?? panel('Animation', h('pre', {}, await blob.text())))
+    case 'texture-mcmeta': {
+      const anim = asset.animation ? await animationPanel(pkg, asset.path.replace(/\.mcmeta$/i, ''), asset) : undefined
+      left.append(anim ?? panel(`Texture sidecar (${asset.sidecar ?? 'unclassified'})`, h('pre', {}, await blob.text())))
+
+      break
+    }
+    case 'model-mqo': {
+      const model = parseMqo(await blob.text())
+      automation.parts = model.objects.map(o => ({ name: o.name, visible: o.visible !== 0, vertices: o.vertices.length, faces: o.faces.length }))
+      const canvas = h('canvas', { className: 'view', width: CAPTURE_SIZE, height: CAPTURE_SIZE })
+      const scene = new ObjectScene(canvas)
+      activeScene = scene
+      const THREE = await import('three')
+      const group = new THREE.Group()
+      for (const object of model.objects) {
+        if (object.visible === 0) continue
+        const geometry = new THREE.BufferGeometry()
+        geometry.setAttribute('position', new THREE.Float32BufferAttribute(mqoPositions(object), 3))
+        geometry.computeVertexNormals()
+        const mesh = new THREE.Mesh(geometry, new THREE.MeshNormalMaterial({ side: THREE.DoubleSide }))
+        mesh.name = object.name
+        group.add(mesh)
+      }
+      scene.showObject(group)
+      views = ['default']
+      automation.views = views
+      showScene = async () => {}
+      left.append(
+        panel('MQO geometry (normals shading; textures not applied)', sceneControls(scene), canvas),
+        panel(`Parts (${model.objects.length}): the names vehicle definitions animate`, h('table', {}, ...model.objects.map(o => h('tr', {}, h('td', {}, o.name), h('td', {}, `${o.vertices.length} v`), h('td', {}, `${o.faces.length} f`), h('td', {}, o.visible === 0 ? 'hidden' : ''))))),
+      )
+
+      break
+    }
+    case 'ponder':
+    case 'model-tcn': {
+      left.append(panel(asset.role, `${asset.bytes} bytes of binary data (${asset.role === 'ponder' ? 'gzipped NBT schematic' : 'Techne archive'}); no preview yet. Its hash and size are still validated.`))
 
       break
     }
@@ -346,7 +445,7 @@ const renderObject = async (pkg: ViewerPackage, objectId: string) => {
       views = ['default']
       automation.views = views
       showScene = async () => {}
-      left.append(panel('OBJ geometry (normals shading; MTL textures not applied)', canvas))
+      left.append(panel('OBJ geometry (normals shading; MTL textures not applied)', sceneControls(scene), canvas))
 
       break
     }
@@ -390,6 +489,11 @@ const route = async () => {
   automation.captureAndSave = async () => {
     throw new Error('no object is open')
   }
+  automation.captureAnimationTick = async () => {
+    throw new Error('no animated texture is open')
+  }
+  automation.animation = undefined
+  automation.parts = undefined
   const current = new URLSearchParams(location.search)
   for (const key of params.keys()) params.delete(key)
   for (const [key, value] of current) params.set(key, value)

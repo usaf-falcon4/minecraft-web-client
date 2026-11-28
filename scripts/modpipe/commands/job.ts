@@ -1,6 +1,6 @@
 import fs from 'fs'
 import { openContainer } from '../jar'
-import { getInventoryPackage, getSourceRoot, loadContainerResources } from '../ledger'
+import { getInventoryPackage, getSourceRoot, loadContainerResources, looseFilesDigest } from '../ledger'
 import { PLACEHOLDER, hasPlaceholders, jobFiles, listJobIds, loadJob, loadReview, saveJob, saveWaivers } from '../jobs'
 import { PROFILE_PREFIX } from '../ids'
 import type { ExtractKind, Job, PackKey, RightsStatus } from '../schema'
@@ -10,6 +10,8 @@ import { renderTemplate } from '../templates'
 import { sha256, todayStamp } from '../util'
 import { acceptanceDigest } from '../validate/checks/acceptance'
 import { defaultAcceptanceChecks } from '../validate/registry'
+import { DOSSIER_SINCE } from '../validate/checks/dossier'
+import { dossierStatus } from './dossier'
 
 export interface NewJobOptions {
   pack: PackKey
@@ -28,7 +30,8 @@ export interface NewJobOptions {
 }
 
 const containerSha = async (pack: PackKey, container: string) => {
-  if (!container.includes('!/') && container !== 'loose-files') {
+  if (container === 'loose-files') return looseFilesDigest(pack)
+  if (!container.includes('!/')) {
     const recorded = getInventoryPackage(pack, container)?.sha256
     if (recorded) return recorded
   }
@@ -46,8 +49,9 @@ export const createJob = async (opts: NewJobOptions): Promise<Job> => {
   if (rows.length === 0) throw new Error(`no ledger rows for ${opts.pack} container ${opts.container}`)
   const { entries, totalMatched } = selectLedgerRows(rows, opts.kinds, opts.include ?? [], opts.limit)
   if (entries.length === 0) throw new Error('selection is empty; adjust --kinds/--include')
-  const checks = defaultAcceptanceChecks()
-  const modSlug = opts.container.split(/[/!]/).at(-1)!.replace(/\.jar$/i, '').toLowerCase().replaceAll(/[^\da-z]+/g, '-').replaceAll(/^-|-$/g, '')
+  const checks = defaultAcceptanceChecks(now)
+  // Loose files have no archive name to derive an id from (and every loose job would collide on `loose-files`), so the job slug names the package.
+  const modSlug = (opts.container === 'loose-files' ? opts.slug : opts.container.split(/[/!]/).at(-1)!.replace(/\.jar$/i, '')).toLowerCase().replaceAll(/[^\da-z]+/g, '-').replaceAll(/^-|-$/g, '')
 
   const job: Job = jobSchema.parse({
     schemaVersion: SCHEMA_VERSION,
@@ -95,6 +99,13 @@ export const submitHandoff = (jobId: string) => {
   const job = loadJob(jobId)
   if (job.status !== 'built') throw new Error(`job status is ${job.status}; build before handing off`)
   if (hasPlaceholders(jobFiles(jobId).handoff)) throw new Error(`handoff.md still contains ${PLACEHOLDER} placeholders`)
+  if (job.createdAt >= DOSSIER_SINCE) {
+    const dossier = dossierStatus(jobId)
+    if (dossier.problems.length > 0) {
+      const lines = dossier.problems.slice(0, 8).map(problem => `  - ${problem.subject}: ${problem.message}`)
+      throw new Error(`animation dossier is incomplete (${dossier.problems.length} problems):\n${lines.join('\n')}${dossier.problems.length > 8 ? '\n  ...' : ''}`)
+    }
+  }
   saveJob({ ...job, status: 'in-review' })
 }
 

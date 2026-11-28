@@ -5,13 +5,14 @@ import type { CheckModule, RawFailure } from '../types'
 export const acceptanceDigest = (checks: AcceptanceCheck[]) => sha256(stableStringify(checks))
 
 /** `requiredExactChecks` are the registered exact checks a job may never drop or downgrade. */
-export const createAcceptanceIntegrity = (requiredExactChecks: Array<{ id: string }>): CheckModule => ({
+export const createAcceptanceIntegrity = (allExactChecks: Array<{ id: string, since?: string }>): CheckModule => ({
   id: 'acceptance-integrity',
   tier: 'exact',
   dimension: 'acceptance',
   description: 'The acceptance block is unchanged since creation (or every change is approved), no exact check was dropped or downgraded, and conformant checks carry a tolerance.',
   run (ctx) {
     const { acceptance } = ctx.job
+    const requiredExactChecks = allExactChecks.filter(check => !check.since || check.since <= ctx.job.createdAt)
     const failures: RawFailure[] = []
     const current = acceptanceDigest(acceptance.checks)
     const lastChange = acceptance.changes.at(-1)

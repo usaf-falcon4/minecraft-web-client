@@ -28,10 +28,13 @@ export type CheckDimension = z.infer<typeof checkDimensionSchema>
 
 export const assetRoleSchema = z.enum([
   'texture',
-  'texture-animation',
+  'texture-mcmeta',
   'model',
   'model-obj',
   'model-mtl',
+  'model-mqo',
+  'model-tcn',
+  'model-meta',
   'blockstate',
   'sound',
   'sound-index',
@@ -39,10 +42,16 @@ export const assetRoleSchema = z.enum([
   'recipe',
   'loot',
   'tag',
+  'particle',
+  'animation',
+  'geo-model',
+  'definition',
+  'ponder',
+  'shader',
 ])
 export type AssetRole = z.infer<typeof assetRoleSchema>
 
-export const extractKindSchema = z.enum(['textures', 'models', 'blockstates', 'sounds', 'lang', 'recipes', 'loot', 'tags'])
+export const extractKindSchema = z.enum(['textures', 'models', 'blockstates', 'sounds', 'lang', 'recipes', 'loot', 'tags', 'animations', 'particles', 'definitions', 'ponder', 'shaders'])
 export type ExtractKind = z.infer<typeof extractKindSchema>
 
 export const rightsStatusSchema = z.enum(['unresolved', 'permitted', 'restricted', 'replaced'])

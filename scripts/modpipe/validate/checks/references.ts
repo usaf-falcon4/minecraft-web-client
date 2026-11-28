@@ -1,5 +1,5 @@
 import path from 'path'
-import { classifyResourcePath } from '../../ids'
+import { classifyResourcePath, rebaseResourcePath } from '../../ids'
 import { parseLooseJson } from '../../util'
 import { checkRef, isJson } from '../refs'
 import type { CheckModule, RawFailure } from '../types'
@@ -20,6 +20,7 @@ export const references: CheckModule = {
     for (const [sourcePath, bytes] of ctx.extracted) {
       const info = classifyResourcePath(sourcePath)
       if (!info) continue
+      const layerPrefix = info.layer ? sourcePath.slice(0, sourcePath.length - rebaseResourcePath(sourcePath).inner.length) : ''
       if (info.role === 'model' && isJson(sourcePath)) {
         const model = parseLooseJson(bytes.toString('utf8')) as JsonModel | undefined
         denominator++
@@ -29,12 +30,12 @@ export const references: CheckModule = {
         }
         if (model.parent && !model.parent.startsWith('builtin/')) {
           denominator++
-          checkRef(ctx, failures, sourcePath, model.parent, 'models')
+          checkRef(ctx, failures, sourcePath, model.parent, 'models', layerPrefix)
         }
         for (const [key, value] of Object.entries(model.textures ?? {})) {
           if (typeof value !== 'string' || value.startsWith('#')) continue
           denominator++
-          checkRef(ctx, failures, `${sourcePath}#${key}`, value, 'textures')
+          checkRef(ctx, failures, `${sourcePath}#${key}`, value, 'textures', layerPrefix)
         }
       }
       if (info.role === 'model-obj') {

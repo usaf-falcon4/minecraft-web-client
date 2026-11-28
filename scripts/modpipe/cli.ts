@@ -9,6 +9,8 @@ import { reflectJob, regenerateLessons } from './commands/reflect'
 import { openUrl, viewerUrl } from './commands/view'
 import { captureObjects } from './commands/capture'
 import { exportSchemas } from './commands/schema'
+import { coverageReport } from './commands/coverage'
+import { dossierNew, dossierStatus, dossierSync } from './commands/dossier'
 import { loadJob } from './jobs'
 import type { Report } from './schema'
 
@@ -23,10 +25,14 @@ Worker flow
   modpipe validate --job <id>                          run every check, write report.json
   modpipe build --job <id> [--distributable]           re-validate, then write .modpack-work/packages/<id>@<ver>/
   modpipe view [--package <id@ver>] [--object <canonicalId>] [--open] [--port N]
-  modpipe capture --package <id@ver> (--object <id,...> | --all) [--views default|all] [--repeat N] [--verify] [--port N]
+  modpipe capture --package <id@ver> (--object <id,...> | --all | --animations) [--views default|all] [--repeat N] [--verify] [--port N]
                                                        headless screenshots into jobs/<job>/captures/ (needs \`pnpm start\`);
-                                                       --verify texel-compares flat item sprites with their source PNG
-  modpipe job handoff --job <id>                       mark built job in-review (handoff.md must be filled in)
+                                                       --animations captures every animated texture frame by frame plus the loop seam;
+                                                       --verify texel-compares flat item sprites and every animation frame with their source PNG
+  modpipe dossier new|sync|check --job <id>            animation dossier for animated/behavior assets (GeckoLib, MQO, MCHeli
+                                                       definitions...): new writes a todo skeleton, sync merges new assets and refreshes
+                                                       tool-detected facts, check lists what is still missing or invalid
+  modpipe job handoff --job <id>                       mark built job in-review (handoff.md filled in, dossier complete when required)
   modpipe waiver request --job <id> --check <checkId> [--subject s] --reason r --by <worker>
   modpipe reflect --job <id>                           after the verdict: create reflection.md, regenerate LESSONS.md
   modpipe job close --job <id>                         requires accepted review + filled reflection
@@ -39,9 +45,13 @@ Judge flow
   modpipe review verify --job <id>                     check review.json, record accept/reject on the job
 
 Other
+  modpipe coverage <pack> [--container <path>] [--top N] [--json]
+                                                       what the pipeline classifies vs what it still cannot see
   modpipe job list | job status --job <id> | lessons | schema [--out dir]
 
-Packs: voltz, create-guns-boats. Kinds: textures, models, blockstates, sounds, lang, recipes, loot, tags.
+Packs: voltz, create-guns-boats.
+Kinds: textures (incl. .mcmeta sidecars), models (json, obj, mtl, mqo, tcn, cgmmeta), blockstates, sounds, lang, recipes, loot, tags,
+       animations (GeckoLib animation/geo), particles, definitions (MCHeli vehicle/weapon .txt), ponder, shaders.
 Exit code is non-zero on any failure; there are no soft passes.`
 
 /** Comma- or space-separated; PowerShell passes unquoted `a,b` as `a b`. */
@@ -78,6 +88,8 @@ const main = async () => {
       'object': { type: 'string' },
       'open': { type: 'boolean' },
       'all': { type: 'boolean' },
+      'animations': { type: 'boolean' },
+      'top': { type: 'string' },
       'views': { type: 'string' },
       'repeat': { type: 'string' },
       'verify': { type: 'boolean' },
@@ -131,6 +143,44 @@ const main = async () => {
       const drifted = result.containerSha256.match === false || result.drift.missingFromContainer.length || result.drift.shaMismatch.length || result.drift.extraInContainer.length
       if (drifted) process.exitCode = 1
       return
+    }
+    case 'coverage': {
+      const report = await coverageReport(packKeySchema.parse(sub ?? values.pack), { container: values.container, top: values.top ? Number(values.top) : 25 })
+      if (values.json) { console.log(JSON.stringify(report, undefined, 2)) } else {
+        console.log(`${report.pack}${report.container ? ` ${report.container}` : ''}: ${report.totalFiles} files (class files are not in the ledger)`)
+        console.log(`  classified   ${String(report.classified).padStart(7)}  ${JSON.stringify(report.byRole)}`)
+        console.log(`  ignorable    ${String(report.ignorable).padStart(7)}  packaging metadata and native code`)
+        console.log(`  unclassified ${String(report.unclassified).padStart(7)}  content the pipeline cannot select or validate yet:`)
+        for (const b of report.unclassifiedBuckets) console.log(`    ${String(b.count).padStart(6)}  ${b.bucket}  e.g. ${b.example}`)
+      }
+      return
+    }
+    case 'dossier': {
+      const jobId = requireJob()
+      if (sub === 'new') {
+        const { file, entries } = dossierNew(jobId)
+        console.log(`wrote ${entries} todo entries to ${file}; fill in family, motion, parts, clips, states, events and evidence for each`)
+        return
+      }
+      if (sub === 'sync') {
+        const { added, stale } = dossierSync(jobId)
+        console.log(`added ${added.length} new entries${stale.length ? `; ${stale.length} stale entries kept (assets left the job): ${stale.join(', ')}` : ''}`)
+        return
+      }
+      if (sub === 'check') {
+        const status = dossierStatus(jobId)
+        if (!status.required) {
+          console.log('no animated or behavior assets in this job; no dossier needed')
+          return
+        }
+        console.log(`${status.assets} assets, entries ${JSON.stringify(status.byStatus)}`)
+        for (const problem of status.problems.slice(0, 40)) console.log(`  - ${problem.subject}: ${problem.message}`)
+        if (status.problems.length > 40) console.log(`  ... ${status.problems.length - 40} more`)
+        if (status.problems.length > 0) process.exitCode = 1
+        else console.log('dossier is complete and valid (behavior stays unknown-tier until a reference capture exists)')
+        return
+      }
+      throw new Error(`unknown dossier subcommand: ${sub}`)
     }
     case 'job': {
       if (sub === 'new') {
@@ -200,6 +250,7 @@ const main = async () => {
         packageRef: requireValue('package'),
         objects: list(values.object),
         all: values.all,
+        animations: values.animations,
         views,
         repeat: values.repeat ? Number(values.repeat) : undefined,
         verify: values.verify,
@@ -209,8 +260,9 @@ const main = async () => {
       const unstable = results.filter(r => !r.deterministic)
       const mismatched = results.filter(r => r.texelParity && !r.texelParity.passed)
       const verified = results.filter(r => r.texelParity).length
-      console.log(`${results.length} capture(s) saved${unstable.length ? `; ${unstable.length} NOT deterministic across repeats` : ''}${values.verify ? `; texel parity ${verified - mismatched.length}/${verified} sprite(s)` : ''}`)
-      if (unstable.length || mismatched.length) process.exitCode = 1
+      const seamBroken = results.filter(r => r.animation && !r.animation.loopSeam)
+      console.log(`${results.length} capture(s) saved${unstable.length ? `; ${unstable.length} NOT deterministic across repeats` : ''}${seamBroken.length ? `; ${seamBroken.length} animation loop seam(s) broken` : ''}${values.verify ? `; texel parity ${verified - mismatched.length}/${verified} object(s)` : ''}`)
+      if (unstable.length || mismatched.length || seamBroken.length) process.exitCode = 1
       return
     }
     case 'waiver': {

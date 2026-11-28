@@ -1,3 +1,5 @@
+import { classifySidecar, planAnimation } from './animation'
+import type { AnimationGeneration, McmetaAnimation } from './animation'
 import { PACK_LAYOUT, PACK_MINECRAFT, canonicalId, canonicalNamespace, classifyResourcePath, resourceLocation } from './ids'
 import { readPngHeader } from './png'
 import type { BuildInfo, Job, ManifestAsset, PackageManifest } from './schema'
@@ -11,13 +13,29 @@ export interface BuiltPackage {
   files: Map<string, Buffer>
 }
 
-const mcmetaFrameInfo = (mcmeta: Buffer, png: Buffer | undefined) => {
-  const parsed = parseLooseJson(mcmeta.toString('utf8')) as { animation?: { frametime?: number, frames?: unknown[] } } | undefined
+/** Sidecar kind and, for animations, the resolved frame layout and timing. Invalid animations are the validator's job to report; the build just omits them. */
+const mcmetaInfo = (mcmeta: Buffer, png: Buffer | undefined, generation: AnimationGeneration) => {
+  const parsed = parseLooseJson(mcmeta.toString('utf8'))
+  const sidecar = classifySidecar(parsed)
   const header = png ? readPngHeader(png) : undefined
-  if (!parsed?.animation || !header) return undefined
-  const strips = header.width > 0 && header.height % header.width === 0 ? header.height / header.width : 1
-  const frameCount = parsed.animation.frames?.length ?? strips
-  return { frameCount: Math.max(1, frameCount), ...(parsed.animation.frametime ? { frametime: parsed.animation.frametime } : {}) }
+  let animation: ManifestAsset['animation']
+  const raw = (parsed as { animation?: McmetaAnimation } | undefined)?.animation
+  if (sidecar?.hasAnimation && header && typeof raw === 'object' && raw !== null) {
+    const planned = planAnimation(header.width, header.height, raw, generation)
+    if (planned.ok) {
+      const { plan } = planned
+      animation = {
+        frameCount: plan.layout.sheetFrames,
+        sequenceLength: plan.sequence.length,
+        totalTicks: plan.totalTicks,
+        ...(typeof raw.frametime === 'number' ? { frametime: raw.frametime } : {}),
+        frameWidth: plan.layout.frameWidth,
+        frameHeight: plan.layout.frameHeight,
+        ...(plan.interpolate ? { interpolate: true } : {}),
+      }
+    }
+  }
+  return { sidecar: sidecar?.kind, animation }
 }
 
 /**
@@ -37,17 +55,19 @@ export const buildPackageInMemory = (job: Job, extracted: Map<string, Buffer>, a
     files.set(packagePath, bytes)
     namespaces.set(info.namespace, canonicalNamespace(info.namespace))
     const image = info.role === 'texture' ? readPngHeader(bytes) : undefined
-    const animation = info.role === 'texture-animation' ? mcmetaFrameInfo(bytes, extracted.get(sourcePath.replace(/\.mcmeta$/i, ''))) : undefined
+    const mcmeta = info.role === 'texture-mcmeta' ? mcmetaInfo(bytes, extracted.get(sourcePath.replace(/\.mcmeta$/i, '')), PACK_LAYOUT[job.pack]) : undefined
+    const animation = mcmeta?.animation
     assets.push({
       id: canonicalId(job.pack, info),
       role: info.role,
       path: packagePath,
-      aliases: { sourcePath, resourceLocation: resourceLocation(info) },
+      aliases: { sourcePath, resourceLocation: resourceLocation(info), ...(info.layer ? { layer: info.layer } : {}) },
       sourceSha256: job.selection.entries.find(e => e.path === sourcePath)?.sha256 ?? sha256(bytes),
       compiledSha256: sha256(bytes),
       bytes: bytes.length,
       ...(image ? { image } : {}),
       ...(animation ? { animation } : {}),
+      ...(mcmeta?.sidecar ? { sidecar: mcmeta.sidecar } : {}),
       rights: { status: job.rightsDefault, ...(attribution ? { attribution } : {}) },
     })
   }

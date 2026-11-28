@@ -1,0 +1,248 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "entries": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "assetId": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "clips": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "lengthTicks": {
+                  "exclusiveMinimum": 0,
+                  "type": "integer"
+                },
+                "loop": {
+                  "enum": [
+                    "loop",
+                    "once",
+                    "hold",
+                    "unknown"
+                  ],
+                  "type": "string"
+                },
+                "name": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "loop"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "detected": {
+            "additionalProperties": false,
+            "properties": {
+              "clips": {
+                "description": "Animation names the file declares",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "format": {
+                "description": "How the file was read, e.g. mqo, geckolib-animation, geckolib-geo, mcheli-definition",
+                "type": "string"
+              },
+              "parts": {
+                "description": "Named parts the file declares: MQO objects, geometry bones, animated bones, or AddPart* definition keys",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "format",
+              "parts",
+              "clips"
+            ],
+            "type": "object"
+          },
+          "events": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "detail": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "effect": {
+                  "enum": [
+                    "sound",
+                    "particle",
+                    "damage",
+                    "spawn",
+                    "other"
+                  ],
+                  "type": "string"
+                },
+                "name": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "tick": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "name",
+                "effect",
+                "detail"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "evidence": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "jar-file",
+                    "java-class",
+                    "capture",
+                    "video",
+                    "docs"
+                  ],
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "ref": {
+                  "description": "JAR path, class name, capture file, video URL or doc path",
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "ref"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "family": {
+            "enum": [
+              "player",
+              "mob",
+              "machine",
+              "vehicle",
+              "structure",
+              "effect",
+              "ui",
+              "item",
+              "other"
+            ],
+            "type": "string"
+          },
+          "motion": {
+            "enum": [
+              "animated",
+              "static",
+              "code-driven",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "parts": {
+            "description": "Moving parts the worker says animate; must be among detected.parts when the file declares any",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "states": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "clip": {
+                  "type": "string"
+                },
+                "name": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "next": {
+                  "description": "State names this state can move to",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "trigger": {
+                  "description": "What puts the object in this state (input, AI goal, block state, power, damage...)",
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "trigger",
+                "next"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "todo",
+              "recorded",
+              "not-applicable"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "assetId",
+          "status",
+          "detected",
+          "parts",
+          "clips",
+          "states",
+          "events",
+          "evidence"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "jobId": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "jobId",
+    "entries"
+  ],
+  "title": "modpipe animation-dossier",
+  "type": "object"
+}

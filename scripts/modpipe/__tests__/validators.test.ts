@@ -9,7 +9,7 @@ import type { Report } from '../schema'
 import { extractRootFor, loadValidationContext, runChecks } from '../validate'
 import { determinism } from '../validate/checks/determinism'
 import { provenance } from '../validate/checks/provenance'
-import { CONTAINER, createFixture, defaultEntries, type Fixture } from './fixture'
+import { CONTAINER, createFixture, defaultEntries, makePng, type Fixture } from './fixture'
 
 let fx: Fixture
 
@@ -98,6 +98,22 @@ describe('negative paths: every validator fails on bad input', () => {
   it('asset-metadata: PNG dimensions disagree with the ledger', async () => {
     const jobId = await setupJob(defaultEntries(), { ledgerOverrides: { 'assets/testmod/textures/block/widget.png': { image: { width: 32, height: 16, bitDepth: 8, colorType: 6 } } } })
     expect(check(await validateJob(jobId), 'asset-metadata').failures.some(f => f.message.includes('width'))).toBe(true)
+  })
+
+  it('asset-metadata: behaviour sidecars pass and unknown sidecar keys fail', async () => {
+    const entries = defaultEntries()
+    entries['assets/testmod/textures/block/widget.png.mcmeta'] = JSON.stringify({ fusion: { type: 'connecting' } })
+    expect(check(await validateJob(await setupJob(entries)), 'asset-metadata').failures).toEqual([])
+    const unknown = defaultEntries()
+    unknown['assets/testmod/textures/block/widget.png.mcmeta'] = JSON.stringify({ mystery: {} })
+    expect(check(await validateJob(await setupJob(unknown)), 'asset-metadata').failures.some(f => f.message.includes('unrecognised sidecar key'))).toBe(true)
+  })
+
+  it('asset-metadata: a modern 64x32 sheet is two frames, not an error', async () => {
+    const entries = defaultEntries()
+    entries['assets/testmod/textures/block/widget_anim.png'] = makePng(64, 32, 3)
+    entries['assets/testmod/textures/block/widget_anim.png.mcmeta'] = JSON.stringify({ animation: { frames: [0, 1] } })
+    expect(check(await validateJob(await setupJob(entries)), 'asset-metadata').failures).toEqual([])
   })
 
   it('asset-metadata: mcmeta frame index out of range', async () => {

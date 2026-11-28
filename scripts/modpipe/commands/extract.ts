@@ -1,7 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import { openContainer } from '../jar'
-import { getSourceRoot } from '../ledger'
+import { getSourceRoot, looseFilesDigest } from '../ledger'
 import { loadJob, saveJob } from '../jobs'
 import { safeJoin } from '../paths'
 import { sha256 } from '../util'
@@ -14,7 +14,10 @@ import { extractRootFor } from '../validate'
 export const extractJob = async (jobId: string) => {
   const job = loadJob(jobId)
   const opened = await openContainer(getSourceRoot(job.pack), job.selection.container)
-  if (opened.sha256Source && !job.selection.container.includes('!/')) {
+  if (job.selection.container === 'loose-files') {
+    const actual = await looseFilesDigest(job.pack)
+    if (actual !== job.selection.containerSha256) throw new Error(`loose-files ledger digest ${actual} != job ${job.selection.containerSha256}; the evidence ledger changed`)
+  } else if (opened.sha256Source && !job.selection.container.includes('!/')) {
     const actual = sha256(opened.sha256Source)
     if (actual !== job.selection.containerSha256) throw new Error(`container sha256 ${actual} != job ${job.selection.containerSha256}; the source install changed`)
   }

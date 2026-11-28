@@ -17,6 +17,7 @@ export const jobFiles = (jobId: string) => {
     reviewValidate: path.join(dir, 'review-validate.json'),
     handoff: path.join(dir, 'handoff.md'),
     reflection: path.join(dir, 'reflection.md'),
+    dossier: path.join(dir, 'animation-dossier.json'),
     captures: path.join(dir, 'captures'),
   }
 }

@@ -1,3 +1,4 @@
+import { frameRect, planAnimation, type AnimationGeneration, type McmetaAnimation } from '../../scripts/modpipe/animation'
 import type { ViewerPackage, ViewerSource } from './source'
 
 type FaceName = 'north' | 'east' | 'south' | 'west' | 'up' | 'down'
@@ -50,13 +51,15 @@ const defaultUv = (face: FaceName, from: number[], to: number[]): [number, numbe
   down: [to[0]!, from[2]!, from[0]!, to[2]!],
 } as Record<FaceName, [number, number, number, number]>)[face]
 
-const loadImage = async (blob: Blob) => {
+/** Decodes a texture; for animated ones (`animation` in the .mcmeta sidecar) only the first frame of the playback sequence is kept. */
+const loadImage = async (blob: Blob, animation?: McmetaAnimation, generation: AnimationGeneration = 'modern-1.13+') => {
   const bitmap = await createImageBitmap(blob)
-  const frameHeight = bitmap.height > bitmap.width && bitmap.height % bitmap.width === 0 ? bitmap.width : bitmap.height
+  const planned = animation ? planAnimation(bitmap.width, bitmap.height, animation, generation) : undefined
+  const frame = planned?.ok ? frameRect(planned.plan.layout, planned.plan.sequence[0]!.index) : { x: 0, y: 0, width: bitmap.width, height: bitmap.height }
   const canvas = document.createElement('canvas')
-  canvas.width = bitmap.width
-  canvas.height = frameHeight
-  canvas.getContext('2d')!.drawImage(bitmap, 0, 0)
+  canvas.width = frame.width
+  canvas.height = frame.height
+  canvas.getContext('2d')!.drawImage(bitmap, frame.x, frame.y, frame.width, frame.height, 0, 0, frame.width, frame.height)
   bitmap.close()
   return canvas
 }
@@ -156,7 +159,10 @@ export class ModelResolver {
       this.issues.push(`texture ${namespace}:${path} not found${namespace === 'minecraft' ? ' (vanilla needs the dev server)' : ''}`)
       return undefined
     }
-    return loadImage(blob)
+    const sidecar = asset ? this.packageHas(`${packagePath}.mcmeta`) : undefined
+    const sidecarBlob = sidecar ? await this.source.file(this.pkg.dir, sidecar.path) : undefined
+    const animation = sidecarBlob ? (JSON.parse(await sidecarBlob.text()) as { animation?: McmetaAnimation }).animation : undefined
+    return loadImage(blob, animation, this.pkg.manifest.layout)
   }
 
   async readBlockstate (filePath: string) {

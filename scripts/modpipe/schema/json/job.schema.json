@@ -259,7 +259,12 @@
               "lang",
               "recipes",
               "loot",
-              "tags"
+              "tags",
+              "animations",
+              "particles",
+              "definitions",
+              "ponder",
+              "shaders"
             ],
             "type": "string"
           },

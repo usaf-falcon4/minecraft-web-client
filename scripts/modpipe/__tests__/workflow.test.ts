@@ -48,7 +48,9 @@ describe('build', () => {
     expect(fs.readFileSync(path.join(second.outDir, 'build.json')).equals(firstFiles)).toBe(true)
     const manifest = packageManifestSchema.parse(readJson(path.join(first.outDir, 'manifest.json')))
     expect(manifest.assets.every(a => a.rights.status === 'unresolved')).toBe(true)
-    expect(manifest.assets.find(a => a.role === 'texture-animation')?.animation).toEqual({ frameCount: 2, frametime: 2 })
+    const sidecar = manifest.assets.find(a => a.role === 'texture-mcmeta')
+    expect(sidecar?.sidecar).toBe('animation')
+    expect(sidecar?.animation).toEqual({ frameCount: 2, sequenceLength: 2, totalTicks: 4, frametime: 2, frameWidth: 16, frameHeight: 16 })
   })
 
   it('refuses --distributable while rights are unresolved, and allows it once permitted', async () => {
@@ -151,7 +153,7 @@ describe('worker/judge lifecycle', () => {
 describe('schema export', () => {
   it('writes a JSON Schema per modpipe file type', () => {
     const files = exportSchemas(path.join(fx.root, 'schemas'))
-    expect(files.map(f => path.basename(f)).sort()).toEqual(['build-info.schema.json', 'job.schema.json', 'manifest.schema.json', 'report.schema.json', 'review.schema.json', 'waivers.schema.json'])
+    expect(files.map(f => path.basename(f)).sort()).toEqual(['animation-dossier.schema.json', 'build-info.schema.json', 'job.schema.json', 'manifest.schema.json', 'report.schema.json', 'review.schema.json', 'waivers.schema.json'])
     const manifest = readJson<{ properties: Record<string, unknown>, required: string[] }>(files.find(f => f.includes('manifest'))!)
     expect(manifest.required).toContain('assets')
   })

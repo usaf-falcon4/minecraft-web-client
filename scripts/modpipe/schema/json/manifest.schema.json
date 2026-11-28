@@ -9,6 +9,9 @@
           "aliases": {
             "additionalProperties": false,
             "properties": {
+              "layer": {
+                "type": "string"
+              },
               "resourceLocation": {
                 "description": "Original namespace:path resource location",
                 "type": "string"
@@ -28,16 +31,41 @@
             "additionalProperties": false,
             "properties": {
               "frameCount": {
+                "description": "Distinct frames in the sheet",
+                "exclusiveMinimum": 0,
+                "type": "integer"
+              },
+              "frameHeight": {
+                "exclusiveMinimum": 0,
+                "type": "integer"
+              },
+              "frameWidth": {
                 "exclusiveMinimum": 0,
                 "type": "integer"
               },
               "frametime": {
                 "exclusiveMinimum": 0,
                 "type": "number"
+              },
+              "interpolate": {
+                "type": "boolean"
+              },
+              "sequenceLength": {
+                "description": "Entries in the playback sequence",
+                "exclusiveMinimum": 0,
+                "type": "integer"
+              },
+              "totalTicks": {
+                "exclusiveMinimum": 0,
+                "type": "integer"
               }
             },
             "required": [
-              "frameCount"
+              "frameCount",
+              "sequenceLength",
+              "totalTicks",
+              "frameWidth",
+              "frameHeight"
             ],
             "type": "object"
           },
@@ -50,7 +78,7 @@
             "type": "string"
           },
           "id": {
-            "pattern": "^(voltz|cgb):[\\d_a-z-]+\\/[\\d_a-z-]+\\/[\\w./-]+$",
+            "pattern": "^(voltz|cgb):(?:[\\d_a-z-]+\\/){2}[\\w./-]+$",
             "type": "string"
           },
           "image": {
@@ -109,18 +137,30 @@
           "role": {
             "enum": [
               "texture",
-              "texture-animation",
+              "texture-mcmeta",
               "model",
               "model-obj",
               "model-mtl",
+              "model-mqo",
+              "model-tcn",
+              "model-meta",
               "blockstate",
               "sound",
               "sound-index",
               "lang",
               "recipe",
               "loot",
-              "tag"
+              "tag",
+              "particle",
+              "animation",
+              "geo-model",
+              "definition",
+              "ponder",
+              "shader"
             ],
+            "type": "string"
+          },
+          "sidecar": {
             "type": "string"
           },
           "sourceSha256": {

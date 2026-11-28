@@ -2,11 +2,13 @@ import fs from 'fs'
 import path from 'path'
 import { buildPackageInMemory } from '../build'
 import { jobExtractDir, toPosix } from '../paths'
-import { getInventoryPackage, loadContainerResources, loadOverlaps, loadPackPathIndex } from '../ledger'
-import type { CheckResult, CheckStatus, Job, Report, Waiver } from '../schema'
-import { SCHEMA_VERSION } from '../schema'
-import { listFilesRecursive } from '../util'
-import { containerSlug } from '../jar'
+import { classHints } from '../classes'
+import { getInventoryPackage, getSourceRoot, loadContainerResources, loadOverlaps, loadPackPathIndex } from '../ledger'
+import { jobFiles } from '../jobs'
+import type { CheckResult, CheckStatus, Dossier, Job, Report, Waiver } from '../schema'
+import { SCHEMA_VERSION, dossierSchema } from '../schema'
+import { listFilesRecursive, readJson } from '../util'
+import { containerSlug, openContainer } from '../jar'
 import { CHECKS } from './registry'
 import type { CheckModule, ValidationContext } from './types'
 
@@ -32,6 +34,13 @@ export const attributionFor = (job: Job) => {
   return names.length ? `${names.join(', ')}${authors.length ? ` by ${authors.join(', ')}` : ''}` : undefined
 }
 
+export const loadDossier = (jobId: string): { dossier?: Dossier, dossierError?: string } => {
+  const file = jobFiles(jobId).dossier
+  if (!fs.existsSync(file)) return {}
+  const parsed = dossierSchema.safeParse(readJson(file))
+  return parsed.success ? { dossier: parsed.data } : { dossierError: `animation-dossier.json does not match the schema: ${parsed.error.issues.slice(0, 3).map(issue => `${issue.path.join('.')} ${issue.message}`).join('; ')}` }
+}
+
 export const loadValidationContext = async (job: Job, waivers: Waiver[]): Promise<ValidationContext> => {
   const { extracted, extraFiles } = readExtracted(job)
   const ledgerRows = await loadContainerResources(job.pack, job.selection.container)
@@ -46,6 +55,8 @@ export const loadValidationContext = async (job: Job, waivers: Waiver[]): Promis
     packPathIndex,
     overlaps: loadOverlaps(job.pack),
     containerHasClasses: (pkg?.entryKinds['java-class'] ?? 0) > 0,
+    classHints: classHints((await openContainer(getSourceRoot(job.pack), job.selection.container)).list().map(entry => entry.path)),
+    dossier: loadDossier(job.id),
     approvedWaivers: waivers.filter(w => w.approvedBy?.trim()),
     build: () => buildPackageInMemory(job, extracted, attribution),
   }
@@ -53,8 +64,10 @@ export const loadValidationContext = async (job: Job, waivers: Waiver[]): Promis
 
 const isWaived = (waivers: Waiver[], checkId: string, subject: string) => waivers.some(w => w.checkId === checkId && (!w.subject || w.subject === subject))
 
-export const runChecks = async (ctx: ValidationContext, modules: CheckModule[] = CHECKS, now = new Date()): Promise<Report> => {
+export const runChecks = async (ctx: ValidationContext, allModules: CheckModule[] = CHECKS, now = new Date()): Promise<Report> => {
   const declared = new Map(ctx.job.acceptance.checks.map(c => [c.id, c]))
+  // A check introduced after the job was created is not part of its frozen acceptance, so it does not run for it.
+  const modules = allModules.filter(m => !m.since || declared.has(m.id) || m.since <= ctx.job.createdAt)
   const results: CheckResult[] = []
 
   for (const module of modules) {

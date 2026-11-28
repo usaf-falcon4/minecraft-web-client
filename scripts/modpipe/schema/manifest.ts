@@ -10,12 +10,22 @@ export const manifestAssetSchema = z.object({
   aliases: z.object({
     sourcePath: z.string().describe('Original path inside the source container'),
     resourceLocation: z.string().describe('Original namespace:path resource location'),
+    layer: z.string().optional().describe('Embedded resourcepack/datapack the file came from, e.g. resourcepacks/legacy_palettes; absent for base content'),
   }),
   sourceSha256: sha256Schema,
   compiledSha256: sha256Schema,
   bytes: z.number().int().nonnegative(),
   image: imageInfoSchema.optional(),
-  animation: z.object({ frameCount: z.number().int().positive(), frametime: z.number().positive().optional() }).optional(),
+  animation: z.object({
+    frameCount: z.number().int().positive().describe('Distinct frames in the sheet'),
+    sequenceLength: z.number().int().positive().describe('Entries in the playback sequence'),
+    totalTicks: z.number().int().positive(),
+    frametime: z.number().positive().optional(),
+    frameWidth: z.number().int().positive(),
+    frameHeight: z.number().int().positive(),
+    interpolate: z.boolean().optional(),
+  }).optional(),
+  sidecar: z.string().optional().describe('For texture-mcmeta: the sidecar kind (animation, fusion, texture-flags, ...)'),
   rights: z.object({ status: rightsStatusSchema, attribution: z.string().optional() }),
 })
 export type ManifestAsset = z.infer<typeof manifestAssetSchema>
