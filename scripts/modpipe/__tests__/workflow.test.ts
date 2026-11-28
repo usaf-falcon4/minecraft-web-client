@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { closeJob, createJob, submitHandoff } from '../commands/job'
 import { extractJob } from '../commands/extract'
 import { buildJob } from '../commands/validateBuild'
-import { reviewRerun, reviewVerify } from '../commands/review'
+import { reviewRerun, reviewVerify, spotCheck } from '../commands/review'
 import { reflectJob } from '../commands/reflect'
 import { exportSchemas } from '../commands/schema'
 import { inspectContainer } from '../commands/inspect'
@@ -64,6 +64,24 @@ describe('build', () => {
     const job = loadJob(jobId)
     saveJob({ ...job, denominator: job.denominator + 1 })
     await expect(buildJob(jobId)).rejects.toThrow(/build refused/)
+  })
+})
+
+describe('review spot-check', () => {
+  it('matches a clean build reproducibly and flags a tampered package file', async () => {
+    const jobId = await newJob()
+    const { outDir } = await buildJob(jobId)
+    const clean = await spotCheck(jobId, 4, 42)
+    expect(clean.checks).toHaveLength(4)
+    expect(clean.checks.every(c => c.result === 'match')).toBe(true)
+    expect((await spotCheck(jobId, 4, 42)).checks.map(c => c.subject)).toEqual(clean.checks.map(c => c.subject))
+
+    const all = await spotCheck(jobId, 100, 1)
+    const target = all.checks[0]!.subject
+    fs.writeFileSync(path.join(outDir, target), 'tampered')
+    const tampered = (await spotCheck(jobId, 100, 1)).checks.find(c => c.subject === target)!
+    expect(tampered.result).toBe('mismatch')
+    expect(tampered.detail).toContain(`package=${sha256(Buffer.from('tampered')).slice(0, 12)}`)
   })
 })
 
