@@ -13,7 +13,9 @@ What porting jobs have taught us, so the next job starts from a better toolchain
 
 ### Finding categories across jobs
 
-_No reviewed jobs yet._
+| Category | Jobs | Count | Must promote |
+|---|---|---|---|
+| tooling-gap | 20261128-forgemultipart-static | 1 | no |
 
 ### Promotion queue
 
@@ -21,6 +23,10 @@ _Nothing has reached the promotion threshold._
 
 ### Proposed improvements from reflections
 
-_None yet._
+- [cli] Make `modpipe capture` fail when a capture is fully transparent or the viewer reports zero triangles or meshes, so an empty render can't pass silently. (20261128-forgemultipart-static)
+- [cli] Mark vacuous checks (denominator 0) as `vacuous` in the `validate` output and scorecard, so the handoff and review can't miss them. (20261128-forgemultipart-static)
+- [validator] Add an unknown-tier check that lists OBJ models with no `mtllib` or no resolvable texture binding, so the missing texture link is visible in every report. (20261128-forgemultipart-static)
+- [cli] Give OBJ models a rendered library thumbnail and the same reset-camera and save-capture controls as block views, and expose a loading state that `__modpackViewer` waits on. (20261128-forgemultipart-static)
+- [skill] In `modpack-asset-viewer`, tell reviewers to wait for the viewer's ready state, or use `capture`, before concluding that a render is missing. (20261128-forgemultipart-static)
 
 <!-- modpipe:lessons:end -->

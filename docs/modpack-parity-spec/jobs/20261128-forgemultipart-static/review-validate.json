@@ -1,0 +1,225 @@
+{
+  "checks": [
+    {
+      "denominator": 24,
+      "dimension": "acceptance",
+      "failures": [],
+      "id": "acceptance-integrity",
+      "passed": 24,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 22,
+      "dimension": "import",
+      "failures": [],
+      "id": "import-digest",
+      "passed": 22,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 3,
+      "dimension": "counts",
+      "failures": [],
+      "id": "counts",
+      "passed": 3,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 0,
+      "dimension": "references",
+      "failures": [],
+      "id": "model-references",
+      "passed": 0,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 0,
+      "dimension": "references",
+      "failures": [],
+      "id": "blockstate-models",
+      "passed": 0,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 5,
+      "dimension": "metadata",
+      "failures": [],
+      "id": "asset-metadata",
+      "passed": 5,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 46,
+      "dimension": "identity",
+      "failures": [],
+      "id": "identity",
+      "passed": 46,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 24,
+      "dimension": "provenance",
+      "failures": [],
+      "id": "provenance",
+      "passed": 24,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 0,
+      "dimension": "overlaps",
+      "failures": [],
+      "id": "overlap-precedence",
+      "passed": 0,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 2,
+      "dimension": "determinism",
+      "failures": [],
+      "id": "determinism",
+      "passed": 2,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 22,
+      "dimension": "layout",
+      "failures": [],
+      "id": "layout",
+      "passed": 22,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 1,
+      "dimension": "behavior",
+      "failures": [
+        {
+          "message": "container has Java classes; code-generated content requires reference capture before it can be counted",
+          "subject": "mods/1.7.10/ForgeMultipart-1.7.10-1.2.0.345-universal.jar",
+          "waived": false
+        }
+      ],
+      "id": "java-generated-content",
+      "passed": 0,
+      "status": "fail",
+      "tier": "unknown"
+    }
+  ],
+  "generatedAt": "2026-11-28T23:00:47.017Z",
+  "jobId": "20261128-forgemultipart-static",
+  "objects": {
+    "voltz:microblock/model-obj/saw": "pass",
+    "voltz:microblock/texture/items/saw": "pass",
+    "voltz:microblock/texture/items/sawDiamond": "pass",
+    "voltz:microblock/texture/items/sawIron": "pass",
+    "voltz:microblock/texture/items/sawStone": "pass",
+    "voltz:microblock/texture/items/stoneRod": "pass",
+    "voltz:multipart/lang/cs_CZ": "pass",
+    "voltz:multipart/lang/de_DE": "pass",
+    "voltz:multipart/lang/en_US": "pass",
+    "voltz:multipart/lang/es_ES": "pass",
+    "voltz:multipart/lang/fr_CA": "pass",
+    "voltz:multipart/lang/fr_FR": "pass",
+    "voltz:multipart/lang/hr_HR": "pass",
+    "voltz:multipart/lang/it_IT": "pass",
+    "voltz:multipart/lang/ko_KR": "pass",
+    "voltz:multipart/lang/nl_NL": "pass",
+    "voltz:multipart/lang/pl_PL": "pass",
+    "voltz:multipart/lang/pt_BR": "pass",
+    "voltz:multipart/lang/ru_RU": "pass",
+    "voltz:multipart/lang/tr_TR": "pass",
+    "voltz:multipart/lang/zh_CN": "pass",
+    "voltz:multipart/lang/zh_TW": "pass"
+  },
+  "passed": true,
+  "schemaVersion": 1,
+  "scorecard": [
+    {
+      "denominator": 24,
+      "dimension": "acceptance",
+      "passed": 24,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 22,
+      "dimension": "import",
+      "passed": 22,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 3,
+      "dimension": "counts",
+      "passed": 3,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 0,
+      "dimension": "references",
+      "passed": 0,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 5,
+      "dimension": "metadata",
+      "passed": 5,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 46,
+      "dimension": "identity",
+      "passed": 46,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 24,
+      "dimension": "provenance",
+      "passed": 24,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 0,
+      "dimension": "overlaps",
+      "passed": 0,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 2,
+      "dimension": "determinism",
+      "passed": 2,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 22,
+      "dimension": "layout",
+      "passed": 22,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 1,
+      "dimension": "behavior",
+      "passed": 0,
+      "status": "fail",
+      "tier": "unknown"
+    }
+  ]
+}

@@ -11,6 +11,7 @@ Templates for `handoff.md`, `review.md` and `reflection.md` live in [`scripts/mo
 | `job.json` | `modpipe job new` | Frozen selection (paths, sha256, bytes), denominator, acceptance checks and digest, status |
 | `waivers.json` | `modpipe waiver request/approve` | Worker requests; only the judge approves, never self-approved |
 | `report.json` | `modpipe validate` / `build` | Worker's validation report and scorecard |
+| `animation-dossier.json` | `modpipe dossier new/sync` (skeleton and detected facts), worker (judgment) | One entry per animated or behavior asset (GeckoLib animation and geo, MQO, Techne, `.cgmmeta`, MCHeli definitions, particles, Ponder): family, motion, parts, clips, state graph, events, evidence. Judgment is validated against the extracted bytes; `modpipe job handoff` refuses an incomplete one |
 | `handoff.md` | worker | Filled-in handoff; `modpipe job handoff` refuses while `TODO(modpipe)` remains |
 | `review-validate.json` | `modpipe review rerun` | Judge's independent re-validation |
 | `review.md`, `review.json` | judge | Verdict, spot checks, findings; `modpipe review verify` checks them |
@@ -32,6 +33,7 @@ open -> extracted -> validated -> built -> in-review -> accepted | rejected -> c
 | Validate | worker | `pnpm modpipe validate --job <id>` |
 | Build | worker | `pnpm modpipe build --job <id>` |
 | Capture and verify visuals | worker | `pnpm modpipe capture --package <id@ver> --all --repeat 2 --verify` (dev server running) |
+| Record animations (only when the batch has animated or behavior assets) | worker | `pnpm modpipe dossier new --job <id>`, fill every entry, `dossier check --job <id>` until clean |
 | Hand off | worker | fill `handoff.md`, then `pnpm modpipe job handoff --job <id>` |
 | Re-validate independently | judge | `pnpm modpipe review rerun --job <id>` |
 | Record verdict | judge | write `review.md` + `review.json`, then `pnpm modpipe review verify --job <id>` |
@@ -45,3 +47,7 @@ open -> extracted -> validated -> built -> in-review -> accepted | rejected -> c
 - Unknown-tier items (for example Java-generated content) are always listed and never counted as passing.
 - `build --distributable` is refused while rights are `unresolved` or `restricted`.
 - `job close` needs an accepting review and a reflection with no `TODO(modpipe)` placeholders.
+- Checks added after a job was created (`since` in the check module) are neither frozen into that job's acceptance block nor run for it, so closed jobs never fail retroactively. New jobs freeze every check that existed when they were created.
+- `format-wellformed` (exact) rejects truncated or mislabelled particles, GeckoLib files, `.cgmmeta`, MCHeli definitions, MQO and Techne models, Ponder schematics and shaders.
+- `animation-dossier` (unknown tier) lists every animated or behavior asset and the state of its dossier entry. Nothing in it ever counts as passing: a recorded entry still says runtime motion is unverified, and a `not-applicable` entry says the judge must confirm it. Counting every asset as not-applicable to shrink the list is a defect the judge looks for.
+- `java-generated-content` (unknown tier) lists each model, renderer and animation class by name, plus one item for registrations and behavior. For loose-folder jobs of definition files (MCHeli) it lists the definitions as interpreted by code outside the container.
