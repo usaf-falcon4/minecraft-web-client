@@ -26,5 +26,6 @@ Every entry is decompressed and checked against its stored size and CRC32, inclu
 | `colliding-name` | Different names resolve to the same name; extraction keeps only one |
 | `unsafe-name` | The name is rewritten on extraction, for example `../` or `./` segments |
 | `directory-with-data` | A record flagged as a directory carries data, which extraction drops; it is still matched and hashed here |
+| `name-mismatch` | The central directory and the local header name the record differently, so tools disagree about it. The subject is matched against both names; `paths` holds both. An empty entry that the local header flags as a directory is still matched when the central name does not end in `/` |
 
 Names that differ only by letter case are not reported here.

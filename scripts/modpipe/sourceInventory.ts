@@ -2,6 +2,8 @@ import { createHash } from 'crypto'
 import { inflateRawSync } from 'zlib'
 
 interface ZipRecord {
+  /** Name bytes from the local header */
+  fileName: Uint8Array
   fileNameStr: string
   dir: boolean
   unixPermissions: number | null
@@ -14,9 +16,10 @@ interface ZipRecord {
 interface ZipDirectory {
   files: ZipRecord[]
   centralDirRecords: number
+  centralDirOffset: number
   centralDirRecordsOnThisDisk: number
   zip64?: boolean
-  reader: { index: number }
+  reader: { index: number, zero: number }
   isSignature: (index: number, signature: string) => boolean
   readBlockEndOfCentral: () => void
   load: (bytes: Buffer) => void
@@ -34,7 +37,7 @@ const digest = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex
 const byPath = (a: { path: string }, b: { path: string }) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0)
 
 /** Every central directory record in archive order, or an error when the directory does not hold what it declares. */
-const readDirectory = (bytes: Buffer) => {
+const readDirectory = (bytes: Buffer): Array<{ record: ZipRecord, centralName: Buffer }> => {
   const directory = new ZipEntries({ decodeFileName: name => Buffer.from(name).toString('utf8') })
   const readEnd = directory.readBlockEndOfCentral
   let literalCount: number | undefined
@@ -57,7 +60,21 @@ const readDirectory = (bytes: Buffer) => {
   // Without ZIP64 records the count is 16 bits wide, and some writers (JSZip included) let it wrap past 65535 entries.
   const wrapped = !directory.zip64 && found > 0xFFFF && found % 0x1_0000 === declared
   if (found !== declared && !wrapped) throw new Error(`Corrupted archive: central directory declares ${declared} records but contains ${found}`)
-  return directory.files
+  const names = centralNames(bytes, directory.reader.zero + directory.centralDirOffset, found)
+  return directory.files.map((record, index) => ({ record, centralName: names[index]! }))
+}
+
+/** The names as the central directory stores them. JSZip skips these and takes each name from the local header. */
+const centralNames = (bytes: Buffer, start: number, count: number) => {
+  const names: Buffer[] = []
+  let offset = start
+  for (let i = 0; i < count; i++) {
+    if (offset + 46 > bytes.length || bytes.readUInt32LE(offset) !== 0x02_01_4B_50) throw new Error('Corrupted archive: cannot read the central directory names')
+    const length = bytes.readUInt16LE(offset + 28)
+    names.push(bytes.subarray(offset + 46, offset + 46 + length))
+    offset += 46 + length + bytes.readUInt16LE(offset + 30) + bytes.readUInt16LE(offset + 32)
+  }
+  return names
 }
 
 /** Decompresses one record and verifies it against the size and CRC32 stored in the archive. */
@@ -76,7 +93,7 @@ const readRecord = (record: ZipRecord) => {
 }
 
 export interface ArchiveAnomaly {
-  kind: 'duplicate-name' | 'colliding-name' | 'unsafe-name' | 'directory-with-data'
+  kind: 'duplicate-name' | 'colliding-name' | 'unsafe-name' | 'directory-with-data' | 'name-mismatch'
   /** The name JSZip-based extraction would use for these records */
   resolvedName: string
   /** Names as stored in the archive */
@@ -92,7 +109,7 @@ export const inventoryArchive = async (bytes: Buffer, subject: string) => {
   const namesByResolved = new Map<string, string[]>()
 
   // Every record is verified, one at a time so that file contents are not all retained in memory.
-  for (const record of readDirectory(bytes)) {
+  for (const { record, centralName } of readDirectory(bytes)) {
     const path = record.fileNameStr
     const content = readRecord(record)
     const isDirectory = record.dir || Boolean((record.unixPermissions ?? 0) & 0x4000)
@@ -102,13 +119,20 @@ export const inventoryArchive = async (bytes: Buffer, subject: string) => {
     if (sameName) sameName.push(path)
     else namesByResolved.set(resolvedName, [path])
     if (safeName !== path) anomalies.push({ kind: 'unsafe-name', resolvedName, paths: [path] })
-    if (isDirectory) {
-      if (content.length === 0) continue
-      anomalies.push({ kind: 'directory-with-data', resolvedName, paths: [path] })
-    }
 
-    if (path.toLowerCase().includes(subject.toLowerCase())) matches.push({ path, sha256: digest(content) })
-    if (/\.(?:jar|zip)\/?$/i.test(path)) unsearchedNestedArchives.push({ path, sha256: digest(content) })
+    // Tools differ in which of the two names they show, so both are searched and compared.
+    const names = [path]
+    const mismatched = !centralName.equals(Buffer.from(record.fileName))
+    if (mismatched) {
+      names.push(centralName.toString('utf8'))
+      anomalies.push({ kind: 'name-mismatch', resolvedName, paths: [...names].sort() })
+    }
+    // An empty directory is skipped. When the names differ, the local directory flag counts only if the central name also ends in a slash, so a central file name is still matched.
+    const centralIsDirectory = centralName.length > 0 && centralName[centralName.length - 1] === 0x2F
+    if (isDirectory && content.length === 0 && (!mismatched || centralIsDirectory)) continue
+    if (isDirectory && content.length > 0) anomalies.push({ kind: 'directory-with-data', resolvedName, paths: [path] })
+    if (names.some(name => name.toLowerCase().includes(subject.toLowerCase()))) matches.push({ path, sha256: digest(content) })
+    if (names.some(name => /\.(?:jar|zip)\/?$/i.test(name))) unsearchedNestedArchives.push({ path, sha256: digest(content) })
   }
 
   for (const [resolvedName, paths] of namesByResolved) {
