@@ -501,7 +501,7 @@ const route = async () => {
   for (const key of params.keys()) params.delete(key)
   for (const [key, value] of current) params.set(key, value)
   try {
-    if (params.get('graphics-demo') === '1') {
+    if (params.get('graphics-demo') === '1' || (!params.has('package') && !params.has('library'))) {
       automation.state = 'error'
       automation.error = 'Graphics demo uses window.__graphicsDemo, separately from modpack capture.'
       const { mountGraphicsDemo } = await import('./graphicsDemo')

@@ -362,7 +362,7 @@ Voxel tracing can exploit full cubes but needs shape/alpha/fluid/entity semantic
 Triangle tracing needs geometry/material conversion, acceleration updates, sampling and memory accounting, including dynamic/animated meshes.
 Progressive photo mode is a plausible first full-tracing experiment; live editable mobile gameplay is a separate performance commitment.
 Reset accumulated/history data on camera cuts, resize, edits, world/material/light changes and backend loss unless valid reprojection exists.
-Do not install path-tracer/BVH packages without a pinned compatible version set and repository-required vetting/approval.
+Engineering recommendation for a future path-tracer/BVH experiment: pin compatible versions and evaluate maintainer activity, licenses, peers and the unmet capability before adoption. This is not a claim that the revoked AGENTS instructions impose a current approval rule.
 
 ## 19. Evidence and benchmark contract
 
@@ -385,7 +385,7 @@ Do not claim old temporary recordings still exist after worktree removal; regene
 CurseForge source installs remain read-only; unresolved mod assets/packages/renders stay ignored and undistributed.
 Modpipe owns transferred bytes/manifests/reports; workers and independent judges retain their separate roles and frozen acceptance.
 Synthetic authored demo screenshots are distinct from modpack job evidence and must never impersonate a successful parity review.
-Use installed three/Cypress/Node tooling first. Dependency/tool additions require maintainer, activity, license, exact versions/peers and gap review.
+Use installed three/Cypress/Node tooling first. For future dependency/tool choices, this design recommends evaluating maintainer activity, license, exact versions/peers and the capability gap before adoption; it does not reinstate a revoked approval policy.
 Keep debug endpoints local and avoid account tokens, servers, packet content or other secrets in measurements, exports and shared URLs.
 Validate automation/query/import/server input at trust boundaries; an expensive control is not safe merely because its name is allowlisted.
 

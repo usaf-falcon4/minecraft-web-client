@@ -24,7 +24,7 @@ The later material feedback was that the image looked too bright/dark in the wro
 | Draft settings then Apply | Explicit user request; staged edits leave the applied image/settings intact |
 | Complete versioned catalog with support states | Engineering interpretation of every-object request; never hide unsupported inventory or count placeholders as actual geometry |
 | Shared animation clock and geometry snapshot | Required to compare the same moving object at the same time |
-| No new framework/CLI/dependency installed | Existing tools cover the prototype; repository requires vetting/approval before additions |
+| No new framework/CLI/dependency installed | Existing tools cover the prototype; proposed future adoption should evaluate exact compatible versions, maintainer activity, licensing and the capability gap |
 | Production migration gated on evidence | Engineering recommendation; current measurements cannot prove WebGPU or whole-game performance gains |
 
 Production presets, minimum devices, exact artistic direction, Java-version coverage, PBR format support and gameplay-versus-photo tracing goals remain proposed/open where the specification says so. Do not convert an engineering recommendation into recorded user approval.
@@ -116,7 +116,7 @@ References below to the earlier final browser run or its passing tests mean the 
 
 Current `.tmp/graphics-demo/verification.json` records all material checks and the previous browser regression checks as true. With ambient/sun/reflection strength zero the sampled surface-region mean was 0 in both branches. Exposure .25→2 changed that mean 89.74→214.59 in raster and 88.45→213.59 in tracing. Red opacity1→0 changed red-classified pixel counts 7146→0 and 7125→0 respectively. Partial opacity changed the image; shadow strength affected both paths; traced roughness affected pixels. These decoded image statistics concern the fixed synthetic region, not physical luminance or performance.
 
-The fresh default still is `.tmp/graphics-demo/solid-materials-comparison.png`, captured at strength **.45**, **hard** shadows, roughness **.6**, red opacity **1**. The new `.tmp/graphics-demo/normal-vs-ray-traced.webm` deliberately uses strength **1**, **soft** shadows, roughness **.6**, opacity **1**; its applied settings and view are in `verification.json`. VP9 encoding/decoding succeeded at **960×604**, **10,708.8ms**, **125,996 bytes**. Do not describe the stronger-reflection video as the default appearance.
+The fresh default still is `.tmp/graphics-demo/solid-materials-comparison.png`, captured at strength **.45**, **hard** shadows, roughness **.6**, red opacity **1**. The new `.tmp/graphics-demo/normal-vs-ray-traced.webm` deliberately uses strength **1**, **soft** shadows, roughness **.6**, opacity **1**; its applied settings and view are in `verification.json`. VP9 encoding/decoding succeeded at **960×604**, **10,708.8ms**, **125,996 bytes**. SHA-256 independently read from the current file: `1ff0833d1d4db79389eeee3e96533c7a630371d8364a1298294e2b34bfc2578d`. Do not describe the stronger-reflection video as the default appearance.
 
 New media currently resides only in this native worktree's ignored `.tmp/graphics-demo/`. No new primary-project media copy is recorded. Preserve these artifacts and their source identity before cleanup; do not confuse them with the earlier copied recording. Physical desktop/mobile GPU performance, sustained heat/power behavior, full-game materials and full-app build recovery remain unverified.
 

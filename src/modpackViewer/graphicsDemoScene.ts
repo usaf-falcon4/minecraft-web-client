@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { validateGraphicsDemoSettings, type GraphicsDemoSettings } from './graphicsDemoSettings'
+import { MeshPreviewTracer } from './meshPreviewTracer'
 
 type Point = readonly [number, number, number]
 type DemoBox = { center: Point, size: Point, color: number, reflection: number }
@@ -240,6 +241,11 @@ export class GraphicsDemoScene {
   private readonly sun: THREE.DirectionalLight
   private readonly ambient: THREE.AmbientLight
   private readonly floorMaterial: THREE.MeshStandardMaterial
+  private readonly demoObjects = new THREE.Group()
+  private previewObject?: THREE.Object3D
+  private previewTracer?: MeshPreviewTracer
+  private previewMaterials: Array<{ mesh: THREE.Mesh, original: THREE.Material | THREE.Material[], replacements: THREE.MeshStandardMaterial[] }> = []
+  private settings?: GraphicsDemoSettings
   private readonly redBlock!: THREE.Mesh<THREE.BoxGeometry, THREE.MeshStandardMaterial>
   private readonly controls: OrbitControls
   private width = 960
@@ -278,6 +284,7 @@ export class GraphicsDemoScene {
     this.scene.add(floor)
     this.geometries.push(floorGeometry)
     this.materials.push(floorMaterial)
+    this.scene.add(this.demoObjects)
     const minima: THREE.Vector3[] = []
     const maxima: THREE.Vector3[] = []
     for (const [index, box] of BOXES.entries()) {
@@ -288,7 +295,7 @@ export class GraphicsDemoScene {
       mesh.position.fromArray(box.center)
       mesh.castShadow = true
       mesh.receiveShadow = true
-      this.scene.add(mesh)
+      this.demoObjects.add(mesh)
       this.geometries.push(geometry)
       this.materials.push(material)
       minima.push(new THREE.Vector3(...box.center).addScaledVector(new THREE.Vector3(...box.size), -0.5))
@@ -343,6 +350,8 @@ export class GraphicsDemoScene {
 
   applySettings (settings: GraphicsDemoSettings) {
     const valid = validateGraphicsDemoSettings(settings)
+    this.settings = valid
+    this.previewTracer?.applySettings(valid)
     this.rayMaterial.uniforms.u_bounces.value = valid.reflectionBounces
     this.rayMaterial.uniforms.u_reflectionStrength.value = valid.reflectionStrength
     this.rayMaterial.uniforms.u_shadows.value = { off: 0, hard: 1, soft: 2 }[valid.shadows]
@@ -358,6 +367,7 @@ export class GraphicsDemoScene {
     for (const material of this.materials) {
       if (material instanceof THREE.MeshStandardMaterial) material.roughness = valid.roughness
     }
+    for (const entry of this.previewMaterials) for (const material of entry.replacements) material.roughness = valid.roughness
     const transparent = valid.objectOpacity < 1
     if (this.redBlock.material.transparent !== transparent) {
       this.redBlock.material.transparent = transparent
@@ -382,10 +392,58 @@ export class GraphicsDemoScene {
   }
 
   resetView () {
-    this.camera.position.set(7.6, 5.7, 9.2)
-    this.controls.target.set(0, 0.8, 0)
+    this.camera.position.set(...(this.previewObject ? [4.5, 3, 5] : [7.6, 5.7, 9.2]) as [number, number, number])
+    this.controls.target.set(0, this.previewObject ? 1.1 : 0.8, 0)
     this.controls.update()
   }
+
+  /** The caller owns the preview and disposes it only after detaching it here. */
+  setPreviewObject (object?: THREE.Object3D): { tracing: boolean, reason?: string, triangles?: number } {
+    this.previewTracer?.dispose()
+    this.previewTracer = undefined
+    this.previewObject?.removeFromParent()
+    for (const entry of this.previewMaterials) {
+      entry.mesh.material = entry.original
+      for (const material of entry.replacements) material.dispose()
+    }
+    this.previewMaterials = []
+    this.previewObject = object
+    this.demoObjects.visible = !object
+    if (!object) { this.resetView(); return { tracing: true } }
+    object.traverse(child => {
+      if (!(child instanceof THREE.Mesh)) return
+      const original = child.material
+      const replacements = [original].flat().map(source => {
+        const material = source as THREE.MeshStandardMaterial
+        return new THREE.MeshStandardMaterial({
+          color: material.color ?? 0xff_ff_ff, map: material.map ?? null,
+          transparent: material.transparent, opacity: material.opacity,
+          alphaTest: material.alphaTest, side: material.side,
+          vertexColors: material.vertexColors, roughness: this.settings?.roughness ?? 0.6,
+          metalness: material.metalness ?? 0,
+        })
+      })
+      this.previewMaterials.push({ mesh: child, original, replacements })
+      child.material = Array.isArray(original) ? replacements : replacements[0]!
+      child.castShadow = true
+      child.receiveShadow = true
+    })
+    this.scene.add(object)
+    this.resetView()
+    try {
+      this.previewTracer = new MeshPreviewTracer(object)
+      if (this.settings) this.previewTracer.applySettings(this.settings)
+      return { tracing: true, triangles: this.previewTracer.triangleCount }
+    } catch (error) {
+      return { tracing: false, reason: error instanceof Error ? error.message : String(error) }
+    }
+  }
+
+  updatePreviewPose () {
+    this.previewTracer?.update()
+  }
+
+  get hasPreview () { return Boolean(this.previewObject) }
 
   setInteractionEnabled (enabled: boolean) {
     this.controls.enabled = enabled
@@ -415,17 +473,19 @@ export class GraphicsDemoScene {
     this.renderer.setViewport(0, 0, this.width, this.height)
     this.renderer.clear()
     this.renderer.render(this.scene, this.camera)
-    if (tracedEnabled && fraction < 1) {
+    if (tracedEnabled && fraction < 1 && (!this.previewObject || this.previewTracer)) {
       const start = Math.floor(fraction * this.width)
       this.renderer.setScissor(start, 0, this.width - start, this.height)
       this.renderer.setScissorTest(true)
       this.renderer.clearDepth()
-      this.renderer.render(this.rayScene, this.screenCamera)
+      if (this.previewTracer) this.previewTracer.render(this.renderer, this.camera, this.width, this.height)
+      else this.renderer.render(this.rayScene, this.screenCamera)
       this.renderer.setScissorTest(false)
     }
   }
 
   dispose () {
+    this.setPreviewObject()
     this.controls.dispose()
     for (const geometry of this.geometries) geometry.dispose()
     for (const material of this.materials) material.dispose()

@@ -231,6 +231,8 @@ const appConfig = defineConfig({
                                 (middlewares) => {
                                     const { modpackViewerMiddleware } = require('./scripts/modpipe/viewerServer') as typeof import('./scripts/modpipe/viewerServer')
                                     middlewares.unshift(modpackViewerMiddleware())
+                                    const { graphicsViewerMiddleware } = require('./scripts/graphics/viewerData') as typeof import('./scripts/graphics/viewerData')
+                                    middlewares.unshift(graphicsViewerMiddleware())
                                 },
                             ],
                         },

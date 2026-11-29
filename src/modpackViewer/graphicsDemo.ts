@@ -1,5 +1,6 @@
 import { GraphicsDemoScene } from './graphicsDemoScene'
 import { DEFAULT_GRAPHICS_DEMO_SETTINGS, GRAPHICS_DEMO_PRESETS, validateGraphicsDemoSettings, type GraphicsDemoSettings } from './graphicsDemoSettings'
+import { mountObjectWorkbench } from './objectWorkbench'
 
 /** Raster fraction: 1 = normal, 0 = traced. The tour finishes with both visible. */
 export const demoSplitAt = (seconds: number) => {
@@ -36,6 +37,10 @@ interface GraphicsDemoAutomation {
   play: () => Promise<void>
   record: () => Promise<DemoRecording>
   capture: () => string
+  selectObject: (kind: string, name?: string) => Promise<void>
+  selectSource: (id: string) => Promise<void>
+  seekAnimation: (seconds: number) => void
+  readonly objectState: ReturnType<typeof mountObjectWorkbench>['state'] | undefined
 }
 
 declare global {
@@ -53,11 +58,13 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
   const header = el('header')
   header.append(el('h1', 'Graphics comparison'))
   const back = el('a', 'Asset library')
-  back.href = 'asset-viewer.html'
+  back.href = 'asset-viewer.html?library=1'
   header.append(back)
   const main = el('main', undefined, 'graphics-demo')
   main.append(el('h2', 'One scene. Two ways to render it.'))
   main.append(el('p', 'Drag the divider to compare rendering. Drag the scene to rotate; scroll or pinch to zoom. Both views share the same camera and objects.', 'demo-intro'))
+  const objectHost = el('div')
+  main.append(objectHost)
   const stage = el('div', undefined, 'demo-stage')
   const canvas = el('canvas')
   canvas.setAttribute('aria-label', 'Block scene comparing normal raster rendering on the left and analytic ray tracing on the right')
@@ -93,6 +100,12 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
   const status = el('p', 'Ready. Drag the divider handle to compare, or drag the scene to rotate.', 'demo-status')
   status.setAttribute('role', 'status')
   main.append(controls, sliderRow, status)
+  const recorded = el('section'); recorded.hidden = true
+  const recordedTitle = el('h3', 'Recorded animation')
+  const recordedVideo = el('video'); recordedVideo.controls = true; recordedVideo.playsInline = true; recordedVideo.preload = 'metadata'
+  const recordedDownload = el('a', 'Download recorded video')
+  recorded.append(recordedTitle, recordedVideo, recordedDownload)
+  main.append(recorded)
   const settingsPanel = el('section', undefined, 'demo-settings')
   settingsPanel.append(el('h3', 'Ray tracing settings'))
   settingsPanel.append(el('p', 'Edit settings, then Apply. Lighting and material controls affect both views; reflected-ray controls affect the traced view. Higher quality adds GPU work.', 'muted'))
@@ -161,9 +174,9 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
   main.append(settingsPanel)
   const notes = el('div', undefined, 'demo-notes')
   notes.append(el('h3', 'What this demonstrates'))
-  notes.append(el('p', 'The traced side computes ray intersections, light visibility, and reflected rays for a small authored block scene. Both sides use the same camera, boxes, and base colors. The raster PBR and traced simplified lighting models differ.'))
-  notes.append(el('p', 'This is an experimental object-viewer scene, not a full-game renderer, arbitrary-model tracer, hardware RTX implementation, or general path tracer. Scene materials are demonstration choices; the normal side is not a capture of current gameplay.'))
-  notes.append(el('p', 'No mod assets, downloads, or new dependencies. Desktop and mobile share the controls; this demo does not establish device performance.'))
+  notes.append(el('p', 'Choose the authored scene, a real vanilla object, or an available built mod package. Both views share the selected geometry, textures, camera and sampled animation pose. Model versions and unsupported features are reported above.'))
+  notes.append(el('p', 'Ray tracing uses bounded intersections, direct-light visibility and specular reflections. It does not yet include diffuse global illumination, HDR environment lighting, PBR resource-pack maps, refraction, progressive accumulation or denoising. It is an experimental object preview, not hardware RTX or the full-game renderer.'))
+  notes.append(el('p', 'Local assets remain local. Desktop and mobile share the controls; this demo does not establish physical-device performance or complete mod animation support.'))
   main.append(notes)
   app.replaceChildren(header, main)
 
@@ -173,6 +186,11 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
   let playbackFrame = 0
   let cancelPlayback: (() => void) | undefined
   let recorder: MediaRecorder | undefined
+  let recordingActive = false
+  let objectControls: ReturnType<typeof mountObjectWorkbench> | undefined
+  let objectActive = false
+  let objectTracing = true
+  let drawingTour = false
   let draftSettings = { ...DEFAULT_GRAPHICS_DEMO_SETTINGS }
   let appliedSettings = { ...DEFAULT_GRAPHICS_DEMO_SETTINGS }
   const automation: GraphicsDemoAutomation = {
@@ -184,6 +202,10 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
     viewState () { requireReady(); return scene.getViewState() },
     setSplit, setTracing, play, record,
     capture () { requireReady(); return canvas.toDataURL('image/png') },
+    async selectObject (kind, name) { requireReady(); return objectControls!.select(kind, name) },
+    async selectSource (id) { requireReady(); return objectControls!.selectSource(id) },
+    seekAnimation (seconds) { requireReady(); objectControls!.seek(seconds) },
+    get objectState () { return objectControls?.state },
   }
   window.__graphicsDemo = automation
   const requireReady = () => {
@@ -191,7 +213,8 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
   }
   const update = () => {
     scene.render(automation.split, automation.tracedEnabled)
-    canvas.setAttribute('aria-label', automation.tracedEnabled ? 'Shared-camera block scene: raster on the left, analytic ray tracing on the right. Drag the scene to rotate; scroll or pinch to zoom.' : 'Normal raster block scene. Drag to rotate; scroll or pinch to zoom.')
+    canvas.setAttribute('aria-label', `${objectActive ? objectControls?.description ?? 'Minecraft object' : 'Shared-camera block scene'}: ${automation.tracedEnabled ? `raster on the left, ${objectActive ? 'mesh' : 'analytic'} ray tracing on the right` : 'normal raster rendering'}. Drag to rotate; scroll or pinch to zoom.`)
+    tracedLabel.textContent = objectActive ? 'RAY TRACED · MESH' : 'RAY TRACED · ANALYTIC'
     slider.value = String(Math.round(automation.split * 100))
     slider.setAttribute('aria-valuetext', `${slider.value}% normal, ${100 - Number(slider.value)}% ray traced`)
     value.textContent = automation.tracedEnabled ? `${slider.value}% normal / ${100 - Number(slider.value)}% ray traced` : 'Normal rendering only'
@@ -200,6 +223,7 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
     normalLabel.hidden = automation.tracedEnabled && automation.split < 0.12
     tracedLabel.hidden = !automation.tracedEnabled || automation.split > 0.88
     toggle.textContent = automation.tracedEnabled ? 'Ray tracing on' : 'Ray tracing off'
+    recordButton.textContent = objectActive ? 'Record 10-second animation' : 'Download 10-second video'
     toggle.setAttribute('aria-pressed', String(automation.tracedEnabled))
     slider.disabled = !automation.tracedEnabled || busy
   }
@@ -212,12 +236,15 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
   function setTracing (enabled: boolean) {
     requireReady()
     if (typeof enabled !== 'boolean') throw new TypeError('Tracing enabled must be a boolean')
+    if (enabled && !objectTracing) throw new Error('Ray tracing is unavailable for the selected object; choose another model')
     automation.tracedEnabled = enabled
     update()
   }
   const setBusy = (next: boolean) => {
     busy = next
     for (const button of [toggle, playButton, recordButton, resetViewButton]) button.disabled = next
+    toggle.disabled = next || !objectTracing
+    objectControls?.setBusy(next)
     scene.setInteractionEnabled(!next)
     settingsFields.disabled = next
     for (const button of [...presetButtons, applyButton, resetButton]) button.disabled = next
@@ -272,17 +299,19 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
     syncSettingsForm()
     status.textContent = automation.tracedEnabled ? 'Settings applied. Drag the divider to compare.' : 'Settings applied. Turn ray tracing on to see the traced settings.'
   }
-  async function play () {
+  async function play () { return runTour(false) }
+  async function runTour (ownedByRecording: boolean) {
     requireReady()
-    if (busy || disposed) throw new Error('A comparison is already running or has been closed')
+    if (objectControls && objectControls.state.loadState !== 'ready') throw new Error('Choose a ready object before playing or recording')
+    if ((busy && !ownedByRecording) || disposed) throw new Error('A comparison is already running or has been closed')
     setBusy(true)
-    setTracing(true)
+    setTracing(objectTracing)
     const started = performance.now()
     let lastRendered = started - (appliedSettings.frameLimit ? 1000 / appliedSettings.frameLimit : 0)
     return new Promise<void>((resolve, reject) => {
       cancelPlayback = () => {
         cancelAnimationFrame(playbackFrame)
-        setBusy(false)
+        if (!recordingActive && !disposed) setBusy(false)
         reject(new Error('Comparison closed'))
       }
       const step = () => {
@@ -297,11 +326,18 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
           return
         }
         lastRendered = frameTime ?? now
-        setSplit(demoSplitAt(seconds))
+        try {
+          drawingTour = true
+          objectControls?.sampleTour(seconds)
+          drawingTour = false
+          setSplit(demoSplitAt(seconds))
+        } catch (error) {
+          drawingTour = false; cancelPlayback = undefined; if (!recordingActive && !disposed) setBusy(false); reject(error); return
+        }
         status.textContent = `Playing comparison · ${seconds.toFixed(1)} / 10.0 seconds`
         if (seconds < 10) { playbackFrame = requestAnimationFrame(step) } else {
           cancelPlayback = undefined
-          setBusy(false)
+          if (!recordingActive) setBusy(false)
           status.textContent = 'Comparison complete. Drag the divider to explore.'
           resolve()
         }
@@ -311,6 +347,7 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
   }
   async function record (): Promise<DemoRecording> {
     requireReady()
+    if (objectControls && objectControls.state.loadState !== 'ready') throw new Error('Choose a ready object before recording')
     if (busy || disposed) throw new Error('Wait for the current comparison to finish')
     if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) throw new Error('Video recording is unavailable in this browser. Use Play to view the comparison.')
     const mimeType = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4'].find(type => MediaRecorder.isTypeSupported(type))
@@ -319,6 +356,9 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
     output.width = canvas.width
     output.height = canvas.height + 64
     const ctx = output.getContext('2d')!
+    const subject = objectControls?.description ?? 'Experimental block scene'
+    const clipId = objectControls?.state.clipId || 'static'
+    const sourceId = objectControls?.state.selected?.packageDir ?? 'vanilla'
     const paint = () => {
       ctx.fillStyle = '#16181d'
       ctx.fillRect(0, 0, output.width, output.height)
@@ -328,7 +368,7 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
       if (!automation.tracedEnabled || automation.split > 0.15) ctx.fillText('NORMAL / RASTER', 16, 23)
       if (automation.tracedEnabled && automation.split < 0.85) {
         ctx.textAlign = 'right'
-        ctx.fillText('RAY TRACED / ANALYTIC', output.width - 16, 23)
+        ctx.fillText(objectActive ? 'RAY TRACED / MESH' : 'RAY TRACED / ANALYTIC', output.width - 16, 23)
         ctx.textAlign = 'left'
       }
       if (automation.tracedEnabled && automation.split > 0 && automation.split < 1) {
@@ -340,19 +380,23 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
         ctx.stroke()
       }
       ctx.font = '13px system-ui'
-      ctx.fillText('Experimental block scene · shader ray tracing · not hardware RTX or the full game', 16, output.height - 11)
+      ctx.fillText(`${subject} · animation: ${clipId} · source: ${sourceId} · preview`, 16, output.height - 11)
     }
     paint()
     const stream = output.captureStream(30)
+    recordingActive = true
+    setBusy(true)
     let recordingFrame = 0
+    let activeRecorder: MediaRecorder | undefined
     try {
       const chunks: Blob[] = []
-      const activeRecorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 4_000_000 })
-      recorder = activeRecorder
+      const instance = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 4_000_000 })
+      activeRecorder = instance
+      recorder = instance
       const finished = new Promise<Blob>((resolve, reject) => {
-        activeRecorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data) }
-        activeRecorder.onstop = () => resolve(new Blob(chunks, { type: mimeType }))
-        activeRecorder.onerror = () => { cancelPlayback?.(); reject(new Error('Browser video encoder failed')) }
+        instance.ondataavailable = event => { if (event.data.size) chunks.push(event.data) }
+        instance.onstop = () => resolve(new Blob(chunks, { type: mimeType }))
+        instance.onerror = () => { cancelPlayback?.(); reject(new Error('Browser video encoder failed')) }
       })
       // Encoder errors can arrive before playback completes; observe rejection immediately.
       void finished.catch(() => {})
@@ -361,7 +405,7 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
       activeRecorder.start()
       captureFrame()
       let playbackError: unknown
-      try { await play(); paint() } catch (error) { playbackError = error }
+      try { await runTour(true); paint() } catch (error) { playbackError = error }
       const elapsedMs = performance.now() - started
       if (activeRecorder.state !== 'inactive') activeRecorder.stop()
       const blob = await finished
@@ -372,13 +416,20 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
         reader.onerror = () => reject(new Error('Cannot read recorded video'))
         reader.readAsDataURL(blob)
       })
+      if (disposed) throw new Error('Comparison closed before recording was ready')
       status.textContent = 'Video ready. The comparison remains interactive.'
+      recordedVideo.src = dataUrl
+      recordedDownload.href = dataUrl
+      recordedDownload.download = `minecraft-comparison.${mimeType.startsWith('video/mp4') ? 'mp4' : 'webm'}`
+      recorded.hidden = false
       return { dataUrl, mimeType, elapsedMs }
     } finally {
       cancelAnimationFrame(recordingFrame)
-      if (recorder && recorder.state !== 'inactive') recorder.stop()
+      if (activeRecorder && activeRecorder.state !== 'inactive') activeRecorder.stop()
       for (const track of stream.getTracks()) track.stop()
-      recorder = undefined
+      if (recorder === activeRecorder) recorder = undefined
+      recordingActive = false
+      if (!disposed) setBusy(false)
     }
   }
   const showError = (error: unknown) => { status.textContent = error instanceof Error ? error.message : String(error) }
@@ -388,6 +439,22 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
     update()
     automation.state = 'ready'
     syncSettingsForm()
+    objectControls = mountObjectWorkbench(objectHost, {
+      select: object => scene.setPreviewObject(object),
+      renderPose () { scene.updatePreviewPose(); if (!drawingTour) update() },
+      frameLimit: () => appliedSettings.frameLimit,
+      changed (active, tracing) {
+        objectActive = active; objectTracing = tracing
+        automation.tracedEnabled = tracing
+        toggle.disabled = busy || !tracing
+        const ready = objectControls?.state.loadState === 'ready'
+        playButton.disabled = busy || !ready
+        recordButton.disabled = busy || !ready
+        // Red-block opacity belongs to the authored fixture, never the selected Minecraft model.
+        materialInputs.find(control => control.key === 'objectOpacity')!.input.disabled = active
+        update()
+      },
+    })
   } catch (error) {
     automation.state = 'error'
     automation.error = error instanceof Error ? error.message : String(error)
@@ -423,6 +490,7 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
   resetViewButton.onclick = () => automation.resetView()
   recordButton.onclick = () => {
     void record().then(result => {
+      if (objectActive) return
       const link = document.createElement('a')
       link.href = result.dataUrl
       link.download = `normal-vs-ray-traced.${result.mimeType.startsWith('video/mp4') ? 'mp4' : 'webm'}`
@@ -432,6 +500,8 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
   return () => {
     disposed = true
     cancelPlayback?.()
+    objectControls?.dispose()
+    recordedVideo.pause(); recordedVideo.removeAttribute('src'); recordedVideo.load()
     if (recorder?.state === 'recording') recorder.stop()
     scene?.dispose()
     automation.state = 'disposed'

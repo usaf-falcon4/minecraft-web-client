@@ -59,6 +59,14 @@
     .demo-slider-row input { flex: 1 1 220px; min-width: 80px; min-height: 44px; accent-color: #58a6ff; }
     .demo-slider-row output { min-width: 205px; font-variant-numeric: tabular-nums; }
     .demo-status { min-height: 1.5em; color: var(--muted); }
+    .object-workbench { padding: 16px 0; margin-bottom: 16px; border-top: 1px solid var(--line); }
+    .object-picker { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 16px; }
+    .object-animation { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+    .object-animation[hidden] { display: none; }
+    .object-animation input[type="range"] { min-width: 160px; }
+    .object-animation output { font-variant-numeric: tabular-nums; }
+    .graphics-demo video { display: block; width: 100%; max-width: 960px; margin: 12px 0; }
+    @media (max-width: 700px) { .object-picker { grid-template-columns: 1fr; } }
     .demo-notes { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 16px; max-width: 75ch; }
     .demo-notes h3 { margin: 0 0 8px; font-size: 16px; }
     .demo-notes p { color: var(--muted); margin: 8px 0; }

@@ -30,6 +30,8 @@
     "check-bundled-duplicates": "node scripts/findBundledDuplicateDeps.mjs",
     "modpipe": "tsx scripts/modpipe/cli.ts",
     "test-modpipe": "vitest run --config scripts/modpipe/vitest.config.ts",
+    "graphics:preview": "node scripts/graphics/preview.cjs",
+    "graphics:verify": "node scripts/graphics/verify-objects.cjs",
     "agents:sync": "tsx scripts/syncAgentConfigs.ts",
     "agents:check": "tsx scripts/syncAgentConfigs.ts --check"
   },

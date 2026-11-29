@@ -1,0 +1,111 @@
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const path = require('node:path')
+const crypto = require('node:crypto')
+const { chromium } = require('playwright')
+
+const out = path.resolve('.tmp/graphics-objects')
+fs.mkdirSync(out, { recursive: true })
+const executablePath = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(fs.existsSync)
+if (!executablePath) throw new Error('Install Chrome or Edge to verify the local preview')
+;(async () => {
+  const browser = await chromium.launch({ executablePath, headless: true, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 1000 } })
+    const errors = []
+    page.on('pageerror', error => errors.push(error.message))
+    page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
+    page.on('response', response => { if (response.status() >= 400) console.log(`HTTP ${response.status()} ${response.url()}`) })
+    await page.goto('http://127.0.0.1:3004/asset-viewer.html?graphics-demo=1')
+    await page.waitForFunction(() => window.__graphicsDemo?.state === 'ready')
+    const category = page.getByLabel('Scene content', { exact: true })
+    const search = page.getByLabel('Search objects', { exact: true })
+    const objects = page.getByLabel('Object', { exact: true })
+    async function select(kind, name) {
+      await category.selectOption(kind)
+      await search.fill(name.replaceAll('_', ' '))
+      await objects.selectOption(name)
+      await page.waitForFunction(expected => window.__graphicsDemo.objectState?.selected?.name === expected && window.__graphicsDemo.objectState.loadState === 'ready', name)
+      await page.getByText(/Real mesh ray tracing/).waitFor({ timeout: 20000 })
+    }
+    await select('entity', 'player')
+    await page.getByLabel('Animation', { exact: true }).selectOption('walk')
+    await page.getByLabel('Animation time', { exact: true }).fill('0.8')
+    await page.getByLabel('Animation time', { exact: true }).press('ArrowRight')
+    const time = await page.evaluate(() => window.__graphicsDemo.objectState.time)
+    assert.ok(time > 0.79 && time < 0.83, `Scrubbing must sample the new time, got ${time}`)
+    if (process.argv.includes('--scrub-only')) { console.log('Scrub regression passed'); return }
+    await page.locator('.demo-stage').screenshot({ path: path.join(out, 'player-walk-comparison.png') })
+    const poseA = await page.evaluate(() => window.__graphicsDemo.capture())
+    await page.evaluate(() => window.__graphicsDemo.seekAnimation(0.37))
+    const poseB = await page.evaluate(() => window.__graphicsDemo.capture())
+    assert.notEqual(poseA, poseB, 'Animation time must change actual rendered pixels')
+    await page.evaluate(() => window.__graphicsDemo.seekAnimation(0.81))
+    assert.equal(await page.evaluate(() => window.__graphicsDemo.capture()), poseA, 'Seeking must reproduce an identical pose in both render branches')
+    await select('block', 'oak_stairs')
+    await page.locator('.demo-stage').screenshot({ path: path.join(out, 'oak-stairs-comparison.png') })
+    await select('item', 'diamond_sword')
+    await page.locator('.demo-stage').screenshot({ path: path.join(out, 'diamond-sword-comparison.png') })
+    await select('entity', 'pig')
+    await page.getByLabel('Animation', { exact: true }).selectOption('walk')
+    await page.locator('.demo-stage').screenshot({ path: path.join(out, 'pig-comparison.png') })
+    const pigImage = await require('sharp')(path.join(out, 'pig-comparison.png')).raw().toBuffer({ resolveWithObject: true })
+    const sky = [...pigImage.data.subarray((100 * pigImage.info.width + 100) * pigImage.info.channels, (100 * pigImage.info.width + 100) * pigImage.info.channels + 3)]
+    assert.ok(sky[2] > sky[0], 'A framed pig must leave reference sky visible, not fill the camera with skin polygons')
+    await category.selectOption('entity')
+    await select('entity', 'player')
+    const skinBytes = await require('sharp')({ create: { width: 64, height: 64, channels: 4, background: '#22aa66' } }).png().toBuffer()
+    await page.getByLabel('Player skin PNG', { exact: true }).setInputFiles({ name: 'test-skin.png', mimeType: 'image/png', buffer: skinBytes })
+    await page.getByText(/selected local PNG skin/).waitFor()
+    assert.notEqual(await page.evaluate(() => window.__graphicsDemo.capture()), poseA, 'Local skin must change rendered pixels')
+    const sources = page.getByLabel('Asset source', { exact: true })
+    const packageIds = await sources.locator('option').evaluateAll(options => options.map(option => option.value).filter(value => value !== 'vanilla'))
+    const packageChecks = []
+    for (const id of packageIds) {
+      await sources.selectOption(id)
+      await page.waitForFunction(() => window.__graphicsDemo.objectState.loadState === 'ready')
+      const name = await objects.inputValue()
+      assert.ok(name.startsWith('voltz:') || name.startsWith('cgb:'), 'Mod package selection retains canonical identity')
+      await page.getByText(/Authored package OBJ geometry/).waitFor()
+      await page.locator('.demo-stage').screenshot({ path: path.join(out, 'mod-package-comparison.png') })
+      packageChecks.push({ package: id, selected: name, entries: await objects.locator('option').count() - 1 })
+    }
+    await sources.selectOption('vanilla')
+    await page.reload()
+    await page.waitForFunction(() => window.__graphicsDemo?.state === 'ready')
+    await select('entity', 'player')
+    await page.getByLabel('Animation', { exact: true }).selectOption('walk')
+    await page.evaluate(() => {
+      const Original = window.MediaRecorder
+      window.MediaRecorder = class extends Original {
+        set onstop(callback) {
+          this.addEventListener('stop', event => {
+            window.__recordFinishLocked = document.querySelector('[aria-label="Asset source"]').disabled
+            window.__secondRecordingRejected = window.__graphicsDemo.record().then(() => false, () => true)
+            setTimeout(() => callback?.call(this, event), 200)
+          }, { once: true })
+        }
+      }
+    })
+    await page.getByRole('button', { name: 'Record 10-second animation', exact: true }).click()
+    assert.equal(await sources.isDisabled(), true, 'Selection is locked during recording')
+    await page.waitForFunction(() => document.querySelector('video')?.readyState >= 2, undefined, { timeout: 40000 })
+    assert.equal(await page.evaluate(() => window.__recordFinishLocked), true)
+    assert.equal(await page.evaluate(() => window.__secondRecordingRejected), true)
+    const recording = await page.locator('video').evaluate(video => ({ dataUrl: video.src, width: video.videoWidth, height: video.videoHeight, readyState: video.readyState }))
+    assert.equal(recording.width, 960); assert.equal(recording.height, 604)
+    const bytes = Buffer.from(recording.dataUrl.split(',')[1], 'base64')
+    assert.ok(bytes.length > 1000)
+    fs.writeFileSync(path.join(out, 'player-walk-comparison.webm'), bytes)
+    await page.setViewportSize({ width: 390, height: 844 })
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false)
+    const catalogText = await page.locator('.object-workbench').innerText()
+    await page.screenshot({ path: path.join(out, 'objects-mobile.png') })
+    await page.goto('http://127.0.0.1:3004/asset-viewer.html?library=1')
+    await page.getByRole('heading', { name: 'Modpack asset viewer', exact: true }).waitFor()
+    assert.deepEqual(errors, [])
+    const summary = { catalog: catalogText, checks: ['real-stair', 'real-item', 'real-player', 'real-mob', 'scrub', 'deterministic-pose', 'skin-pixels', 'recorded-playback', 'recording-lock-through-encoding', 'second-recording-rejected', 'mobile-layout', 'library-navigation'], packages: packageChecks, recording: { width: recording.width, height: recording.height, bytes: bytes.length, sha256: crypto.createHash('sha256').update(bytes).digest('hex') }, errors, environment: JSON.parse(fs.readFileSync('.tmp/graphics-demo/environment.json', 'utf8')) }
+    fs.writeFileSync(path.join(out, 'verification.json'), JSON.stringify(summary, null, 2))
+    console.log(JSON.stringify(summary, null, 2))
+  } finally { await browser.close() }
+})().catch(error => { console.error(error); process.exitCode = 1 })
