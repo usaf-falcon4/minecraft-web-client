@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "seal": "15f19b5d539a9779de8a7cdbe9bdb0d0b0ba490641760d4a6b55479a30ee9739",
+  "fixtureIds": [
+    "fixture:create-active-recipes",
+    "fixture:create-recipe-encoding",
+    "fixture:create-tags"
+  ],
+  "source": "create-guns-boats",
+  "sourceDigest": "f4febba42afd8a3d5370d5f7c8bbf08a93c658ecb3e9d056cc41810cb7304793",
+  "configDigest": "c64cc04016135382f0d92add322cad13a6139dcd445c2e7fc5b2e5803fc7d5e2",
+  "registry": {
+    "registryCount": 88,
+    "tagCount": 1890
+  },
+  "files": {
+    "parity-server-reference.json.gz": "f4febba42afd8a3d5370d5f7c8bbf08a93c658ecb3e9d056cc41810cb7304793",
+    "server-inspection.json": "85d63e53c32d20f11f75f2e47b496fcff230bcace9c745aa1f1a9ac5d7ff9810"
+  },
+  "note": "Derived seal only. Raw export and inspection are machine-local and are not committed."
+}
