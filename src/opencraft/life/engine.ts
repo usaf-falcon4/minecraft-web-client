@@ -222,6 +222,10 @@ export class Life {
   adopt (entity: any, def: CreatureDef, extras: SpawnExtras = {}): Mob {
     // Without a size the server's own slow physics skips it; ours takes over.
     entity.size = undefined
+    // The server library also gives spawned creatures its own mind. Only ours may run them.
+    entity.ai = undefined
+    // /summon hands over the player's own position object, and creatures move theirs in place.
+    entity.position = entity.position.clone()
     entity.health = def.hp
     const { x, y, z } = entity.position
     const mind = newMind()
@@ -251,12 +255,21 @@ export class Life {
       woolAt: 0,
     }
     entity.openCraftMob = mob
-    entity.takeDamage = ({ damage = 1 }: { damage?: number } = {}) => {
-      this.hurt(mob, damage, undefined)
+    // The server library's own weapons, arrows and blasts land here.
+    entity.takeDamage = ({ damage = 1, source }: { damage?: number, source?: any } = {}) => {
+      this.hurt(mob, damage, this.sourceOf(source))
     }
     this.mobs.push(mob)
     this.byEntityId.set(mob.id, mob)
     return mob
+  }
+
+  /** Who the server library says did the damage, in our terms. */
+  private sourceOf (attacker: any): Source | undefined {
+    const position = attacker?.position
+    if (!position) return undefined
+    const player = attacker.type === 'player' ? attacker : undefined
+    return { x: position.x, z: position.z, player, mob: attacker.openCraftMob }
   }
 
   /** Eggs and /summon make bare entities. This turns the ones we know into real creatures. */

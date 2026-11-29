@@ -10,7 +10,7 @@ import { CREATURES, creatureDef, isFoe } from './catalog'
 import { Life } from './engine'
 import { rosterFor, UNIT_PRICES } from './military'
 import { Net } from './net'
-import { tickPlayer } from './players'
+import { hookPlayer, tickPlayer } from './players'
 import { groupSize, habitatOf, isNight, pickSpawn, rulesFor, type Habitat, type Place } from './spawning'
 import { afterArmour, armourPoints, blastDamage, eat, fallDamage, FOODS, freshVitals, tickVitals, weaponDamage } from './survival'
 import { WorldView } from './view'
@@ -497,6 +497,56 @@ const pretendServer = (version = '1.18.2') => {
   const setCell = (x: number, y: number, z: number, name: string) => edits.set(`${x & 15},${y},${z & 15}`, mcData.blocksByName[name].defaultState)
   return { serv, mcData, packets, dropped, said, addPlayer, setCell, water }
 }
+
+describe('alongside the server library', () => {
+  const setUp = () => {
+    const pretend = pretendServer()
+    const life = new Life(pretend.serv)
+    pretend.serv.openCraftLife = life
+    const player = pretend.addPlayer(0.5, 0.5)
+    const worn: number[] = []
+    player.type = 'player'
+    player._client = new EventEmitter()
+    player.behavior = require('flying-squid/dist/lib/behavior').default(player)
+    player.damageHeldItem = (points: number) => worn.push(points)
+    require('flying-squid/dist/lib/modules/pvp').player(player, pretend.serv)
+    hookPlayer(player, pretend.serv)
+    const zombie = life.spawn('zombie', 2.5, 64, 0.5)!
+    zombie.entity.type = 'mob'
+    zombie.body.onGround = true
+    return { ...pretend, life, player, zombie, worn }
+  }
+
+  it('lets one click land once, with our damage and reaction', async () => {
+    const { player, zombie, worn } = setUp()
+    player._client.emit('use_entity', { mouse: 1, target: zombie.id })
+    await new Promise(resolve => { setTimeout(resolve, 0) })
+    expect(zombie.hp).toBe(zombie.def.hp - weaponDamage(undefined))
+    expect(zombie.pushX).toBeGreaterThan(0)
+    expect(zombie.target).toEqual({ player })
+    expect(worn).toEqual([])
+  })
+
+  it('knows who did damage the library dealt, such as with an arrow', () => {
+    const { player, zombie } = setUp()
+    zombie.entity.takeDamage({ damage: zombie.def.hp, source: player })
+    expect(zombie.dead).toBe(true)
+    expect(player.xp).toBe(zombie.def.xp)
+  })
+
+  it('takes over a summoned creature without its library mind or the summoner\'s position', () => {
+    const { serv, mcData, life, player } = setUp()
+    // The library's /summon passes the player's position itself.
+    const entity = serv.initEntity('mob', mcData.entitiesByName.zombie.id, serv.overworld, player.position)
+    entity.name = 'zombie'
+    entity.ai = { kind: 'melee' }
+    life.adoptStranger(entity)
+    expect(entity.openCraftMob).toBeDefined()
+    expect(entity.ai).toBeUndefined()
+    entity.position.set(30.5, 64, 30.5)
+    expect(player.position).toEqual(new Vec3(0.5, 64, 0.5))
+  })
+})
 
 describe('the living world', () => {
   it('reads blocks into simple cells', () => {

@@ -138,6 +138,12 @@ export const hookPlayer = (player: any, serv: any) => {
   player.foodSaturation ??= 5
   const life = (): Life | undefined => serv.openCraftLife
 
+  // The server library would also strike our creatures, with its own damage and wear on the tool, and its hit
+  // would land first. The click is handled below instead.
+  player.on('attack_cancel', (attack: { attackedEntity?: any }, cancel: () => void) => {
+    if (attack.attackedEntity?.openCraftMob) cancel()
+  })
+
   player._client.on('use_entity', ({ mouse, target }: { mouse?: number, target?: number } = {}) => {
     const world = life()
     const mob = target === undefined ? undefined : world?.byEntityId.get(target)
