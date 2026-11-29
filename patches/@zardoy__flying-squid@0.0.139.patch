@@ -1,5 +1,5 @@
 diff --git a/dist/lib/modules/placeBlock.js b/dist/lib/modules/placeBlock.js
-index 936997fb35f7a6d662cc5b260eafdb5ce4dd1eec..a32b312e037509d402ff1f7fde49010d4278ebeb 100644
+index 936997f..f845d45 100644
 --- a/dist/lib/modules/placeBlock.js
 +++ b/dist/lib/modules/placeBlock.js
 @@ -83,8 +83,13 @@ const server = (serv, { version }) => {
@@ -18,3 +18,23 @@ index 936997fb35f7a6d662cc5b260eafdb5ce4dd1eec..a32b312e037509d402ff1f7fde49010d
                  }
                  data += offset * value;
                  offset *= prop.num_values;
+@@ -226,7 +231,7 @@ const player = function (player, serv, { version }) {
+                 axis: directionToAxis[direction],
+                 facing: directionToFacing[Math.floor(angle / 90 + 0.5) & 0x3],
+                 half,
+-                waterlogged: (await player.world.getBlock(placedPosition)).type === mcData.blocksByName.water.id
++                waterlogged: holdsWater(await player.world.getBlock(placedPosition))
+             }
+         }) ?? {};
+         if (!blocks[id])
+@@ -278,6 +283,10 @@ const player = function (player, serv, { version }) {
+     });
+ };
+ exports.player = player;
++// these are full of water whatever their state says; any other block says it with `waterlogged`
++const waterBlocks = new Set(['water', 'bubble_column', 'seagrass', 'tall_seagrass', 'kelp', 'kelp_plant']);
++/** a block put in the place of one that holds water stays under water */
++const holdsWater = (block) => waterBlocks.has(block.name) || String(block.getProperties().waterlogged) === 'true';
+ const directionToVector = [new vec3_1.Vec3(0, -1, 0), new vec3_1.Vec3(0, 1, 0), new vec3_1.Vec3(0, 0, -1), new vec3_1.Vec3(0, 0, 1), new vec3_1.Vec3(-1, 0, 0), new vec3_1.Vec3(1, 0, 0)];
+ const directionToAxis = ['y', 'y', 'z', 'z', 'x', 'x'];
+ const directionToFacing = ['south', 'west', 'north', 'east',];
