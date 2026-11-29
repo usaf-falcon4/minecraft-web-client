@@ -3,7 +3,6 @@ import { mkdtemp, rm } from 'fs/promises'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
-// @ts-expect-error no types for this entry point
 import RegionFile from 'prismarine-provider-anvil/src/region'
 
 // patches/prismarine-provider-anvil: the writes of a region file run one after another, and one failed write made every later write to
@@ -28,8 +27,9 @@ let folder: string
 let path: string
 const opened: any[] = []
 
+/** `any`: the tests look inside the file object, past what the package's types describe */
 const openRegion = async () => {
-  const region = new RegionFile(path)
+  const region: any = new (RegionFile as any)(path)
   opened.push(region)
   await region.initialize()
   return region
