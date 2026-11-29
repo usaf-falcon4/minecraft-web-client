@@ -7,8 +7,10 @@ test('Loads & renders singleplayer', async ({ page }) => {
 })
 
 test('Loads & renders singleplayer from a seed link', async ({ page }) => {
+  // The noise generator does far more work than the flat worlds above: 20-30 s on a fast idle machine, over 60 s on a busy one.
+  test.setTimeout(200_000)
   await openApp(page, '/?singleplayer=1&seed=abc', { changedSettings: { renderDistance: 2 } })
-  await waitForWorld(page)
+  await waitForWorld(page, 180_000)
 })
 
 test('Loads & renders zip world', async ({ page }) => {
