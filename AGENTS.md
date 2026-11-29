@@ -59,7 +59,8 @@ Canonical sources live in `.agents/`; `pnpm agents:sync` writes the copies each 
 
 | Skill | Use it for |
 |---|---|
-| `project-workflow` | Project-local worktrees, feature/task branches, meaningful tests, extensible code and logical commits |
+| `project-workflow` | Project-local worktrees, feature/task branches, meaningful tests, extensible code and logical commits; scoped checks until milestone |
+| `milestone-bouncer` | Project→milestone→task gate: one adversarial/multi review + consensus sign-off before merging a milestone into the project; changed-file lint/format; expand tests with confidence |
 | `modpack-inspect-extract` | Choosing a batch, creating a job, inspecting and extracting, stop conditions |
 | `modpack-validate-build` | Reading reports, tiers, waivers, building packages |
 | `modpack-asset-viewer` | Library and object mode, what to look at per asset role, deterministic captures and texel parity |
@@ -67,5 +68,10 @@ Canonical sources live in `.agents/`; `pnpm agents:sync` writes the copies each 
 
 | Agent | Role |
 |---|---|
+| `milestone-bouncer` | Milestone gate: adversarial review, fix drive, changed-file lint/format, confidence-expanded tests, consensus accept/reject before project merge |
 | `modpack-porter` | Worker: runs one job end to end and reflects after the verdict |
 | `modpack-verifier` | Judge: independently re-validates, spot-checks and records the verdict; read-only except its review files |
+
+### Milestone gate (all non-modpack feature work)
+
+Tasks run **scoped** tests/lint/format only and merge into the milestone/feature branch — not into the project. When the milestone (task collection) is complete, invoke **`milestone-bouncer`** once: adversarial/multi review (optional `/review-bugbot` / `/review-security` as inputs), fix findings, lint/format **changed files only**, expand tests with confidence, then consensus sign-off. Merge into the project only after `accept`. Do not run full-repo suites as a task default.
