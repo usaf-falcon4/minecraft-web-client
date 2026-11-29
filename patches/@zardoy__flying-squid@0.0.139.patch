@@ -2,7 +2,7 @@ diff --git a/dist/levelDat.js b/dist/levelDat.js
 index a5524b3..d5a6ec3 100644
 --- a/dist/levelDat.js
 +++ b/dist/levelDat.js
-@@ -36,6 +36,8 @@ async function writeLevelDat(path, value, oldLevelRaw) {
+@@ -36,6 +36,8 @@
          type: 'compound',
          name: '',
          value: {
@@ -11,7 +11,7 @@ index a5524b3..d5a6ec3 100644
              Data: {
                  type: 'compound',
                  value: {
-@@ -47,7 +49,7 @@ async function writeLevelDat(path, value, oldLevelRaw) {
+@@ -47,7 +49,7 @@
                              ...Object.fromEntries(Object.entries(value.GameRules ?? {}).map(([key, val]) => {
                                  return [key, {
                                          type: 'string',
@@ -20,7 +20,7 @@ index a5524b3..d5a6ec3 100644
                                      }];
                              })),
                          }
-@@ -55,6 +57,7 @@ async function writeLevelDat(path, value, oldLevelRaw) {
+@@ -55,6 +57,7 @@
                      Version: {
                          type: 'compound',
                          value: {
@@ -29,24 +29,45 @@ index a5524b3..d5a6ec3 100644
                                  type: 'string',
                                  value: value.Version?.Name
 diff --git a/dist/lib/modules/gamerules.js b/dist/lib/modules/gamerules.js
-index d6cca31..05f0690 100644
+index d6cca31..3600ff9 100644
 --- a/dist/lib/modules/gamerules.js
 +++ b/dist/lib/modules/gamerules.js
-@@ -5,7 +5,8 @@ const server = function (serv, options) {
+@@ -1,11 +1,14 @@
+ "use strict";
+ Object.defineProperty(exports, "__esModule", { value: true });
+ exports.server = void 0;
++// a rule's value as text (a command's argument, or a saved rule): `true` and `false` are booleans, a whole number is a number,
++// any other text stays text
++const parseGameRule = (text) => text === 'true' ? true : text === 'false' ? false : /^-?\d+$/.test(text) ? Number(text) : text;
+ const server = function (serv, options) {
      serv.gamerules ??= {};
      serv.on('pluginsReady', () => {
          for (const [key, val] of Object.entries(serv.levelData?.GameRules ?? {})) {
 -            serv.gamerules[key] = val === 'true';
-+            // saved rules are text: only `true` and `false` are booleans, others (randomTickSpeed) are kept as they are
-+            serv.gamerules[key] = val === 'true' ? true : val === 'false' ? false : val;
++            serv.gamerules[key] = parseGameRule(String(val));
          }
      });
      const knownGameRules = [
+@@ -44,11 +47,13 @@
+             if (!knownGameRules.includes(rule))
+                 ctx.player?.chat(serv.color.yellow + `Warning: gamerule ${rule} is not known`);
+             if (newVal) {
+-                serv.gamerules[rule] = newVal === 'false' ? false : true;
++                serv.gamerules[rule] = parseGameRule(newVal);
+                 return `Set ${rule} to ${serv.gamerules[rule]}`;
+             }
+             else {
+                 const gamerule = serv.gamerules[rule];
++                if (typeof gamerule === 'number' || typeof gamerule === 'string')
++                    return `${rule} is ${gamerule}`;
+                 return `${rule} is ${gamerule ? 'Enabled' : 'Disabled'} (${gamerule})`;
+             }
+         }
 diff --git a/dist/lib/modules/placeBlock.js b/dist/lib/modules/placeBlock.js
-index 936997f..f845d45 100644
+index 936997f..b303c67 100644
 --- a/dist/lib/modules/placeBlock.js
 +++ b/dist/lib/modules/placeBlock.js
-@@ -83,8 +83,13 @@ const server = (serv, { version }) => {
+@@ -83,8 +83,13 @@
                  const prop = states[i];
                  let value = baseData % prop.num_values;
                  baseData = Math.floor(baseData / prop.num_values);
@@ -62,7 +83,7 @@ index 936997f..f845d45 100644
                  }
                  data += offset * value;
                  offset *= prop.num_values;
-@@ -226,7 +231,7 @@ const player = function (player, serv, { version }) {
+@@ -226,7 +231,7 @@
                  axis: directionToAxis[direction],
                  facing: directionToFacing[Math.floor(angle / 90 + 0.5) & 0x3],
                  half,
@@ -71,7 +92,35 @@ index 936997f..f845d45 100644
              }
          }) ?? {};
          if (!blocks[id])
-@@ -278,6 +283,10 @@ const player = function (player, serv, { version }) {
+@@ -237,6 +242,13 @@
+         if (serv.isBlockAllowed && !serv.isBlockAllowed(placedPosition, id, { player, type: 'placeBlock' })) {
+             return;
+         }
++        // a door or a tall plant is two blocks: the lower half is placed and the upper half goes above it, from the same state.
++        // Without room above, nothing is placed.
++        const isTwoHalves = serv.supportFeature('theFlattening') && !!blocks[id].states?.some(state => state.name === 'half' && state.values?.includes('upper'));
++        const upperPosition = placedPosition.offset(0, 1, 0);
++        const lowerData = isTwoHalves ? serv.setBlockDataProperties(data, blocks[id].states, { half: 'lower' }) : data;
++        if (isTwoHalves && (await player.world.getBlock(upperPosition)).boundingBox !== 'empty')
++            return;
+         player.emit('blockPlaced', blocks[id]);
+         const sound = 'dig.' + soundGroupOf(blocks[id]);
+         serv.playSound(sound, player.world, placedPosition.offset(0.5, 0.5, 0.5), {
+@@ -251,8 +263,12 @@
+                 player.inventory.updateSlot(36 + player.heldItemSlot, heldItem);
+             }
+         }
+-        const stateId = serv.supportFeature('theFlattening') ? (blocks[id].minStateId + data) : (id << 4 | data);
++        const stateId = serv.supportFeature('theFlattening') ? (blocks[id].minStateId + lowerData) : (id << 4 | data);
+         player.setBlock(placedPosition, stateId);
++        if (isTwoHalves) {
++            const upperData = serv.setBlockDataProperties(lowerData, blocks[id].states, { half: 'upper' });
++            player.setBlock(upperPosition, blocks[id].minStateId + upperData);
++        }
+     });
+     let lastItemUse = 0;
+     player._client.on('use_item', async ({ hand = 0, rotation }) => {
+@@ -278,6 +294,10 @@
      });
  };
  exports.player = player;
@@ -86,7 +135,7 @@ diff --git a/dist/lib/modules/world.js b/dist/lib/modules/world.js
 index 908a111..eb17bc4 100644
 --- a/dist/lib/modules/world.js
 +++ b/dist/lib/modules/world.js
-@@ -148,9 +148,8 @@ const server = async function (serv, options) {
+@@ -148,9 +148,8 @@
              }
              if (!serv.time && serv.levelData?.DayTime)
                  serv.time = (0, levelDat_1.longArrayToNumber)(serv.levelData?.DayTime);
@@ -98,7 +147,7 @@ index 908a111..eb17bc4 100644
          }
          catch (err) {
              seed = newSeed;
-@@ -636,6 +635,46 @@ const server = async function (serv, options) {
+@@ -636,6 +635,46 @@
  };
  exports.server = server;
  const levelDatWriter = (serv, options) => {
@@ -145,7 +194,7 @@ index 908a111..eb17bc4 100644
      serv.writeLevelDat = async () => {
          const { worldFolder } = options;
          if (!worldFolder)
-@@ -666,7 +705,9 @@ const levelDatWriter = (serv, options) => {
+@@ -666,7 +705,9 @@
              time: serv.time,
              GameRules: serv.gamerules,
          };
@@ -156,3 +205,42 @@ index 908a111..eb17bc4 100644
          serv.levelData = {
              ...serv.levelData,
              ...newLevelDat
+diff --git a/dist/lib/modules/signs.js b/dist/lib/modules/signs.js
+index 484cf97..221b933 100644
+--- a/dist/lib/modules/signs.js
++++ b/dist/lib/modules/signs.js
+@@ -7,12 +7,13 @@
+     const oakWallSign = mcData.blocksByName.wall_sign;
+     serv.on('asap', () => {
+         if (serv.supportFeature('theFlattening')) {
+-            const placeHandler = ({ player, placedPosition, direction, properties }) => {
++            // a sign item places its standing or wall block; from 1.14 each wood has its own pair (oak_sign, oak_wall_sign, ...)
++            const placeHandler = (standing, wall) => ({ player, placedPosition, direction, properties }) => {
+                 if (direction === 0)
+                     return { id: -1, data: 0 };
+-                let block = oakSign;
++                let block = standing;
+                 if (direction !== 1) {
+-                    block = oakWallSign;
++                    block = wall;
+                     properties.facing = ['north', 'south', 'west', 'east'][direction - 2];
+                 }
+                 player._client.write('open_sign_entity', {
+@@ -22,11 +23,14 @@
+                 return { id: block.id, data };
+             };
+             if (serv.supportFeature('multiTypeSigns')) {
+-                const signTypes = ['oak_sign', 'spruce_sign', 'birch_sign', 'acacia_sign', 'jungle_sign', 'dark_oak_sign'];
+-                signTypes.forEach(type => serv.onItemPlace(type, placeHandler));
++                for (const wood of ['oak', 'spruce', 'birch', 'acacia', 'jungle', 'dark_oak']) {
++                    const standing = mcData.blocksByName[`${wood}_sign`];
++                    const wall = mcData.blocksByName[`${wood}_wall_sign`];
++                    serv.onItemPlace(`${wood}_sign`, placeHandler(standing, wall));
++                }
+             }
+             else {
+-                serv.onItemPlace('sign', placeHandler);
++                serv.onItemPlace('sign', placeHandler(oakSign, oakWallSign));
+             }
+         }
+         else {
