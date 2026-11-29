@@ -187,11 +187,11 @@ describe('read-only source inventory', () => {
     })
 
     it('skips an empty record whose local and central names are both directories, even though the names differ', async () => {
-      // Both names end in a slash, so the record is a directory under either reading: it is not matched, and the mismatch is still reported.
-      const report = await inventoryArchive(rawZip([{ name: 'x/', centralName: 'y/', data: '' }]), 'wolf')
+      // Both names end in a slash and would match the subject and count as nested archives if they were not skipped. The record is a directory under either reading, so it is skipped: nothing is matched, and only the mismatch is reported.
+      const report = await inventoryArchive(rawZip([{ name: 'wolf-a.jar/', centralName: 'wolf-b.jar/', data: '' }]), 'wolf')
       expect(report.matches).toEqual([])
       expect(report.unsearchedNestedArchives).toEqual([])
-      expect(report.anomalies).toEqual([{ kind: 'name-mismatch', resolvedName: 'x/', paths: ['x/', 'y/'] }])
+      expect(report.anomalies).toEqual([{ kind: 'name-mismatch', resolvedName: 'wolf-a.jar/', paths: ['wolf-a.jar/', 'wolf-b.jar/'] }])
     })
 
     it('keeps an empty directory that both names agree on out of the matches', async () => {
