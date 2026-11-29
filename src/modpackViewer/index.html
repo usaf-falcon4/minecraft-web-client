@@ -37,6 +37,35 @@
     .issues li { color: var(--waived); }
     .failures li { color: var(--fail); }
     .empty { padding: 40px; text-align: center; }
+    .graphics-demo { max-width: 1040px; margin: 0 auto; padding: 24px 20px 32px; }
+    .graphics-demo h2 { font-size: 24px; line-height: 1.2; margin: 0 0 10px; }
+    .demo-intro { max-width: 72ch; color: var(--muted); margin: 0 0 20px; }
+    .demo-stage { position: relative; overflow: hidden; background: var(--bg); touch-action: pan-y; cursor: ew-resize; }
+    .demo-stage canvas { display: block; width: 100%; aspect-ratio: 16 / 9; }
+    .demo-label { position: absolute; top: 14px; padding: 7px 10px; background: var(--bg); font-size: 12px; font-weight: 600; pointer-events: none; }
+    .demo-normal { left: 14px; }
+    .demo-traced { right: 14px; }
+    .demo-divider { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--text); pointer-events: none; }
+    .demo-grip { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 10px 13px; background: var(--bg); border: 1px solid var(--text); border-radius: 4px; font-size: 12px; }
+    .demo-controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 14px; }
+    .graphics-demo button { min-height: 44px; padding: 8px 14px; }
+    .graphics-demo button[aria-pressed="true"] { border-color: #58a6ff; }
+    .graphics-demo button:disabled { cursor: wait; opacity: .6; }
+    .graphics-demo :focus-visible { outline: 2px solid #58a6ff; outline-offset: 3px; }
+    .demo-slider-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
+    .demo-slider-row input { flex: 1 1 220px; min-width: 80px; min-height: 44px; accent-color: #58a6ff; }
+    .demo-slider-row output { min-width: 205px; font-variant-numeric: tabular-nums; }
+    .demo-status { min-height: 1.5em; color: var(--muted); }
+    .demo-notes { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 16px; max-width: 75ch; }
+    .demo-notes h3 { margin: 0 0 8px; font-size: 16px; }
+    .demo-notes p { color: var(--muted); margin: 8px 0; }
+    @media (max-width: 600px) {
+      .graphics-demo { padding: 20px 12px; }
+      .graphics-demo h2 { font-size: 21px; }
+      .demo-label { top: 8px; padding: 4px 6px; font-size: 10px; }
+      .demo-normal { left: 8px; } .demo-traced { right: 8px; }
+      .demo-slider-row output { width: 100%; }
+    }
   </style>
 </head>
 <body>

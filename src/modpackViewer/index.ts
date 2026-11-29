@@ -84,6 +84,7 @@ const findPackage = (source: ViewerSource, ref: string | null) => {
 
 let source: ViewerSource | undefined
 let activeScene: ObjectScene | undefined
+let disposeGraphicsDemo: (() => void) | undefined
 
 const header = (pkg?: ViewerPackage, extra?: Child) => h('header', {}, h('h1', {}, 'Modpack asset viewer'), h('span', { className: 'muted' }, source?.kind === 'file-system' ? 'local folder (read-only, no vanilla, no capture)' : 'dev server'), source && source.packages.length > 1 && (() => {
   const select = h('select', { onchange: (e: Event) => navigate({ package: (e.target as HTMLSelectElement).value }) }, h('option', { value: '' }, 'choose package…'), ...source.packages.map(p => h('option', { value: p.dir, ...p.dir === pkg?.dir ? { selected: true } : {} }, p.dir)))
@@ -482,6 +483,8 @@ const renderObject = async (pkg: ViewerPackage, objectId: string) => {
 }
 
 const route = async () => {
+  disposeGraphicsDemo?.()
+  disposeGraphicsDemo = undefined
   activeScene?.dispose()
   activeScene = undefined
   automation.state = 'loading'
@@ -498,6 +501,13 @@ const route = async () => {
   for (const key of params.keys()) params.delete(key)
   for (const [key, value] of current) params.set(key, value)
   try {
+    if (params.get('graphics-demo') === '1') {
+      automation.state = 'error'
+      automation.error = 'Graphics demo uses window.__graphicsDemo, separately from modpack capture.'
+      const { mountGraphicsDemo } = await import('./graphicsDemo')
+      disposeGraphicsDemo = mountGraphicsDemo(app)
+      return
+    }
     source ??= await connectDevServer()
     if (!source) {
       renderChooser('No dev server modpack endpoint found (start it with `pnpm start`).')
