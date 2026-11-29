@@ -22,11 +22,12 @@ export function compileMolang(expr) {
 /** Sign convention: the JSON rotation is negated on X and Y to reach the captured model space (Z matches). */
 export const AXIS_SIGN = [-1, -1, 1];
 
-/** Max absolute error per bone and channel, in captured units (degrees for rotation). */
+/** Max absolute error per bone and channel, in captured units (degrees for rotation). Rows with phase "blend" stay out of the steady max. */
 export function compareToSource(sourceAnim, capture, { timeScale = 1 / 20, offsetTicks = 0, rest = {} } = {}) {
   const report = {};
   for (const row of capture.ticks) {
     const t = (row.tick + offsetTicks) * timeScale;
+    const blend = row.phase === 'blend';
     for (const [bone, src] of Object.entries(sourceAnim.bones ?? {})) {
       const got = row.bones[bone];
       if (!got) continue;
@@ -40,14 +41,28 @@ export function compareToSource(sourceAnim, capture, { timeScale = 1 / 20, offse
           const actual = got[offset + i] * (ch === 'rotation' ? 180 / Math.PI : 1);
           const err = Math.abs(expected - actual);
           const key = bone + '.' + ch + '[' + i + ']';
-          const cur = (report[key] ??= { maxAbsError: 0, samples: 0 });
-          cur.maxAbsError = Math.max(cur.maxAbsError, err);
-          cur.samples++;
+          const cur = (report[key] ??= { maxAbsError: 0, samples: 0, firstBlend: null, blendMax: null, blendSamples: 0 });
+          if (blend) {
+            if (cur.firstBlend == null) cur.firstBlend = err;
+            cur.blendMax = Math.max(cur.blendMax ?? 0, err);
+            cur.blendSamples++;
+          } else {
+            cur.maxAbsError = Math.max(cur.maxAbsError, err);
+            cur.samples++;
+          }
         }
       }
     }
   }
   return report;
+}
+
+/** "no keyframes" when every channel is a vector or missing, so an empty comparison is not a pass. */
+export function keyframeReport(sourceAnim) {
+  for (const src of Object.values(sourceAnim?.bones ?? {})) {
+    if (Array.isArray(src.rotation) || Array.isArray(src.position)) return null;
+  }
+  return 'no keyframes';
 }
 
 /** Geometry rest rotations (degrees) per bone, read from the .geo.json: applied on top of the animation. */
@@ -69,6 +84,7 @@ export function fitOffset(sourceAnim, capture, { timeScale = 1 / 20, min = -6, m
         const f = compileMolang(src.rotation[i]);
         const xs = [], ys = [];
         for (const row of capture.ticks) {
+          if (row.phase === 'blend') continue;
           const g = row.bones[bone];
           if (!g) continue;
           xs.push(AXIS_SIGN[i] * f((row.tick + off) * timeScale));
@@ -77,6 +93,7 @@ export function fitOffset(sourceAnim, capture, { timeScale = 1 / 20, min = -6, m
         if (xs.length > 1) rs.push(pearson(xs, ys));
       }
     }
+    if (rs.length === 0) continue;
     const meanR = rs.reduce((a, b) => a + b, 0) / rs.length;
     if (meanR > best.meanR) best = { offsetTicks: Math.round(off * 100) / 100, meanR };
   }

@@ -1,0 +1,30 @@
+modLoader = "javafml"
+loaderVersion = "[43,)"
+license = "local spike, not for distribution"
+
+[[mods]]
+modId = "geckolibcapture"
+version = "0.1.0"
+displayName = "GeckoLib capture spike"
+description = "Records per-tick GeckoLib bone transforms for one entity (spike, local only)."
+
+[[dependencies.geckolibcapture]]
+modId = "forge"
+mandatory = true
+versionRange = "[43,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.geckolibcapture]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.19.2,1.20)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.geckolibcapture]]
+modId = "geckolib3"
+mandatory = true
+versionRange = "[3.1,4)"
+ordering = "NONE"
+side = "BOTH"

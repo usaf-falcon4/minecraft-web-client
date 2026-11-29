@@ -1,0 +1,32 @@
+buildscript {
+    repositories {
+        maven { url 'https://maven.minecraftforge.net/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:6.0.53'
+    }
+}
+apply plugin: 'net.minecraftforge.gradle'
+
+group = 'cap'
+version = project.mod_version
+base { archivesName = 'geckolib-capture' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+minecraft {
+    mappings channel: 'official', version: project.minecraft_version
+    runs {
+        client { workingDirectory project.file('run') }
+    }
+}
+repositories {
+    mavenCentral()
+}
+dependencies {
+    minecraft "net.minecraftforge:forge:${project.minecraft_version}-${project.forge_version}"
+    def geckoJar = findProperty('geckolibJar')
+    if (geckoJar == null) {
+        throw new GradleException('Pass -PgeckolibJar=/path/to/geckolib-forge-1.19-3.1.40.jar')
+    }
+    compileOnly fg.deobf(files(geckoJar))
+}

@@ -1,0 +1,20 @@
+{
+  "steps": [
+    {
+      "id": "bat-idle",
+      "entity": "geckolibcapture:bat_capture",
+      "clip": "animation.bat.idle",
+      "transitionTicks": 5,
+      "recordTicks": 200,
+      "fromClip": null
+    },
+    {
+      "id": "bat-spin",
+      "entity": "geckolibcapture:bat_capture",
+      "clip": "animation.bat.spin",
+      "transitionTicks": 5,
+      "recordTicks": 200,
+      "fromClip": "animation.bat.idle"
+    }
+  ]
+}
