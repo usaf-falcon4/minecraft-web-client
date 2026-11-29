@@ -2,6 +2,8 @@
 
 Guidance for AI coding agents (Claude Code, Codex, Cursor) working in this repository. `CLAUDE.md` imports this file; Codex and Cursor read it directly. Human contributors should start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
+Before changing code or project tooling, load [project-workflow](.agents/skills/project-workflow/SKILL.md). Its project-local `.worktrees/` location requirement is non-negotiable.
+
 ## Repository
 
 A Minecraft web client: TypeScript, React UI, three.js rendering through the `minecraft-renderer` package, bundled with rsbuild. Node 22 or newer, pnpm 10 (`packageManager` in `package.json`).
@@ -57,6 +59,7 @@ Canonical sources live in `.agents/`; `pnpm agents:sync` writes the copies each 
 
 | Skill | Use it for |
 |---|---|
+| `project-workflow` | Project-local worktrees, feature/task branches, meaningful tests, extensible code and logical commits |
 | `modpack-inspect-extract` | Choosing a batch, creating a job, inspecting and extracting, stop conditions |
 | `modpack-validate-build` | Reading reports, tiers, waivers, building packages |
 | `modpack-asset-viewer` | Library and object mode, what to look at per asset role, deterministic captures and texel parity |

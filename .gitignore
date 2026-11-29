@@ -27,3 +27,4 @@ src/react/npmReactComponents.ts
 docs/modpack-parity-spec/jobs/*/captures/*.png
 .env*.local
 .tmp/
+.worktrees/
