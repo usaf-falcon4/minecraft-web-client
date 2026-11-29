@@ -13,3 +13,18 @@ Generated jobs and disposable worlds belong in the configured working directorie
 ### Read-only vanilla or archive source inventory
 
 `pnpm modpipe source-inventory --jar <path-to-jar> --subject wolf` emits JSON to stdout with the archive SHA-256 and matching entry names and hashes. It writes or extracts no assets. Matching is case-insensitive and limited to a simple name. This is a discovery aid, not a complete object dependency graph: obfuscated Java, shared resources, generated models, animation, game state and events remain unknown. Follow normal frozen modpipe jobs for extracting pinned mod content; retain restricted evidence in ignored locations.
+
+Nested archives are not searched. A `.jar` or `.zip` entry is matched by its own name only; every one found is listed with its hash under `unsearchedNestedArchives`, so zero matches does not mean the subject is absent while that list has entries.
+
+Every entry is decompressed and checked against its stored size and CRC32, including entries that do not match. The command fails with a non-zero exit code if any check fails, an entry cannot be decompressed, or the central directory holds a different number of records than it declares. ZIP64 archives are supported, as are archives past 65535 entries whose 16-bit record count wrapped.
+
+`anomalies` lists records that need attention before extraction, under the names stored in the archive (`paths`) with the name JSZip-based extraction would give them (`resolvedName`):
+
+| `kind` | Meaning |
+|---|---|
+| `duplicate-name` | Several records have the same name; extraction keeps only one |
+| `colliding-name` | Different names resolve to the same name; extraction keeps only one |
+| `unsafe-name` | The name is rewritten on extraction, for example `../` or `./` segments |
+| `directory-with-data` | A record flagged as a directory carries data, which extraction drops; it is still matched and hashed here |
+
+Names that differ only by letter case are not reported here.

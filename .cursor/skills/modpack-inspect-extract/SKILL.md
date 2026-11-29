@@ -12,6 +12,8 @@ All bytes move through `pnpm modpipe`. You choose scope and read results; you ne
 
 For a read-only search of a vanilla client or other local JAR, run `pnpm modpipe source-inventory --jar "<path-to-jar>" --subject wolf`. It prints candidate entry paths, entry hashes and the archive hash as JSON; it extracts nothing. The subject is a simple case-insensitive name (letters, digits, `_`, `-`). Filename matches are not a complete dependency list: shared and obfuscated files, Java-generated geometry and animation, states and events remain unknown. Never infer parity from this inventory. For pinned modpack assets, continue through the frozen, hash-verified job workflow below; do not manually extract files.
 
+Nested `.jar` and `.zip` entries are not searched. They are listed under `unsearchedNestedArchives`; while that list has entries, zero matches does not show that the subject is absent. Report any `anomalies` (duplicate, colliding or rewritten names, directory records carrying data) with the result. A `Corrupted` error (CRC32, size, decompression or record count) means the archive cannot be trusted: stop and report it.
+
 ## 1. Find a container
 
 ```bash
