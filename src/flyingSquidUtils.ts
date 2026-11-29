@@ -1,6 +1,8 @@
 import * as crypto from 'crypto'
 import UUID from 'uuid-1345'
+import { setLoadingScreenStatus } from './appStatus'
 import { fsState } from './loadSave'
+import { showNotification } from './react/NotificationProvider'
 import { storePendingWrites } from './storageWrites'
 
 
@@ -75,9 +77,24 @@ export const saveServerInBackground = () => {
     console.warn('World save failed', err)
   })
 }
+let leaving = false
+/** True while the world is saved before leaving it. */
+export const isLeavingWorld = () => leaving
+
 export const disconnect = async () => {
   if (localServer) {
-    await saveServer()
+    leaving = true
+    // Saving takes many small steps. The game does not draw behind a loading screen, so the steps do not wait for frames
+    // (about 10 s instead of well under 1 s on a device that renders slowly).
+    setLoadingScreenStatus('Saving world')
+    try {
+      await saveServer()
+    } catch (err) {
+      leaving = false
+      setLoadingScreenStatus(undefined)
+      showNotification('Could not save the world', err.message, true)
+      throw err
+    }
     void localServer.quit() // todo investigate we should await
   }
   window.history.replaceState({}, '', `${window.location.pathname}`) // remove qs
