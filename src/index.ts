@@ -70,6 +70,7 @@ import { ConnectPeerOptions, connectToPeer } from './localServerMultiplayer'
 import CustomChannelClient from './customClient'
 import { registerServiceWorker } from './serviceWorker'
 import { appStatusState, quickDevReconnect } from './react/AppStatusProvider'
+import { beginConnectAttempt, endConnectAttempt } from './core/connectAttempt'
 
 import { fsState } from './loadSave'
 import { loadInMemorySave } from './react/SingleplayerProvider'
@@ -185,6 +186,11 @@ const shouldWaitForChunks = (singleplayer: boolean) => {
 
 export async function connect (connectOptions: ConnectOptions) {
   if (miscUiState.gameLoaded) return
+  // one attempt at a time: a second one would start another server or bot in the same world
+  if (!beginConnectAttempt()) {
+    console.warn('[connect] ignored, a connect attempt is already loading')
+    return
+  }
 
   if (sessionStorage.delayLoadUntilFocus) {
     await new Promise(resolve => {
@@ -257,6 +263,8 @@ export async function connect (connectOptions: ConnectOptions) {
   let bot!: typeof __type_bot
   const handleSessionEnd = (wasKicked = false) => {
     if (ended) return
+    // cleared before any reconnect below, so the reconnect is not refused as a second attempt
+    endConnectAttempt()
     loadingTimerState.loading = false
     const { alwaysReconnect } = appQueryParams
     if ((!wasKicked && miscUiState.appConfig?.allowAutoConnect && appQueryParams.autoConnect && lastConnectOptions.hadWorldLoaded) || (alwaysReconnect)) {
@@ -1009,6 +1017,7 @@ export async function connect (connectOptions: ConnectOptions) {
       }, 600)
 
       miscUiState.gameLoaded = true
+      endConnectAttempt()
       miscUiState.loadedServerIndex = connectOptions.serverIndex ?? ''
       customEvents.emit('gameLoaded')
 
