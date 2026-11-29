@@ -198,15 +198,14 @@ index 936997f..e929641 100644
  const directionToAxis = ['y', 'y', 'z', 'z', 'x', 'x'];
  const directionToFacing = ['south', 'west', 'north', 'east',];
 diff --git a/dist/lib/modules/signs.js b/dist/lib/modules/signs.js
-index 484cf97..9a2c7d8 100644
+index 484cf97..9ebb44c 100644
 --- a/dist/lib/modules/signs.js
 +++ b/dist/lib/modules/signs.js
-@@ -7,12 +7,29 @@ const server = (serv, { version }) => {
+@@ -7,12 +7,13 @@
      const oakWallSign = mcData.blocksByName.wall_sign;
      serv.on('asap', () => {
          if (serv.supportFeature('theFlattening')) {
 -            const placeHandler = ({ player, placedPosition, direction, properties }) => {
-+            // a sign item places its standing or wall block; from 1.14 each wood has its own pair (oak_sign, oak_wall_sign, ...)
 +            // a sign item places its standing or wall block; from 1.14 each wood has its own pair (oak_sign, oak_wall_sign, ...)
 +            const placeHandler = (standing, wall) => ({ player, placedPosition, direction, properties }) => {
                  if (direction === 0)
@@ -216,14 +215,13 @@ index 484cf97..9a2c7d8 100644
                  if (direction !== 1) {
 -                    block = oakWallSign;
 +                    block = wall;
-+                    properties.facing = ['north', 'south', 'west', 'east'][direction - 2];
-+                }
-+                player._client.write('open_sign_entity', {
-+                    location: placedPosition
-+                });
-+                const data = serv.setBlockDataProperties(block.defaultState - block.minStateId, block.states, properties);
-+                return { id: block.id, data };
-+            };
+                     properties.facing = ['north', 'south', 'west', 'east'][direction - 2];
+                 }
+                 player._client.write('open_sign_entity', {
+@@ -21,12 +22,38 @@
+                 const data = serv.setBlockDataProperties(block.defaultState - block.minStateId, block.states, properties);
+                 return { id: block.id, data };
+             };
 +            // a hanging sign hangs from the block above it: a click on the underside (direction 0) is its ceiling, a click on the top is no place for it
 +            const hangingPlaceHandler = (ceiling, wall) => ({ player, placedPosition, direction, properties }) => {
 +                if (direction === 1)
@@ -231,12 +229,16 @@ index 484cf97..9a2c7d8 100644
 +                let block = ceiling;
 +                if (direction !== 0) {
 +                    block = wall;
-                     properties.facing = ['north', 'south', 'west', 'east'][direction - 2];
-                 }
-                 player._client.write('open_sign_entity', {
-@@ -22,11 +39,20 @@ const server = (serv, { version }) => {
-                 return { id: block.id, data };
-             };
++                    // the sign hangs from the wall it is clicked on by its two sides, so it turns along that wall: a click on a north or south face gives east or west
++                    const alongWall = direction <= 3 ? ['east', 'west'] : ['north', 'south'];
++                    properties.facing = alongWall.includes(properties.facing) ? properties.facing : alongWall[0];
++                }
++                player._client.write('open_sign_entity', {
++                    location: placedPosition
++                });
++                const data = serv.setBlockDataProperties(block.defaultState - block.minStateId, block.states, properties);
++                return { id: block.id, data };
++            };
              if (serv.supportFeature('multiTypeSigns')) {
 -                const signTypes = ['oak_sign', 'spruce_sign', 'birch_sign', 'acacia_sign', 'jungle_sign', 'dark_oak_sign'];
 -                signTypes.forEach(type => serv.onItemPlace(type, placeHandler));

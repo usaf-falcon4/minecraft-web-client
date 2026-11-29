@@ -83,24 +83,32 @@ describe('blocks placed on the built-in server', () => {
       for (const item of serv.mcData.itemsArray) {
         const block = serv.mcData.blocksByName[item.name]
         if (!block?.states?.length) continue
+        // a hanging sign hangs from a ceiling (direction 0) or sits on a wall (direction 2); on a block's top it is not placed
+        const directions = item.name.endsWith('hanging_sign') ? [0, 2] : [1]
         // Values the click handler can ask for, away from water and in it.
-        for (const facing of ['south', 'west', 'north', 'east']) {
-          for (const half of ['top', 'bottom']) {
-            for (const [rotation, axis, waterlogged] of [[0, 'x', false], [7, 'y', true], [15, 'z', false]] as const) {
-              const properties = { rotation, facing, half, axis, waterlogged }
-              const { id: placedId, data } = serv.placeItem({ item: { type: item.id }, properties, direction: 1, player: { _client: { write () {} } } })
-              // a hanging sign is not placed on the top of a block, so there is no state to check
-              if (placedId === -1) continue
-              const state = block.minStateId + data
-              if (state < block.minStateId || state > block.maxStateId) {
-                wrong.add(`${item.name}: another block`)
-                continue
-              }
-              const placed = Block.fromStateId(state, 0).getProperties()
-              for (const { name, values } of block.states) {
-                const asked = properties[name]
-                if (asked === undefined || (values && !values.includes(String(asked)))) continue
-                if (String(placed[name]) !== String(asked)) wrong.add(`${item.name}: ${name}`)
+        for (const direction of directions) {
+          for (const facing of ['south', 'west', 'north', 'east']) {
+            for (const half of ['top', 'bottom']) {
+              for (const [rotation, axis, waterlogged] of [[0, 'x', false], [7, 'y', true], [15, 'z', false]] as const) {
+                const properties = { rotation, facing, half, axis, waterlogged }
+                // a wall hanging sign's facing comes from the wall it is clicked on, not from the requested value
+                const { id: placedId, data } = serv.placeItem({ item: { type: item.id }, properties, direction, player: { _client: { write () {} } } })
+                if (placedId === -1) continue
+                // the wall click places the wall block, whose states are its own
+                const placedBlock = direction === 2 ? serv.mcData.blocksByName[item.name.replace('hanging_sign', 'wall_hanging_sign')] : block
+                const state = placedBlock.minStateId + data
+                if (state < placedBlock.minStateId || state > placedBlock.maxStateId) {
+                  wrong.add(`${item.name}: another block`)
+                  continue
+                }
+                const placed = Block.fromStateId(state, 0).getProperties()
+                for (const { name, values } of placedBlock.states) {
+                  const asked = properties[name]
+                  if (asked === undefined || (values && !values.includes(String(asked)))) continue
+                  // a wall hanging sign is turned by the wall it is clicked on, so its requested facing does not hold
+                  if (name === 'facing' && direction === 2 && item.name.endsWith('hanging_sign')) continue
+                  if (String(placed[name]) !== String(asked)) wrong.add(`${item.name}: ${name}`)
+                }
               }
             }
           }
@@ -157,11 +165,18 @@ describe('blocks placed on the built-in server', () => {
         expect(block.name).toBe(`${wood}_hanging_sign`)
       })
 
-      it(`places the ${wood} hanging sign on a wall on ${version}`, async () => {
-        const [{ block }] = await clickOnGround(version, `${wood}_hanging_sign`, { direction: 2 })
-        expect(block.name).toBe(`${wood}_wall_hanging_sign`)
-        expect(block.getProperties().facing).toBe('north')
-      })
+      // the sign hangs from the wall it was clicked on: its two sides are the blocks across from each other along the wall
+      for (const [direction, side] of [[2, 'north'], [3, 'south'], [4, 'west'], [5, 'east']] as const) {
+        it(`hangs the ${wood} hanging sign on the wall clicked on the ${side} face on ${version}`, async () => {
+          const [{ position, block }] = await clickOnGround(version, `${wood}_hanging_sign`, { direction })
+          expect(block.name).toBe(`${wood}_wall_hanging_sign`)
+          const facing = block.getProperties().facing as string
+          // a sign clicked on a north or south face is turned east or west, and the reverse
+          expect(['north', 'south'].includes(side) ? ['east', 'west'] : ['north', 'south']).toContain(facing)
+          const sides = ['east', 'west'].includes(facing) ? [position.offset(0, 0, 1), position.offset(0, 0, -1)] : [position.offset(1, 0, 0), position.offset(-1, 0, 0)]
+          expect(sides).toContainEqual(new Vec3(0, 63, 0))
+        })
+      }
 
       it(`places no ${wood} hanging sign on the top of a block on ${version}`, async () => {
         expect(await clickOnGround(version, `${wood}_hanging_sign`, { direction: 1 })).toEqual([])
