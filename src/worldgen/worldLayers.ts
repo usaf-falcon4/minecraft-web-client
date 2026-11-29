@@ -178,7 +178,8 @@ const resolveLayers = async ({ worldFolder, readOnly }: LayerWorld, deps: LayerS
   const record = dir === undefined ? undefined : await readInTurn(dir)
   if (record) {
     // A record exists, so no tab is writing one now: any temporary manifest here was left by a crash.
-    await sweepTemporaries(fs, dir!)
+    // A read-only world is never written, so its files stay as they are.
+    if (!readOnly) await sweepTemporaries(fs, dir!)
     return loadRecorded(dir!, record, deps)
   }
 

@@ -296,6 +296,15 @@ describe('a world keeps the datapack layers it was made with', () => {
     expect(await (await open({ extra: 'pack-B' })).layers()).toEqual(['vanilla', 'pack-A'])
   })
 
+  it('keeps a temporary manifest in a read-only world and still loads the record', async () => {
+    await (await open({ extra: 'pack-A' })).layers()
+    const stale = path.join(world, 'mc-worldgen', 'manifest.json.k3j9x2.tmp')
+    fs.writeFileSync(stale, '{"schema":1,')
+
+    expect(await (await open({ extra: 'pack-B', readOnly: true })).layers()).toEqual(['vanilla', 'pack-A'])
+    expect(fs.existsSync(stale)).toBe(true)
+  })
+
   it('stops generating when a half written manifest cannot be removed', async () => {
     const stuck = await open({ extra: 'pack-A', fsOverride: { rename: halfRename, async unlink () { throw new Error('locked') } } })
 
