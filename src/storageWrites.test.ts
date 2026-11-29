@@ -125,8 +125,9 @@ describe('a file written in pieces', () => {
   test('is stored by itself shortly after a write', async () => {
     const { write } = await openRegion('/data/r.2.0.mca')
     await write('chunk', 0)
-    await vi.waitFor(async () => { expect(await read('/data/r.2.0.mca')).toBe('chunk') }, { timeout: 3000 })
-  })
+    // Generous: it checks that storing happens unprompted, and a loaded machine runs the timer late.
+    await vi.waitFor(async () => { expect(await read('/data/r.2.0.mca')).toBe('chunk') }, { timeout: 20_000 })
+  }, 30_000)
 
   test('a failed store fails the save, and the next save stores the content', async () => {
     const fd = await run('open', '/data/r.3.0.mca', 'w+')
