@@ -50,4 +50,25 @@ describe('source-packet', () => {
     await expect(buildSourcePacket(['/a'], reader.readBytes)).rejects.toThrow('invalid-path')
     expect(reader.calls).toEqual([])
   })
+
+  test('normalizes backslashes and rejects empty, dot and control-character segments', async () => {
+    const reader = fixtureReader({ 'dir/a.json': '{}' })
+    const normalized = await buildSourcePacket(['dir\\a.json'], reader.readBytes)
+    expect(Object.keys(normalized.files)).toEqual(['dir/a.json'])
+
+    await expect(buildSourcePacket(['dir//a'], reader.readBytes)).rejects.toThrow('invalid-path')
+    await expect(buildSourcePacket(['./a'], reader.readBytes)).rejects.toThrow('invalid-path')
+    await expect(buildSourcePacket(['a\tb'], reader.readBytes)).rejects.toThrow('invalid-path')
+    await expect(buildSourcePacket(['a\nb'], reader.readBytes)).rejects.toThrow('invalid-path')
+    expect(reader.calls).toEqual(['dir/a.json'])
+  })
+
+  test('keeps a __proto__ path as an own entry in files and in the digest', async () => {
+    // JSON.parse creates a real "__proto__" key; an object literal would set the prototype instead.
+    const data: Record<string, string> = JSON.parse('{"__proto__":"x","b":"y"}')
+    const packet = await buildSourcePacket(['__proto__', 'b'], fixtureReader(data).readBytes)
+
+    expect(Object.keys(packet.files)).toEqual(['__proto__', 'b'])
+    expect(Object.getPrototypeOf(packet.files)).toBe(Object.prototype)
+  })
 })

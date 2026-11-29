@@ -19,7 +19,9 @@ const sha256 = (bytes: Uint8Array | string) => createHash('sha256').update(bytes
  */
 export function normalizeSourcePath (input: string): string {
   const path = input.replaceAll('\\', '/')
-  if (path === '' || path.startsWith('/') || /^[A-Za-z]:/.test(path)) {
+  // Control characters (including tab and newline) would make the sorted manifest ambiguous.
+  const hasControl = [...path].some(ch => ch.codePointAt(0)! < 0x20 || ch.codePointAt(0) === 0x7F)
+  if (path === '' || path.startsWith('/') || /^[A-Za-z]:/.test(path) || hasControl) {
     throw new Error(`invalid-path:${input}`)
   }
   const segments = path.split('/')
@@ -46,11 +48,11 @@ export async function buildSourcePacket (
 
   const sorted = [...normalized].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))
   const digests = await Promise.all(sorted.map(async path => sha256(await readBytes(path))))
-  const files: Record<string, SourceFileDigest> = {}
-  for (const [index, path] of sorted.entries()) {
-    files[path] = digests[index]
-  }
+  // Object.fromEntries defines own properties, so a path such as "__proto__" is kept.
+  const files: Record<string, SourceFileDigest> = Object.fromEntries(
+    sorted.map((path, index) => [path, digests[index]]),
+  )
 
-  const manifest = sorted.map(path => `${path}\t${files[path]}\n`).join('')
+  const manifest = sorted.map((path, index) => `${path}\t${digests[index]}\n`).join('')
   return { files, digest: sha256(manifest) }
 }
