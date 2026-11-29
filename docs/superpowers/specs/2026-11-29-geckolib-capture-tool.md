@@ -1,0 +1,103 @@
+# GeckoLib capture tool: spec and plan
+
+Status: proposed. Needs explicit approval before any code is written (new tool, repo rule: vet new tools first).
+Owner: parity authority, with the modpipe judge for acceptance. Entry: this document. Priority context: docs/superpowers/PROJECT-ORDER.md, P1 reference work (R2, F6) and the GeckoLib animation batch.
+
+## 1. Problem
+
+The GeckoLib animation batch can record static facts from the JSON files, but runtime behavior is unknown-tier. Bat and bike clip lengths cannot be derived from files (they have constant vectors and Molang, no keyframe times). Acceptance for animated assets needs a reference capture of what the running game actually plays. No existing tool captures GeckoLib keyframes from a running Forge 1.19.2 client (checked GitHub, Modrinth, Forge and GeckoLib forums; see the chat log).
+
+## 2. Goal
+
+A repeatable tool that, on the pinned Create 1.19.2 client, records per-tick bone transforms for a GeckoLib entity and writes them as reference data (JSON) that modpipe and the judge can check. Output is evidence, not a model.
+
+Non-goals: rendering, editing animations, changing game behavior, anything that alters gameplay or writes to the CurseForge instance.
+
+## 3. Feasibility (checked)
+
+GeckoLib 3.1.40 (in the pack) exposes at runtime:
+- `software.bernie.geckolib3.geo.render.built.GeoBone`: `getRotationX/Y/Z`, `getPositionX/Y/Z`, `getScaleX`, name.
+- `software.bernie.geckolib3.model.AnimatedGeoModel`: `setLivingAnimations`, `setCustomAnimations`, `codeAnimations`, `getAnimationProcessor`, `getCurrentTick`.
+
+So a client-side hook after animation processing can read every bone without reflection. Risks: the mod must load in the 97-mod pack (testable in the spike); the Java build needs ForgeGradle for 1.19.2 (not yet set up).
+
+## 4. Tool choice per step
+
+Use the best tool for each step, not one tool for everything.
+
+| Step | Tool | Why |
+|---|---|---|
+| Build the mod jar | CLI: ForgeGradle (Gradle wrapper), JDK 17 (installed) | Only way to produce a Forge jar. |
+| Confirm API names and signatures | CLI: `javap` on the pinned GeckoLib jar | Ground truth for the pinned version. |
+| Find prior art | Web: GitHub search, Forge/GeckoLib forums | Done once; re-check per version. |
+| Reference code to borrow | GitHub: GeckoLib (MIT-style, check license), Json Entity Animation (Gaming32), MobRig (NeoForge, ideas only) | Borrow patterns, not whole files; record license and source commit. |
+| Launch and play the client | Desktop: PowerShell helpers in minecraft-desktop-control, launch args | Already verified; computer-use tools are not attached here. |
+| Check the output | CLI: modpipe dossier/validate, bbmodel_validate_animations via MCP | Existing gates. |
+| Look at a model or clip | MCP: bbmodel tools (headless, stdio) | Verified working after restart. |
+| Blockbench playback (optional) | Desktop Blockbench plus GeckoLib Animation Utils plugin | Only if headless render is not enough. |
+
+Rule: prefer CLI for anything that must be repeated or checked; MCP for model inspection; web/GitHub for research; desktop only when no CLI or MCP path exists.
+
+## 5. Design
+
+### 5.1 Components
+1. **Spike mod** (`geckolib-capture`, Forge 1.19.2, client-side): one hook that logs bone rotations and positions per tick for one entity type, to a JSON-lines file in the game directory. Options (keep the entity selectable by a config key).
+2. **Recorder format** (`capture-v1`): one JSON object per tick: `{tick, entityId, entityType, bones: {name: [rx, ry, rz, px, py, pz, sx]}, clip: <name or null>}`. Units recorded as in GeckoLib (degrees for rotation, model units for position). A header line names the GeckoLib version and the pack's sha256.
+3. **Converter** (CLI, Node or TypeScript under scripts/modpipe): reads capture-v1, groups ticks by clip, and emits keyframe JSON in GeckoLib's format so the judge can compare with the source animation file.
+4. **Comparator** (modpipe check): compares captured keyframes with the source animation file's values at the same times, within a stated tolerance, and records the result in the dossier evidence.
+
+### 5.2 Where it hooks
+- Client side, after `AnimatedGeoModel.codeAnimations`/animation processing for the target entity, read `GeoBone` values. Exact hook point is confirmed in the spike (Forge event or the model render path).
+- No change to gameplay state; read-only.
+
+### 5.3 Data handling
+- Captures contain game state only, no accounts or personal data. Stored under a gitignored location (for example `docs/modpack-parity-spec/reference-capture/**`, which is ignored for PNGs; add JSON captures to the same ignored tree or `.modpack-work/captures/`).
+- Commit only the derived dossier evidence (hashes and counts), never raw captures, per the rights rules.
+
+## 6. Plan (milestones, each with a test and a stop condition)
+
+**M0. Approval and vetting** (no code). Approver: user. Record: name, maintainer (this repo), dependencies (Forge 43.4, GeckoLib 3.1.40, ForgeGradle), why no existing tool fits (section 1). Stop: no approval.
+
+**M1. Spike (one entity, log only).**
+- Build the mod with ForgeGradle; load it in the pack; spawn or find one GeckoLib entity (bat or bike); log bone rotations for 5 seconds.
+- Test: log has at least 80 ticks, each with the same bone names as `javap` shows; one bone's rotation changes over time when the entity animates.
+- Stop: mod does not load in the pack, or GeoBone values are constant. Then re-plan (for example a different hook).
+
+**M2. Capture format and converter.**
+- Define capture-v1 schema (JSON schema file next to the converter).
+- Test (unit): converter on a synthetic capture reproduces known keyframes; schema rejects missing fields.
+
+**M3. Compare against the source file.**
+- For bat and bike: capture the clips, convert, compare against the file's keyframes where they exist, and against the captured values as the new evidence.
+- Test: comparator reports match/mismatch per bone per clip; a deliberately altered capture is flagged.
+
+**M4. Feed back into modpipe.**
+- Dossier entries for bat and bike get evidence kind `capture` with the capture's hash; lengths come from the capture, not from guessing.
+- Test: `modpipe dossier check` accepts the entries only with capture evidence; the job re-runs `validate`, then `review rerun` and a separate judge.
+
+**M5. Repeat.** Capture the other animated entities in the batch (botarium, creeper, extendedrendererentity), then expand the batch.
+
+## 7. Acceptance
+
+- The judge (separate agent) signs off M3 and M4 on a clean re-run.
+- Every recorded clip length traces to a capture hash, not to a guess.
+- No change to the CurseForge instance; the mod jar is not committed.
+- Exact checks stay at 100%; unknown-tier items stay listed.
+
+## 8. Risks and mitigations
+
+| Risk | Mitigation |
+|---|---|
+| Mod fails to load in the 97-mod pack | Spike on the pinned pack first (M1). |
+| GeoBone values are not updated by the hook point | Try the animation processor or render hook; confirm in M1. |
+| Capture misses clips the game never plays | Record the triggers that play the clip; mark un-triggered clips as unknown. |
+| ForgeGradle setup fails offline | Use the cached Gradle distribution; record the setup in the spec. |
+| Licensing of borrowed code | Borrow patterns only, record source and license; no copied files without review. |
+
+## 9. Decisions needed from you
+
+1. Approve the spike (M1) as a new tool.
+2. Confirm the entity to capture first: bat (has four clips) or bike.
+3. Confirm that capture data may stay local and only derived evidence is committed.
+
+Until 1 is approved, nothing below M0 is started.
