@@ -351,8 +351,8 @@
     },
     {
       "path": "reference-capture/verify_handoff.py",
-      "bytes": 3992,
-      "sha256": "b27a4dcb598fd046e5a0be7d53024f7375a16805d10a5efdabf3f5988799fe48"
+      "bytes": 4240,
+      "sha256": "01a7e481354c924e0a34fe9431f19f40bd222670c2a5fb44cfb61563339f7c89"
     },
     {
       "path": "reference-capture/voltz/capture.py",
@@ -416,8 +416,8 @@
     },
     {
       "path": "REFERENCE_CAPTURE_HANDOFF.md",
-      "bytes": 11899,
-      "sha256": "736429e179ce7bc6070cd537ad599e7138dcaa8c84327866a4e05e7b2253f96a"
+      "bytes": 12292,
+      "sha256": "f25a8badb31ef41aebeed59a7d1e4e096cbc23fb0545a0798c51768bfa7367f0"
     },
     {
       "path": "REFERENCE_CATALOG.md",

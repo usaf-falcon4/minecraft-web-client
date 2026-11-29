@@ -56,7 +56,7 @@ The first three assignments can run independently with separate output directori
 
 Before packaging, the two exporters were rerun against the retained disposable runs. All nine regenerated files matched the supplied files byte for byte. This checks the extraction process independently of a second gameplay run.
 
-Run from the repository root using Python 3.11 or newer. The first command checks every package file against the manifest and the ZIP. The second also verifies the two installed packs and regenerates the historical and control observations in memory. A subsequent real launch can change `logs/latest.log` or `options.txt`, which the second check reports as a changed source.
+Run from the repository root using Python 3.11 or newer. The first command checks that the [manifest](evidence/deliverable-manifest.json) lists every file under `docs/modpack-parity-spec` apart from itself, `__pycache__` folders and the local render PNGs. Files under `docs/superpowers` belong to the package only when the manifest lists them, so other documents there are ignored. Every listed file must match its recorded size and SHA-256, and the ZIP must hold exactly the listed files and the manifest with identical bytes. The second also verifies the two installed packs and regenerates the historical and control observations in memory. A subsequent real launch can change `logs/latest.log` or `options.txt`, which the second check reports as a changed source.
 
 ```powershell
 python docs/modpack-parity-spec/reference-capture/verify_handoff.py --archive .zip/modpack-parity-spec.zip
