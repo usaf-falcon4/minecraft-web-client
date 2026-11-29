@@ -1,6 +1,7 @@
 // Durable content identity registry (F1). Identities are logical strings; unknown IDs are reported as
-// unknown and never substituted with a vanilla or other placeholder. Registration is all-or-nothing and
-// each handle releases only the entries its owner added.
+// unknown and never substituted with a vanilla or other placeholder. Registration is all-or-nothing.
+// Every registration gets its own token, so a handle removes only the entries it added, even when the
+// same owner registers more than once. Aliases whose target disappears are removed, never rebound.
 
 import { createAliasIndex } from './aliasIndex'
 
@@ -15,8 +16,9 @@ export type ContentRegistry = {
 }
 
 export function createContentRegistry (): ContentRegistry {
-  const owners = new Map<string, string>() // canonical id → ownerId
+  const owners = new Map<string, { ownerId: string; token: number }>() // canonical id → registration
   const aliases = createAliasIndex()
+  let nextToken = 1
 
   return {
     register (ownerId, ids, aliasMap) {
@@ -24,7 +26,9 @@ export function createContentRegistry (): ContentRegistry {
 
       const batch = new Set<string>()
       for (const id of ids) {
-        if (id === '' || batch.has(id) || owners.has(id)) throw new Error(`id-conflict:${id}`)
+        if (id === '' || batch.has(id) || owners.has(id) || aliases.get(id)) {
+          throw new Error(`id-conflict:${id}`)
+        }
         batch.add(id)
       }
 
@@ -35,9 +39,10 @@ export function createContentRegistry (): ContentRegistry {
         if (!batch.has(target) && !owners.has(target)) throw new Error(`alias-target-missing:${target}`)
       }
 
-      // Validation passed: commit.
-      for (const id of ids) owners.set(id, ownerId)
-      for (const [alias, target] of Object.entries(aliasMap)) aliases.set(alias, { target, ownerId })
+      // Validation passed: commit under one token for this registration.
+      const token = nextToken++
+      for (const id of ids) owners.set(id, { ownerId, token })
+      for (const [alias, target] of Object.entries(aliasMap)) aliases.set(alias, { target, token })
 
       let released = false
       return {
@@ -45,10 +50,11 @@ export function createContentRegistry (): ContentRegistry {
         async release () {
           if (!released) {
             released = true
-            for (const [id, owner] of owners) {
-              if (owner === ownerId) owners.delete(id)
+            for (const [id, registration] of owners) {
+              if (registration.token === token) owners.delete(id)
             }
-            aliases.removeOwner(ownerId)
+            aliases.removeToken(token)
+            aliases.removeDangling(target => owners.has(target))
           }
 
         },

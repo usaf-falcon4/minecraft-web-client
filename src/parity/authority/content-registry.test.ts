@@ -44,4 +44,36 @@ describe('content-registry', () => {
 
     expect(() => registry.register('test:mod-b', ['test:copper-a'], {})).toThrow('id-conflict')
   })
+
+  test('rejects an ID that collides with an existing alias and leaves the alias intact', () => {
+    const registry = createContentRegistry()
+    registry.register('test:mod-a', ['test:copper-a'], { 'test:copper': 'test:copper-a' })
+
+    expect(() => registry.register('test:mod-b', ['test:copper'], {})).toThrow('id-conflict')
+    expect(registry.resolve('test:copper')).toEqual({ id: 'test:copper-a', known: true })
+    expect(registry.list()).toEqual(['test:copper-a'])
+  })
+
+  test('an alias into another owner’s content is removed, not rebound, when that target is released', async () => {
+    const registry = createContentRegistry()
+    const handleA = registry.register('test:mod-a', ['test:copper-a'], {})
+    registry.register('test:mod-b', ['test:x'], { 'test:alias': 'test:copper-a' })
+
+    await handleA.release()
+    expect(registry.resolve('test:alias')).toEqual({ id: 'test:alias', known: false })
+
+    registry.register('test:mod-c', ['test:copper-a'], {})
+    expect(registry.resolve('test:alias')).toEqual({ id: 'test:alias', known: false })
+  })
+
+  test('two registrations by one owner are released independently, and a stale handle leaves the other intact', async () => {
+    const registry = createContentRegistry()
+    const first = registry.register('test:mod-a', ['test:copper-a'], {})
+    registry.register('test:mod-a', ['test:copper-b'], {})
+
+    await first.release()
+    await first.release()
+
+    expect(registry.list()).toEqual(['test:copper-b'])
+  })
 })
