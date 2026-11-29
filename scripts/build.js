@@ -53,6 +53,8 @@ exports.getSwAdditionalEntries = (distDir = 'dist') => {
         'mesher.js',
         'manifest.json',
         'worldSaveWorker.js',
+        // entry script of the worldgen workers (content hashed name); the chunks it imports are under static/
+        'worldgen-worker.*.js',
         `textures/entity/squid/squid.png`,
         'sounds.js',
         // everything but not .map
