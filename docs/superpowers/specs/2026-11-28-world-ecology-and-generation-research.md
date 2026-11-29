@@ -34,6 +34,10 @@ Keep three systems separate:
 
 Share habitat/context queries, not one undifferentiated random callback. A static tree is not an animal spawn; a placed NPC/structure population is not necessarily a naturally respawning mob.
 
+### Existing S7 service ownership
+
+The [shared-simulation S7 plan](../plans/2026-11-28-shared-simulation-gates.md#task-s7-make-generation-loot-and-creatures-reference-driven) already owns the proposed `src/parity/simulation/worldGeneration.ts`, `creatureScheduler.ts`, reference world scenarios and world/creature tests, exposing `runWorldFixture` and `generationPolicy`. W0–W4 refine and extend that service contract; they do not authorize parallel replacements. W1 surface/underground providers adapt into S7 world generation; W2 supplies population/behavior providers behind the S7 creature scheduler. W0 supplies shared policy queries. Preserve `rewriteExisting: false`, reference trace semantics and existing consumers. Before dispatch, record one S7 interface owner and the exact provider/adapter write sets; any necessary contract revision updates consumers/tests through a serialized prerequisite. The new folder names below are proposed provider boundaries, not a second authoritative scheduler.
+
 ## Content knowledge and rule ownership
 
 Each admitted definition carries source artifact/config hashes, Minecraft/mod profile, logical ID, required capability providers, references, supported modes and evidence status. No modern defaults may silently fill missing legacy values.

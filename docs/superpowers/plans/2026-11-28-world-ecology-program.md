@@ -15,6 +15,7 @@
 - New terrain follows its recorded seed/version/rule digest; old chunks/player edits are not regenerated on toggle/config changes.
 - Hard spatial denies precede density weights; generation, spawn, movement and player-edit operations have separate policies.
 - Two active independent projects maximum; one owner for shared registry, schemas, saves, generator interfaces and policy revision rules.
+- Existing shared-simulation S7 owns `worldGeneration.ts`, `creatureScheduler.ts`, `runWorldFixture`, `generationPolicy` and their consumers/tests. W0–W4 refine this contract through adapters/providers, never competing generation/population authorities. Before dispatch, record the S7 owner, provider write sets and preserved contract version; serialize any interface change and verify all consumers, including `rewriteExisting: false`.
 - Each project gets dedicated orchestrator/milestone/task branches, state/review evidence and its own accepted-project minor checkpoint; partial batches are reported accurately.
 
 ## W0 — World-policy registry and geofences
