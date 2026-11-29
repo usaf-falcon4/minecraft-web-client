@@ -160,3 +160,5 @@ For each image, retain effective settings and actual output dimensions. For each
 - **Still to choose:** exact artistic style, representative minimum devices, acceptable minimum sustained FPS, resource-pack/PBR scope, and whether tracing is primarily gameplay or photo mode.
 - **Initial audit boundary:** the settings catalog and phased production program are proposals. The initial audit changed no game behavior; the subsequent isolated demo and its actual implementation status are recorded in [demo.md](demo.md) and [the project dossier](project/README.md).
 
+
+Animation and weather parity follow-up: [research and delivery sequence](animation-weather-parity.md).
