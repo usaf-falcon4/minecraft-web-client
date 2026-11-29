@@ -60,6 +60,8 @@ const params = new URLSearchParams(location.search)
 const navigate = (next: Record<string, string | undefined>) => {
   const query = new URLSearchParams()
   for (const [key, value] of Object.entries(next)) if (value) query.set(key, value)
+  // Stay in the library: a page with neither parameter opens the graphics demo.
+  if (!query.has('package')) query.set('library', '1')
   history.pushState(undefined, '', `?${query.toString()}`)
   route()
 }

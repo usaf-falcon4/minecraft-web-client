@@ -4,8 +4,9 @@ export const viewerUrl = ({ packageRef, objectId, port = 3000 }: { packageRef?: 
   const params = new URLSearchParams()
   if (packageRef) params.set('package', packageRef)
   if (objectId) params.set('object', objectId)
-  const query = params.toString()
-  return `http://localhost:${port}/asset-viewer.html${query ? `?${query}` : ''}`
+  // A page with neither `package` nor `library` opens the graphics demo.
+  if (!packageRef) params.set('library', '1')
+  return `http://localhost:${port}/asset-viewer.html?${params.toString()}`
 }
 
 export const openUrl = (url: string) => {

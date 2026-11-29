@@ -11,9 +11,11 @@ The viewer renders through the game's own code path (`minecraft-renderer`'s `ren
 ## Start it
 
 ```bash
-pnpm start          # or pnpm dev-rsbuild; the viewer is at http://localhost:3000/asset-viewer.html
+pnpm start          # or pnpm dev-rsbuild; the viewer is at http://localhost:3000/asset-viewer.html?library=1
 pnpm modpipe view --package <id@ver> [--object <canonicalId>] [--open]   # prints (and opens) the URL
 ```
+
+Keep `?library=1` (or `?package=…`) in the address: with neither, the page opens the graphics comparison demo.
 
 Without a dev server, the page offers "Open package folder…" (File System Access API). That mode is read-only, can't resolve `minecraft:` vanilla references and can't save captures.
 

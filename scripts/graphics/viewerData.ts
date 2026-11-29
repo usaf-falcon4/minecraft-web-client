@@ -137,10 +137,12 @@ const send = (res: ServerResponse, status: number, body: unknown) => {
 export const graphicsViewerMiddleware = () => {
   let active = 0
   return (req: IncomingMessage, res: ServerResponse, next: () => void) => {
-    if (!req.url?.startsWith('/__graphics/') && !/^\/textures\/(?:1\.21\.4\/)?entity\//.test(req.url ?? '')) return next()
+    const graphics = req.url?.startsWith('/__graphics/') ?? false
+    if (!graphics && !/^\/textures\/(?:1\.21\.4\/)?entity\//.test(req.url ?? '')) return next()
     if (req.method !== 'GET') { send(res, 405, { error: 'GET required' }); return }
-    if ((req.url?.length ?? 0) > 512 || active >= 8) { send(res, 429, { error: 'Graphics request limit exceeded' }); return }
-    active++
+    // The game loads entity textures in bursts through the same dev server, so only the graphics endpoints are limited.
+    if ((req.url?.length ?? 0) > 512 || (graphics && active >= 8)) { send(res, 429, { error: 'Graphics request limit exceeded' }); return }
+    if (graphics) active++
     void (async () => {
       try {
         const pathname = decodeURIComponent(new URL(req.url!, 'http://localhost').pathname)
@@ -158,7 +160,10 @@ export const graphicsViewerMiddleware = () => {
           if (!/^[a-zA-Z0-9_/-]+\.png$/.test(relative) || relative.split('/').includes('..')) throw new Error('Invalid texture path')
           const root = path.resolve(dist, 'other-textures/latest/entity')
           const file = path.resolve(root, relative)
-          if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || fs.statSync(file).size > 4 * 1024 * 1024) throw new Error('Entity texture unavailable')
+          if (!file.startsWith(root + path.sep)) throw new Error('Invalid texture path')
+          // Not one of ours: the server behind this middleware may still have it.
+          if (!fs.existsSync(file)) { next(); return }
+          if (fs.statSync(file).size > 4 * 1024 * 1024) throw new Error('Entity texture unavailable')
           res.statusCode = 200
           res.setHeader('Content-Type', 'image/png')
           res.end(await fs.promises.readFile(file))
@@ -167,7 +172,9 @@ export const graphicsViewerMiddleware = () => {
         send(res, 404, { error: 'Unknown graphics endpoint' })
       } catch (error) {
         send(res, 422, { error: error instanceof Error ? error.message : String(error) })
-      } finally { active-- }
+      } finally {
+        if (graphics) active--
+      }
     })()
   }
 }
