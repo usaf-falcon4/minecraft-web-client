@@ -1,0 +1,73 @@
+diff --git a/src/region.js b/src/region.js
+index 67e76495..74518248 100644
+--- a/src/region.js
++++ b/src/region.js
+@@ -141,8 +141,10 @@ class RegionFile {
+   }
+ 
+   async write (x, z, nbtData) {
+-    this.q = this.q.then(() => this._write(x, z, nbtData))
+-    await this.q
++    const written = this.q.then(() => this._write(x, z, nbtData))
++    // the next write waits for this one but does not inherit its failure
++    this.q = written.catch(() => {})
++    await written
+   }
+ 
+   /* write a chunk at (x,z) with length bytes of data to disk */
+@@ -169,10 +171,10 @@ class RegionFile {
+     } else {
+       /* we need to allocate new sectors */
+ 
+-      /* mark the sectors previously used for this chunk as free */
+-      for (let i = 0; i < sectorsAllocated; ++i) {
+-        this.sectorFree[sectorNumber + i] = true
+-      }
++      /* the sectors this chunk uses now are freed only once the offset table points to the new copy: a write that fails
++       * on the way leaves the old copy readable, and no other chunk takes its place */
++      const oldSector = sectorNumber
++      const oldSectorsInFile = oldSector >= 2 && oldSector + sectorsAllocated <= this.sectorFree.length
+ 
+       /* scan for a free space large enough to store this chunk */
+       let runStart = this.sectorFree.indexOf(true)
+@@ -196,11 +198,12 @@ class RegionFile {
+         RegionFile.debug('SAVE ' + x + ', ' + z + ', ' + length + ' reuse')
+         /* we found a free space large enough */
+         sectorNumber = runStart
+-        await this.setOffset(x, z, (sectorNumber << 8) | sectorsNeeded)
++        await this.writeChunk(sectorNumber, data, length)
++        /* taken before the offset is written: if that fails half way, nothing else may use these sectors */
+         for (let i = 0; i < sectorsNeeded; ++i) {
+           this.sectorFree[sectorNumber + i] = false
+         }
+-        await this.writeChunk(sectorNumber, data, length)
++        await this.setOffset(x, z, (sectorNumber << 8) | sectorsNeeded)
+       } else {
+         /*
+          * no free space large enough found -- we need to grow the
+@@ -219,6 +222,12 @@ class RegionFile {
+         await this.writeChunk(sectorNumber, data, length)
+         await this.setOffset(x, z, (sectorNumber << 8) | sectorsNeeded)
+       }
++
++      if (oldSectorsInFile) {
++        for (let i = 0; i < sectorsAllocated; ++i) {
++          this.sectorFree[oldSector + i] = true
++        }
++      }
+     }
+     await this.setTimestamp(x, z, Math.floor(Date.now() / 1000))
+     RegionFile.debug('FINISH SAVE ' + x + ', ' + z + ', ' + length)
+@@ -246,10 +255,11 @@ class RegionFile {
+   }
+ 
+   async setOffset (x, z, offset) {
+-    this.offsets[x + z * 32] = offset
+     const buffer = Buffer.alloc(4)
+     buffer.writeInt32BE(offset, 0)
+     await this.file.write(buffer, 0, buffer.length, (x + z * 32) * 4)
++    // only now: if the write fails, the chunk is still where it was
++    this.offsets[x + z * 32] = offset
+   }
+ 
+   async setTimestamp (x, z, value) {

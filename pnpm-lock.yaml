@@ -39,6 +39,9 @@ patchedDependencies:
   prismarine-block@1.23.0:
     hash: 76fee5dc3eec1b73222e596fe4d432cddb4cb136c356e2467a13d88eb651b1ef
     path: patches/prismarine-block@1.23.0.patch
+  prismarine-provider-anvil@2.13.0:
+    hash: a565bcd8d6826d3c1ada2d62a96571f76eeb5c2c76e9b4a53c92c6febad2ee4a
+    path: patches/prismarine-provider-anvil@2.13.0.patch
   prismarine-world@3.6.3:
     hash: 321612a7af1a80862258e5b8b5e5a8e8a50fdfbb1893c8cb30558498cb127a23
     path: patches/prismarine-world@3.6.3.patch
@@ -193,7 +196,7 @@ importers:
         version: 6.1.1
       prismarine-provider-anvil:
         specifier: github:zardoy/prismarine-provider-anvil#everything
-        version: https://codeload.github.com/zardoy/prismarine-provider-anvil/tar.gz/c4c47c0ffcc6cebcc85a414d73b1795cbfa2c6b9
+        version: https://codeload.github.com/zardoy/prismarine-provider-anvil/tar.gz/c4c47c0ffcc6cebcc85a414d73b1795cbfa2c6b9(patch_hash=a565bcd8d6826d3c1ada2d62a96571f76eeb5c2c76e9b4a53c92c6febad2ee4a)
       prosemirror-example-setup:
         specifier: ^1.2.2
         version: 1.2.3
@@ -11473,7 +11476,7 @@ snapshots:
       prismarine-entity: 2.5.0
       prismarine-item: 1.18.0
       prismarine-nbt: 2.8.0
-      prismarine-provider-anvil: https://codeload.github.com/zardoy/prismarine-provider-anvil/tar.gz/c4c47c0ffcc6cebcc85a414d73b1795cbfa2c6b9
+      prismarine-provider-anvil: https://codeload.github.com/zardoy/prismarine-provider-anvil/tar.gz/c4c47c0ffcc6cebcc85a414d73b1795cbfa2c6b9(patch_hash=a565bcd8d6826d3c1ada2d62a96571f76eeb5c2c76e9b4a53c92c6febad2ee4a)
       prismarine-windows: 2.9.0
       prismarine-world: https://codeload.github.com/zardoy/prismarine-world/tar.gz/ab2146c9933eef3247c3f64446de4ccc2c484c7c(patch_hash=321612a7af1a80862258e5b8b5e5a8e8a50fdfbb1893c8cb30558498cb127a23)
       rambda: 9.4.2
@@ -11509,7 +11512,7 @@ snapshots:
       prismarine-entity: 2.5.0
       prismarine-item: 1.18.0
       prismarine-nbt: 2.8.0
-      prismarine-provider-anvil: https://codeload.github.com/zardoy/prismarine-provider-anvil/tar.gz/c4c47c0ffcc6cebcc85a414d73b1795cbfa2c6b9
+      prismarine-provider-anvil: https://codeload.github.com/zardoy/prismarine-provider-anvil/tar.gz/c4c47c0ffcc6cebcc85a414d73b1795cbfa2c6b9(patch_hash=a565bcd8d6826d3c1ada2d62a96571f76eeb5c2c76e9b4a53c92c6febad2ee4a)
       prismarine-windows: 2.9.0
       prismarine-world: https://codeload.github.com/zardoy/prismarine-world/tar.gz/ab2146c9933eef3247c3f64446de4ccc2c484c7c(patch_hash=321612a7af1a80862258e5b8b5e5a8e8a50fdfbb1893c8cb30558498cb127a23)
       rambda: 9.4.2
@@ -15409,7 +15412,7 @@ snapshots:
       prismarine-nbt: 2.8.0
       vec3: 0.1.10
 
-  prismarine-provider-anvil@https://codeload.github.com/zardoy/prismarine-provider-anvil/tar.gz/c4c47c0ffcc6cebcc85a414d73b1795cbfa2c6b9:
+  prismarine-provider-anvil@https://codeload.github.com/zardoy/prismarine-provider-anvil/tar.gz/c4c47c0ffcc6cebcc85a414d73b1795cbfa2c6b9(patch_hash=a565bcd8d6826d3c1ada2d62a96571f76eeb5c2c76e9b4a53c92c6febad2ee4a):
     dependencies:
       prismarine-block: https://codeload.github.com/zardoy/prismarine-block/tar.gz/401a296892fbde312ade34685fdc2db3d31668ad(patch_hash=76fee5dc3eec1b73222e596fe4d432cddb4cb136c356e2467a13d88eb651b1ef)
       prismarine-chunk: https://codeload.github.com/zardoy/prismarine-chunk/tar.gz/136e6db9bef0ef7bafc3a7cd37b17cce12d4c826
