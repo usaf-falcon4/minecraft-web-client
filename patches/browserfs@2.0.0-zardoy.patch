@@ -1,0 +1,52 @@
+diff --git a/dist/browserfs.mjs b/dist/browserfs.mjs
+index c661c1447d9851c7c0598b93141a0eb5263f5e65..a05ebc4c307e2eebdc3b077b6d7f3bede06e9318 100644
+--- a/dist/browserfs.mjs
++++ b/dist/browserfs.mjs
+@@ -7399,9 +7399,6 @@ var AsyncKeyValueFileSystem = class extends BaseFileSystem {
+     };
+     const processInodeAndListings = (p) => {
+       this.findINodeAndDirListing(tx, p, (e, node, dirList) => {
+-        if (!node.toStats().hasAccess(2 /* WRITE */, cred)) {
+-          throw ApiError.EACCES(p);
+-        }
+         if (e) {
+           if (!errorOccurred) {
+             errorOccurred = true;
+@@ -7410,6 +7407,9 @@ var AsyncKeyValueFileSystem = class extends BaseFileSystem {
+             });
+           }
+         } else {
++          if (!node.toStats().hasAccess(2 /* WRITE */, cred)) {
++            throw ApiError.EACCES(p);
++          }
+           inodes[p] = node;
+           lists[p] = dirList;
+           theOleSwitcharoo();
+@@ -7697,10 +7697,10 @@ var AsyncKeyValueFileSystem = class extends BaseFileSystem {
+       return cb(ApiError.EEXIST(p));
+     }
+     this.findINodeAndDirListing(tx, parentDir, (e, parentNode, dirListing) => {
+-      if (!parentNode.toStats().hasAccess(2 /* WRITE */, cred)) {
+-        cb(ApiError.EACCES(p));
+-      }
+       if (noErrorTx(e, tx, cb)) {
++        if (!parentNode.toStats().hasAccess(2 /* WRITE */, cred)) {
++          cb(ApiError.EACCES(p));
++        }
+         if (dirListing[fname]) {
+           tx.abort(() => {
+             cb(ApiError.EEXIST(p));
+@@ -7741,10 +7741,10 @@ var AsyncKeyValueFileSystem = class extends BaseFileSystem {
+     }
+     const tx = this.store.beginTransaction("readwrite"), parent = dirname(p), fileName = basename(p);
+     this.findINodeAndDirListing(tx, parent, (e, parentNode, parentListing) => {
+-      if (!parentNode.toStats().hasAccess(2 /* WRITE */, cred)) {
+-        cb(ApiError.EACCES(p));
+-      }
+       if (noErrorTx(e, tx, cb)) {
++        if (!parentNode.toStats().hasAccess(2 /* WRITE */, cred)) {
++          cb(ApiError.EACCES(p));
++        }
+         if (!parentListing[fileName]) {
+           tx.abort(() => {
+             cb(ApiError.ENOENT(p));
