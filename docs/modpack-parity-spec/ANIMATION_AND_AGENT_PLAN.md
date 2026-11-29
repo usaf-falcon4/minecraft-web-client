@@ -112,4 +112,4 @@ The integrator checks ownership, diffs/provenance, interfaces, relevant tests an
 
 ## Research supplement (2026-11-28)
 
-See [animation, assets and weather parity](../graphics-research/animation-weather-parity.md) for verified coverage, version-specific sources, reference fixtures and the proposed delivery sequence.
+See [animation, assets and weather parity](../graphics-research/animation-weather-parity.md) (repository only, not included in the research package) for verified coverage, version-specific sources, reference fixtures and the proposed delivery sequence.

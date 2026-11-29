@@ -13,6 +13,27 @@ HERE = Path(__file__).resolve().parent
 RESEARCH = HERE.parent
 DOCS = RESEARCH.parent
 MANIFEST = RESEARCH / "evidence/deliverable-manifest.json"
+# The package's documents under docs/superpowers. Pinned here so that regenerating the manifest
+# cannot drop one.
+REQUIRED_SUPERPOWERS = (
+    "plans/2026-11-28-assets-animation-and-tester.md",
+    "plans/2026-11-28-authority-and-worlds.md",
+    "plans/2026-11-28-component-dispatch-index.json",
+    "plans/2026-11-28-content-and-integrations.md",
+    "plans/2026-11-28-extension-contracts.md",
+    "plans/2026-11-28-functional-cases.json",
+    "plans/2026-11-28-functional-review.md",
+    "plans/2026-11-28-modpack-extension-program.md",
+    "plans/2026-11-28-packages-offline-lifecycle.md",
+    "plans/2026-11-28-plan-self-review.md",
+    "plans/2026-11-28-program-task-map.json",
+    "plans/2026-11-28-reference-and-capabilities.md",
+    "plans/2026-11-28-shared-simulation-gates.md",
+    "plans/2026-11-28-task-dispatch-index.json",
+    "plans/2026-11-28-verification-release-extension.md",
+    "plans/planning-verification.json",
+    "specs/2026-11-28-offline-modpack-extension-design.md",
+)
 
 
 def fingerprint(path):
@@ -43,13 +64,14 @@ def is_package_file(path):
 
 def verify_package(archive):
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    # Every research file must be listed. Other work shares docs/superpowers, so only the
-    # documents the manifest lists from that folder belong to the package.
+    # Every research file and pinned document must be listed. Other work shares docs/superpowers,
+    # so further documents there belong to the package only when the manifest lists them.
     required = {f.resolve() for f in RESEARCH.rglob("*") if is_package_file(f) and not is_local_render(f)}
+    required |= {(DOCS / "superpowers" / name).resolve() for name in REQUIRED_SUPERPOWERS}
     seen = {MANIFEST.resolve()}
     for row in manifest["files"]:
         path = (RESEARCH / row["path"]).resolve()
-        listable = path in required or path.is_relative_to(DOCS / "superpowers") and is_package_file(path)
+        listable = is_package_file(path) and (path in required or path.is_relative_to(DOCS / "superpowers"))
         check(listable and path not in seen, f"Unexpected, duplicate or missing path {row['path']}")
         seen.add(path)
         check(path.stat().st_size == row["bytes"] and fingerprint(path) == row["sha256"],

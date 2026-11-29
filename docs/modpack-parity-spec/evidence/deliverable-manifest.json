@@ -11,8 +11,8 @@
     },
     {
       "path": "ANIMATION_AND_AGENT_PLAN.md",
-      "bytes": 13908,
-      "sha256": "83229536ea23007884fa12d8466628b58a3bbc01867520ff22a3907a1cd72f21"
+      "bytes": 13964,
+      "sha256": "d53c75a87137aaf2bef940ff6e20247d7ee7b256e40d76f4d189b4b29e66e067"
     },
     {
       "path": "CONFIDENCE_AND_GATES.md",
@@ -351,8 +351,8 @@
     },
     {
       "path": "reference-capture/verify_handoff.py",
-      "bytes": 4240,
-      "sha256": "01a7e481354c924e0a34fe9431f19f40bd222670c2a5fb44cfb61563339f7c89"
+      "bytes": 5354,
+      "sha256": "779f91186f4b14bc73c8821826131089e0d29202623057e4a2b5343812ecf0eb"
     },
     {
       "path": "reference-capture/voltz/capture.py",
@@ -416,8 +416,8 @@
     },
     {
       "path": "REFERENCE_CAPTURE_HANDOFF.md",
-      "bytes": 12292,
-      "sha256": "f25a8badb31ef41aebeed59a7d1e4e096cbc23fb0545a0798c51768bfa7367f0"
+      "bytes": 12389,
+      "sha256": "2f883417b69003f8c020b48d54daa95e7788ad42d2d6d1cbfcb6c526ad5c673c"
     },
     {
       "path": "REFERENCE_CATALOG.md",
