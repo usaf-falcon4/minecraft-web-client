@@ -13,17 +13,19 @@ describe('seeds from the server library', () => {
     }
   })
 
-  it('reads a small 64-bit seed like the same number', () => {
-    for (const seed of [0, 42, -42]) {
-      expect(toSeedNumber(BigInt(seed))).toBe(toSeedNumber(seed))
-      expect(classicSeed(BigInt(seed))).toBe(seed)
+  it('builds OpenCraft worlds made since the upgrade from the same number as when they were made', () => {
+    // Typed seeds, small or large, were hashed as text.
+    for (const seed of [123n, -42n, 99_162_322n, 8_091_867_987_493_326_313n]) {
+      expect(legacySeed(seed)).toBeUndefined()
+      expect(toSeedNumber(seed)).toBe(toSeedNumber(String(seed)))
     }
+    expect(toSeedNumber(0n)).toBe(0)
   })
 
-  it('leaves large new seeds as they were handled', () => {
-    const large = 8_091_867_987_493_326_313n
-    expect(legacySeed(large)).toBeUndefined()
-    expect(toSeedNumber(large)).toBe(toSeedNumber(String(large)))
+  it('gives Classic a 32-bit seed as typed, and the high word of a longer one', () => {
+    for (const seed of [0, 42, -42]) expect(classicSeed(BigInt(seed))).toBe(seed)
+    // A saved Java world stored as [high, low] was built from `high`.
+    expect(classicSeed((-77n << 32n) | 12_345n)).toBe(-77)
   })
 })
 
@@ -32,6 +34,7 @@ describe('which saved worlds stay Classic', () => {
     expect(keepsClassicTerrain('default', old(7), 'noise')).toBe(true)
     expect(keepsClassicTerrain('largeBiomes', old(7), 'noise')).toBe(true)
     expect(keepsClassicTerrain('default', 7n, 'empty')).toBe(true)
+    expect(keepsClassicTerrain('default', 0n, 'noise')).toBe(true)
   })
 
   it('leaves vanilla-like, empty, flat and other known worlds alone', () => {

@@ -30,9 +30,10 @@ export const legacySeed = (seed: unknown) => {
 
 /** Turns a text or number seed into a 32-bit number. */
 export const toSeedNumber = (seed: unknown) => {
-  // The server library hands over every seed as a bigint. Ones that fit in 32 bits mean the same as the number did.
+  // Older saves come back as `n << 32`, or as 0. Any other bigint is hashed as text below: worlds made since the
+  // server library switched to bigints were built that way.
   if (typeof seed === 'bigint') {
-    const old = legacySeed(seed) ?? (seed === BigInt.asIntN(32, seed) ? Number(seed) : undefined)
+    const old = seed === 0n ? 0 : legacySeed(seed)
     if (old !== undefined) return old
   }
   if (typeof seed === 'number' && Number.isFinite(seed)) return int32(Math.trunc(seed))
