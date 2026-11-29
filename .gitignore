@@ -30,6 +30,7 @@ docs/modpack-parity-spec/reference-capture/**/*.png
 .env*.local
 .tmp/
 .worktrees/
+.comms-data/
 
 # playwright
 /test-results/

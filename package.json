@@ -3,6 +3,9 @@
   "version": "0.0.0-dev",
   "description": "A minecraft client running in a browser",
   "scripts": {
+    "comms:start": "node --import tsx services/comms/index.ts",
+    "comms:test": "node --import tsx --test services/comms/domain.test.ts services/comms/media.test.ts services/comms/server.test.ts",
+    "comms:typecheck": "tsc -p services/comms/tsconfig.json",
     "dev-rsbuild": "rsbuild dev",
     "dev-proxy": "node server.js",
     "p2p-relay": "node scripts/p2pRelayServer.mjs",
