@@ -441,10 +441,11 @@ const pretendServer = (version = '1.18.2') => {
     spawnObject (_type: number, _world: unknown, _position: Vec3, { itemId, itemCount }: { itemId: number, itemCount: number }) {
       dropped.push({ itemId, itemCount })
     },
-    initEntity (type: string, entityType: number, _world: unknown, position: Vec3) {
+    initEntity (type: string, entityType: number, world: unknown, position: Vec3) {
       const entity: any = new EventEmitter()
       Object.assign(entity, {
         id: ++serv.entityMaxId,
+        world,
         type,
         entityType,
         position,
@@ -545,6 +546,33 @@ describe('alongside the server library', () => {
     expect(entity.ai).toBeUndefined()
     entity.position.set(30.5, 64, 30.5)
     expect(player.position).toEqual(new Vec3(0.5, 64, 0.5))
+  })
+
+  it('leaves creatures outside the overworld to the library', () => {
+    const { serv, mcData, life } = setUp()
+    const entity = serv.initEntity('mob', mcData.entitiesByName.zombie.id, {}, new Vec3(4.5, 64, 4.5))
+    entity.name = 'zombie'
+    entity.ai = { kind: 'melee' }
+    life.adoptStranger(entity)
+    expect(entity.openCraftMob).toBeUndefined()
+    expect(entity.ai).toEqual({ kind: 'melee' })
+  })
+
+  it('lets a spawner\'s creature go when everyone is far away, but keeps a summoned one', () => {
+    const { serv, mcData, life, player } = setUp()
+    const adopt = () => {
+      const entity = serv.initEntity('mob', mcData.entitiesByName.zombie.id, serv.overworld, new Vec3(4.5, 64, 4.5))
+      entity.name = 'zombie'
+      life.adoptStranger(entity)
+      return entity
+    }
+    const summoned = adopt()
+    const spawned = adopt()
+    spawned.spawnerKey = 'overworld:1,2,3'
+    player.position = new Vec3(500.5, 64, 500.5)
+    life.tick()
+    expect(spawned.openCraftMob.dead).toBe(true)
+    expect(summoned.openCraftMob.dead).toBe(false)
   })
 })
 

@@ -274,7 +274,8 @@ export class Life {
 
   /** Eggs and /summon make bare entities. This turns the ones we know into real creatures. */
   adoptStranger (entity: any) {
-    if (entity.openCraftMob || entity.type !== 'mob') return
+    // Our creatures only live in the overworld. Elsewhere the server library goes on running them.
+    if (entity.openCraftMob || entity.type !== 'mob' || entity.world !== this.serv.overworld) return
     const def = creatureForEntity(entity.name)
     if (!def) return
     const mob = this.adopt(entity, def, { keep: true })
@@ -686,7 +687,8 @@ export class Life {
       if (d2 < nearest) nearest = d2
     }
     mob.age++
-    if (!mob.keep) {
+    // A spawner block marks its creatures just after they appear. They come and go like wild ones, so they do not pile up.
+    if (!mob.keep || (mob.entity.spawnerKey && !mob.follow)) {
       if (nearest > DESPAWN_RANGE * DESPAWN_RANGE || (mob.team === 'monster' && nearest > 48 * 48 && mob.age > 20 * 90 && this.random() < 0.002)) {
         this.remove(mob)
         return
