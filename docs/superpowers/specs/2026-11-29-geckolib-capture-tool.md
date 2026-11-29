@@ -109,3 +109,13 @@ Until 1 is approved, nothing below M0 is started.
 - Finding: the GeckoLib jar contains example entities (BikeEntity, TestEntity, ExtendedRendererEntity and others) but no bat entity class, and the pack's registry export has no GeckoLib entity types. So bat.animation and bike.animation are not played by any entity in this pack.
 - Ruling: the spike mod registers its own GeckoLib bat entity that plays the pack's bat.animation with its geometry. The captured motion is then the same file played through GeckoLib in-game. Consequence: the capture tests the file-to-motion path, not a shipped in-pack entity; this must be stated in every evidence record.
 - Capture location: .tmp/geckolib-capture/ for the spike project; captures under .data/geckolib-captures/ (gitignored).
+
+## 11. M1 result (spike, 2026-11-29)
+
+- Build: ForgeGradle 6.0.53 with Gradle 8.5 and JDK 17. Packaging must use `reobfJar`, not `jar`, or Forge fails at registry time with NoSuchMethodError.
+- TLS: this network runs Norton SSL scanning. The build trusts the local Norton root through a private copy of the JDK trust store at `.tmp/geckolib-capture/trust/`. Verification is not disabled.
+- Load: mod loads in the 97-mod pack (99 mods loaded). Entity registers as `geckolibcapture:bat_capture`, and `/summon` works in the reference world.
+- Capture: `.data/geckolib-captures/animation.bat.fly.jsonl`, 473 per-tick lines, sha256 `f02c03f0f679aac8d65d762dbac4b67e40377c1f70a23cffc8ad6780cf711526`. Bone names come from the pinned GeckoLib bat geometry. Bone values change over time (for example `rightLeg`, `main`, `head`).
+- Scope note (from section 10): this is the pack's `bat.animation` played through GeckoLib on a spike entity, not a shipped in-pack entity. Every evidence record must say so.
+- M1 criteria met: at least 80 ticks, bone names match, one bone changes over time.
+- Open: M2 (converter and schema), M3 (comparison to the source file), M4 (dossier feed).

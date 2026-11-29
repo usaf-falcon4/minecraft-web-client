@@ -35,3 +35,6 @@ docs/modpack-parity-spec/reference-capture/**/*.png
 /test-results/
 /playwright-report/
 /benchmark.txt
+
+# Local reference captures (GeckoLib runtime data, not committed)
+.data/
