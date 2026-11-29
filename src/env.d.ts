@@ -23,8 +23,6 @@ declare namespace NodeJS {
 
     // Build internals
     GITHUB_REPOSITORY?: string
-    VERCEL_GIT_REPO_OWNER?: string
-    VERCEL_GIT_REPO_SLUG?: string
 
     // UI
     MAIN_MENU_LINKS?: string

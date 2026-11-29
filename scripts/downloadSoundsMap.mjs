@@ -7,7 +7,4 @@ fetch(url).then(res => res.text()).then(data => {
   }
   fs.mkdirSync('./generated', { recursive: true })
   fs.writeFileSync('./generated/sounds.js', data, 'utf8')
-  if (fs.existsSync('.vercel/output/static/')) {
-    fs.writeFileSync('.vercel/output/static/sounds.js', data, 'utf8')
-  }
 })

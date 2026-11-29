@@ -91,7 +91,6 @@ exports.getSwAdditionalEntries = (distDir = 'dist') => {
 
 exports.moveStorybookFiles = () => {
     fsExtra.moveSync('storybook-static', 'dist/storybook', { overwrite: true, })
-    fsExtra.copySync('dist/storybook', '.vercel/output/static/storybook')
 }
 
 exports.getSwFilesSize = () => {
