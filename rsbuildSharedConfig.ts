@@ -3,6 +3,7 @@ import { pluginNodePolyfill } from '@rsbuild/plugin-node-polyfill';
 import { pluginReact } from '@rsbuild/plugin-react';
 import path from 'path'
 import fs from 'fs'
+import YAML from 'yaml'
 
 const physicsUtilSrcRoot = path.join(__dirname, 'node_modules/@nxg-org/mineflayer-physics-util/src')
 
@@ -88,8 +89,9 @@ export const appAndRendererSharedConfig = () => defineConfig({
     ],
     tools: {
         rspack (config, helpers) {
-            const packageJson = JSON.parse(fs.readFileSync(path.join(__dirname, './package.json'), 'utf8'))
-            const hasFileProtocol = Object.values(packageJson.pnpm.overrides).some((dep) => (dep as string).startsWith('file:'))
+            // pnpm 10 reads its settings from pnpm-workspace.yaml, not the pnpm field of package.json
+            const workspace = YAML.parse(fs.readFileSync(path.join(__dirname, './pnpm-workspace.yaml'), 'utf8')) ?? {}
+            const hasFileProtocol = Object.values(workspace.overrides ?? {}).some((dep) => (dep as string).startsWith('file:'))
             if (hasFileProtocol) {
                 // enable node_modules watching
                 config.watchOptions.ignored = /\.git/
