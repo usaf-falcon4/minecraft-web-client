@@ -1,6 +1,7 @@
 // The built-in server turns a click with a block item into a state number. A value the block does not allow (the
 // click's `bottom` for a door, whose halves are `upper` and `lower`) must not move that number: the player got the
-// block before the door in the list (a bamboo sign for an oak door facing north), or a door facing another way.
+// block before the door in the list (a bamboo sign for an oak door facing north), or a door facing another way. A
+// requested `false` must count too: coral placed on dry land was waterlogged, its default.
 import { EventEmitter } from 'events'
 import MinecraftData from 'minecraft-data'
 import PrismarineBlock from 'prismarine-block'
@@ -34,11 +35,11 @@ describe('blocks placed on the built-in server', () => {
       for (const item of serv.mcData.itemsArray) {
         const block = serv.mcData.blocksByName[item.name]
         if (!block?.states?.length) continue
-        // Every value the click handler can ask for.
+        // Values the click handler can ask for, away from water and in it.
         for (const facing of ['south', 'west', 'north', 'east']) {
           for (const half of ['top', 'bottom']) {
-            for (const axis of ['x', 'y', 'z']) {
-              const properties = { rotation: 15, facing, half, axis, waterlogged: true }
+            for (const [rotation, axis, waterlogged] of [[0, 'x', false], [7, 'y', true], [15, 'z', false]] as const) {
+              const properties = { rotation, facing, half, axis, waterlogged }
               const { data } = serv.placeItem({ item: { type: item.id }, properties })
               const state = block.minStateId + data
               if (state < block.minStateId || state > block.maxStateId) {
