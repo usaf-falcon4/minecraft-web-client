@@ -1,0 +1,203 @@
+{
+  "scenarioId": "agent-society-m1-v3",
+  "schemaVersion": 1,
+  "contractVersion": 3,
+  "frozenAt": "2026-11-28",
+  "seeding": {
+    "mode": "deterministic_ids_in_args",
+    "note": "All create operations pass explicit ids matching this file. Host must accept id args on create ops for M1."
+  },
+  "seats": [
+    { "seatId": "seat-a", "username": "Ada", "citizenId": "11111111-1111-4111-8111-111111111111" },
+    { "seatId": "seat-b", "username": "Ben", "citizenId": "22222222-2222-4222-8222-222222222222" },
+    { "seatId": "seat-c", "username": "Cara", "citizenId": "33333333-3333-4333-8333-333333333333" }
+  ],
+  "human": {
+    "username": "Player",
+    "citizenId": "00000000-0000-4000-8000-000000000001",
+    "displayName": "Player"
+  },
+  "initialSocietyProjection": {
+    "friendship": {
+      "id": "55555555-5555-4555-8555-555555555555",
+      "a": "00000000-0000-4000-8000-000000000001",
+      "b": "11111111-1111-4111-8111-111111111111",
+      "note": "met at spawn",
+      "createdAt": "2026-11-28T00:00:00.000Z"
+    },
+    "group": {
+      "id": "44444444-4444-4444-8444-444444444444",
+      "name": "River Crew",
+      "members": [
+        { "citizenId": "00000000-0000-4000-8000-000000000001", "role": "peer" },
+        { "citizenId": "11111111-1111-4111-8111-111111111111", "role": "builder" },
+        { "citizenId": "22222222-2222-4222-8222-222222222222", "role": "gatherer" },
+        { "citizenId": "33333333-3333-4333-8333-333333333333", "role": "crafter" }
+      ],
+      "createdAt": "2026-11-28T00:00:00.000Z"
+    },
+    "plan": {
+      "id": "66666666-6666-4666-8666-666666666666",
+      "groupId": "44444444-4444-4444-8444-444444444444",
+      "goal": "Build a 3x3 oak platform at the claim site",
+      "status": "active",
+      "tasks": [
+        {
+          "id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1",
+          "assigneeId": "22222222-2222-4222-8222-222222222222",
+          "title": "Collect 9 oak_log",
+          "status": "todo",
+          "evidence": null
+        },
+        {
+          "id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2",
+          "assigneeId": "33333333-3333-4333-8333-333333333333",
+          "title": "Craft 9 oak_planks",
+          "status": "todo",
+          "evidence": null
+        },
+        {
+          "id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa3",
+          "assigneeId": "11111111-1111-4111-8111-111111111111",
+          "title": "Place 3x3 oak_planks platform",
+          "status": "todo",
+          "evidence": null
+        }
+      ],
+      "createdAt": "2026-11-28T00:00:00.000Z"
+    },
+    "claim": {
+      "id": "77777777-7777-4777-8777-777777777777",
+      "planId": "66666666-6666-4666-8666-666666666666",
+      "name": "platform-pad",
+      "min": { "x": 10, "y": 64, "z": 10 },
+      "max": { "x": 12, "y": 64, "z": 12 },
+      "createdAt": "2026-11-28T00:00:00.000Z"
+    }
+  },
+  "finalTaskRequirements": [
+    {
+      "taskId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1",
+      "requiredFinalStatus": "done",
+      "evidencePrefix": "inventory_min:",
+      "worldEvidence": {
+        "type": "inventory_min",
+        "citizenId": "22222222-2222-4222-8222-222222222222",
+        "item": "oak_log",
+        "minCount": 9
+      }
+    },
+    {
+      "taskId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2",
+      "requiredFinalStatus": "done",
+      "evidencePrefix": "inventory_min:",
+      "worldEvidence": {
+        "type": "inventory_min",
+        "citizenId": "33333333-3333-4333-8333-333333333333",
+        "item": "oak_planks",
+        "minCount": 9
+      }
+    },
+    {
+      "taskId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa3",
+      "requiredFinalStatus": "done",
+      "evidencePrefix": "blocks_all:",
+      "worldEvidence": {
+        "type": "blocks_all",
+        "blocks": [
+          { "x": 10, "y": 64, "z": 10, "name": "oak_planks" },
+          { "x": 11, "y": 64, "z": 10, "name": "oak_planks" },
+          { "x": 12, "y": 64, "z": 10, "name": "oak_planks" },
+          { "x": 10, "y": 64, "z": 11, "name": "oak_planks" },
+          { "x": 11, "y": 64, "z": 11, "name": "oak_planks" },
+          { "x": 12, "y": 64, "z": 11, "name": "oak_planks" },
+          { "x": 10, "y": 64, "z": 12, "name": "oak_planks" },
+          { "x": 11, "y": 64, "z": 12, "name": "oak_planks" },
+          { "x": 12, "y": 64, "z": 12, "name": "oak_planks" }
+        ]
+      }
+    }
+  ],
+  "humanEquivalenceCases": [
+    {
+      "id": "heq-friend-agent-to-human",
+      "op": "friend_add",
+      "asSeat": "seat-b",
+      "args": {
+        "id": "88888888-8888-4888-8888-888888888881",
+        "citizenId": "00000000-0000-4000-8000-000000000001",
+        "note": "heq"
+      },
+      "expectCode": "OK"
+    },
+    {
+      "id": "heq-friend-duplicate",
+      "op": "friend_add",
+      "asSeat": "seat-a",
+      "args": {
+        "id": "88888888-8888-4888-8888-888888888882",
+        "citizenId": "00000000-0000-4000-8000-000000000001",
+        "note": "dup"
+      },
+      "expectCode": "CONFLICT"
+    },
+    {
+      "id": "heq-group-add-duplicate-human",
+      "op": "group_add",
+      "asSeat": "seat-a",
+      "args": {
+        "groupId": "44444444-4444-4444-8444-444444444444",
+        "citizenId": "00000000-0000-4000-8000-000000000001",
+        "role": "peer"
+      },
+      "expectCode": "CONFLICT"
+    }
+  ],
+  "durabilityProjection": {
+    "excludeFields": ["updatedAt", "citizens[].online"],
+    "arraySortKeys": {
+      "citizens": "id",
+      "friendships": "id",
+      "groups": "id",
+      "plans": "id",
+      "claims": "id",
+      "groups[].members": "citizenId",
+      "plans[].tasks": "id"
+    },
+    "hash": "sha256"
+  },
+  "observationBudget": {
+    "lookAroundMaxBytes": 8192,
+    "lookAroundMaxEntities": 32,
+    "lookAroundMaxBlockTypes": 64,
+    "floodFixtureMinEventsPerSecond": 1000,
+    "expectDropCounterField": "dropped"
+  },
+  "actionExclusivity": {
+    "exclusiveOps": ["go_to", "follow", "collect_blocks", "place_block", "craft", "smelt", "search_block", "move_away"],
+    "policy": "replace",
+    "outcomeCodes": {
+      "cancelled": "ACTION_CANCELLED",
+      "replaced": "ACTION_REPLACED",
+      "started": "ACTION_STARTED"
+    },
+    "cases": [
+      {
+        "id": "excl-goto-replaced-by-goto",
+        "seatId": "seat-a",
+        "first": { "op": "go_to", "args": { "x": 0, "y": 64, "z": 0, "closeness": 1 } },
+        "second": { "op": "go_to", "args": { "x": 32, "y": 64, "z": 32, "closeness": 1 } },
+        "expectFirstTerminalCode": "ACTION_CANCELLED",
+        "expectSecondCode": "ACTION_REPLACED"
+      },
+      {
+        "id": "excl-collect-replaced-by-cancel",
+        "seatId": "seat-b",
+        "first": { "op": "collect_blocks", "args": { "type": "oak_log", "num": 64 } },
+        "second": { "op": "cancel_action", "args": {} },
+        "expectFirstTerminalCode": "ACTION_CANCELLED",
+        "expectSecondCode": "ACTION_CANCELLED"
+      }
+    ]
+  }
+}
