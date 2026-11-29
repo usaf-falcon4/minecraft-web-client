@@ -9,7 +9,8 @@ export default defineConfig({
   workers: 1,
   reporter: [['list']],
   use: {
-    baseURL: 'http://localhost:8080',
+    // Default is the proxied app from `pnpm start`; PARITY_BASE_URL selects another served build.
+    baseURL: process.env.PARITY_BASE_URL ?? 'http://localhost:8080',
     trace: 'retain-on-failure',
   },
   projects: [
