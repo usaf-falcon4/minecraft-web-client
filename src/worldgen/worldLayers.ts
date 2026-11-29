@@ -143,20 +143,31 @@ const writeRecord = async (deps: LayerSessionDeps, dir: string, layers: Array<{ 
   // Last, and by rename: a manifest only ever names layers that are fully stored.
   const manifest = new TextEncoder().encode(JSON.stringify({ schema: 1, layers: records }, undefined, 2))
   const temporary = path.join(dir, `${MANIFEST}.${Math.random().toString(36).slice(2)}.tmp`)
-  await fs.writeFile(temporary, manifest)
-  await confirmStored(deps, temporary, manifest)
   try {
-    // The folder backend renames by copying, so a failure can leave the manifest empty or partly written.
-    await fs.rename(temporary, path.join(dir, MANIFEST))
-    await confirmStored(deps, path.join(dir, MANIFEST), manifest)
-  } catch (error) {
-    // A failed copy-rename can leave the temporary file behind. Nothing reads it, so it goes, best-effort.
+    await fs.writeFile(temporary, manifest)
+    await confirmStored(deps, temporary, manifest)
+    try {
+      // The folder backend renames by copying, so a failure can leave the manifest empty or partly written.
+      await fs.rename(temporary, path.join(dir, MANIFEST))
+      await confirmStored(deps, path.join(dir, MANIFEST), manifest)
+    } catch (error) {
+      // A readable manifest stays. A broken one would block the world, so it goes.
+      const readable = await readRecord(fs, dir).then(() => true, () => false)
+      if (!readable) await fs.unlink(path.join(dir, MANIFEST)).catch(() => {})
+      throw error
+    }
+  } finally {
+    // Whatever failed, the temporary file goes: nothing reads it. After a good rename it is already gone, so this is a no-op.
     await fs.unlink(temporary).catch(() => {})
-    // A readable manifest stays. A broken one would block the world, so it goes.
-    const readable = await readRecord(fs, dir).then(() => true, () => false)
-    if (!readable) await fs.unlink(path.join(dir, MANIFEST)).catch(() => {})
-    throw error
   }
+}
+
+const TEMPORARY_MANIFEST = /^manifest\.json\.[\da-z]*\.tmp$/
+
+/** Removes temporary manifests left behind by a crash. Best-effort: a folder that cannot be read is left alone. Never touches manifest.json or the layer packs. */
+const sweepTemporaries = async (fs: LayerFs, dir: string) => {
+  const names = await fs.readdir(dir).catch(() => [] as string[])
+  await Promise.all(names.filter(name => TEMPORARY_MANIFEST.test(name)).map(async name => fs.unlink(path.join(dir, name)).catch(() => {})))
 }
 
 const resolveLayers = async ({ worldFolder, readOnly }: LayerWorld, deps: LayerSessionDeps): Promise<Uint8Array[]> => {
@@ -165,7 +176,12 @@ const resolveLayers = async ({ worldFolder, readOnly }: LayerWorld, deps: LayerS
   // Reading takes a turn too: another tab may be in the middle of writing the manifest.
   const readInTurn = async (recordDir: string) => (exclusive ? exclusive(recordDir, async () => readRecord(fs, recordDir)) : readRecord(fs, recordDir))
   const record = dir === undefined ? undefined : await readInTurn(dir)
-  if (record) return loadRecorded(dir!, record, deps)
+  if (record) {
+    // A record exists, so no tab is writing one now: any temporary manifest here was left by a crash.
+    // A read-only world is never written, so its files stay as they are.
+    if (!readOnly) await sweepTemporaries(fs, dir!)
+    return loadRecorded(dir!, record, deps)
+  }
 
   const [vanilla, { overlays, uncertain }] = await Promise.all([bundled(), current()])
   const layers = [vanilla, ...overlays.map(overlay => overlay.data)]
@@ -181,6 +197,8 @@ const resolveLayers = async ({ worldFolder, readOnly }: LayerWorld, deps: LayerS
     const made = await readRecord(fs, dir)
     if (made) return loadRecorded(dir, made, deps)
 
+    // Being recorded now, inside the turn: temporary manifests here are from an earlier crash.
+    await sweepTemporaries(fs, dir)
     const existing = await hasSavedChunks(fs, worldFolder!)
     if (existing && uncertain) {
       notify('A worldgen datapack could not be checked, so this world was not fixed to its packs yet. Reopen it to try again.', true)
