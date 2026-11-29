@@ -5,13 +5,16 @@
 
 # Authority, Saves and First Slice Implementation Plan
 
+> **Implementation status (2026-11-29):** F1 and F2 are implemented; F3 onward are not started. Done: R1 `1bfd350d`, F1 `4643e7d8`, F2 `10517181` (merged `fa09dc96`) on `codex/feature/p1-foundations`; see `docs/superpowers/workbenches/p1-foundations/STATE.md` for the live ledger. Test command from the worktree root: `node_modules/.bin/vitest run --config vitest.config.ts parity/<file>` (Vitest root is `src`, so filters begin `parity/`). Browser acceptance uses Playwright (`playwright.config.ts`, `testDir` `./e2e`); this repo has no `cypress/` directory.
+
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Prove persistent local gameplay and safe native-world upgrades before large catalogs.
 
 **Architecture:** Add registry/transaction/provider services and a narrow current-host adapter. Put migration preflight before loadSave writes and expose unsupported host capabilities.
 
-**Tech Stack:** Existing TypeScript/React, BrowserFS, Flying Squid adapter, minecraft-renderer, workers and Vitest/Cypress. Physics/Lua candidates require explicit capability selection.
+**Tech Stack:** Existing TypeScript/React, BrowserFS, Flying Squid adapter, minecraft-renderer, workers and Vitest/Playwright. Physics/Lua candidates require explicit capability selection.
 
 **Spec:** [Accepted design](../specs/2026-11-28-offline-modpack-extension-design.md); [program](2026-11-28-modpack-extension-program.md); [shared contracts](2026-11-28-extension-contracts.md).
 
@@ -21,7 +24,7 @@
 - Complete local gameplay must be offline-capable.
 - Voltz and Create machinery belong together in the same world.
 - Game-level checkboxes should enable or disable feature sets.
-- The work currently authorized is research, design and planning. Game implementation has not been requested.
+- P1 implementation is authorized (2026-11-29) for local commits on codex/feature/p1-foundations only. Push, publication and main integration remain unauthorized.
 - Preserve originals and unknown bytes; checkpoint/reload stateful changes; no hosted substitute for required gameplay.
 - Commands and tests describe future execution. Sealed independent references supply source values; synthetic fixtures test contracts only.
 
@@ -39,9 +42,9 @@
 - **F2 — Make container actions authoritative and idempotent:** `src/parity/authority/containers.ts`; `src/parity/authority/transactions.ts`; `src/inventoryWindows.ts`; test `src/parity/authority/container-transactions.test.ts`.
 - **F3 — Checkpoint all providers and recover unknown bytes:** `src/parity/worlds/providerRegistry.ts`; `src/parity/worlds/checkpointStore.ts`; `src/flyingSquidUtils.ts:28`; `src/globalDomListeners.ts`; `src/flyingSquidEvents.ts`; test `src/parity/worlds/checkpoint-store.test.ts`.
 - **F4 — Clone before migration and before any save writes:** `src/parity/worlds/preflight.ts`; `src/parity/worlds/migrations.ts`; `src/loadSave.ts:78`; `src/react/SingleplayerProvider.tsx:124`; test `src/parity/worlds/world-preflight.test.ts`.
-- **F5 — Attach an explicit session to the current local host:** `src/parity/authority/hostAdapter.ts`; `src/parity/authority/actionChannel.ts`; `src/createLocalServer.ts:5`; `src/customChannels.ts:18`; `src/gameUnload.ts:4`; `cypress.parity.config.ts`; test `src/parity/authority/host-session.test.ts`.
-- **F6 — Prove a reference-confirmed processor through the full game:** `src/parity/content/referenceProcessor.ts`; `src/parity/authority/processorHarness.ts`; `cypress/e2e/parity/processor.spec.ts`; test `src/parity/authority/processor-slice.test.ts`.
-- **F7 — Verify native-world support in real browser flows:** `cypress/e2e/parity/foundation.spec.ts`; `parity/reference/host-matrix.json`; `src/parity/worlds/nativeWorldEvidence.ts`; `src/builtinCommands.ts`; test `src/parity/worlds/native-world-conformance.test.ts`.
+- **F5 — Attach an explicit session to the current local host:** `src/parity/authority/hostAdapter.ts`; `src/parity/authority/actionChannel.ts`; `src/createLocalServer.ts:5`; `src/customChannels.ts:18`; `src/gameUnload.ts:4`; `playwright.parity.config.ts`; test `src/parity/authority/host-session.test.ts`.
+- **F6 — Prove a reference-confirmed processor through the full game:** `src/parity/content/referenceProcessor.ts`; `src/parity/authority/processorHarness.ts`; `e2e/parity/processor.spec.ts`; test `src/parity/authority/processor-slice.test.ts`.
+- **F7 — Verify native-world support in real browser flows:** `e2e/parity/foundation.spec.ts`; `parity/reference/host-matrix.json`; `src/parity/worlds/nativeWorldEvidence.ts`; `src/builtinCommands.ts`; test `src/parity/worlds/native-world-conformance.test.ts`.
 
 ## Tasks
 
@@ -190,7 +193,7 @@ expect(hostStartsAfterFailedPreflight).toBe(0)
 - Modify: src/createLocalServer.ts:5
 - Modify: src/customChannels.ts:18
 - Modify: src/gameUnload.ts:4
-- Create: cypress.parity.config.ts
+- Create: playwright.parity.config.ts
 - Test: `src/parity/authority/host-session.test.ts`
 
 **Interfaces:**
@@ -211,7 +214,7 @@ expect(finalListenerCount).toBe(initialListenerCount)
 
 - [ ] **Step 2: Verify the named test fails before implementation.** Run: `pnpm exec vitest run parity/authority/host-session.test.ts --reporter=verbose`. Expected: a named assertion/absent-export failure on the unimplemented contract. A runner/setup failure is not a valid red test. Nothing has been executed during planning.
 
-- [ ] **Step 3: Implement the produced interface in the listed owner files.** Initialize authority before player actions; use typed messages in every transport context. Existing any[] channels and raw packet noops are not sufficient proof. Missing host capabilities block startup or require a reviewed pinned patch; never edit node_modules as the deliverable. Create cypress.parity.config.ts with explicit parity/**/*.spec.ts discovery and baseUrl http://localhost:8080, retaining relevant existing plugin setup. F6/F7 browser scenarios consume this config.
+- [ ] **Step 3: Implement the produced interface in the listed owner files.** Initialize authority before player actions; use typed messages in every transport context. Existing any[] channels and raw packet noops are not sufficient proof. Missing host capabilities block startup or require a reviewed pinned patch; never edit node_modules as the deliverable. Create playwright.parity.config.ts with explicit parity/**/*.spec.ts discovery and baseUrl http://localhost:8080, retaining relevant existing plugin setup. F6/F7 browser scenarios consume this config.
 
 - [ ] **Step 4: Verify the deliverable.** Run `pnpm exec vitest run parity/authority/host-session.test.ts --reporter=verbose` again; expected: every case in this file PASS, with raw output retained. Run the stated real browser/reference checks where applicable and affected existing regressions. A missing independent fixture, capability or actual-device result keeps that acceptance axis blocked even if the unit harness passes.
 
@@ -224,7 +227,7 @@ expect(finalListenerCount).toBe(initialListenerCount)
 **Files:**
 - Create: src/parity/content/referenceProcessor.ts
 - Create: src/parity/authority/processorHarness.ts
-- Create: cypress/e2e/parity/processor.spec.ts
+- Create: e2e/parity/processor.spec.ts
 - Test: `src/parity/authority/processor-slice.test.ts`
 
 **Interfaces:**
@@ -255,14 +258,14 @@ expect(afterReactivate).toEqual(beforeDisable)
 **Owner:** worlds; exclusive write set. **Readiness:** `gated-capability`. **Hard prerequisites:** F3, F4, F5, R5.
 
 **Files:**
-- Create: cypress/e2e/parity/foundation.spec.ts
+- Create: e2e/parity/foundation.spec.ts
 - Modify: parity/reference/host-matrix.json
 - Create: src/parity/worlds/nativeWorldEvidence.ts
 - Modify: src/builtinCommands.ts
 - Test: `src/parity/worlds/native-world-conformance.test.ts`
 
 **Interfaces:**
-- Consumes: F3/F4/F5; R5 matrix; actual CreateWorldProvider/SingleplayerProvider paths. F5 cypress.parity.config.ts.
+- Consumes: F3/F4/F5; R5 matrix; actual CreateWorldProvider/SingleplayerProvider paths. F5 playwright.parity.config.ts.
 - Produces: `collectNativeWorldEvidence(version: string, artifacts: Record<string,string>): CapabilityReport.`
 
 - [ ] **Step 1: Write the failing test named `native-world-conformance`.** Fixture setup: Create/open named test worlds through the real menus. Verify inventories, extra persisted dimension, player metadata, unknown bytes, interruption and copy migration. Run each intended supported version; unexecuted rows stay unsupported. Required player and host scenarios: [export](2026-11-28-functional-review.md#export). Verify the setup and pass conditions for each.
@@ -278,7 +281,7 @@ expect(unexecutedVersion.supported).toBe(false)
 
 - [ ] **Step 2: Verify the named test fails before implementation.** Run: `pnpm exec vitest run parity/worlds/native-world-conformance.test.ts --reporter=verbose`. Expected: a named assertion/absent-export failure on the unimplemented contract. A runner/setup failure is not a valid red test. Nothing has been executed during planning.
 
-- [ ] **Step 3: Implement the produced interface in the listed owner files.** Unit-test report validation and introduce separate Cypress config so smoke-only specPattern does not hide new cases. Future browser command: pnpm exec cypress run --config-file cypress.parity.config.ts --spec cypress/e2e/parity/foundation.spec.ts . Requires an authorized local server at port 8080. R5 initial matrix is not a prerequisite for its own future verification.
+- [ ] **Step 3: Implement the produced interface in the listed owner files.** Unit-test report validation and introduce separate Playwright config so smoke-only specPattern does not hide new cases. Future browser command: pnpm exec playwright test --config playwright.parity.config.ts e2e/parity/foundation.spec.ts . Requires an authorized local server at port 8080. R5 initial matrix is not a prerequisite for its own future verification.
 
 - [ ] **Step 4: Verify the deliverable.** Run `pnpm exec vitest run parity/worlds/native-world-conformance.test.ts --reporter=verbose` again; expected: every case in this file PASS, with raw output retained. Run the stated real browser/reference checks where applicable and affected existing regressions. A missing independent fixture, capability or actual-device result keeps that acceptance axis blocked even if the unit harness passes.
 

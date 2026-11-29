@@ -1,5 +1,7 @@
 # Project order and delivery handoff
 
+> **P1 STATUS (2026-11-29):** implementation is authorized for local commits on `codex/feature/p1-foundations` only; push, publication and main integration are not authorized. R1, F1 and F2 are implemented; see [the P1 workbench state](workbenches/p1-foundations/STATE.md).
+
 > **START HERE:** Read this index before dispatching a Superpowers project. Planning/continuation instructions do not authorize product implementation, deployment or a remote push. The current work is documentation only.
 
 > **WORLD RESEARCH UPDATE:** Seeded living worlds, entity/world/audio configuration and the CLI/in-game seed explorer now have researched specs and a staged plan (170 source references; all 65 Java 1.21.4 biome declarations summarized). These remain planning-only. Keep exact-version reference and source-access gates ahead of implementation; source metadata is not complete behavior or runtime parity. The detailed documents are integrated through the separate seeded-world research branch; reconcile that accepted documentation into this planning branch before dispatch.

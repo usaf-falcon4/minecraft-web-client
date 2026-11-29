@@ -5,6 +5,9 @@
 
 # Packages, Offline Closure and Feature Lifecycle Implementation Plan
 
+> **Implementation status (2026-11-29):** Not started; hard prerequisites R1/R3 and F1/F3–F5 apply. Done: R1 `1bfd350d`, F1 `4643e7d8`, F2 `10517181` (merged `fa09dc96`) on `codex/feature/p1-foundations`; see `docs/superpowers/workbenches/p1-foundations/STATE.md` for the live ledger. Test command from the worktree root: `node_modules/.bin/vitest run --config vitest.config.ts parity/<file>` (Vitest root is `src`, so filters begin `parity/`). Browser acceptance uses Playwright (`playwright.config.ts`, `testDir` `./e2e`); this repo has no `cypress/` directory.
+
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Make feature selection safe, reversible and fully local.
@@ -21,7 +24,7 @@
 - Complete local gameplay must be offline-capable.
 - Voltz and Create machinery belong together in the same world.
 - Game-level checkboxes should enable or disable feature sets.
-- The work currently authorized is research, design and planning. Game implementation has not been requested.
+- P1 implementation is authorized (2026-11-29) for local commits on codex/feature/p1-foundations only. Push, publication and main integration remain unauthorized.
 - Preserve originals and unknown bytes; checkpoint/reload stateful changes; no hosted substitute for required gameplay.
 - Commands and tests describe future execution. Sealed independent references supply source values; synthetic fixtures test contracts only.
 

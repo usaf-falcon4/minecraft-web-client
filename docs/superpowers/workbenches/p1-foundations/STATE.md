@@ -6,7 +6,7 @@
 - Spec / plan / roadmap: [PROJECT-ORDER](../../PROJECT-ORDER.md) P1; plans `2026-11-28-authority-and-worlds.md`, `2026-11-28-reference-and-capabilities.md`, `2026-11-28-packages-offline-lifecycle.md`, `2026-11-28-assets-animation-and-tester.md`; contracts `2026-11-28-extension-contracts.md`.
 - Harness / orchestrator owner: harness (user-directed session); project orchestrator role executed in-session on branch `codex/feature/p1-foundations` (no nested agent spawning was verified).
 - Authorization scope, source and date: implementation of P1 authorized by the user on 2026-11-29 ("Implementation is authorized for P1"). Local commits only. Push, publish, and main integration NOT authorized.
-- Project status: active (task-level)
+- Project status: active (task-level; local commits only)
 - Primary repository / project-local worktree: `C:\Users\parke\Documents\github\minecraft-web-client` (main, untouched) / `.worktrees/p1-foundations`
 - Project branch / baseline SHA / current SHA: `codex/feature/p1-foundations` / baseline `8b6337ed` (main) / `e495fc27`
 - Consumed contract versions: `src/parity/contracts.ts` (R1, v1 data vocabulary from extension-contracts.md).
@@ -17,7 +17,7 @@
 |---|---|---|---|---|---|---|---|
 | R1 source-packet + contracts | none | reference: `scripts/parity/sourcePacket.ts`, `src/parity/contracts.ts`, `src/parity/reference/source-packet.test.ts`, `parity/reference/schema.md` | `codex/task/p1-foundations-r1`: `98820cc5` + review fix `1bfd350d` | integrated (merged into feature) | vitest source-packet (6/6); eslint + strict tsc | Independent review (subagent, read-only) found 2 minor defects: fixed in `1bfd350d`; 1 accepted limitation (case-insensitive dup detection) | `1bfd350d` on feature |
 | F1 content-registry | R1 | authority: `src/parity/authority/contentRegistry.ts`, `aliasIndex.ts`, `content-registry.test.ts` | `codex/task/p1-foundations-f1`: `e495fc27` + review fix `4643e7d8` | integrated (merged into feature) | vitest content-registry (7/7); eslint; strict tsc | Independent review found 2 major + 1 minor: all fixed in `4643e7d8` (token per registration; dangling alias sweep; ID-vs-alias conflict) | `4643e7d8` on feature |
-| F2 container-transactions | F1 | authority: `src/parity/authority/containers.ts`, `transactions.ts`, `container-transactions.test.ts` | `codex/task/p1-foundations-f2` from feature `db118538` → `420ddc55` | integrated (merged into feature); `inventoryWindows.ts` wiring deferred to F5 | vitest container-transactions (3/3); parity suite 16/16; eslint; strict tsc | Focused independent review of F2 NOT yet dispatched | `420ddc55` on feature |
+| F2 container-transactions | F1 | authority: `src/parity/authority/containers.ts`, `transactions.ts`, `container-transactions.test.ts` | `codex/task/p1-foundations-f2`: `420ddc55` → review fixes `10517181`; merged `fa09dc96` | integrated core (merged into feature); `inventoryWindows.ts` wiring deferred to F5 | vitest container-transactions (8/8); parity suite 21/21; eslint 0 errors; strict tsc | Two independent reviews (read-only subagent + Codex): 3 major + 4 minor findings, all fixed in `10517181`; final-fix review pending | `fa09dc96` on feature |
 | F3 checkpoint-store | F1, F5? (see plan) | worlds | not dispatched | planned | — | — | — |
 | F4 world-preflight | F3 | worlds | not dispatched | planned | — | — | — |
 | F5 host-session | F1 | authority (`src/parity/authority/hostAdapter.ts` etc.) | not dispatched | planned | — | — | — |
@@ -40,6 +40,9 @@
 
 ## Blockers and resources
 
+- Milestone model: `codex/feature/p1-foundations` is the explicit single-milestone assembly alias. Task merges do not establish milestone acceptance; the independent bouncer gate and the project review gates in WORKBENCH-WORKFLOW still apply.
+- Dependency rows: F3 requires F2; F4 requires F3 and R5; F5 requires F1, F2, F3 and R5; R3 requires R2; R4 requires R2 and R3; R5 requires R1 and its evidence gate.
+
 - Baseline failures / unknowns: the repo has no `src/parity` tree before R1; no baseline full-suite run recorded for P1 (scoped checks only, per project-workflow). Sibling worktrees `audit-fix` and `high-audit` have uncommitted changes that are NOT owned by P1 and were not touched.
 - Blocked stage and reason: F6, F7, R2–R5 — gated on sealed reference captures (REFERENCE_CAPTURE_HANDOFF: "Open") and a real browser/Cypress evidence run. These cannot be closed by unit tests.
 - Active file/contract leases and owner heartbeat: feature branch orchestrator holds `src/parity/**`, `scripts/parity/**`, `parity/reference/**` for P1. Task leases released on integration.
@@ -53,4 +56,4 @@
 - Prior / next minor / actual release version: not applicable; version checkpoint waits for full P1 acceptance and authorized integration.
 - Version checkpoint authority and evidence: pending.
 - Push/publication authorization: not granted.
-- **NEXT:** owner: authority; action: focused independent review of F2 (`420ddc55`), then F3 checkpoint-store (worlds) on `codex/task/p1-foundations-f3`; entry test `src/parity/worlds/checkpoint-store.test.ts`. Stop conditions: F3 red test not confirmed failing for the named reason, or any shared-contract change to `src/parity/contracts.ts` (serialize through the orchestrator). The P1 milestone bouncer runs only after the milestone task set is complete.
+- **NEXT:** owner: authority; action: record the final-fix review for F2 (`10517181`) on the feature branch, then start F3 checkpoint-store on `codex/task/p1-foundations-f3` from `fa09dc96`; entry test `src/parity/worlds/checkpoint-store.test.ts`. F3 acceptance against real storage adapters and competing tabs stays blocked until a browser run is authorized and set up. Stop conditions: F3 red test not confirmed failing for the named reason, or any shared-contract change to `src/parity/contracts.ts` (serialize through the orchestrator). The P1 milestone bouncer runs only after the milestone task set is complete.
