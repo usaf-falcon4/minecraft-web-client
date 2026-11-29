@@ -7,17 +7,17 @@ type DemoBox = { center: Point, size: Point, color: number, reflection: number }
 
 // Authored here: no Minecraft assets or downloaded models are used in this scene.
 const BOXES: DemoBox[] = [
-  { center: [0, 0.18, 0], size: [5.8, 0.36, 4.8], color: 0xb7_be_c9, reflection: 0.35 },
-  { center: [-1.8, 0.66, -1.25], size: [1, 0.6, 1], color: 0xe1_e7_ec, reflection: 0.06 },
-  { center: [-1.8, 1.26, -1.25], size: [1, 0.6, 1], color: 0xe1_e7_ec, reflection: 0.06 },
-  { center: [-1.8, 1.86, -1.25], size: [1, 0.6, 1], color: 0xe1_e7_ec, reflection: 0.06 },
-  { center: [-1.8, 0.66, -0.25], size: [1, 0.6, 1], color: 0xd4_dd_e6, reflection: 0.06 },
-  { center: [-1.8, 1.26, -0.25], size: [1, 0.6, 1], color: 0xd4_dd_e6, reflection: 0.06 },
-  { center: [-1.8, 0.66, 0.75], size: [1, 0.6, 1], color: 0xc5_d0_db, reflection: 0.06 },
+  { center: [0, 0.18, 0], size: [5.8, 0.36, 4.8], color: 0xb7_be_c9, reflection: 0.04 },
+  { center: [-1.8, 0.66, -1.25], size: [1, 0.6, 1], color: 0xe1_e7_ec, reflection: 0.04 },
+  { center: [-1.8, 1.26, -1.25], size: [1, 0.6, 1], color: 0xe1_e7_ec, reflection: 0.04 },
+  { center: [-1.8, 1.86, -1.25], size: [1, 0.6, 1], color: 0xe1_e7_ec, reflection: 0.04 },
+  { center: [-1.8, 0.66, -0.25], size: [1, 0.6, 1], color: 0xd4_dd_e6, reflection: 0.04 },
+  { center: [-1.8, 1.26, -0.25], size: [1, 0.6, 1], color: 0xd4_dd_e6, reflection: 0.04 },
+  { center: [-1.8, 0.66, 0.75], size: [1, 0.6, 1], color: 0xc5_d0_db, reflection: 0.04 },
   { center: [0.05, 1.26, -0.55], size: [1.6, 1.8, 1.6], color: 0xed_bd_56, reflection: 0.8 },
-  { center: [1.75, 0.91, 0.75], size: [1.05, 1.1, 1.05], color: 0xe7_4c_48, reflection: 0.12 },
-  { center: [-0.15, 0.71, 1.6], size: [0.7, 0.7, 0.7], color: 0x42_89_e8, reflection: 0.12 },
-  { center: [1.9, 0.71, -1.5], size: [0.7, 0.7, 0.7], color: 0x55_b8_97, reflection: 0.1 },
+  { center: [1.75, 0.91, 0.75], size: [1.05, 1.1, 1.05], color: 0xe7_4c_48, reflection: 0.04 },
+  { center: [-0.15, 0.71, 1.6], size: [0.7, 0.7, 0.7], color: 0x42_89_e8, reflection: 0.04 },
+  { center: [1.9, 0.71, -1.5], size: [0.7, 0.7, 0.7], color: 0x55_b8_97, reflection: 0.04 },
 ]
 
 const FLOOR_HALF_SIZE = 12
@@ -42,6 +42,11 @@ uniform int u_bounces;
 uniform float u_reflectionStrength;
 uniform int u_shadows;
 uniform bool u_transparentBackground;
+uniform float u_ambientIntensity;
+uniform float u_sunIntensity;
+uniform float u_shadowStrength;
+uniform float u_roughness;
+uniform float u_objectOpacity;
 
 vec4 boxHit(vec3 origin, vec3 direction, vec3 lo, vec3 hi) {
   float near = -1e20;
@@ -66,7 +71,7 @@ vec4 boxHit(vec3 origin, vec3 direction, vec3 lo, vec3 hi) {
   return vec4(-1.0);
 }
 
-bool closestHit(vec3 origin, vec3 direction, out vec3 position, out vec3 normal, out vec3 color, out float reflection) {
+bool closestHit(vec3 origin, vec3 direction, out vec3 position, out vec3 normal, out vec3 color, out float reflection, out int objectId) {
   float distance = 1e20;
   bool found = false;
   if (direction.y < -0.000001) {
@@ -77,11 +82,13 @@ bool closestHit(vec3 origin, vec3 direction, out vec3 position, out vec3 normal,
       position = floorPosition;
       normal = vec3(0.0, 1.0, 0.0);
       color = mod(floor(position.x) + floor(position.z), 2.0) < 1.0 ? u_floorA : u_floorB;
-      reflection = 0.45;
+      reflection = 0.04;
+      objectId = -1;
       found = true;
     }
   }
   for (int i = 0; i < ${BOXES.length}; i++) {
+    if (i == 8 && u_objectOpacity == 0.0) continue;
     vec4 hit = boxHit(origin, direction, u_boxMin[i], u_boxMax[i]);
     if (hit.x > 0.0 && hit.x < distance) {
       distance = hit.x;
@@ -89,6 +96,7 @@ bool closestHit(vec3 origin, vec3 direction, out vec3 position, out vec3 normal,
       normal = hit.yzw;
       color = u_boxColor[i];
       reflection = u_reflection[i];
+      objectId = i;
       found = true;
     }
   }
@@ -96,10 +104,14 @@ bool closestHit(vec3 origin, vec3 direction, out vec3 position, out vec3 normal,
 }
 
 float visibilityInDirection(vec3 position, vec3 normal, vec3 direction) {
+  float visibility = 1.0;
   for (int i = 0; i < ${BOXES.length}; i++) {
-    if (boxHit(position + normal * 0.001, direction, u_boxMin[i], u_boxMax[i]).x > 0.0) return 0.0;
+    if (boxHit(position + normal * 0.001, direction, u_boxMin[i], u_boxMax[i]).x > 0.0) {
+      if (i == 8) visibility *= 1.0 - u_objectOpacity;
+      else return 0.0;
+    }
   }
-  return 1.0;
+  return visibility;
 }
 
 float sunVisibility(vec3 position, vec3 normal) {
@@ -116,42 +128,81 @@ float sunVisibility(vec3 position, vec3 normal) {
   return visibility * 0.25;
 }
 
-void main() {
-  vec2 screen = gl_FragCoord.xy / u_resolution * 2.0 - 1.0;
-  vec4 cameraRay = u_inverseProjection * vec4(screen, 1.0, 1.0);
-  vec3 direction = normalize((u_cameraWorld * vec4(cameraRay.xyz / cameraRay.w, 0.0)).xyz);
-  vec3 origin = u_eye;
+vec3 roughReflection(vec3 direction, vec3 normal, int sampleIndex, int bounce) {
+  vec3 reflected = reflect(direction, normal);
+  vec3 axis = abs(reflected.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
+  vec3 tangent = normalize(cross(reflected, axis));
+  vec3 bitangent = cross(reflected, tangent);
+  float angle = float(sampleIndex) * 1.5707963 + float(bounce) * 0.7 + 0.35;
+  vec3 scattered = normalize(reflected + u_roughness * u_roughness * 1.3 * (cos(angle) * tangent + sin(angle) * bitangent));
+  return dot(scattered, normal) > 0.001 ? scattered : reflected;
+}
+
+vec4 traceRay(vec3 origin, vec3 direction, int sampleIndex) {
   vec3 radiance = vec3(0.0);
   vec3 throughput = vec3(1.0);
-  for (int bounce = 0; bounce < 4; bounce++) {
+  float coverage = 0.0;
+  float primaryTransmission = 1.0;
+  bool primary = true;
+  int bounce = 0;
+  // Four surface interactions plus at most one red-block continuation per segment.
+  for (int interaction = 0; interaction < 8; interaction++) {
     vec3 position, normal, color;
     float reflection;
-    if (!closestHit(origin, direction, position, normal, color, reflection)) {
-      if (bounce == 0) {
-        // The raster clear color receives output conversion, without tone mapping.
-        gl_FragColor = u_transparentBackground ? vec4(0.0) : vec4(u_sky, 1.0);
-        #include <colorspace_fragment>
-        return;
-      }
-      radiance += throughput * u_sky;
+    int objectId;
+    if (!closestHit(origin, direction, position, normal, color, reflection, objectId)) {
+      if (primary) coverage = 1.0 - primaryTransmission;
+      else radiance += throughput * u_sky;
       break;
     }
-    float visibility = sunVisibility(position, normal);
+    float visibility = mix(1.0, sunVisibility(position, normal), u_shadowStrength);
     float diffuse = max(dot(normal, u_sun), 0.0) * visibility;
-    vec3 lit = color * (0.22 + diffuse * 0.95);
-    float fresnel = u_reflectionStrength * (reflection + (1.0 - reflection) * pow(1.0 - max(dot(-direction, normal), 0.0), 5.0));
-    if (bounce == u_bounces || u_reflectionStrength == 0.0) {
+    vec3 lit = color * (u_ambientIntensity + diffuse * 0.95 * u_sunIntensity);
+    if (objectId == 8 && u_objectOpacity < 1.0) {
+      // shortcut: opacity blends a lit surface and straight-through ray, not refraction or a layered BSDF.
+      radiance += throughput * lit * u_objectOpacity;
+      throughput *= 1.0 - u_objectOpacity;
+      if (primary) primaryTransmission *= 1.0 - u_objectOpacity;
+      vec3 inside = position + direction * 0.001;
+      float exitDistance = boxHit(inside, direction, u_boxMin[8], u_boxMax[8]).x;
+      origin = inside + direction * (max(exitDistance, 0.0) + 0.001);
+      continue;
+    }
+    if (primary) { coverage = 1.0; primary = false; }
+    float fresnel = u_reflectionStrength * (1.0 - 0.65 * u_roughness) * (reflection + (1.0 - reflection) * pow(1.0 - max(dot(-direction, normal), 0.0), 5.0));
+    if (bounce >= u_bounces || u_reflectionStrength == 0.0) {
       radiance += throughput * lit;
       break;
     }
     radiance += throughput * lit * (1.0 - fresnel);
     throughput *= fresnel * mix(vec3(1.0), color, reflection > 0.7 ? 0.7 : 0.0);
     origin = position + normal * 0.001;
-    direction = reflect(direction, normal);
+    direction = roughReflection(direction, normal, sampleIndex, bounce);
+    bounce++;
   }
-  gl_FragColor = vec4(radiance, 1.0);
+  return vec4(radiance, coverage);
+}
+
+void main() {
+  vec2 screen = gl_FragCoord.xy / u_resolution * 2.0 - 1.0;
+  vec4 cameraRay = u_inverseProjection * vec4(screen, 1.0, 1.0);
+  vec3 direction = normalize((u_cameraWorld * vec4(cameraRay.xyz / cameraRay.w, 0.0)).xyz);
+  vec4 result = vec4(0.0);
+  int sampleCount = u_roughness > 0.0 && u_reflectionStrength > 0.0 && u_bounces > 0 ? 4 : 1;
+  for (int sampleIndex = 0; sampleIndex < 4; sampleIndex++) {
+    if (sampleIndex >= sampleCount) break;
+    result += traceRay(u_eye, direction, sampleIndex);
+  }
+  result /= float(sampleCount);
+  gl_FragColor = vec4(result.rgb / max(result.a, 0.000001), result.a);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
+  gl_FragColor.rgb *= result.a;
+  // Primary sky stays identical to the raster clear color; reflected sky was lit above.
+  if (!u_transparentBackground) {
+    gl_FragColor.rgb += linearToOutputTexel(vec4(u_sky, 1.0)).rgb * (1.0 - result.a);
+    gl_FragColor.a = 1.0;
+  }
 }
 `
 
@@ -187,7 +238,9 @@ export class GraphicsDemoScene {
   private readonly geometries: THREE.BufferGeometry[] = []
   private readonly materials: THREE.Material[] = []
   private readonly sun: THREE.DirectionalLight
+  private readonly ambient: THREE.AmbientLight
   private readonly floorMaterial: THREE.MeshStandardMaterial
+  private readonly redBlock!: THREE.Mesh<THREE.BoxGeometry, THREE.MeshStandardMaterial>
   private readonly controls: OrbitControls
   private width = 960
   private height = 540
@@ -207,7 +260,8 @@ export class GraphicsDemoScene {
     this.camera.position.set(7.6, 5.7, 9.2)
     this.camera.lookAt(0, 0.8, 0)
     this.camera.updateMatrixWorld()
-    this.scene.add(new THREE.AmbientLight(0xff_ff_ff, 0.7))
+    this.ambient = new THREE.AmbientLight(0xff_ff_ff, 0.24)
+    this.scene.add(this.ambient)
     this.sun = new THREE.DirectionalLight(0xff_ff_ff, 3)
     this.sun.position.copy(SUN_DIRECTION).multiplyScalar(10)
     this.sun.castShadow = true
@@ -217,7 +271,7 @@ export class GraphicsDemoScene {
     this.scene.add(this.sun)
 
     const floorGeometry = createFloorGeometry()
-    const floorMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.25, metalness: 0.1 })
+    const floorMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, metalness: 0 })
     this.floorMaterial = floorMaterial
     const floor = new THREE.Mesh(floorGeometry, floorMaterial)
     floor.receiveShadow = true
@@ -226,10 +280,11 @@ export class GraphicsDemoScene {
     this.materials.push(floorMaterial)
     const minima: THREE.Vector3[] = []
     const maxima: THREE.Vector3[] = []
-    for (const box of BOXES) {
+    for (const [index, box] of BOXES.entries()) {
       const geometry = new THREE.BoxGeometry(...box.size)
-      const material = new THREE.MeshStandardMaterial({ color: box.color, metalness: box.reflection > 0.7 ? 0.75 : 0.05, roughness: box.reflection > 0.7 ? 0.2 : 0.38 })
+      const material = new THREE.MeshStandardMaterial({ color: box.color, metalness: box.reflection > 0.7 ? 0.75 : 0, roughness: 0.6 })
       const mesh = new THREE.Mesh(geometry, material)
+      if (index === 8) this.redBlock = mesh
       mesh.position.fromArray(box.center)
       mesh.castShadow = true
       mesh.receiveShadow = true
@@ -255,9 +310,14 @@ export class GraphicsDemoScene {
         u_boxColor: { value: BOXES.map(box => new THREE.Color(box.color)) },
         u_reflection: { value: BOXES.map(box => box.reflection) },
         u_bounces: { value: 3 },
-        u_reflectionStrength: { value: 1 },
+        u_reflectionStrength: { value: 0.45 },
         u_shadows: { value: 1 },
         u_transparentBackground: { value: false },
+        u_ambientIntensity: { value: 0.08 },
+        u_sunIntensity: { value: 1 },
+        u_shadowStrength: { value: 1 },
+        u_roughness: { value: 0.6 },
+        u_objectOpacity: { value: 1 },
       },
       vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }',
       fragmentShader,
@@ -286,6 +346,28 @@ export class GraphicsDemoScene {
     this.rayMaterial.uniforms.u_bounces.value = valid.reflectionBounces
     this.rayMaterial.uniforms.u_reflectionStrength.value = valid.reflectionStrength
     this.rayMaterial.uniforms.u_shadows.value = { off: 0, hard: 1, soft: 2 }[valid.shadows]
+    this.renderer.toneMappingExposure = valid.exposure
+    this.ambient.intensity = valid.ambientIntensity * 3
+    this.sun.intensity = valid.sunIntensity * 3
+    this.sun.shadow.intensity = valid.shadowStrength
+    this.rayMaterial.uniforms.u_ambientIntensity.value = valid.ambientIntensity
+    this.rayMaterial.uniforms.u_sunIntensity.value = valid.sunIntensity
+    this.rayMaterial.uniforms.u_shadowStrength.value = valid.shadowStrength
+    this.rayMaterial.uniforms.u_roughness.value = valid.roughness
+    this.rayMaterial.uniforms.u_objectOpacity.value = valid.objectOpacity
+    for (const material of this.materials) {
+      if (material instanceof THREE.MeshStandardMaterial) material.roughness = valid.roughness
+    }
+    const transparent = valid.objectOpacity < 1
+    if (this.redBlock.material.transparent !== transparent) {
+      this.redBlock.material.transparent = transparent
+      this.redBlock.material.needsUpdate = true
+    }
+    this.redBlock.material.opacity = valid.objectOpacity
+    this.redBlock.material.depthWrite = !transparent
+    this.redBlock.visible = valid.objectOpacity > 0
+    // Depth shadow maps cannot represent fractional transmission; traced shadow rays can.
+    this.redBlock.castShadow = !transparent
     const checker = valid.texturePattern === 'checker'
     if (this.floorMaterial.vertexColors !== checker) {
       this.floorMaterial.vertexColors = checker

@@ -10,6 +10,8 @@ The user requested deeper research into browser/framework capabilities and exact
 
 Subsequent requests add quality controls with explicit Apply and explanations, a full standalone project design/plan, and a searchable/selectable inventory of Minecraft objects including entities with animation playback. The catalog/animation request is a required next subproject; it is not fulfilled by displaying the prototype's eleven boxes.
 
+The later material feedback was that the image looked too bright/dark in the wrong places and ordinary blocks appeared glass-like. The authorized correction adds surface exposure, ambient/sun brightness, shadow strength, roughness and red-block opacity, with lower default reflections and fully opaque geometry. Red opacity is a bounded straight-through blending demonstration, not refractive glass.
+
 ## Decisions and their authority
 
 | Decision | Authority and reason |
@@ -41,6 +43,8 @@ The current task owns `src/modpackViewer/graphicsDemo.ts`, `graphicsDemoScene.ts
 
 Verified source checkpoint: **`0041afb8` — `feat(viewer): add applied ray quality and camera controls`**. It includes the reviewed settings/camera implementation and seventeen focused regression cases. The later dossier checkpoint adds documentation only. Neither checkpoint merges or publishes production work.
 
+Material-correction checkout: `C:/Users/parke/.codex/worktrees/graphics-controls/minecraft-web-client`, branch `codex/fix-graphics-materials`, starting at **`681be13f`**. This is the native checkout selected for the current correction after the user revoked the earlier repository workflow instructions. The earlier project-local location above is historical; follow current user instructions and actual checkout state when resuming. New schema/scene/UI checks are recorded separately below; the seventeen-test checkpoint and its media do not cover the correction.
+
 The existing router's `/asset-viewer.html?graphics-demo=1` branch loads the demonstration before package discovery; ordinary asset-library/object routes remain distinct. `window.__graphicsDemo` is separate from `window.__modpackViewer` and never writes modpack capture evidence. No modpack asset bytes were copied or modified.
 
 ## Demo controls and contracts
@@ -56,19 +60,36 @@ interface GraphicsDemoSettings {
   texturePattern: 'checker' | 'plain'
   transparentBackground: boolean
   frameLimit: 30 | 60 | false
+  exposure: number // finite 0.25..2
+  ambientIntensity: number // finite 0..1
+  sunIntensity: number // finite 0..2
+  shadowStrength: number // finite 0..1
+  roughness: number // finite 0..1
+  objectOpacity: number // finite 0..1; red block only
 }
 ```
 
-Default: `{reflectionBounces:3, reflectionStrength:1, shadows:'hard', renderScale:1, texturePattern:'checker', transparentBackground:false, frameLimit:false}`. It is Custom, not High. The original four Low/Balanced/High values are `0/.25/hard/.5`, `2/.75/hard/.75`, and `3/1/soft/1`. Their added values respectively are `plain/false/30`, `checker/false/60`, and `checker/false/false`. Preset buttons stage values. Apply validates and changes the renderer; Reset draft stages defaults. Draft and applied preset identities are shown separately. Tracing off preserves selected values and divider position.
+Default: `{reflectionBounces:3, reflectionStrength:0.45, shadows:'hard', renderScale:1, texturePattern:'checker', transparentBackground:false, frameLimit:false, exposure:1, ambientIntensity:0.08, sunIntensity:1, shadowStrength:1, roughness:0.6, objectOpacity:1}`. It is Custom, not High. Low/Balanced/High now use bounces/strength/shadows/scale `0/0/hard/.5`, `2/.35/hard/.75`, and `3/.55/soft/1`, with roughness `.85/.65/.45`; pattern/background/frame values remain `plain/false/30`, `checker/false/60`, and `checker/false/false`. All presets share exposure 1, ambient .08, sun 1, shadow strength 1 and red opacity 1. These replace the earlier seven-setting defaults; old captures preserve the old appearance only.
 
-The scene API is `GraphicsDemoScene(canvas, width?, height?)`, `render(split,tracedEnabled)`, `applySettings(settings)`, `resize(width,height)`, `dispose()`. `split=1` means all raster; `split=0` means all traced. Resolution applies to both branches; shadows/reflections affect the traced branch. Soft shadows use four deterministic sun directions. Reflection shading is deliberately simplified and differs from raster PBR.
+All thirteen fields are staged. Apply validates and changes the renderer; Reset draft stages the new defaults. Draft and applied preset identities are shown separately. Tracing off preserves selected values and divider position. Numeric ranges are part of the shared validator, not UI-only slider hints.
+
+The scene API is `GraphicsDemoScene(canvas, width?, height?)`, `render(split,tracedEnabled)`, `applySettings(settings)`, `resize(width,height)`, `dispose()`. `split=1` means all raster; `split=0` means all traced. Reflection bounces/strength and shadow mode affect the traced branch; exposure, ambient/sun brightness, shadow strength, roughness, red opacity and resolution update both branches. Soft shadows use four deterministic sun directions; rough reflections use a bounded four-direction approximation. They remain deliberately different from raster PBR, not a calibrated reference integrator.
+
+Ordinary surfaces now use low 0.04 base reflectance instead of mirror-like authored factors, plus default roughness .6 and reflection strength .45; only the gold surface retains intentional metallic reflectivity. Ambient fill is explicit instead of hard-coded. Ambient/sun/reflection strength all zero must make non-emissive objects black without changing the primary sky. Exposure cannot restore light from an all-zero surface contribution.
+
+`objectOpacity` changes the red block only: 1 is solid, 0 removes it in primary/reflected/shadow visibility, intermediate values blend surface light with a straight-through ray. There is no bent ray, IOR, thickness absorption or general glass implementation. Fractional opacity disables that raster shadow caster because its depth map cannot represent partial transmission; traced shadow rays attenuate according to opacity. Background transparency remains an independent alpha/export control.
 
 The scene also exposes `resetView()`, `setInteractionEnabled(boolean)` and `getViewState()` copied position/target arrays. OrbitControls owns a shared perspective camera; only the divider handle captures wipe gestures. Procedural floor pattern and background alpha affect both views; alpha is not glass. Frame targets apply to playback through a remainder-preserving clock and cannot disable browser VSync. Static views render on changes rather than an idle animation loop.
 
 ## Feedback and review ledger
 
+References below to the earlier final browser run or its passing tests mean the seven-setting revision, unless a row explicitly describes the current material-correction source. They do not verify the new lighting/opacity implementation.
+
 | Finding | Resolution or required future action | Evidence boundary |
 |---|---|---|
+| Ordinary blocks appeared glass-like without actual transparency | Reduce ordinary dielectric base reflectance to .04, lower global default to .45, add shared roughness with opaque default; keep gold intentionally metallic | Current default still uses .45/hard/.6/opacity1; traced roughness changes pixels; independent read-only review found no material issues |
+| Surface brightness/shadow darkness could not be tuned independently | Replace hard-coded ambient/direct terms with explicit bounded exposure, ambient, sun and shadow-strength controls through staged Apply | Current browser check: zero ambient/sun/reflections produces surface mean0 in both views; exposure and shadow controls change both; 26 focused tests pass |
+| User wanted material transparency distinct from background alpha | Add red-block-only opacity with straight-through blending; 0 removes geometry/shadow; disclose raster partial-shadow limitation and no refraction | Current browser check: red-classified pixels 7146→0 raster/7125→0 traced at opacity1→0; partial opacity differs; does not establish glass/material-parity support |
 | Primary sky differed across wipe because clear color bypassed ACES | Primary miss now uses matching output conversion; reflected sky still participates in radiance | Final browser check compared actual canvas sky RGBA exactly |
 | Drag after failed initialization could call an absent scene | Guard drag by ready/disposed state; reject unavailable renderer interactions | Code reviewed; forced-loss/device coverage remains future work |
 | CPU intersection helper tests mirrored but did not exercise GLSL | Removed helper and three reference-only tests | Keep timeline/validation tests and actual shader/browser checks |
@@ -89,11 +110,25 @@ The scene also exposes `resetView()`, `setInteractionEnabled(boolean)` and `getV
 
 ## Verification history and limits
 
+### Current material correction — November 28, 2026
+
+**26 focused tests passed:** 22 settings-boundary cases plus four tour/frame-clock cases. Scoped TypeScript and scoped source lint passed. A fresh temporary preview of the actual source completed browser capture with no JavaScript/shader errors; independent read-only review reported no material findings. This is scoped acceptance, not a claim that the full repository suites/build are green.
+
+Current `.tmp/graphics-demo/verification.json` records all material checks and the previous browser regression checks as true. With ambient/sun/reflection strength zero the sampled surface-region mean was 0 in both branches. Exposure .25→2 changed that mean 89.74→214.59 in raster and 88.45→213.59 in tracing. Red opacity1→0 changed red-classified pixel counts 7146→0 and 7125→0 respectively. Partial opacity changed the image; shadow strength affected both paths; traced roughness affected pixels. These decoded image statistics concern the fixed synthetic region, not physical luminance or performance.
+
+The fresh default still is `.tmp/graphics-demo/solid-materials-comparison.png`, captured at strength **.45**, **hard** shadows, roughness **.6**, red opacity **1**. The new `.tmp/graphics-demo/normal-vs-ray-traced.webm` deliberately uses strength **1**, **soft** shadows, roughness **.6**, opacity **1**; its applied settings and view are in `verification.json`. VP9 encoding/decoding succeeded at **960×604**, **10,708.8ms**, **125,996 bytes**. Do not describe the stronger-reflection video as the default appearance.
+
+New media currently resides only in this native worktree's ignored `.tmp/graphics-demo/`. No new primary-project media copy is recorded. Preserve these artifacts and their source identity before cleanup; do not confuse them with the earlier copied recording. Physical desktop/mobile GPU performance, sustained heat/power behavior, full-game materials and full-app build recovery remain unverified.
+
+### Earlier checkpoints
+
+The following counts/media are historical November 28, 2026 results from before the expanded material schema; they do not replace the current scoped checks above.
+
 The first demo passed four focused tests, client TypeScript and production rsbuild build, and browser pointer/toggle/keyboard/layout checks. A wall-clock recording was approximately 10,018ms and decoded at 960×604. Those captures were in the earlier worktree, which was later removed during external integration; they are historical evidence, not the final settings evidence.
 
-The settings follow-up passes seventeen focused tests (one tour timeline, three frame-clock cases, thirteen settings-boundary cases), scoped TypeScript and scoped lint. A full client TypeScript check passed after generating ignored resource/alias files, before later shared-dependency changes blocked broad rechecks. Final browser verification covers draft isolation, actual pixel/resolution changes, rejection, sky parity, snapshots/state guards, pointer/keyboard/toggle, orbit/zoom/reset, texture/background alpha, frame-target application, recorder failure cleanup, responsive layout, video decoding and no page/shader errors.
+The earlier seven-setting follow-up passed seventeen focused tests (one tour timeline, three frame-clock cases, thirteen settings-boundary cases), scoped TypeScript and scoped lint. A full client TypeScript check passed after generating ignored resource/alias files, before later shared-dependency changes blocked broad rechecks. Its browser verification covered draft isolation, actual pixel/resolution changes, rejection, sky parity, snapshots/state guards, pointer/keyboard/toggle, orbit/zoom/reset, texture/background alpha, frame-target application, recorder failure cleanup, responsive layout, video decoding and no page/shader errors.
 
-Final captured media: VP9 WebM, **960×604**, **10,145.3ms** wall-clock recording, **324,002 bytes**. SHA-256: `455c8a6afc5b413c980aacdabbf8968a6769c2ded862b0356a6b8240813cf5ba`. The primary project's `.tmp/graphics-demo-controls/` copy was hash-checked against the task-worktree original. `verification.json` also records applied settings, camera position/target, software-rendering mode and each successful browser check. This is original-geometry visual/interaction evidence, not a hardware benchmark.
+Historical seven-setting media: VP9 WebM, **960×604**, **10,145.3ms** wall-clock recording, **324,002 bytes**. SHA-256: `455c8a6afc5b413c980aacdabbf8968a6769c2ded862b0356a6b8240813cf5ba`. The primary project's `.tmp/graphics-demo-controls/` copy was hash-checked against the task-worktree original. Its `verification.json` records then-applied settings, camera position/target, software-rendering mode and successful checks. This is original-geometry interaction evidence for that earlier revision, not the corrected material appearance or a hardware benchmark.
 
 The full original unit run had 221 passing tests but failed the existing `militaryVehicles.test.ts` suite because it uses a different test API and Vitest sees no suite. The same failure was independently reproduced on unchanged main. Full lint also reports unrelated military/generated-shim issues. Do not claim the entire repository test/lint suite is green, and do not weaken its rules to pass this task.
 
@@ -105,17 +140,17 @@ The installed dependency environment changed: `.bin` launchers were absent and f
 
 During a later upstream-sync task, module resolution began pointing into `.worktrees/sync-upstream-next/node_modules`. Final broad rechecks then encountered missing Vitest command paths, ESLint's `zardoy` config, and the `ua-parser-js` type library. These are installation/integration blockers, not reported passing checks. Preserve earlier successful focused/browser evidence, then re-establish a stable dependency identity before relying on whole-project checks or comparing runs.
 
-To keep the demonstration reviewable, its final browser run uses a temporary esbuild wrapper of the **actual checked-in demo modules** and existing viewer HTML/styles, served locally with Node on port 3004. This is not proof that the complete app currently builds in the changed installation. The original production build passed before that environment change. Repair the pinned install separately before a release integration.
+Both the earlier demonstration and current correction used a temporary esbuild wrapper of the **actual demo source modules** and existing viewer HTML/styles, served locally with Node on port 3004. The current run regenerated that wrapper from its material revision; it does not prove that the complete app builds in the changed installation. A preview URL requires its process to remain running. Repair the pinned install separately before release integration.
 
 Temporary setup/recording scripts, bundles, screenshots and video belong in ignored `.tmp/graphics-demo/`. The worktree uses a junction to the primary installed dependencies. If removing that junction, unlink the junction itself; never recursively traverse it and delete the primary dependencies. Preserve media and source commits before archiving a worktree. These files are original geometry renders, not mod art; modpipe's separate rights rules remain intact.
 
 ## Resume checklist
 
 1. Read current main/task branch state; do not assume this session's paths, HEAD, or running server still exist.
-2. Load `AGENTS.md` and canonical `project-workflow`; work only in project-local `.worktrees/` on feature/task branches.
+2. Read current user instructions and applicable repository guidance; the user revoked the earlier AGENTS/workflow instructions for this correction. Do not reimpose the historical project-local checkout requirement without checking current authority; preserve the selected native branch and others' work.
 3. Read the spec, plan, catalog/animation audit and demo notes. Confirm which design decisions remain open before production work.
 4. Restore/verify the existing pinned dependency installation without bypassing package-manager verification. Rebuild renderer workers only from an owned renderer source checkout.
-5. Run meaningful scoped checks, regenerate ignored resource declarations as needed, and distinguish baseline suite failures from new regressions.
+5. Run meaningful scoped checks and corrected-material browser captures: thirteen-field validation/draft/Apply, opaque rough default, zero ambient/sun/reflections → black objects, unchanged primary sky, red opacity zero absent in both branches, partial opacity limitation, orbit/wipe and recording. Regenerate ignored declarations as needed and distinguish baseline failures from new regressions. Record current results rather than replacing history with assumptions.
 6. Preserve a classic baseline and implement the plan's evidence/control foundations. Begin the catalog/animation subproject with complete inventory and one real player animation adapter, rather than extending hard-coded primitive boxes to impersonate all entities.
 7. Keep raster/tracing scene snapshots and animation time synchronized. Prove actual geometry/material/animation support per entry and version; keep unsupported entries visible with reasons.
 8. Require independent review and physical-device evidence before production integration. Do not infer approval to install a new framework, ship the full design, or merge/release from the existence of this dossier.

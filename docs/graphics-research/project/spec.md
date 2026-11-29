@@ -38,6 +38,7 @@ Dependency line references describe the installed `minecraft-renderer@0.1.99`/th
 | Stage ray controls, then Apply and explain | Draft edits/presets do not redraw; explicit Apply validates, commits and explains changes |
 | More graphics settings, including textures, VSync and transparency | Add bounded demo pattern/background/frame controls and retain broader texture/material requirements for production |
 | Rotate and zoom the object comparison | Shared orbit camera, canvas rotation, wheel/pinch zoom and Reset view; keep divider dragging separate |
+| Correct the too-dark/too-bright, glass-like material appearance | Lower default dielectric reflectivity; add staged exposure, ambient/sun, shadow strength, roughness and red-only opacity with honest limits |
 | Select every Minecraft object, including entities, and play animations | Add a complete version-scoped catalog and synchronized animation comparison, with explicit unsupported states |
 | Save the complete session as a project dossier | Preserve requirements, reasoning, feedback, acceptance, unknowns and implementation state in durable docs |
 
@@ -84,7 +85,7 @@ Root tsc/lint/Vitest do not establish correctness of the full installed renderer
 The client also copies prebuilt mesher/threeWorker bundles and WASM; source changes and copied artifacts must identify the same build.
 Do not patch installed pnpm files as the workflow or assume the published package includes every build input.
 Record client/renderer commits, dirty state, lockfile and worker/WASM identities with evidence.
-Project development uses compliant project-local `.worktrees/` task branches and explicit parallel file ownership.
+Use isolated task branches and explicit parallel file ownership under current user guidance. The earlier project-local `.worktrees/` instruction was revoked for this correction; this historical dossier must not reintroduce it as current authority.
 
 ## 6. Synthetic comparison contract
 
@@ -116,17 +117,26 @@ type GraphicsDemoSettings = {
   texturePattern: 'checker' | 'plain'
   transparentBackground: boolean
   frameLimit: 30 | 60 | false
+  exposure: number // finite 0.25..2
+  ambientIntensity: number // finite 0..1
+  sunIntensity: number // finite 0..2
+  shadowStrength: number // finite 0..1
+  roughness: number // finite 0..1
+  objectOpacity: number // finite 0..1; red demonstration block only
 }
 ```
 
-Initial applied and draft values are `{ reflectionBounces: 3, reflectionStrength: 1, shadows: 'hard', renderScale: 1, texturePattern: 'checker', transparentBackground: false, frameLimit: false }`.
+Initial applied and draft values are `{ reflectionBounces: 3, reflectionStrength: 0.45, shadows: 'hard', renderScale: 1, texturePattern: 'checker', transparentBackground: false, frameLimit: false, exposure: 1, ambientIntensity: 0.08, sunIntensity: 1, shadowStrength: 1, roughness: 0.6, objectOpacity: 1 }`.
 Do not silently change these requested defaults to match a preset. They are Custom because High uses soft shadows.
 
-| Draft preset | Reflection bounces | Reflection strength | Shadows | Render scale | Pattern | Transparent background | Frame limit |
-|---|---:|---:|---|---:|---|---|---|
-| Low | 0 | 0.25 | hard | 0.5 | plain | false | 30 |
-| Balanced | 2 | 0.75 | hard | 0.75 | checker | false | 60 |
-| High | 3 | 1 | soft | 1 | checker | false | false |
+| Draft preset | Reflection bounces | Reflection strength | Shadows | Render scale | Pattern | Transparent background | Frame limit | Roughness |
+|---|---:|---:|---|---:|---|---|---|---:|
+| Low | 0 | 0 | hard | 0.5 | plain | false | 30 | 0.85 |
+| Balanced | 2 | 0.35 | hard | 0.75 | checker | false | 60 | 0.65 |
+| High | 3 | 0.55 | soft | 1 | checker | false | false | 0.45 |
+
+All presets share exposure 1, ambientIntensity 0.08, sunIntensity 1, shadowStrength 1 and objectOpacity 1.
+The material correction deliberately lowers reflection defaults from the earlier seven-setting checkpoint; preserve historical results as historical, not current appearance evidence.
 
 Selecting a preset changes the draft controls only. Manual edits show the matching preset or Custom, never a misleading preset label.
 The demo preset table is a comparison convenience, not calibrated production/mobile performance policy.
@@ -134,7 +144,7 @@ The demo preset table is a comparison convenience, not calibrated production/mob
 ## 8. Draft → Apply state machine
 
 Maintain private independent complete `draftSettings` and `appliedSettings` snapshots; public getters return copies that cannot mutate authoritative state.
-All seven fields in Section 7 use the same draft/Apply path; presets, reset and summaries include every field.
+All thirteen fields in Section 7 use the same draft/Apply path; presets, reset and summaries include every field.
 Slider/select changes and preset clicks only update draft state and pending-change explanation; they do not render or allocate targets.
 The wipe divider, tracing enable toggle and camera orbit/zoom/reset remain immediate comparison controls, outside the staged settings object.
 Playback/recording uses one applied snapshot; prevent applying/editing conflicting settings during an active capture/tour.
@@ -149,7 +159,7 @@ After a successful Apply, show the applied values and explain the controls/trade
 Pressing Apply with no changes can be disabled or a clear no-op; it must not create resources or interrupt recording.
 
 Validate booleans/objects/fields at automation and UI boundaries; require finite numbers and integer bounce count within bounds.
-Reject invalid shadow/pattern modes, non-boolean transparency, frame limits other than 30/60/false and invalid render scales rather than coercing strings, NaN, infinity or fractions.
+Reject invalid shadow/pattern modes, non-boolean transparency, frame limits other than 30/60/false and invalid render scales rather than coercing strings, NaN, infinity or fractions. Enforce the six new finite numeric ranges exactly before mutation/allocation; reject rather than silently clamp requests.
 Use one shared validator for UI/automation/scene entry, with no mutation before validation. Report field-specific errors.
 
 ## 9. Explanations players must receive
@@ -163,12 +173,21 @@ Use one shared validator for UI/automation/scene entry, with no mutation before 
 | Soft shadows | Use bounded multiple light directions to soften visibility | More ray work; approximation, not a general physically accurate area-light renderer |
 | Render scale | Internal comparison resolution before display | 50% width/height uses 25% as many pixels; softer image, no guaranteed proportional FPS improvement |
 | Floor pattern | Choose a procedural checker or plain floor in both views | This switches authored demonstration shading; it does not load Minecraft textures or resource packs |
-| Transparent background | Make empty primary background pixels transparent in both views | Scene objects remain opaque; this is not glass, material transparency or refraction |
+| Transparent background | Make empty primary background pixels transparent in both views | Does not change red-block opacity or other material opacity; this is not refractive glass |
 | Frame limit | Limit comparison playback redraws to 30 or 60 FPS, or use browser requestAnimationFrame scheduling | `false` means browser sync/uncapped rAF scheduling, not a portable way to disable VSync |
+| Surface exposure | Brighten/darken surfaces from 0.25× to 2× | Applies to both views; primary sky remains the same output reference |
+| Ambient brightness | Fill lighting from 0 to 1 | Zero removes ambient fill; shadows can become darker without a hidden constant floor |
+| Sunlight brightness | Direct sunlight from 0 to 2 | Zero removes direct sun while ambient fill and reflections remain independent |
+| Shadow strength | Directional occlusion strength from 0 to 1 | Zero removes shadow darkening; ambient fill still determines shaded brightness |
+| Surface roughness | Surface reflection roughness from 0 to 1 | Changes raster roughness and a bounded four-direction traced approximation; not a matched physical BSDF |
+| Red block opacity | Opacity from 0 to 1 for the red block only | One is opaque, zero omits that block, intermediate values blend a lit surface and straight-through ray; no refraction/IOR/absorption |
 
 Bounces zero or strength zero means no reflected contribution; do not suggest increasing the other alone makes reflections appear.
-Shadow/reflection controls affect the traced branch. Render scale changes the common internal backbuffer so both sides remain matched.
-The raster baseline retains its defined material/light treatment; do not quietly relight it when editing ray settings.
+Reflection bounces/strength and shadow mode affect the traced branch. Render scale changes the common internal backbuffer so both sides remain matched.
+Exposure, ambient/sun brightness, shadow strength, roughness and red opacity deliberately update both branches; their different lighting/material algorithms remain disclosed. Do not secretly relight only one view while presenting a shared control.
+Ambient zero + sunlight zero + reflection strength zero must produce black non-emissive objects, while the primary sky reference remains unchanged. Exposure scales existing surface light; it does not invent illumination.
+Ordinary dielectric surfaces use a low 0.04 authored base reflectance; the gold surface remains metallic. Roughness and reduced reflection strength address the former mirror-like appearance without turning geometry transparent.
+Red-block opacity is independent of background alpha. At zero the block is absent from primary, reflected and shadow visibility in both branches. At partial opacity traced visibility attenuates, while the raster depth shadow map omits that caster rather than pretending to represent fractional transmission.
 Pattern and background choices apply consistently to both views; reflected environment lighting remains a separate defined contribution.
 Static views redraw on demand; the demo frame cap controls scheduled comparison playback, not a constantly running idle loop.
 Frame limiting does not change the ten-second tour's logical duration, guarantee delivered FPS or bypass browser/display scheduling.
@@ -377,7 +396,7 @@ Validate automation/query/import/server input at trust boundaries; an expensive 
 | D1 | Demo loads without packages; normal object/animation captures remain unchanged |
 | D2 | Slider/select/preset edits change draft only; Apply commits exactly one validated complete candidate |
 | D3 | Invalid/application-failing candidate preserves last applied settings and a usable old view where context permits |
-| D4 | All seven defaults/preset fields match Section 7 exactly; default is Custom; explanations distinguish each bounded behavior |
+| D4 | All thirteen defaults/preset fields match Section 7 exactly; default is Custom; explanations distinguish each bounded behavior |
 | D5 | Bounces/strength zero disable reflected contribution; off/hard/soft shadows differ as explained; both sides share scale |
 | D6 | Immediate toggle/wipe, keyboard/touch controls, ten-second tour and recording/error path remain usable |
 | D7 | Sky/output treatment does not introduce an unrelated comparison shift; raster-versus-heuristic lighting differences are disclosed |
@@ -385,6 +404,8 @@ Validate automation/query/import/server input at trust boundaries; an expensive 
 | D9 | Floor pattern and background alpha match across views; no claim of real texture packs, glass/refraction or portable VSync disabling |
 | D10 | Canvas drag rotates, wheel/pinch zooms and Reset view restores the shared camera for both views; only the divider handle/slider changes the wipe |
 | D11 | Orbit is locked during playback/recording; 30/60/browser-sync controls change scheduling without changing tour duration or drawing continuously while idle |
+| D12 | Ordinary surfaces begin opaque/rough with reduced dielectric reflection; the six material/light controls validate and apply transactionally to both branches |
+| D13 | Ambient/sun/reflection strength zero makes objects black while primary sky stays unchanged; red opacity zero removes that object in both modes, with partial-opacity/refraction limits disclosed |
 | C1 | Version-scoped block/item/entity inventories include every registry entry; filters preserve frozen denominators and unsupported entries |
 | C2 | Search, state/variant and animation selection identify the actual object/model; capability gaps are visible independently for each view |
 | C3 | Play/pause/scrub/loop/speed evaluate identical poses/times in both modes; animated tracing updates geometry/BVH/voxel data correctly |
@@ -396,6 +417,8 @@ Validate automation/query/import/server input at trust boundaries; an expensive 
 
 Earlier independent review identified a sky tone-mapping mismatch, pointer interaction after failed initialization, and a CPU intersection helper
 whose tests did not exercise the actual GLSL shader. Retain these as regressions to verify on the assembled latest build, not assumed fixes.
+Later material feedback identified excessive authored dielectric reflection, sharp mirror rays and hard-coded ambient/direct terms. The source correction introduces reduced dielectric reflectance and bounded lighting/roughness/opacity controls. Its November 28, 2026 verification passed 26 focused tests, scoped TypeScript/lint and the fresh software-rendered browser checks, with no JavaScript/shader errors; independent read-only review found no material issues. The zero-light surface region measured mean0 in both branches; exposure, shadow, roughness and red-opacity image checks passed. These scoped results do not establish full-game parity or hardware performance.
+The default still uses strength .45/hard shadows/roughness .6/opacity1; the new 960×604 VP9 recording deliberately uses strength1/soft/.6/opacity1 and ran 10,708.8ms (125,996 bytes). Keep these applied settings distinct and retain current evidence in ignored `.tmp/graphics-demo/`; no new primary-project media copy is claimed. Earlier seven-setting test/media records remain historical. See [session-handoff.md](session-handoff.md) for current versus earlier results and baseline full-repository failures.
 Permanent tests must exercise a named invariant/real path; remove unused parallel implementations rather than maintain misleading mock-only proof.
 Use focused settings validation/state tests, actual shader/browser image checks and visible entry-point recordings; report baseline failures honestly.
 No production acceptance gate is satisfied merely because the isolated demo's tests or a screenshot pass.

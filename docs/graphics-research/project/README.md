@@ -18,7 +18,7 @@ The production design and implementation plan are **prepared for review**. The u
 | Framework and browser research | Saved, with primary sources and version-specific dependency constraints |
 | Exact extension map | Saved for object viewer, whole-game renderer, settings, workers, geometry and effects |
 | Primitive comparison demo | Implemented: raster versus real analytic ray tracing, same scene/camera, toggle and wipe |
-| Demo quality controls | Implemented: draft edits, Apply, presets, explanations, bounded validation |
+| Demo quality controls | Implemented: thirteen staged settings, Apply, presets, explanations and validation; exposure, lighting, roughness and red opacity included |
 | Short video | Recorded from actual demo modules; roughly ten seconds, software-WebGL evidence |
 | All-object catalog | Required project subproject; not implemented by the primitive demo |
 | Entity and animation workbench | Required project subproject; adapters, coverage and shared clock still need implementation |
@@ -36,4 +36,4 @@ The production design and implementation plan are **prepared for review**. The u
 - [Renderer code evidence](../code-evidence.md)
 - [Tooling and measurement prerequisites](../implementation-and-tooling.md)
 
-This is a documentation project within the existing repository. No new Git repository, Codex chat, sidebar project, or external service was created. Changes continue in the repository-required project-local worktree and task branch.
+This is a documentation project within the existing repository. No new Git repository, Codex chat, sidebar project, or external service was created. The material correction uses the native `graphics-controls` checkout on `codex/fix-graphics-materials`; the earlier project-local worktree policy was revoked by the user.

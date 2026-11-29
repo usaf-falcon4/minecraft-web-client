@@ -95,11 +95,29 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
   main.append(controls, sliderRow, status)
   const settingsPanel = el('section', undefined, 'demo-settings')
   settingsPanel.append(el('h3', 'Ray tracing settings'))
-  settingsPanel.append(el('p', 'Edit settings, then Apply. Reflections and shadows affect the traced side; resolution changes both views. Higher quality adds GPU work.', 'muted'))
+  settingsPanel.append(el('p', 'Edit settings, then Apply. Lighting and material controls affect both views; reflected-ray controls affect the traced view. Higher quality adds GPU work.', 'muted'))
   const settingsFields = el('fieldset', undefined, 'demo-settings-fields')
   const legend = el('legend', 'Quality controls')
   legend.className = 'demo-visually-hidden'
   settingsFields.append(legend)
+  const materialControls = [
+    { key: 'exposure', label: 'Surface exposure', min: 0.25, max: 2, step: 0.05, percent: false, help: 'Lower values darken surfaces; higher values brighten them. The reference sky stays unchanged.' },
+    { key: 'ambientIntensity', label: 'Ambient brightness', min: 0, max: 1, step: 0.01, percent: true, help: 'Fill light in shaded areas. Lower it for darker shadows; zero removes ambient fill.' },
+    { key: 'sunIntensity', label: 'Sunlight brightness', min: 0, max: 2, step: 0.05, percent: false, help: 'Direct light on sun-facing surfaces. Zero turns off sunlight without removing ambient light or reflections.' },
+    { key: 'shadowStrength', label: 'Shadow strength', min: 0, max: 1, step: 0.05, percent: true, help: 'Zero removes directional occlusion shadows; 100% uses the full shadow. Ambient brightness still affects how dark shadows look.' },
+    { key: 'roughness', label: 'Surface roughness', min: 0, max: 1, step: 0.05, percent: true, help: 'Zero is polished; higher values spread reflected detail for a rougher surface. The traced preview uses a bounded glossy approximation.' },
+    { key: 'objectOpacity', label: 'Red block opacity', min: 0, max: 1, step: 0.05, percent: true, help: '100% is solid, zero hides the red block. Partial values show straight through it; this does not simulate glass refraction. Other blocks remain opaque.' },
+  ] as const
+  const materialInputs = materialControls.map(control => {
+    const label = el('label', undefined, 'demo-setting')
+    const input = el('input')
+    input.type = 'range'; input.min = String(control.min); input.max = String(control.max); input.step = String(control.step)
+    input.setAttribute('aria-label', control.label)
+    const output = el('output')
+    label.append(el('span', control.label), input, output, el('small', control.help))
+    settingsFields.append(label)
+    return { ...control, input, output }
+  })
   const makeSelect = (name: string, options: Array<[string, string]>, description: string) => {
     const label = el('label', undefined, 'demo-setting')
     const select = el('select')
@@ -136,9 +154,10 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
   resetButton.type = 'button'
   settingsActions.append(applyButton, resetButton)
   const appliedNote = el('p', undefined, 'demo-applied')
+  const appliedMaterialNote = el('p', undefined, 'demo-applied')
   const pendingNote = el('p', 'No unapplied changes.', 'muted')
   pendingNote.setAttribute('role', 'status')
-  settingsPanel.append(settingsFields, settingsActions, appliedNote, pendingNote)
+  settingsPanel.append(settingsFields, settingsActions, appliedNote, appliedMaterialNote, pendingNote)
   main.append(settingsPanel)
   const notes = el('div', undefined, 'demo-notes')
   notes.append(el('h3', 'What this demonstrates'))
@@ -215,10 +234,16 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
     texture.value = draft.texturePattern
     background.value = draft.transparentBackground ? 'transparent' : 'solid'
     framePacing.value = draft.frameLimit === false ? 'browser' : String(draft.frameLimit)
+    for (const control of materialInputs) {
+      const number = draft[control.key]
+      control.input.value = String(number)
+      control.output.textContent = control.percent ? `${Math.round(number * 100)}%` : `${number.toFixed(2)}×`
+    }
     const applied = appliedSettings
     const presetName = (settings: GraphicsDemoSettings) => Object.entries(GRAPHICS_DEMO_PRESETS).find(([, values]) => Object.keys(values).every(key => values[key] === settings[key]))?.[0] ?? 'custom'
     const preset = presetName(applied)
     appliedNote.textContent = `Applied: ${preset} · ${applied.reflectionBounces} bounces · ${Math.round(applied.reflectionStrength * 100)}% reflections · ${applied.shadows} shadows · ${Math.round(960 * applied.renderScale)} × ${Math.round(540 * applied.renderScale)} · ${applied.texturePattern} floor · ${applied.transparentBackground ? 'transparent background' : 'solid sky'} · ${applied.frameLimit === false ? 'browser sync' : `${applied.frameLimit} FPS target`}`
+    appliedMaterialNote.textContent = `Lighting: ${applied.exposure.toFixed(2)}× exposure · ${Math.round(applied.ambientIntensity * 100)}% ambient · ${applied.sunIntensity.toFixed(2)}× sunlight · ${Math.round(applied.shadowStrength * 100)}% shadows. Materials: ${Math.round(applied.roughness * 100)}% roughness · ${Math.round(applied.objectOpacity * 100)}% red-block opacity.`
     const changed = Object.keys(draft).some(key => draft[key] !== applied[key])
     pendingNote.textContent = changed ? `Draft: ${presetName(draft)} · Select Apply settings to update the scene.` : `Draft: ${presetName(draft)} · No unapplied changes.`
     applyButton.disabled = busy || !changed
@@ -374,8 +399,12 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
   }
   toggle.onclick = () => setTracing(!automation.tracedEnabled)
   slider.oninput = () => setSplit(Number(slider.value) / 100)
-  const editSettings = () => stageSettings({ reflectionBounces: Number(bounces.value), reflectionStrength: Number(strength.value) / 100, shadows: shadows.value, renderScale: Number(resolution.value), texturePattern: texture.value, transparentBackground: background.value === 'transparent', frameLimit: framePacing.value === 'browser' ? false : Number(framePacing.value) })
+  const editSettings = () => {
+    const materials = Object.fromEntries(materialInputs.map(control => [control.key, Number(control.input.value)]))
+    stageSettings({ ...materials, reflectionBounces: Number(bounces.value), reflectionStrength: Number(strength.value) / 100, shadows: shadows.value, renderScale: Number(resolution.value), texturePattern: texture.value, transparentBackground: background.value === 'transparent', frameLimit: framePacing.value === 'browser' ? false : Number(framePacing.value) })
+  }
   for (const input of [bounces, strength, shadows, resolution, texture, background, framePacing]) input.oninput = editSettings
+  for (const control of materialInputs) control.input.oninput = editSettings
   applyButton.onclick = () => { try { applySettings() } catch (error) { showError(error) } }
   resetButton.onclick = () => stageSettings(DEFAULT_GRAPHICS_DEMO_SETTINGS)
   const drag = (event: PointerEvent) => {
