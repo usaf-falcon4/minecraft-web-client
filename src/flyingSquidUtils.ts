@@ -37,17 +37,28 @@ const writeServerToStorage = async (autoSave: boolean) => {
   try {
     // every dimension and extra world, not only the overworld
     const { overworld, worlds = { overworld }, savePortals, saveAllPlayerDataToDisk } = server as any
+    // A part that fails does not stop the others, and the failure is reported only once nothing is still writing.
+    const failures: unknown[] = []
+    const settle = async (...parts: Array<Promise<unknown>>) => {
+      for (const result of await Promise.allSettled(parts)) {
+        if (result.status === 'rejected') failures.push(result.reason)
+      }
+    }
     // level.dat goes first and alone. The player save reads level.dat back and rewrites it, so running
     // both at once failed on a new world (no file yet) and could leave either version on top.
-    await server.writeLevelDat()
-    await Promise.all([
+    await settle((async () => server.writeLevelDat())())
+    await settle(
       savePlayers(autoSave),
       ...Object.values<import('prismarine-world').world.World>(worlds).map(async world => world.saveNow()),
-      savePortals?.(),
-      saveAllPlayerDataToDisk?.()
-    ])
-    // region files are open files: the save is complete once they are in storage
-    await storePendingWrites()
+      (async () => savePortals?.())(),
+      (async () => saveAllPlayerDataToDisk?.())()
+    )
+    // region files are open files: the save is complete once they are in storage. After a failure too, for what was written.
+    await settle(storePendingWrites())
+    if (failures.length) {
+      for (const other of failures.slice(1)) console.warn('Another part of the world save failed too', other)
+      throw failures[0]
+    }
   } finally {
     console.timeEnd('save server')
   }

@@ -84,5 +84,8 @@ export const findUnstoredHandle = (path: string) => [...unstored].find(handle =>
 
 /** Resolves once everything written to open files is in storage. A save is only complete after this. */
 export const storePendingWrites = async () => {
-  await Promise.all([...unstored].map(async handle => handle.store()))
+  // a failure is reported only once no other file is still being stored
+  const results = await Promise.allSettled([...unstored].map(async handle => handle.store()))
+  const failed = results.find(result => result.status === 'rejected')
+  if (failed) throw failed.reason
 }
