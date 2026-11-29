@@ -25,6 +25,8 @@ const record = (...fields: Array<[2 | 4 | 8, number]>) => Buffer.concat(fields.m
 
 interface RawEntry {
   name: string
+  /** Name in the central directory when it should differ from the local header's */
+  centralName?: string
   data?: string
   deflate?: boolean
   /** Declared CRC32 when it should differ from the data's */
@@ -48,6 +50,7 @@ const rawZip = (entries: RawEntry[], { zip64, declared = entries.length }: RawOp
   let offset = 0
   for (const entry of entries) {
     const name = Buffer.from(entry.name)
+    const centralName = Buffer.from(entry.centralName ?? entry.name)
     const data = Buffer.from(entry.data ?? '')
     const stored = entry.deflate ? deflateRawSync(data) : data
     const shared: Array<[2 | 4, number]> = [[2, 0x08_00], [2, entry.deflate ? 8 : 0], [4, 0], [4, entry.crc ?? crc32(data)]]
@@ -55,8 +58,8 @@ const rawZip = (entries: RawEntry[], { zip64, declared = entries.length }: RawOp
     const extra = sentinels ? record([2, 1], [2, 24], [8, data.length], [8, stored.length], [8, offset]) : Buffer.alloc(0)
     const wide = (value: number): [4, number] => [4, sentinels ? 0xFF_FF_FF_FF : value]
     centrals.push(Buffer.concat([
-      record([4, 0x02_01_4B_50], [2, entry.madeBy ?? 20], [2, 20], ...shared, wide(stored.length), wide(data.length), [2, name.length], [2, extra.length], [2, 0], [2, 0], [2, 0], [4, entry.attributes ?? 0], wide(offset)),
-      name,
+      record([4, 0x02_01_4B_50], [2, entry.madeBy ?? 20], [2, 20], ...shared, wide(stored.length), wide(data.length), [2, centralName.length], [2, extra.length], [2, 0], [2, 0], [2, 0], [4, entry.attributes ?? 0], wide(offset)),
+      centralName,
       extra
     ]))
     locals.push(local)
@@ -156,6 +159,22 @@ describe('read-only source inventory', () => {
   })
 
   describe('anomalies', () => {
+    it('reports a central directory name that differs, and matches the subject against both names', async () => {
+      for (const [name, centralName] of [['assets/cow.txt', 'assets/wolf.txt'], ['assets/wolf.txt', 'assets/cow.txt']]) {
+        // eslint-disable-next-line no-await-in-loop
+        const report = await inventoryArchive(rawZip([{ name: name!, centralName, data: 'x' }]), 'wolf')
+        expect(report.matches).toEqual([{ path: name, sha256: sha256('x') }])
+        expect(report.anomalies).toEqual([{ kind: 'name-mismatch', resolvedName: name, paths: [name, centralName].sort() }])
+      }
+    })
+
+    it('finds both names when two records share one local header', async () => {
+      const bytes = rawZip([{ name: 'a.txt', data: 'a' }, { name: 'a.txt', centralName: 'wolf.txt', data: 'a' }])
+      const report = await inventoryArchive(bytes, 'wolf')
+      expect(report.matches).toEqual([{ path: 'a.txt', sha256: sha256('a') }])
+      expect(report.anomalies.map(anomaly => anomaly.kind).sort()).toEqual(['duplicate-name', 'name-mismatch'])
+    })
+
     it('keeps both records of a duplicated name', async () => {
       const report = await inventoryArchive(rawZip([{ name: 'wolf.txt', data: 'first' }, { name: 'wolf.txt', data: 'second' }]), 'wolf')
       expect(report.matches).toEqual([
