@@ -14,6 +14,8 @@ const limit = (condition: boolean) => { if (condition) throw new ApiError(409, '
 // Cleanup-set marker: a retirement could not be recorded because its bounded queue is full.
 export const CLEANUP_OVERFLOW = 'overflow'
 const CLEANUP_QUEUE_LIMIT = 1000
+// True while either bounded cleanup queue is at capacity, so a further retirement may be unrecorded.
+export const cleanupQueueFull = (state: ReadonlyState) => state.retiredRooms.length >= CLEANUP_QUEUE_LIMIT || (state.removedParticipants?.length ?? 0) >= CLEANUP_QUEUE_LIMIT
 const has = (value: object, key: string) => Object.hasOwn(value, key)
 
 function text (value: unknown, label: string, max: number, empty = false): string {

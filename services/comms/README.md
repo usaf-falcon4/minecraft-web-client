@@ -16,7 +16,7 @@ If pnpm cannot verify itself against the registry, use the equivalent command wi
 node --import tsx services/comms/index.ts
 ```
 
-Default URL: `http://127.0.0.1:8090`. `GET /health` reports service/media availability and pending retirement count. Team and text functionality works without a LiveKit deployment. Media credentials return HTTP 503 until configured.
+Default URL: `http://127.0.0.1:8090`. `GET /health` reports service/media availability, the pending retirement count, `mediaCleanupFailed`, and `cleanupOverflow`. `cleanupOverflow` is `true` while either bounded cleanup queue (1000 entries) is at capacity, so a further retirement may be unrecorded; it clears once the queues drain. It is derived from the same state snapshot as `retirementPending`, and it reports the overflow to any client, not only the one whose command caused it. Team and text functionality works without a LiveKit deployment. Media credentials return HTTP 503 until configured.
 
 | Environment | Default / purpose |
 |---|---|

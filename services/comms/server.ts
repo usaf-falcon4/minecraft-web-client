@@ -4,7 +4,7 @@ import type { AddressInfo } from 'node:net'
 import express from 'express'
 import type { Request, Response, NextFunction } from 'express'
 import WebSocket, { WebSocketServer } from 'ws'
-import { ApiError, CLEANUP_OVERFLOW, Community } from './domain'
+import { ApiError, CLEANUP_OVERFLOW, cleanupQueueFull, Community } from './domain'
 import { MediaRooms } from './media'
 import type { MediaConfig } from './media'
 import { CapacityError, Store } from './store'
@@ -105,7 +105,10 @@ export async function createCommsServer (config: CommsConfig) {
     if (req.method === 'OPTIONS') { res.sendStatus(204); return }
     next()
   })
-  app.get('/health', (_req, res) => res.json({ ok: true, service: 'comms', mediaConfigured: media.configured, retirementPending: store.read().retiredRooms.length, mediaCleanupFailed: cleanupFailed }))
+  app.get('/health', (_req, res) => {
+    const state = store.read()
+    res.json({ ok: true, service: 'comms', mediaConfigured: media.configured, retirementPending: state.retiredRooms.length, mediaCleanupFailed: cleanupFailed, cleanupOverflow: cleanupQueueFull(state) })
+  })
   app.use(express.json({ limit: '16kb', strict: true }))
   const handle = (fn: (req: Request, res: Response) => Promise<unknown>) => (req: Request, res: Response, next: NextFunction) => { void fn(req, res).catch(next) }
   const body = (req: Request): Record<string, unknown> => {
