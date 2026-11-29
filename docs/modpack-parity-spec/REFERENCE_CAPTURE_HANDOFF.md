@@ -59,7 +59,7 @@ Before packaging, the two exporters were rerun against the retained disposable r
 Run from the repository root using Python 3.11 or newer. The first command checks every package file against the manifest and the ZIP. The second also verifies the two installed packs and regenerates the historical and control observations in memory. A subsequent real launch can change `logs/latest.log` or `options.txt`, which the second check reports as a changed source.
 
 ```powershell
-python docs/modpack-parity-spec/reference-capture/verify_handoff.py --archive docs/modpack-parity-spec.zip
+python docs/modpack-parity-spec/reference-capture/verify_handoff.py --archive .zip/modpack-parity-spec.zip
 python docs/modpack-parity-spec/reference-capture/verify_handoff.py --sources
 ```
 
