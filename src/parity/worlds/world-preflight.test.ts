@@ -23,7 +23,6 @@ function sourceWith (meta: { schema: number; version: string; metadataValid?: bo
   const writes: string[] = []
   const source: WorldSource = {
     describe: async () => ({
-      digest: `d-${meta.schema}-${meta.version}`,
       schema: meta.schema,
       version: meta.version,
       metadataValid: meta.metadataValid ?? true,
@@ -43,7 +42,7 @@ describe('world-preflight', () => {
 
     const plan = await preflightWorld('saves/world', store, [supportedReport], world.source, target)
     expect(plan.mode).toBe('direct')
-    const prepared = await prepareWorld(plan, store, world.source, target)
+    const prepared = await prepareWorld(plan, store, world.source, target, 'e1')
 
     expect(prepared.openPath).toBe('saves/world')
     expect(prepared.checkpoint.committed).toBe(true)
@@ -57,7 +56,7 @@ describe('world-preflight', () => {
 
     const plan = await preflightWorld('saves/world', store, [supportedReport], world.source, target)
     expect(plan.mode).toBe('clone-migrate')
-    const prepared = await prepareWorld(plan, store, world.source, target)
+    const prepared = await prepareWorld(plan, store, world.source, target, 'e1')
 
     expect(prepared.openPath).not.toBe('saves/world')
     expect(prepared.openPath.startsWith('saves/.copies/')).toBe(true)
@@ -76,7 +75,7 @@ describe('world-preflight', () => {
 
     const blocked = await preflightWorld('a', store, [supportedReport], future.source, target)
     expect(blocked.reasons).toContain('unknown-schema')
-    await expect(prepareWorld(blocked, store, future.source, target)).rejects.toThrow('preflight-blocked')
+    await expect(prepareWorld(blocked, store, future.source, target, 'e1')).rejects.toThrow('preflight-blocked')
     expect(await store.list('')).toEqual([])
   })
 
@@ -86,7 +85,7 @@ describe('world-preflight', () => {
     const store = createMemoryCheckpointStore({ leaseEpoch: 'e1' })
 
     const plan = await preflightWorld('zip://world', store, [supportedReport], world.source, target)
-    const prepared = await prepareWorld(plan, store, world.source, target)
+    const prepared = await prepareWorld(plan, store, world.source, target, 'e1')
 
     expect(plan.mode).toBe('clone-migrate')
     expect(prepared.openPath).not.toBe('zip://world')
@@ -99,7 +98,29 @@ describe('world-preflight', () => {
     const failing = createMemoryCheckpointStore({ leaseEpoch: 'e1', failWriteAt: 2 })
 
     const plan = await preflightWorld('saves/world', failing, [supportedReport], world.source, target)
-    await expect(prepareWorld(plan, failing, world.source, target)).rejects.toThrow()
+    await expect(prepareWorld(plan, failing, world.source, target, 'e1')).rejects.toThrow()
     expect(world.snapshotOriginal()).toEqual(before)
+  })
+
+  test('a source changed after the decision is refused by content digest, not by a caller-reported label', async () => {
+    const world = sourceWith({ schema: 2, version: '1.21.4' })
+    const store = createMemoryCheckpointStore({ leaseEpoch: 'e1' })
+    const plan = await preflightWorld('saves/world', store, [supportedReport], world.source, target)
+
+    world.files['region/r.0.0.mca'] = new Uint8Array([9, 9, 9])
+
+    await expect(prepareWorld(plan, store, world.source, target, 'e1')).rejects.toThrow('source-changed')
+    expect(await store.list('')).toEqual([])
+  })
+
+  test('preparation writes nothing under the original world path', async () => {
+    const world = sourceWith({ schema: 1, version: '1.20.1' })
+    const store = createMemoryCheckpointStore({ leaseEpoch: 'e1' })
+    const plan = await preflightWorld('saves/world', store, [supportedReport], world.source, target)
+
+    await prepareWorld(plan, store, world.source, target, 'e1')
+
+    expect(await store.list('saves/world')).toEqual([])
+    expect((await store.list('saves/.copies/')).length).toBeGreaterThan(0)
   })
 })
