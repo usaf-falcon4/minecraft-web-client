@@ -24,10 +24,22 @@ const placementServer = (version: string) => {
     on: (event: string, task: () => void) => event === 'asap' && ready.push(task),
   }
   placeBlock.server(serv, { version })
+  // every item the server places a block for, so a test can see which sign items a version registers
+  serv.registeredItems = []
+  const { onItemPlace } = serv
+  serv.onItemPlace = (name: string, ...rest: any[]) => {
+    serv.registeredItems.push(name)
+    return onItemPlace(name, ...rest)
+  }
   signs.server(serv, { version })
   for (const task of ready) task()
   return serv
 }
+
+/** Every wood a sign or a hanging sign can be made of, up to the newest version (pale oak is 1.21.4). */
+const SIGN_WOODS = ['oak', 'spruce', 'birch', 'acacia', 'jungle', 'dark_oak', 'crimson', 'warped', 'mangrove', 'bamboo', 'cherry', 'pale_oak']
+
+const hasBlock = (version: string, name: string) => MinecraftData(version).blocksByName[name] !== undefined
 
 /**
  * Every block the server sets when a player clicks a face with an item: the lower half of a door comes first, then the upper half.
@@ -76,7 +88,9 @@ describe('blocks placed on the built-in server', () => {
           for (const half of ['top', 'bottom']) {
             for (const [rotation, axis, waterlogged] of [[0, 'x', false], [7, 'y', true], [15, 'z', false]] as const) {
               const properties = { rotation, facing, half, axis, waterlogged }
-              const { data } = serv.placeItem({ item: { type: item.id }, properties, direction: 1, player: { _client: { write () {} } } })
+              const { id: placedId, data } = serv.placeItem({ item: { type: item.id }, properties, direction: 1, player: { _client: { write () {} } } })
+              // a hanging sign is not placed on the top of a block, so there is no state to check
+              if (placedId === -1) continue
               const state = block.minStateId + data
               if (state < block.minStateId || state > block.maxStateId) {
                 wrong.add(`${item.name}: another block`)
@@ -122,8 +136,8 @@ describe('blocks placed on the built-in server', () => {
       expect(placed).toEqual([])
     })
 
-    // a wall sign and a standing sign of every wood are that wood's blocks on 1.20.4 and later, where `sign` no longer exists
-    for (const wood of ['oak', 'spruce', 'birch', 'acacia', 'jungle', 'dark_oak']) {
+    // a standing and a wall sign of every wood the version has; a wood it lacks (crimson before 1.16) has no sign to place
+    for (const wood of SIGN_WOODS.filter(wood => hasBlock(version, `${wood}_sign`))) {
       it(`places the ${wood} sign on the ground on ${version}`, async () => {
         const [{ block }] = await clickOnGround(version, `${wood}_sign`)
         expect(block.name).toBe(`${wood}_sign`)
@@ -135,6 +149,37 @@ describe('blocks placed on the built-in server', () => {
         expect(block.getProperties().facing).toBe('north')
       })
     }
+
+    // a hanging sign hangs from the block above it (the click on the underside, direction 0) or sits on a wall; the top is no place for it
+    for (const wood of SIGN_WOODS.filter(wood => hasBlock(version, `${wood}_hanging_sign`))) {
+      it(`hangs the ${wood} hanging sign from a ceiling on ${version}`, async () => {
+        const [{ block }] = await clickOnGround(version, `${wood}_hanging_sign`, { direction: 0 })
+        expect(block.name).toBe(`${wood}_hanging_sign`)
+      })
+
+      it(`places the ${wood} hanging sign on a wall on ${version}`, async () => {
+        const [{ block }] = await clickOnGround(version, `${wood}_hanging_sign`, { direction: 2 })
+        expect(block.name).toBe(`${wood}_wall_hanging_sign`)
+        expect(block.getProperties().facing).toBe('north')
+      })
+
+      it(`places no ${wood} hanging sign on the top of a block on ${version}`, async () => {
+        expect(await clickOnGround(version, `${wood}_hanging_sign`, { direction: 1 })).toEqual([])
+      })
+    }
+
+    // the upper half of a two-half block is not waterlogged unless the block says so, whatever the lower half is in
+    it(`places the upper half of small_dripleaf dry above water on ${version}`, async () => {
+      const [lower, upper] = (await clickOnGround(version, 'small_dripleaf', { replaced: 'water' })).map(({ block }) => block)
+      expect(lower.getProperties()).toMatchObject({ half: 'lower', waterlogged: true })
+      expect(upper.getProperties()).toMatchObject({ half: 'upper', waterlogged: false })
+    })
+
+    it(`places both halves of small_dripleaf dry on dry ground on ${version}`, async () => {
+      const [lower, upper] = (await clickOnGround(version, 'small_dripleaf')).map(({ block }) => block)
+      expect(lower.getProperties()).toMatchObject({ half: 'lower', waterlogged: false })
+      expect(upper.getProperties()).toMatchObject({ half: 'upper', waterlogged: false })
+    })
 
     // tube_coral_fan is waterlogged by its own state, the others by what they are
     for (const replaced of ['water', 'bubble_column', 'seagrass', 'tall_seagrass', 'kelp', 'kelp_plant', 'tube_coral_fan']) {
@@ -150,6 +195,35 @@ describe('blocks placed on the built-in server', () => {
       expect(coral.getProperties().waterlogged).toBe(false)
     })
   }
+})
+
+// the version guard: a version registers only the sign items whose blocks it has (crimson from 1.16, mangrove from 1.19, pale oak from 1.21.4)
+describe('sign items registered on the built-in server', () => {
+  for (const version of ['1.13.2', '1.14.4', '1.16.5', '1.19.4', '1.20.4', '1.21.4']) {
+    it(`registers only the sign items ${version} has on ${version}`, () => {
+      const serv = placementServer(version)
+      const expected = serv.supportFeature('multiTypeSigns')
+        ? SIGN_WOODS.flatMap(wood => [`${wood}_sign`, `${wood}_hanging_sign`]).filter(name => hasBlock(version, name))
+        : ['sign']
+      const registered = serv.registeredItems.filter((name: string) => name.endsWith('sign'))
+      expect([...registered].sort((a, b) => a.localeCompare(b))).toEqual([...expected].sort((a, b) => a.localeCompare(b)))
+    })
+  }
+
+  it('places a crimson sign on a wall on 1.16.5', async () => {
+    const [{ block }] = await clickOnGround('1.16.5', 'crimson_sign', { direction: 2 })
+    expect(block.name).toBe('crimson_wall_sign')
+  })
+
+  it('does not place a crimson sign on 1.14.4, which has no crimson wood', async () => {
+    expect(hasBlock('1.14.4', 'crimson_sign')).toBe(false)
+    expect(placementServer('1.14.4').registeredItems).not.toContain('crimson_sign')
+  })
+
+  it('places a sign on a wall on 1.13.2, where it is the one `sign` item', async () => {
+    const [{ block }] = await clickOnGround('1.13.2', 'sign', { direction: 2 })
+    expect(block.name).toBe('wall_sign')
+  })
 })
 
 const digging = require('flying-squid/dist/lib/modules/digging')

@@ -129,10 +129,10 @@ index d6cca31..3600ff9 100644
              }
          }
 diff --git a/dist/lib/modules/placeBlock.js b/dist/lib/modules/placeBlock.js
-index 936997f..b303c67 100644
+index 936997f..e929641 100644
 --- a/dist/lib/modules/placeBlock.js
 +++ b/dist/lib/modules/placeBlock.js
-@@ -83,8 +83,13 @@
+@@ -83,8 +83,13 @@ const server = (serv, { version }) => {
                  const prop = states[i];
                  let value = baseData % prop.num_values;
                  baseData = Math.floor(baseData / prop.num_values);
@@ -148,7 +148,7 @@ index 936997f..b303c67 100644
                  }
                  data += offset * value;
                  offset *= prop.num_values;
-@@ -226,7 +231,7 @@
+@@ -226,7 +231,7 @@ const player = function (player, serv, { version }) {
                  axis: directionToAxis[direction],
                  facing: directionToFacing[Math.floor(angle / 90 + 0.5) & 0x3],
                  half,
@@ -157,7 +157,7 @@ index 936997f..b303c67 100644
              }
          }) ?? {};
          if (!blocks[id])
-@@ -237,6 +242,13 @@
+@@ -237,6 +242,13 @@ const player = function (player, serv, { version }) {
          if (serv.isBlockAllowed && !serv.isBlockAllowed(placedPosition, id, { player, type: 'placeBlock' })) {
              return;
          }
@@ -171,7 +171,7 @@ index 936997f..b303c67 100644
          player.emit('blockPlaced', blocks[id]);
          const sound = 'dig.' + soundGroupOf(blocks[id]);
          serv.playSound(sound, player.world, placedPosition.offset(0.5, 0.5, 0.5), {
-@@ -251,8 +263,12 @@
+@@ -251,8 +263,13 @@ const player = function (player, serv, { version }) {
                  player.inventory.updateSlot(36 + player.heldItemSlot, heldItem);
              }
          }
@@ -179,13 +179,14 @@ index 936997f..b303c67 100644
 +        const stateId = serv.supportFeature('theFlattening') ? (blocks[id].minStateId + lowerData) : (id << 4 | data);
          player.setBlock(placedPosition, stateId);
 +        if (isTwoHalves) {
-+            const upperData = serv.setBlockDataProperties(lowerData, blocks[id].states, { half: 'upper' });
++            // the upper half is dry whatever the lower half is in (small_dripleaf's upper half has waterlogged false in minecraft-data)
++            const upperData = serv.setBlockDataProperties(lowerData, blocks[id].states, { half: 'upper', waterlogged: false });
 +            player.setBlock(upperPosition, blocks[id].minStateId + upperData);
 +        }
      });
      let lastItemUse = 0;
      player._client.on('use_item', async ({ hand = 0, rotation }) => {
-@@ -278,6 +294,10 @@
+@@ -278,6 +295,10 @@ const player = function (player, serv, { version }) {
      });
  };
  exports.player = player;
@@ -197,14 +198,15 @@ index 936997f..b303c67 100644
  const directionToAxis = ['y', 'y', 'z', 'z', 'x', 'x'];
  const directionToFacing = ['south', 'west', 'north', 'east',];
 diff --git a/dist/lib/modules/signs.js b/dist/lib/modules/signs.js
-index 484cf97..221b933 100644
+index 484cf97..9a2c7d8 100644
 --- a/dist/lib/modules/signs.js
 +++ b/dist/lib/modules/signs.js
-@@ -7,12 +7,13 @@
+@@ -7,12 +7,29 @@ const server = (serv, { version }) => {
      const oakWallSign = mcData.blocksByName.wall_sign;
      serv.on('asap', () => {
          if (serv.supportFeature('theFlattening')) {
 -            const placeHandler = ({ player, placedPosition, direction, properties }) => {
++            // a sign item places its standing or wall block; from 1.14 each wood has its own pair (oak_sign, oak_wall_sign, ...)
 +            // a sign item places its standing or wall block; from 1.14 each wood has its own pair (oak_sign, oak_wall_sign, ...)
 +            const placeHandler = (standing, wall) => ({ player, placedPosition, direction, properties }) => {
                  if (direction === 0)
@@ -214,19 +216,40 @@ index 484cf97..221b933 100644
                  if (direction !== 1) {
 -                    block = oakWallSign;
 +                    block = wall;
++                    properties.facing = ['north', 'south', 'west', 'east'][direction - 2];
++                }
++                player._client.write('open_sign_entity', {
++                    location: placedPosition
++                });
++                const data = serv.setBlockDataProperties(block.defaultState - block.minStateId, block.states, properties);
++                return { id: block.id, data };
++            };
++            // a hanging sign hangs from the block above it: a click on the underside (direction 0) is its ceiling, a click on the top is no place for it
++            const hangingPlaceHandler = (ceiling, wall) => ({ player, placedPosition, direction, properties }) => {
++                if (direction === 1)
++                    return { id: -1, data: 0 };
++                let block = ceiling;
++                if (direction !== 0) {
++                    block = wall;
                      properties.facing = ['north', 'south', 'west', 'east'][direction - 2];
                  }
                  player._client.write('open_sign_entity', {
-@@ -22,11 +23,14 @@
+@@ -22,11 +39,20 @@ const server = (serv, { version }) => {
                  return { id: block.id, data };
              };
              if (serv.supportFeature('multiTypeSigns')) {
 -                const signTypes = ['oak_sign', 'spruce_sign', 'birch_sign', 'acacia_sign', 'jungle_sign', 'dark_oak_sign'];
 -                signTypes.forEach(type => serv.onItemPlace(type, placeHandler));
-+                for (const wood of ['oak', 'spruce', 'birch', 'acacia', 'jungle', 'dark_oak']) {
++                // every wood the version has; a wood without a block in this version (crimson before 1.16, pale oak before 1.21.4) is skipped
++                for (const wood of ['oak', 'spruce', 'birch', 'acacia', 'jungle', 'dark_oak', 'crimson', 'warped', 'mangrove', 'bamboo', 'cherry', 'pale_oak']) {
 +                    const standing = mcData.blocksByName[`${wood}_sign`];
 +                    const wall = mcData.blocksByName[`${wood}_wall_sign`];
-+                    serv.onItemPlace(`${wood}_sign`, placeHandler(standing, wall));
++                    if (standing && wall)
++                        serv.onItemPlace(`${wood}_sign`, placeHandler(standing, wall));
++                    const hanging = mcData.blocksByName[`${wood}_hanging_sign`];
++                    const hangingWall = mcData.blocksByName[`${wood}_wall_hanging_sign`];
++                    if (hanging && hangingWall)
++                        serv.onItemPlace(`${wood}_hanging_sign`, hangingPlaceHandler(hanging, hangingWall));
 +                }
              }
              else {
