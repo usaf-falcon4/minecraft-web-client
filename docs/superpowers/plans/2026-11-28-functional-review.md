@@ -1,3 +1,8 @@
+<!-- project-order:start -->
+> **PROJECT HANDOFF — P1/P2 — Shared foundations and content support**
+> Read [PROJECT-ORDER](../PROJECT-ORDER.md) first: prioritize playable P1/P2/P3 progress, use at most two independent project branches, and preserve this document's prerequisites. This is navigation, not implementation authorization.
+<!-- project-order:end -->
+
 # Minecraft player and web mod review
 
 Three independent AI reviewers examined the plan from player progression, Minecraft web hosting and coverage bookkeeping perspectives. The changes below amend the task acceptance criteria. All scenarios are planned. Runtime capture will determine the original values, active configurations and any differences that require a product decision.
@@ -184,3 +189,9 @@ The formal gate covers exact references, required combined behavior, asset right
 
 [Component dossiers](../../modpack-parity-spec/MOD_COVERAGE.md) · [Original phase acceptance criteria](../../modpack-parity-spec/EXECUTION_BACKLOG.md) · [Performance workloads and budgets](../../modpack-parity-spec/DEPENDENCIES_AND_PERFORMANCE.md) · [Accepted design](../specs/2026-11-28-offline-modpack-extension-design.md)
 
+
+
+<!-- project-order:continue -->
+> **CONTINUE — P1/P2 — Shared foundations and content support**
+> Return to [PROJECT-ORDER](../PROJECT-ORDER.md#continue-from-here). Record converted/registered/accepted-in-game counts and evidence; take the next dependency-ready task or independent batch. After complete project acceptance, perform its serialized minor-version checkpoint, then continue to the next ready project. Do not push or treat this handoff as permission to implement.
+<!-- project-order:continue-end -->

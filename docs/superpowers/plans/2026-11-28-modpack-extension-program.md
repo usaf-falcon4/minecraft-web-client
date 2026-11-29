@@ -1,3 +1,8 @@
+<!-- project-order:start -->
+> **PROJECT HANDOFF — P1/P2 — Foundations and continuing modpack content**
+> Read [PROJECT-ORDER](../PROJECT-ORDER.md) first: prioritize playable P1/P2/P3 progress, use at most two independent project branches, and preserve this document's prerequisites. This is navigation, not implementation authorization.
+<!-- project-order:end -->
+
 # Offline Modpack Extension Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
@@ -106,3 +111,9 @@ The [self-review](2026-11-28-plan-self-review.md) maps every design section to t
 The subsequent [reference-capture handoff](../../modpack-parity-spec/REFERENCE_CAPTURE_HANDOFF.md) records observations from disposable Forge worlds and maps unfinished capture work to the next agents. Consult it before dispatching R2, R3, R4 or C1. Authorization for these runs covered reference research.
 
 The design has been approved for planning. Read the individual plans and the mapping/evidence limitations before authorizing execution. The recommended execution method is recorded above; implementation still waits for an explicit new instruction. A planning approval cannot be interpreted as permission to build the first slice.
+
+
+<!-- project-order:continue -->
+> **CONTINUE — P1/P2 — Foundations and continuing modpack content**
+> Return to [PROJECT-ORDER](../PROJECT-ORDER.md#continue-from-here). Record converted/registered/accepted-in-game counts and evidence; take the next dependency-ready task or independent batch. After complete project acceptance, perform its serialized minor-version checkpoint, then continue to the next ready project. Do not push or treat this handoff as permission to implement.
+<!-- project-order:continue-end -->

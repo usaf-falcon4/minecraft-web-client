@@ -1,3 +1,8 @@
+<!-- project-order:start -->
+> **PROJECT HANDOFF — P3 — Eureka / Valkyrien Skies ships**
+> Read [PROJECT-ORDER](../PROJECT-ORDER.md) first: prioritize playable P1/P2/P3 progress, use at most two independent project branches, and preserve this document's prerequisites. This is navigation, not implementation authorization.
+<!-- project-order:end -->
+
 # Eureka and Valkyrien Skies parity program
 
 > **For implementation:** Use the repository's project workflow and the Superpowers writing and execution workflow. Each task carries a failing check, a minimal implementation, and a focused verification before task review.
@@ -158,3 +163,9 @@ Each group derives exact directions, layouts, starting tick, seeds and scale fro
 Use existing repository commands after verifying the target file paths post-gate. Run scoped unit and integration tests through the existing Vitest scripts or binaries and focused Cypress through the existing configuration. For source verification, use read-only SHA-256/ZIP metadata and installed `javap -private` where needed. For real assets, follow the modpipe job lifecycle, independent rerun and binary rights rules. Store behavior traces and captures under approved ignored paths. A new instrumentation tool, runtime, solver or packaged dependency must carry its own approval and provenance. The E1 decision includes exact per-platform commands for any newly adopted tooling.
 
 No implementation, Java reference workload, physics benchmark, or live multiplayer test has been executed for this document.
+
+
+<!-- project-order:continue -->
+> **CONTINUE — P3 — Eureka / Valkyrien Skies ships**
+> Return to [PROJECT-ORDER](../PROJECT-ORDER.md#continue-from-here). Record converted/registered/accepted-in-game counts and evidence; take the next dependency-ready task or independent batch. After complete project acceptance, perform its serialized minor-version checkpoint, then continue to the next ready project. Do not push or treat this handoff as permission to implement.
+<!-- project-order:continue-end -->

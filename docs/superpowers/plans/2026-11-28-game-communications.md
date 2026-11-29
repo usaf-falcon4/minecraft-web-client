@@ -1,3 +1,8 @@
+<!-- project-order:start -->
+> **PROJECT HANDOFF — P5 — Communications**
+> Read [PROJECT-ORDER](../PROJECT-ORDER.md) first: prioritize playable P1/P2/P3 progress, use at most two independent project branches, and preserve this document's prerequisites. This is navigation, not implementation authorization.
+<!-- project-order:end -->
+
 # In-game Communications Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL when implementation is separately authorized: superpowers:executing-plans for inline work, or superpowers:subagent-driven-development if explicitly selected. This document is a plan only. The user currently authorizes research, specification and planning, not product code.
@@ -366,3 +371,9 @@ Stop implementation if isolation cannot meet the hard boundary, a new dependency
 - Product-code work was stopped. The premature draft is preserved separately; this branch starts from `main` and changes documentation only.
 - Initial Claude discussion identified eight material design corrections, incorporated into the spec and tasks above. Final written-document reconciliation/signatures are recorded in the companion agreement.
 - No future task checkbox is marked complete; documentation review is not implementation evidence.
+
+
+<!-- project-order:continue -->
+> **CONTINUE — P5 — Communications**
+> Return to [PROJECT-ORDER](../PROJECT-ORDER.md#continue-from-here). Record converted/registered/accepted-in-game counts and evidence; take the next dependency-ready task or independent batch. After complete project acceptance, perform its serialized minor-version checkpoint, then continue to the next ready project. Do not push or treat this handoff as permission to implement.
+<!-- project-order:continue-end -->

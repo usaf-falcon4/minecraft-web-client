@@ -144,6 +144,8 @@ New React components, improve UI (including mobile support).
 
 ## Workflow
 
+For multi-task projects, start with [project order](docs/superpowers/PROJECT-ORDER.md) and the [workbench execution/review protocol](docs/superpowers/WORKBENCH-WORKFLOW.md). Agents use the canonical [prepare-new-workbench skill](.agents/skills/prepare-new-workbench/SKILL.md) to establish authorization, branch ownership and durable project state. Short-lived tasks receive focused review and integrate into milestone branches; independent milestone review precedes project integration. The completed project receives separate project/Codex reviews, reconciliation, critique and adversarial review before final sign-off. Do not treat setup or plan approval as implementation/push authorization. Existing single-fix contributions need not invent multiple milestones.
+
 1. Locate the problem on the public test server & make an easily reproducible environment (you can also use local packets replay server or your custom server setup). Dm me for details on public test server / replay server
 2. Debug the code, find an issue in the code, isolate the problem
 3. Develop, try to fix and test. Finally we should find a way to fix it. It's ideal to have an automatic test but it's not necessary for now

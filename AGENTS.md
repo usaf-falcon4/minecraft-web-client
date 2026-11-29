@@ -4,6 +4,12 @@ Guidance for AI coding agents (Claude Code, Codex, Cursor) working in this repos
 
 Before changing code or project tooling, load [project-workflow](.agents/skills/project-workflow/SKILL.md). Its project-local `.worktrees/` location requirement is non-negotiable.
 
+## Orchestrated project work
+
+Use [prepare-new-workbench](.agents/skills/prepare-new-workbench/SKILL.md) to prepare/resume project ownership, branches and durable state. Follow [WORKBENCH-WORKFLOW](docs/superpowers/WORKBENCH-WORKFLOW.md) and [project priorities](docs/superpowers/PROJECT-ORDER.md): harness → project orchestrator → milestone branches → short-lived dedicated task agents. Tasks receive focused independent review before milestone integration; a fresh isolated milestone-bouncer gates integration into the orchestrator/project branch. Whole-project review plus independent Codex review reconcile to provisional sign-off, followed by critique, adversarial code review and final exact-SHA agreement before authorized main integration/versioning. Changes invalidate affected signatures. Planning/setup alone does not authorize implementation or pushes.
+
+One orchestrator owns `docs/superpowers/workbenches/<project>/STATE.md` and the finding ledger; workers return handoffs. At most two independent projects run concurrently, with explicit disjoint ownership and serialized shared-contract changes. Full protocol, state fields and review boundaries live in the linked workflow; preserve the separate modpipe worker/judge rules.
+
 ## Repository
 
 A Minecraft web client: TypeScript, React UI, three.js rendering through the `minecraft-renderer` package, bundled with rsbuild. Node 22 or newer, pnpm 10 (`packageManager` in `package.json`).
@@ -59,6 +65,7 @@ Canonical sources live in `.agents/`; `pnpm agents:sync` writes the copies each 
 
 | Skill | Use it for |
 |---|---|
+| `prepare-new-workbench` | Prepare/resume project authorization, branches, ownership, durable state and orchestrator/review handoffs without starting unauthorized implementation |
 | `project-workflow` | Project-local worktrees, feature/task branches, meaningful tests, extensible code and logical commits; scoped checks until milestone |
 | `milestone-bouncer` | Project→milestone→task gate: one adversarial/multi review + consensus sign-off before merging a milestone into the project; changed-file lint/format; expand tests with confidence |
 | `modpack-inspect-extract` | Choosing a batch, creating a job, inspecting and extracting, stop conditions |
@@ -68,6 +75,7 @@ Canonical sources live in `.agents/`; `pnpm agents:sync` writes the copies each 
 
 | Agent | Role |
 |---|---|
+| `project-orchestrator` | One project's state, dedicated task dispatch, milestone integration and independent project/Codex/critique/adversarial gates |
 | `milestone-bouncer` | Milestone gate: adversarial review, fix drive, changed-file lint/format, confidence-expanded tests, consensus accept/reject before project merge |
 | `modpack-porter` | Worker: runs one job end to end and reflects after the verdict |
 | `modpack-verifier` | Judge: independently re-validates, spot-checks and records the verdict; read-only except its review files |

@@ -1,3 +1,8 @@
+<!-- project-order:start -->
+> **PROJECT HANDOFF — P3 — Eureka / Valkyrien Skies ships**
+> Read [PROJECT-ORDER](../PROJECT-ORDER.md) first: prioritize playable P1/P2/P3 progress, use at most two independent project branches, and preserve this document's prerequisites. This is navigation, not implementation authorization.
+<!-- project-order:end -->
+
 # Eureka and Valkyrien Skies 2 for the browser
 
 **Status** Source and installed-file research. The implementation and measurements below are proposed. No Java world or browser parity fixture has been run. Web client baseline `f9ebc03a82d7f2ae5e2487fc5499f550b83b2340`. [Engineering program](../plans/2026-11-28-eureka-ships-program.md).
@@ -176,3 +181,9 @@ The existing local authority is the first feasibility path. Preflight registry/w
 [v-license]: https://github.com/ValkyrienSkies/Valkyrien-Skies-2/blob/cb72d0f763fe0877176f58c901931079384b6f52/LICENSE
 [v-krunch]: https://github.com/ValkyrienSkies/Valkyrien-Skies-2/issues/1052
 [v-config]: https://github.com/ValkyrienSkies/Valkyrien-Skies-2/blob/cb72d0f763fe0877176f58c901931079384b6f52/common/src/main/kotlin/org/valkyrienskies/mod/common/config/VSGameConfig.kt
+
+
+<!-- project-order:continue -->
+> **CONTINUE — P3 — Eureka / Valkyrien Skies ships**
+> Return to [PROJECT-ORDER](../PROJECT-ORDER.md#continue-from-here). Record converted/registered/accepted-in-game counts and evidence; take the next dependency-ready task or independent batch. After complete project acceptance, perform its serialized minor-version checkpoint, then continue to the next ready project. Do not push or treat this handoff as permission to implement.
+<!-- project-order:continue-end -->
