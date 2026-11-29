@@ -1,5 +1,7 @@
 # World, entity and audio configuration design
 
+> **START / PROJECT ORDER:** Entity/world/audio configuration; consume admitted profile and simulation/audio contracts. Consult `docs/superpowers/PROJECT-ORDER.md` on the project-order planning branch until integrated, and the [research index](../research/2026-11-28-seeded-living-worlds/README.md). Authorization remains research/planning and local documentation integration only; no product implementation or publication.
+
 Date: 2026-11-28. Proposed design only; **no configuration implementation, gameplay configuration files or code are authorized in this task**. This extends the [seeded-world design](2026-11-28-seeded-living-worlds-design.md) with the user's requested per-entity space, frequency/spread/speed, home/town, HP, equipment, treasure, noise and biome music controls.
 
 ## Direction
@@ -80,3 +82,5 @@ Validation produces a canonical resolved config and a human-readable difference/
 6. Publish field documentation and a complete resolved-config/provenance report for each supported profile. Independently review config semantics and run the repository milestone gate before integration.
 
 These are future implementation slices, not authorization. The [agent-readiness assessment](../research/2026-11-28-seeded-living-worlds/agent-readiness.md) and detailed entity/audio contracts must travel with each implementation assignment. Exact vanilla claims require unchanged source-profile rules and oracle evidence; tuned custom configurations remain useful without mislabeling their fidelity.
+
+> **END / HANDOFF:** Return to the project-order index and [research index](../research/2026-11-28-seeded-living-worlds/README.md). Record owner, exact entry document, dependency-ready scope, evidence gaps and next visible acceptance target. Implementation requires its own authorization and gates; only full accepted projects receive a serialized release checkpoint. This documentation makes no version bump or push.

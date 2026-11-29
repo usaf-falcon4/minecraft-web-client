@@ -1,5 +1,7 @@
 # Seed explorer CLI and in-game package design
 
+> **START / PROJECT ORDER:** CLI/in-game explorer; consume W0 profile admission and W1 generation/session contracts. Consult `docs/superpowers/PROJECT-ORDER.md` on the project-order planning branch until integrated, and the [research index](../research/2026-11-28-seeded-living-worlds/README.md). Authorization remains research/planning and local documentation integration only; no product implementation or publication.
+
 Date: 2026-11-28. Proposed specification only. The user suggested a Chunkbase-like CLI/package for in-game use; the standing task remains **recon, research, spec, plan and review only, with no implementation or installation**.
 
 Companion contracts: [seeded living worlds](2026-11-28-seeded-living-worlds-design.md), [world/entity/audio configuration](2026-11-28-world-configuration-design.md), [user seed-map reference](../research/2026-11-28-seeded-living-worlds/seed-map-reference.md), [agent readiness](../research/2026-11-28-seeded-living-worlds/agent-readiness.md).
@@ -69,3 +71,5 @@ The user's Bedrock-requested seed `1950660612351580634` is preserved as a separa
 Proposed file ownership: shared engine/types/provider adapter under `src/worldgen/explorer/`; browser worker bridge alongside current worldgen workers; Node executable under `scripts/seedExplorer/`; game adapter in existing map/UI ownership after recon. If external packaging is later approved, relocate the core behind stable exports rather than duplicate implementations. Detailed leaf tests/files are expanded after E0 fixes the provider source and API; this is a reviewed subsystem roadmap, not a claim that all E stages can dispatch now.
 
 Accept only when CLI and browser agree for identical query inputs, original and observed modes remain distinct, budgets/cancellation/cleanup pass, exact/approximate statuses are honest and declared profiles meet their independent references. This package helps inspect and author worlds; it does not substitute for the creature, weather, animation or loot runtimes in the living-world plan.
+
+> **END / HANDOFF:** Return to the project-order index and [research index](../research/2026-11-28-seeded-living-worlds/README.md). Record owner, exact entry document, dependency-ready scope, evidence gaps and next visible acceptance target. Implementation requires its own authorization and gates; only full accepted projects receive a serialized release checkpoint. This documentation makes no version bump or push.

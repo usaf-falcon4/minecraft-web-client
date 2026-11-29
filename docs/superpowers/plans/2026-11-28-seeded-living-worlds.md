@@ -1,5 +1,7 @@
 # Seeded Living Worlds Implementation Plan
 
+> **START / PROJECT ORDER:** Seeded-world milestones; ecology-program W IDs are separate project IDs. Consult `docs/superpowers/PROJECT-ORDER.md` on the project-order planning branch until integrated, and the [research index](../research/2026-11-28-seeded-living-worlds/README.md). Authorization remains research/planning and local documentation integration only; no product implementation or publication.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 >
 > **Current authorization: research, brainstorming, specification, planning and review only. Do not execute the implementation tasks.** The user explicitly prohibited writing code. All file changes below are future proposals; no implementation or test code is supplied here.
@@ -188,3 +190,5 @@ These are bounded follow-on research/spec milestones, not executable leaf tasks.
 Two requested companion tracks have their own scoped design/roadmap: [world/entity/audio configuration](../specs/2026-11-28-world-configuration-design.md) and [seed explorer CLI/in-game package](../specs/2026-11-28-seed-explorer-package-design.md). Configuration schema/provenance work consumes W0 identity/capabilities; entity/spawn/home/loot controls consume their W2–W4 owners; music controls consume Task 7. Explorer E0 admission consumes W0, then E1 queries consume W1's generator/session contract before CLI or in-game consumers. Detailed downstream leaf plans require those gates and are not ready-to-dispatch implementation instructions today. The source, fixture and environment prerequisites are in [agent readiness](../research/2026-11-28-seeded-living-worlds/agent-readiness.md).
 
 Current deliverable completion means researched design, evidence catalog, staged plan and independent planning review. Product implementation, Java differential tests, browser performance/audio checks, distribution rights and milestone merge acceptance are all future gates. The user explicitly limited this task to recon/research/brainstorming/plan/spec/review sign-off. Do not execute this plan or request implementation-method selection as part of the current handoff.
+
+> **END / HANDOFF:** Return to the project-order index and [research index](../research/2026-11-28-seeded-living-worlds/README.md). Record owner, exact entry document, dependency-ready scope, evidence gaps and next visible acceptance target. Implementation requires its own authorization and gates; only full accepted projects receive a serialized release checkpoint. This documentation makes no version bump or push.
