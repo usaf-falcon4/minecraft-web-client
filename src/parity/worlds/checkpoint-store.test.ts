@@ -66,12 +66,48 @@ describe('checkpoint-store', () => {
     const reg = registry()
     await commitCheckpoint('world', snapshot('gen-1', 1), disk, reg, 'epoch-1')
 
-    const stale = createMemoryCheckpointStore({ leaseEpoch: 'epoch-2', disk })
-    await expect(commitCheckpoint('world', snapshot('gen-2', 5), stale, reg, 'epoch-2'))
+    // The lease moves to a new holder; the old holder's epoch must no longer publish.
+    disk.takeover('epoch-2')
+    const stale = createMemoryCheckpointStore({ leaseEpoch: 'epoch-1', disk })
+    await expect(commitCheckpoint('world', snapshot('gen-2', 5), stale, reg, 'epoch-1'))
       .rejects.toThrow('publish-conflict')
 
     const recovered = await recoverCheckpoint('world', createMemoryCheckpointStore({ leaseEpoch: 'epoch-1', disk }))
     expect(recovered.generation).toBe('gen-1')
+    expect(recovered.providerBytes['test:overworld']).toEqual(new Uint8Array([1, 1]))
+  })
+
+  test('a generation id that already has files is refused and never overwrites the visible generation', async () => {
+    const disk = createMemoryCheckpointStore({ leaseEpoch: 'epoch-1' })
+    const reg = registry()
+    await commitCheckpoint('world', snapshot('gen-1', 1), disk, reg, 'epoch-1')
+
+    await expect(commitCheckpoint('world', snapshot('gen-1', 7), disk, reg, 'epoch-1'))
+      .rejects.toThrow('generation-exists')
+
+    const recovered = await recoverCheckpoint('world', disk)
+    expect(recovered.providerBytes['test:overworld']).toEqual(new Uint8Array([1, 1]))
+  })
+
+  test('a publish that fails before the pointer is written leaves the prior generation visible', async () => {
+    const disk = createMemoryCheckpointStore({ leaseEpoch: 'epoch-1' })
+    const reg = registry()
+    await commitCheckpoint('world', snapshot('gen-1', 1), disk, reg, 'epoch-1')
+
+    const failing = createMemoryCheckpointStore({ leaseEpoch: 'epoch-1', disk, failPublishAt: 1 })
+    await expect(commitCheckpoint('world', snapshot('gen-2', 5), failing, reg, 'epoch-1'))
+      .rejects.toThrow('publish-failed')
+
+    const recovered = await recoverCheckpoint('world', disk)
+    expect(recovered.generation).toBe('gen-1')
+  })
+
+  test('a non-missing pointer read error is surfaced, not reported as no checkpoint', async () => {
+    const disk = createMemoryCheckpointStore({ leaseEpoch: 'epoch-1' })
+    await commitCheckpoint('world', snapshot('gen-1', 1), disk, registry(), 'epoch-1')
+    const broken = { ...disk, async read () { throw new Error('io-error') } }
+
+    await expect(recoverCheckpoint('world', broken)).rejects.toThrow('io-error')
   })
 
   test('tampered bytes fail digest verification instead of loading', async () => {

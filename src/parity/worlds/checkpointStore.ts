@@ -1,7 +1,8 @@
 // Generation checkpoints for world state (F3). A generation's files are written first and verified by digest;
 // a single pointer then publishes it. Recovery reads the pointer, verifies the manifest and every file, and
 // returns the snapshot. A generation whose writes or publish did not complete is never visible.
-// Digests use Web Crypto so the same code runs in the browser and under Node.
+// A generation id that already has files is refused, so a retry or a stale writer can never overwrite the
+// visible generation. Digests use Web Crypto so the same code runs in the browser and under Node.
 
 import type { Checkpoint, ResolvedGraph, WorldSnapshot } from '../contracts'
 import type { ProviderRegistry } from './providerRegistry'
@@ -34,20 +35,22 @@ async function sha256Hex (bytes: Uint8Array): Promise<string> {
   return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('')
 }
 
-function generationPath (world: string, generation: string, name: string): string {
-  return `${world}/gen/${encodeURIComponent(generation)}/${name}`
+function generationDir (world: string, generation: string): string {
+  return `${world}/gen/${encodeURIComponent(generation)}/`
 }
 
 function pointerPath (world: string): string {
   return `${world}/CURRENT`
 }
 
+/** A missing pointer is "no checkpoint yet". Any other read error (transient or corrupt storage) is surfaced. */
 async function readPointer (store: CheckpointStore, world: string): Promise<Pointer | null> {
   let bytes: Uint8Array
   try {
     bytes = await store.read(pointerPath(world))
-  } catch {
-    return null
+  } catch (error) {
+    if (error instanceof Error && error.message.startsWith('missing:')) return null
+    throw error
   }
   return JSON.parse(decoder.decode(bytes)) as Pointer
 }
@@ -69,15 +72,17 @@ export async function commitCheckpoint (
   if (!sameProviderSet(registry.list(), Object.keys(snapshot.providerBytes))) {
     throw new Error('provider-set-mismatch')
   }
+  const dir = generationDir(world, snapshot.generation)
+  if ((await store.list(dir)).length > 0) throw new Error('generation-exists')
 
   const files: ManifestFile[] = []
   for (const [id, bytes] of Object.entries(snapshot.providerBytes)) {
-    const path = generationPath(world, snapshot.generation, `providers/${encodeURIComponent(id)}`)
+    const path = `${dir}providers/${encodeURIComponent(id)}`
     await store.write(path, bytes)
     files.push({ kind: 'provider', id, path, digest: await sha256Hex(bytes) })
   }
   for (const [id, bytes] of Object.entries(snapshot.opaqueBytes)) {
-    const path = generationPath(world, snapshot.generation, `opaque/${encodeURIComponent(id)}`)
+    const path = `${dir}opaque/${encodeURIComponent(id)}`
     await store.write(path, bytes)
     files.push({ kind: 'opaque', id, path, digest: await sha256Hex(bytes) })
   }
@@ -91,8 +96,7 @@ export async function commitCheckpoint (
     files,
   }
   const manifestBytes = encoder.encode(JSON.stringify(manifest))
-  const manifestPath = generationPath(world, snapshot.generation, 'manifest.json')
-  await store.write(manifestPath, manifestBytes)
+  await store.write(`${dir}manifest.json`, manifestBytes)
   await store.flush()
 
   const manifestDigest = await sha256Hex(manifestBytes)
@@ -100,8 +104,6 @@ export async function commitCheckpoint (
   const checkpoint: Checkpoint = { id: snapshot.generation, worldPath: world, digest: manifestDigest, committed: true }
   const published = await store.publishIfCurrent(world, expected, checkpoint, writerEpoch)
   if (!published) throw new Error('publish-conflict')
-
-  await store.flush()
   return checkpoint
 }
 
@@ -110,8 +112,7 @@ export async function recoverCheckpoint (world: string, store: CheckpointStore):
   const pointer = await readPointer(store, world)
   if (!pointer) throw new Error('no-checkpoint')
 
-  const manifestPath = generationPath(world, pointer.generation, 'manifest.json')
-  const manifestBytes = await store.read(manifestPath)
+  const manifestBytes = await store.read(`${generationDir(world, pointer.generation)}manifest.json`)
   if (await sha256Hex(manifestBytes) !== pointer.manifestDigest) throw new Error('digest-mismatch')
   const manifest = JSON.parse(decoder.decode(manifestBytes)) as Manifest
 
