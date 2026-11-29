@@ -25,7 +25,7 @@ const fixtures: Record<string, BenchmarkFixture> = {
     spawn: [-133, 87, 309] as [number, number, number],
   },
   dir: {
-    urlDir: ['https://bucket.mcraft.fun/Greenfield%20v0.5.1/map-index.json', 'https://mcraft-proxy.vercel.app/0/bucket.mcraft.fun/Greenfield%20v0.5.1/map-index.json'],
+    urlDir: ['https://bucket.mcraft.fun/Greenfield%20v0.5.1/map-index.json'],
   },
   replay: {
     replayFileUrl: 'https://raw.githubusercontent.com/zardoy/mcraft-fun-replays/refs/heads/main/hypepixel-tnt-lobby.worldstate.txt',
