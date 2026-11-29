@@ -65,7 +65,9 @@ export const spotCheck = async (jobId: string, sample: number, seed = Math.floor
   const random = mulberry32(seed)
   const pool = [...job.selection.entries]
   const picked: typeof pool = []
-  while (picked.length < Math.min(sample, pool.length)) picked.push(pool.splice(Math.floor(random() * pool.length), 1)[0]!)
+  // The target is fixed before the loop: pool shrinks as entries are picked, so re-evaluating it would stop early.
+  const target = Math.min(sample, pool.length)
+  while (picked.length < target) picked.push(pool.splice(Math.floor(random() * pool.length), 1)[0]!)
   picked.sort((a, b) => a.path.localeCompare(b.path))
 
   const packageDir = path.join(paths.packagesDir, packageDirName(job.package.id, job.package.version))
