@@ -1,5 +1,6 @@
 import { promisify } from 'util'
 import { beforeAll, beforeEach, describe, expect, test, vi } from 'vitest'
+import { memoryIndexedDB } from './memoryIndexedDB.testHelper'
 import { createStoredHandle, findUnstoredHandle, replaceFile, storePendingWrites } from './storageWrites'
 
 /** sizes of everything committed to storage, in order */
@@ -7,82 +8,8 @@ let puts: number[] = []
 /** runs right after storage took a copy of what is being stored */
 let afterPut: ((size: number) => void) | undefined
 
-/** while true, the browser has no room: it aborts a transaction that wrote something, after all its requests succeeded */
+/** while true, the browser has no room for what is written */
 let storageFull = false
-
-/**
- * The part of IndexedDB BrowserFS uses, in memory: saved worlds live on its async key-value file system. Transactions behave as in a
- * browser where that matters here: what one writes appears all at once when it completes, and nobody else sees it before. (A browser
- * lets readers run side by side; running every transaction after the one before it is an order it may also choose.)
- */
-const memoryIndexedDB = () => {
-  const data = new Map<string, ArrayBuffer>()
-  const waiting: Array<() => void> = []
-
-  const transaction = () => {
-    const requests: Array<{ request: any, run: () => unknown }> = []
-    const changes = new Map<string, ArrayBuffer | undefined>()
-    let aborted = false
-    const ask = (run: () => unknown) => {
-      const request: any = {}
-      requests.push({ request, run })
-      return request
-    }
-    const put = (value: ArrayBuffer, key: string) => ask(() => {
-      puts.push(value.byteLength)
-      changes.set(key, structuredClone(value)) // IndexedDB copies what it stores
-      afterPut?.(value.byteLength)
-    })
-    const store = {
-      get: (key: string) => ask(() => (changes.has(key) ? changes.get(key) : data.get(key))),
-      put,
-      add: put,
-      delete: (key: string) => ask(() => { changes.set(key, undefined) }),
-    }
-    const tx: any = {
-      objectStore: () => store,
-      abort () { aborted = true }
-    }
-    // one request at a time; a success handler may ask for more, and the transaction ends when none is left
-    const step = () => {
-      const next = aborted ? undefined : requests.shift()
-      if (next) {
-        next.request.onsuccess({ target: { result: next.run() } })
-        setTimeout(step)
-        return
-      }
-      if (!aborted && storageFull && changes.size) {
-        tx.error = new DOMException('no room', 'QuotaExceededError')
-        aborted = true
-      }
-      if (!aborted) {
-        for (const [key, value] of changes) {
-          if (value) data.set(key, value)
-          else data.delete(key)
-        }
-      }
-      if (aborted) tx.onabort?.()
-      else tx.oncomplete?.()
-      waiting.shift()
-      if (waiting.length) setTimeout(waiting[0]!)
-    }
-    waiting.push(step)
-    if (waiting.length === 1) setTimeout(step)
-    return tx
-  }
-
-  const db = {
-    objectStoreNames: { contains: () => true },
-    transaction,
-  }
-  return {
-    open () {
-      const request: any = {}
-      setTimeout(() => request.onsuccess({ target: { result: db } }))
-      return request
-    }
-  }
-}
 
 let fs: any
 const run = async (method: string, ...args: any[]) => promisify(fs[method])(...args) as Promise<any>
@@ -92,7 +19,13 @@ const CONTENT = 1000
 
 beforeAll(async () => {
   // the library reads the global when it is loaded
-  ;(globalThis as any).indexedDB = memoryIndexedDB()
+  ;(globalThis as any).indexedDB = memoryIndexedDB({
+    isFull: () => storageFull,
+    onPut (copy) {
+      puts.push(copy.byteLength)
+      afterPut?.(copy.byteLength)
+    }
+  })
   // the build the app bundles; the package has no entry point node can resolve
   const browserfs = await import('browserfs/dist/browserfs.mjs')
   await browserfs.configureAsync({ fs: 'MountableFileSystem', options: { '/data': { fs: 'IndexedDB' } } })

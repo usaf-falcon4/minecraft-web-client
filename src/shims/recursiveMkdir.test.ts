@@ -1,39 +1,7 @@
 import { promisify } from 'util'
 import { beforeAll, describe, expect, test } from 'vitest'
+import { memoryIndexedDB } from '../memoryIndexedDB.testHelper'
 import { addRecursiveMkdir } from './recursiveMkdir'
-
-/** The part of IndexedDB BrowserFS uses, in memory: the world folders live on its async key-value file system. */
-const memoryIndexedDB = () => {
-  const data = new Map<string, ArrayBuffer>()
-  const request = (run: () => any) => {
-    const req: any = {}
-    setTimeout(() => {
-      let result: any
-      try {
-        result = run()
-      } catch {
-        req.onerror({ preventDefault () {} })
-        return
-      }
-      req.onsuccess({ target: { result } })
-    })
-    return req
-  }
-  const store = {
-    get: (key: string) => request(() => data.get(key)),
-    put: (value: ArrayBuffer, key: string) => request(() => { data.set(key, value) }),
-    add: (value: ArrayBuffer, key: string) => request(() => {
-      if (data.has(key)) throw new Error('key exists')
-      data.set(key, value)
-    }),
-    delete: (key: string) => request(() => { data.delete(key) }),
-  }
-  const db = {
-    objectStoreNames: { contains: () => true },
-    transaction: () => ({ objectStore: () => store, abort () {} }),
-  }
-  return { open: () => request(() => db) }
-}
 
 let fs: any
 const run = async (method: string, ...args: any[]) => promisify(fs[method]).apply(fs, args)
@@ -51,7 +19,6 @@ beforeAll(async () => {
 
 describe('world folders in browser storage', () => {
   test('the nether and end region folders are created with their missing parents', async () => {
-    // one after the other: this stand-in does not isolate transactions like IndexedDB does
     await run('mkdir', '/data/world/DIM-1/region', { recursive: true })
     await run('mkdir', '/data/world/DIM1/region', { recursive: true })
     await run('writeFile', '/data/world/DIM-1/region/r.0.0.mca', 'nether')

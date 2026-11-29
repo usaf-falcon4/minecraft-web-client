@@ -1,11 +1,7 @@
-import { join } from 'path'
-import fs from 'fs'
 import { useEffect } from 'react'
 import { subscribe, useSnapshot } from 'valtio'
 import { usedServerPathsV1 } from 'flying-squid/dist/lib/modules/world'
 import { openURL } from 'minecraft-renderer/src/lib/simpleUtils'
-import { Vec3 } from 'vec3'
-import { generateSpiralMatrix } from 'flying-squid/dist/utils'
 import { subscribeKey } from 'valtio/utils'
 import { ErrorBoundary } from '@zardoy/react-util'
 import {
@@ -21,7 +17,8 @@ import { disconnect } from '../flyingSquidUtils'
 import { openGithub, pointerLock } from '../utils'
 import { setLoadingScreenStatus, lastConnectOptions } from '../appStatus'
 import { closeWan, openToWanAndCopyJoinLink, getJoinLink } from '../localServerMultiplayer'
-import { collectFilesToCopy, fileExistsAsyncOptimized, mkdirRecursive, uniqueFileNameFromWorldName } from '../browserfs'
+import { mkdirRecursive, uniqueFileNameFromWorldName } from '../browserfs'
+import { copyWorldFile, listWorldFiles, nearestRegionsFirst } from '../worldCopy'
 import { appQueryParams } from '../appParams'
 import { downloadPacketsReplay, packetsRecordingState } from '../packetsReplay/packetsReplayLegacy'
 import { options } from '../optionsStorage'
@@ -60,21 +57,7 @@ export const saveToBrowserMemory = async () => {
     const saveRootPath = await uniqueFileNameFromWorldName(worldFolder.split('/').pop()!, `/data/worlds`)
     await mkdirRecursive(saveRootPath)
     console.log('made world folder', saveRootPath)
-    const allRootPaths = [...usedServerPathsV1]
-    const allFilesToCopy = [] as string[]
-    for (const dirBase of allRootPaths) {
-      // eslint-disable-next-line no-await-in-loop
-      if (dirBase.includes('.') && await fileExistsAsyncOptimized(join(worldFolder, dirBase))) {
-        allFilesToCopy.push(dirBase)
-        continue
-      }
-      // eslint-disable-next-line no-await-in-loop
-      let res = await collectFilesToCopy(join(worldFolder, dirBase), true)
-      if (dirBase === 'region') {
-        res = res.filter(x => x.endsWith('.mca'))
-      }
-      allFilesToCopy.push(...res.map(x => join(dirBase, x)))
-    }
+    const allFilesToCopy = await listWorldFiles(worldFolder, usedServerPathsV1)
     console.log('paths collected')
     const pathsSplitBasic = allFilesToCopy.filter(path => {
       if (!path.startsWith('region/')) return true
@@ -94,10 +77,7 @@ export const saveToBrowserMemory = async () => {
       for (const copyFileGroup of copyPaths) {
         // eslint-disable-next-line no-await-in-loop, @typescript-eslint/no-loop-func
         await Promise.all(copyFileGroup.map(async (copyPath) => {
-          const srcPath = join(worldFolder, copyPath)
-          const savePath = join(saveRootPath, copyPath)
-          await mkdirRecursive(savePath)
-          await fs.promises.writeFile(savePath, await fs.promises.readFile(srcPath) as any)
+          await copyWorldFile(worldFolder, saveRootPath, copyPath)
           upProgress(totalSIze)
           if (isRegionFiles) {
             const regionFile = copyPath.split('/').at(-1)!
@@ -117,25 +97,12 @@ export const saveToBrowserMemory = async () => {
     isRegionFiles = true
     copied = 0
     const regionFiles = allFilesToCopy.filter(x => !pathsSplitBasic.includes(x))
-    const regionFilesNumbers = regionFiles.map(x => x.split('/').at(-1)!.split('.').slice(1, 3).map(Number))
-    const xMin = Math.min(...regionFilesNumbers.flatMap(x => x[0]))
-    const zMin = Math.min(...regionFilesNumbers.flatMap(x => x[1]))
-    const xMax = Math.max(...regionFilesNumbers.flatMap(x => x[0]))
-    const zMax = Math.max(...regionFilesNumbers.flatMap(x => x[1]))
-    const playerPosRegion = bot.entity.position.divide(new Vec3(32 * 16, 32 * 16, 32 * 16)).floored()
-    const maxDistantRegion = Math.max(
-      Math.abs(playerPosRegion.x - xMin),
-      Math.abs(playerPosRegion.z - zMin),
-      Math.abs(playerPosRegion.x - xMax),
-      Math.abs(playerPosRegion.z - zMax)
-    )
-    const spiral = generateSpiralMatrix(maxDistantRegion)
-    const filesWithSpiral = spiral.filter(x => allFilesToCopy.includes(`region/r.${x[0]}.${x[1]}.mca`)).map(x => `region/r.${x[0]}.${x[1]}.mca`)
-    if (filesWithSpiral.length !== regionFiles.length) throw new Error('Something went wrong with region files')
+    // not `divide`: that changes the position it is called on, here the player's
+    const playerPosRegion = bot.entity.position.scaled(1 / (32 * 16)).floored()
 
     appStatusState.loadingChunksData = Object.fromEntries(regionFiles.map(x => [x.split('/').at(-1)!, 'loading']))
     appStatusState.loadingChunksDataPlayerChunk = { x: playerPosRegion.x, z: playerPosRegion.z }
-    await copyFiles(splitByCopySize(filesWithSpiral, 10))
+    await copyFiles(splitByCopySize(nearestRegionsFirst(regionFiles, playerPosRegion), 10))
 
     return saveRootPath
   } catch (err) {
