@@ -446,13 +446,13 @@
     },
     {
       "path": "../superpowers/plans/2026-11-28-assets-animation-and-tester.md",
-      "bytes": 20864,
-      "sha256": "148a90b828f3f033b97caabf3fa6127eab7e357e7a62e80b248833c46e551b09"
+      "bytes": 21748,
+      "sha256": "269ae3c01de826685887924490dea63128b3df33597e9ca80e2f6cea46aead98"
     },
     {
       "path": "../superpowers/plans/2026-11-28-authority-and-worlds.md",
-      "bytes": 26336,
-      "sha256": "00089b94dabb0a5dd39f1de34f94d0e324f1f160a28caedc3af3ca67276d62e4"
+      "bytes": 27220,
+      "sha256": "203b54977e7019626b02f0ad0bf0a29aa6180265da9769dd1cdae9dfc4183d4c"
     },
     {
       "path": "../superpowers/plans/2026-11-28-component-dispatch-index.json",
@@ -461,13 +461,13 @@
     },
     {
       "path": "../superpowers/plans/2026-11-28-content-and-integrations.md",
-      "bytes": 19929,
-      "sha256": "743a0c8e508a60481c05e4c2bee4a288a4ad8e4a995197a3d29fa8f77d0a1f16"
+      "bytes": 20821,
+      "sha256": "2615fd36dc5511ff1d39f9526b1dcd27f077f5f0f97e29dd7aa19e1046882e02"
     },
     {
       "path": "../superpowers/plans/2026-11-28-extension-contracts.md",
-      "bytes": 12286,
-      "sha256": "3e7dd41ee25c59f3eb2e41cdaa34c38525ade8c79aab4e3c706c963f954e19c8"
+      "bytes": 13170,
+      "sha256": "8fdfe5223365d0061878173f2e61afac5c229b1decb8ab646e6e764d0efa0d10"
     },
     {
       "path": "../superpowers/plans/2026-11-28-functional-cases.json",
@@ -476,23 +476,23 @@
     },
     {
       "path": "../superpowers/plans/2026-11-28-functional-review.md",
-      "bytes": 16784,
-      "sha256": "c43e6338bcfb7d804116660304b129cadf70c8f1ff488dba02398d25401a7be7"
+      "bytes": 17668,
+      "sha256": "5f95151f2422d816f318172c272f4f339290732da1eaf9ba5a408b602e8be5c0"
     },
     {
       "path": "../superpowers/plans/2026-11-28-modpack-extension-program.md",
-      "bytes": 13321,
-      "sha256": "7285070f90623a8db62aafa707bfb841049f8a0a46f36af141142ccc151fb15d"
+      "bytes": 14213,
+      "sha256": "dcd98ab61de6f053b79143943de63ce8004e29293486e26aea19d4388b672194"
     },
     {
       "path": "../superpowers/plans/2026-11-28-packages-offline-lifecycle.md",
-      "bytes": 20645,
-      "sha256": "8b6e6a861dd9a94105ad0e23efa7f15b62d242c6b5ec7ae00a04bf85bb3a651a"
+      "bytes": 21529,
+      "sha256": "3876a18d5c091dd734ecda0cc4ea16a7caccad4c298ae2bd1ca17187889e4b8a"
     },
     {
       "path": "../superpowers/plans/2026-11-28-plan-self-review.md",
-      "bytes": 5586,
-      "sha256": "71876675c2cd3d901a193e38fc16fffdddb7e97111b90b6721235aa623f1c302"
+      "bytes": 6470,
+      "sha256": "486975b9742e00511ef5568d813f61f67bf19d5a62d10df0dbaa8c3a43f99648"
     },
     {
       "path": "../superpowers/plans/2026-11-28-program-task-map.json",
@@ -501,13 +501,13 @@
     },
     {
       "path": "../superpowers/plans/2026-11-28-reference-and-capabilities.md",
-      "bytes": 18562,
-      "sha256": "7ac89a9f12ba1273b3d9865711fabb0d9d6d655bb01ab4a99a6aa77eff3fbb20"
+      "bytes": 19446,
+      "sha256": "de4b43b45853a2ca24241932c4e32200458d749914a53f37aca07cba72b0cc7f"
     },
     {
       "path": "../superpowers/plans/2026-11-28-shared-simulation-gates.md",
-      "bytes": 24483,
-      "sha256": "f42ec77fea2dfc6adf7640f806709bde598f91c91e0a4b95975f8d7881ac3162"
+      "bytes": 25367,
+      "sha256": "d28156713560ea751f4264168dd17d18cd6a35e40a423f3173a1215ccc92b7bb"
     },
     {
       "path": "../superpowers/plans/2026-11-28-task-dispatch-index.json",
@@ -516,8 +516,8 @@
     },
     {
       "path": "../superpowers/plans/2026-11-28-verification-release-extension.md",
-      "bytes": 24739,
-      "sha256": "babdec2bd50bcca4e1d79042da77edfd862867e7468353330d6106120b86e10b"
+      "bytes": 25631,
+      "sha256": "a7e928c416abe66ad5c06de0ccba81ab99d0c1fb3a5545371b82bdf9c6330a6a"
     },
     {
       "path": "../superpowers/plans/planning-verification.json",
@@ -526,8 +526,8 @@
     },
     {
       "path": "../superpowers/specs/2026-11-28-offline-modpack-extension-design.md",
-      "bytes": 37973,
-      "sha256": "e3e79887d536ff24fcc58d374085bb331583bbdea55e425b41fe418d0245fc36"
+      "bytes": 38857,
+      "sha256": "d9d44bfa89cf0d5e00c41a173b71a6d4107d7ed6acbfd4f1828a11fbd4384c59"
     }
   ],
   "referenceHandoff": "docs/modpack-parity-spec/REFERENCE_CAPTURE_HANDOFF.md"
