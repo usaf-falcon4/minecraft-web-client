@@ -8,12 +8,19 @@ beforeEach(() => {
   now = 0
   vi.useFakeTimers()
   vi.spyOn(performance, 'now').mockImplementation(() => now)
+  setVisibility('visible')
 })
 
 afterEach(() => {
   vi.useRealTimers()
   vi.restoreAllMocks()
+  vi.unstubAllGlobals()
 })
+
+/** the page's visibility, as the timeout reads it from `document` */
+const setVisibility = (visibilityState: 'visible' | 'hidden') => {
+  vi.stubGlobal('document', { visibilityState })
+}
 
 /** a running page: the clock moves 250 ms per tick */
 const runFor = async (ms: number) => {
@@ -41,6 +48,7 @@ describe('responsiveTimeout', () => {
   })
 
   it('expires on real elapsed time in a hidden tab, not one second per wake-up', async () => {
+    setVisibility('hidden')
     const onExpire = vi.fn()
     responsiveTimeout(90_000, onExpire)
 
@@ -51,6 +59,22 @@ describe('responsiveTimeout', () => {
     await vi.advanceTimersByTimeAsync(1000)
     expect(onExpire).toHaveBeenCalledTimes(1)
     expect(now).toBeLessThan(5 * 60_000)
+  })
+
+  it('does not expire early after a 10 minute sleep on a visible page', async () => {
+    const onExpire = vi.fn()
+    responsiveTimeout(90_000, onExpire)
+
+    // 40 s counted, then the laptop sleeps for 10 minutes; the sleep must count as at most one second, not 60 s
+    await runFor(40_000)
+    now += 10 * 60_000
+    await vi.advanceTimersToNextTimerAsync()
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(onExpire).not.toHaveBeenCalled()
+
+    // the timeout still expires on its own time once the page runs again
+    await runFor(60_000)
+    expect(onExpire).toHaveBeenCalledTimes(1)
   })
 
   it('does not expire before its time when the wake-ups are not overdue', async () => {

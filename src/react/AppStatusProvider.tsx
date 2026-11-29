@@ -7,10 +7,11 @@ import { downloadPacketsReplay, packetsRecordingState, replayLogger } from '../p
 import { getProxyDetails } from '../microsoftAuthflow'
 import { downloadAutoCapturedPackets, getLastAutoCapturedPackets } from '../mineflayer/plugins/packetsRecording'
 import { appQueryParams } from '../appParams'
-import { isConnectAttemptLoading } from '../core/connectAttempt'
+import { isConnectAttemptLoading, reportRefusedConnect } from '../core/connectAttempt'
 import { lastConnectOptions } from '../appStatus'
 import { isLeavingWorld } from '../flyingSquidUtils'
 import { loadingProgressState } from '../loadingProgress'
+import { showNotification } from './NotificationProvider'
 import { useLoadingStall } from './useLoadingStall'
 import AppStatus from './AppStatus'
 import DiveTransition from './DiveTransition'
@@ -60,7 +61,10 @@ export const quickDevReconnect = () => {
     return
   }
   // a connect is still loading (e.g. slow mesher preload): leave it alone instead of starting a second one
-  if (isConnectAttemptLoading()) return
+  if (isConnectAttemptLoading()) {
+    reportRefusedConnect(showNotification)
+    return
+  }
 
   resetAppStatusState()
   window.dispatchEvent(new window.CustomEvent('connect', {

@@ -70,7 +70,7 @@ import { ConnectPeerOptions, connectToPeer } from './localServerMultiplayer'
 import CustomChannelClient from './customClient'
 import { registerServiceWorker } from './serviceWorker'
 import { appStatusState, quickDevReconnect } from './react/AppStatusProvider'
-import { beginConnectAttempt, endConnectAttempt } from './core/connectAttempt'
+import { beginConnectAttempt, endConnectAttempt, reportRefusedConnect } from './core/connectAttempt'
 
 import { fsState } from './loadSave'
 import { loadInMemorySave } from './react/SingleplayerProvider'
@@ -187,10 +187,14 @@ const shouldWaitForChunks = (singleplayer: boolean) => {
 export async function connect (connectOptions: ConnectOptions) {
   if (miscUiState.gameLoaded) return
   // one attempt at a time: a second one would start another server or bot in the same world
-  if (!beginConnectAttempt()) {
+  const attempt = beginConnectAttempt()
+  if (!attempt) {
     console.warn('[connect] ignored, a connect attempt is already loading')
+    reportRefusedConnect(showNotification)
     return
   }
+  // every exit of this attempt releases its guard through this; a stale release from an old attempt is ignored
+  const releaseAttempt = () => endConnectAttempt(attempt)
 
   if (sessionStorage.delayLoadUntilFocus) {
     await new Promise(resolve => {
@@ -264,7 +268,7 @@ export async function connect (connectOptions: ConnectOptions) {
   const handleSessionEnd = (wasKicked = false) => {
     if (ended) return
     // cleared before any reconnect below, so the reconnect is not refused as a second attempt
-    endConnectAttempt()
+    releaseAttempt()
     loadingTimerState.loading = false
     const { alwaysReconnect } = appQueryParams
     if ((!wasKicked && miscUiState.appConfig?.allowAutoConnect && appQueryParams.autoConnect && lastConnectOptions.hadWorldLoaded) || (alwaysReconnect)) {
@@ -387,6 +391,7 @@ export async function connect (connectOptions: ConnectOptions) {
           message += '\n\nYour device appears to be offline. Please check your internet connection and try again.'
         }
         setLoadingScreenStatus(message, true)
+        releaseAttempt()
         return
       }
     }
@@ -782,7 +787,10 @@ export async function connect (connectOptions: ConnectOptions) {
   } catch (err) {
     handleError(err, 'Connection setup error')
   }
-  if (!bot) return
+  if (!bot) {
+    releaseAttempt()
+    return
+  }
 
   const p2pConnectTimeout = p2pMultiplayer ? setTimeout(() => { throw new UserError('Spawn timeout. There might be error on the other side, check console.') }, 20_000) : undefined
 
@@ -879,7 +887,10 @@ export async function connect (connectOptions: ConnectOptions) {
         })
       })
     }
-    if (appStatusState.isError) return
+    if (appStatusState.isError) {
+      releaseAttempt()
+      return
+    }
 
     if (!appViewer.resourcesManager.currentResources?.itemsRenderer) {
       await appViewer.resourcesManager.updateAssetsData({})
@@ -892,7 +903,10 @@ export async function connect (connectOptions: ConnectOptions) {
     })
     console.log(`GUI icons waited ${Math.round(performance.now() - iconsWaitStart)} ms before showing the world`)
     // the player may have disconnected while waiting
-    if (ended || appStatusState.isError) return
+    if (ended || appStatusState.isError) {
+      releaseAttempt()
+      return
+    }
 
     const loadWorldStart = Date.now()
     console.log('try to focus window')
@@ -968,7 +982,10 @@ export async function connect (connectOptions: ConnectOptions) {
 
       onGameLoad()
 
-      if (appStatusState.isError) return
+      if (appStatusState.isError) {
+        releaseAttempt()
+        return
+      }
 
       const waitForChunks = async () => {
         if (!appViewer.backend || appViewer.rendererState.world.allChunksLoaded || !shouldWaitForChunks(!!singleplayer)) {
@@ -1017,7 +1034,7 @@ export async function connect (connectOptions: ConnectOptions) {
       }, 600)
 
       miscUiState.gameLoaded = true
-      endConnectAttempt()
+      releaseAttempt()
       miscUiState.loadedServerIndex = connectOptions.serverIndex ?? ''
       customEvents.emit('gameLoaded')
 
