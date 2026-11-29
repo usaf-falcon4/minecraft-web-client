@@ -393,7 +393,11 @@ export async function connect (connectOptions: ConnectOptions) {
   let localReplaySession: ReturnType<typeof startLocalReplayServer> | undefined
   let lastKnownKickReason = undefined as string | undefined
   try {
-    await progress.executeWithMessage('Loading mesher', 'preload-mesher', preloadMesherWorkerScript)
+    await progress.executeWithMessage('Loading mesher', 'preload-mesher', async () => preloadMesherWorkerScript({
+      onSlow () {
+        progress.setSubStage('preload-mesher', 'slow to start, still waiting')
+      }
+    }))
 
     const serverOptions = defaultsDeep({}, connectOptions.serverOverrides ?? {}, options.localServerOptions, defaultServerOptions)
     Object.assign(serverOptions, connectOptions.serverOverridesFlat ?? {})
