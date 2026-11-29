@@ -3,6 +3,7 @@ import { proxy, useSnapshot } from 'valtio'
 import { filesize } from 'filesize'
 import { getAvailableServerPlugins } from '../clientMods'
 import { showModal } from '../globalState'
+import { versionToNumber } from '../supportedVersions.mjs'
 import { loadExtraDatapack, removeExtraDatapack, worldgenPackState } from '../worldgen/datapack'
 import Input from './Input'
 import Screen from './Screen'
@@ -13,16 +14,19 @@ import { InputOption, showInputsModal, showOptionsModal } from './SelectOption'
 import { withInjectableUi } from './extendableSystem'
 
 // const worldTypes = ['default', 'flat', 'largeBiomes', 'amplified', 'customized', 'buffet', 'debug_all_block_states']
-const worldTypes = ['opencraft', 'default', 'flat', 'empty', 'nether', 'all_the_blocks']
+const worldTypes = ['opencraft', 'default', 'noise', 'flat', 'empty', 'nether', 'all_the_blocks']
 const worldTypeNames: Record<string, string> = {
   opencraft: 'OpenCraft',
   default: 'Classic',
+  noise: 'Vanilla-like (1.18+)',
   flat: 'Flat',
   empty: 'Empty',
   nether: 'Nether',
   all_the_blocks: 'All the blocks',
 }
 const gameModes = ['survival', 'creative'/* , 'adventure', 'spectator' */]
+/** the noise generator builds 1.18+ worlds only: the server library leaves an older one empty */
+const NOISE_MIN_VERSION = '1.18'
 
 const JAVA_LONG_MIN = -0x80_00_00_00_00_00_00_00n
 const JAVA_LONG_MAX = 0x7f_ff_ff_ff_ff_ff_ff_ffn
@@ -148,6 +152,7 @@ const CreateWorldBase = ({ cancelClick, createClick, customizeClick, versions, d
   const [moreOptions, setMoreOptions] = useState(false)
 
   const { title, type, version, gameMode, plugins, seed } = useSnapshot(creatingWorldState)
+  const versionTooOld = type === 'noise' && versionToNumber(version || defaultVersion) < versionToNumber(NOISE_MIN_VERSION)
   useEffect(() => {
     creatingWorldState.version = defaultVersion
     // the game mode lives in the collapsed advanced options: do not carry a previous choice over unseen
@@ -166,7 +171,7 @@ const CreateWorldBase = ({ cancelClick, createClick, customizeClick, versions, d
     <form
       style={{ display: 'flex' }} onSubmit={(e) => {
         e.preventDefault()
-        createClick()
+        if (!versionTooOld) createClick()
       }}
     >
       <Input
@@ -208,7 +213,7 @@ const CreateWorldBase = ({ cancelClick, createClick, customizeClick, versions, d
             Save Type: Java
           </Button>
         </div>
-        {/* datapacks only apply to the noise generator, which this screen does not offer while it fails to load */}
+        {/* datapacks only apply to the noise generator */}
         {type === 'noise' && <DatapackField />}
       </div>
     )}
@@ -243,7 +248,9 @@ const CreateWorldBase = ({ cancelClick, createClick, customizeClick, versions, d
       >Use Mods ({plugins.length})
       </Button>
     </div>
-    <div className='muted' style={{ fontSize: 8 }}>OpenCraft worlds have many biomes, caves and military sites. Classic is the old, simple world.</div>
+    {type === 'noise'
+      ? <div className='muted' style={{ fontSize: 8, color: versionTooOld ? '#ff8a8a' : undefined }}>Vanilla-like worlds have Java Edition style terrain, caves and structures. Needs version 1.18 or newer.</div>
+      : <div className='muted' style={{ fontSize: 8 }}>OpenCraft worlds have many biomes, caves and military sites. Classic is the old, simple world.</div>}
     <div className='muted' style={{ fontSize: 8 }}>Survival has hunger, monsters at night and enemy soldiers that fight back. Creative lets you build in peace.</div>
     {/* the slim single file ships a stripped worldgen pack (see SLIM_STRUCTURES in rsbuild.config.ts) and a small sound set */}
     {process.env.SLIM_BUILD === 'true' && (
@@ -257,7 +264,7 @@ const CreateWorldBase = ({ cancelClick, createClick, customizeClick, versions, d
       }}
       >Cancel
       </Button>
-      <Button disabled={!title} onClick={createClick}>
+      <Button disabled={!title || versionTooOld} onClick={createClick}>
         <b>
           Create
         </b>
