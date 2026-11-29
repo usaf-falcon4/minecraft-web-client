@@ -265,6 +265,37 @@ describe('a world keeps the datapack layers it was made with', () => {
     expect(await (await open({ extra: 'pack-B' })).layers()).toEqual(['vanilla', 'pack-A'])
   })
 
+  it('removes its temporary manifest when it does not read back whole', async () => {
+    const unreadable = await open({ extra: 'pack-A', fsOverride: {
+      writeFile: (async (file: string, data: Uint8Array) => fs.promises.writeFile(file, String(file).endsWith('.tmp') ? data.slice(0, 3) : data)) as any
+    } })
+
+    expect(await unreadable.layers()).toEqual(['vanilla', 'pack-A'])
+    expect(fs.existsSync(record())).toBe(false)
+    expect(fs.readdirSync(path.join(world, 'mc-worldgen')).filter(f => f.endsWith('.tmp'))).toEqual([])
+    expect(unreadable.notices).toEqual([{ message: expect.stringContaining('could not be saved'), isError: true }])
+  })
+
+  it('removes a temporary manifest left by a crash on the next visit, and the record still loads', async () => {
+    await (await open({ extra: 'pack-A' })).layers()
+    const stale = path.join(world, 'mc-worldgen', 'manifest.json.k3j9x2.tmp')
+    fs.writeFileSync(stale, '{"schema":1,')
+
+    expect(await (await open({ extra: 'pack-B' })).layers()).toEqual(['vanilla', 'pack-A'])
+    expect(fs.existsSync(stale)).toBe(false)
+    expect(recorded().layers).toHaveLength(2)
+  })
+
+  it('removes a temporary manifest left by a crash before a world is recorded, and records the world', async () => {
+    fs.mkdirSync(path.join(world, 'mc-worldgen'))
+    const stale = path.join(world, 'mc-worldgen', 'manifest.json.zz81.tmp')
+    fs.writeFileSync(stale, '')
+
+    expect(await (await open({ extra: 'pack-A' })).layers()).toEqual(['vanilla', 'pack-A'])
+    expect(fs.existsSync(stale)).toBe(false)
+    expect(await (await open({ extra: 'pack-B' })).layers()).toEqual(['vanilla', 'pack-A'])
+  })
+
   it('stops generating when a half written manifest cannot be removed', async () => {
     const stuck = await open({ extra: 'pack-A', fsOverride: { rename: halfRename, async unlink () { throw new Error('locked') } } })
 
