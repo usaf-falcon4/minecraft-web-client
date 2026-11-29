@@ -119,17 +119,18 @@ export const inventoryArchive = async (bytes: Buffer, subject: string) => {
     if (sameName) sameName.push(path)
     else namesByResolved.set(resolvedName, [path])
     if (safeName !== path) anomalies.push({ kind: 'unsafe-name', resolvedName, paths: [path] })
-    if (isDirectory) {
-      if (content.length === 0) continue
-      anomalies.push({ kind: 'directory-with-data', resolvedName, paths: [path] })
-    }
 
-    // Tools differ in which of the two names they show, so both are searched.
+    // Tools differ in which of the two names they show, so both are searched and compared.
     const names = [path]
-    if (!centralName.equals(Buffer.from(record.fileName))) {
+    const mismatched = !centralName.equals(Buffer.from(record.fileName))
+    if (mismatched) {
       names.push(centralName.toString('utf8'))
       anomalies.push({ kind: 'name-mismatch', resolvedName, paths: [...names].sort() })
     }
+    // An empty directory is skipped. When the names differ, the local directory flag counts only if the central name also ends in a slash, so a central file name is still matched.
+    const centralIsDirectory = centralName.length > 0 && centralName[centralName.length - 1] === 0x2F
+    if (isDirectory && content.length === 0 && (!mismatched || centralIsDirectory)) continue
+    if (isDirectory && content.length > 0) anomalies.push({ kind: 'directory-with-data', resolvedName, paths: [path] })
     if (names.some(name => name.toLowerCase().includes(subject.toLowerCase()))) matches.push({ path, sha256: digest(content) })
     if (names.some(name => /\.(?:jar|zip)\/?$/i.test(name))) unsearchedNestedArchives.push({ path, sha256: digest(content) })
   }

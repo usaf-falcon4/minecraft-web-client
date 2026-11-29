@@ -158,6 +158,11 @@ describe('read-only source inventory', () => {
     expect(report.unsearchedNestedArchives).toEqual([{ path: 'lib/inner.jar/', sha256: sha256('packed') }])
   })
 
+  it('lists a nested archive whose .jar name is only in the central directory', async () => {
+    const report = await inventoryArchive(rawZip([{ name: 'lib/a.bin', centralName: 'lib/inner.jar', data: 'packed' }]), 'wolf')
+    expect(report.unsearchedNestedArchives).toEqual([{ path: 'lib/a.bin', sha256: sha256('packed') }])
+  })
+
   describe('anomalies', () => {
     it('reports a central directory name that differs, and matches the subject against both names', async () => {
       for (const [name, centralName] of [['assets/cow.txt', 'assets/wolf.txt'], ['assets/wolf.txt', 'assets/cow.txt']]) {
@@ -168,11 +173,23 @@ describe('read-only source inventory', () => {
       }
     })
 
-    it('finds both names when two records share one local header', async () => {
+    it('reports a duplicate local name with one differing central name, and matches the differing name', async () => {
       const bytes = rawZip([{ name: 'a.txt', data: 'a' }, { name: 'a.txt', centralName: 'wolf.txt', data: 'a' }])
       const report = await inventoryArchive(bytes, 'wolf')
       expect(report.matches).toEqual([{ path: 'a.txt', sha256: sha256('a') }])
       expect(report.anomalies.map(anomaly => anomaly.kind).sort()).toEqual(['duplicate-name', 'name-mismatch'])
+    })
+
+    it('reports a name-mismatched empty directory and matches the central name', async () => {
+      const report = await inventoryArchive(rawZip([{ name: 'x/', centralName: 'wolf.png', data: '' }]), 'wolf')
+      expect(report.matches).toEqual([{ path: 'x/', sha256: sha256('') }])
+      expect(report.anomalies).toEqual([{ kind: 'name-mismatch', resolvedName: 'x/', paths: ['wolf.png', 'x/'] }])
+    })
+
+    it('keeps an empty directory that both names agree on out of the matches', async () => {
+      const report = await inventoryArchive(rawZip([{ name: 'wolf-empty/', data: '' }]), 'wolf')
+      expect(report.matches).toEqual([])
+      expect(report.anomalies).toEqual([])
     })
 
     it('keeps both records of a duplicated name', async () => {
