@@ -1,4 +1,5 @@
 import { createServer } from 'node:http'
+import { isIP } from 'node:net'
 import type { AddressInfo } from 'node:net'
 import express from 'express'
 import type { Request, Response, NextFunction } from 'express'
@@ -6,15 +7,15 @@ import WebSocket, { WebSocketServer } from 'ws'
 import { ApiError, Community } from './domain'
 import { MediaRooms } from './media'
 import type { MediaConfig } from './media'
-import { Store } from './store'
+import { CapacityError, Store } from './store'
 
 export interface CommsConfig {
   dataFile: string, allowedOrigins: string[], media?: MediaConfig,
-  guestLimit?: number, requestLimit?: number, authTimeoutMs?: number, heartbeatMs?: number, maxSockets?: number
+  guestLimit?: number, requestLimit?: number, authTimeoutMs?: number, heartbeatMs?: number, maxSockets?: number, trustProxy?: number
 }
 interface Peer { ws: WebSocket, token?: string, userId?: string, alive: boolean, ip: string, authTimer: ReturnType<typeof setTimeout> }
 
-class RateLimits {
+export class RateLimits {
   private readonly buckets = new Map<string, { count: number, expires: number }>()
   allow (key: string, maximum: number) {
     const now = Date.now()
@@ -22,16 +23,19 @@ class RateLimits {
     if (!bucket || bucket.expires <= now) {
       if (this.buckets.size >= 10_000) {
         for (const [id, value] of this.buckets) if (value.expires <= now) this.buckets.delete(id)
-        if (this.buckets.size >= 10_000) return false
+        if (this.buckets.size >= 10_000) this.buckets.delete(this.buckets.keys().next().value)
       }
       bucket = { count: 0, expires: now + 60_000 }
       this.buckets.set(key, bucket)
     }
+    this.buckets.delete(key)
+    this.buckets.set(key, bucket)
     return ++bucket.count <= maximum
   }
 }
 
 export async function createCommsServer (config: CommsConfig) {
+  if (config.trustProxy !== undefined && (!Number.isInteger(config.trustProxy) || config.trustProxy < 0 || config.trustProxy > 10)) throw new Error('trustProxy must be a hop count from 0 to 10')
   if (!config.allowedOrigins.length || config.allowedOrigins.some(origin => new URL(origin).origin !== origin || !/^https?:/.test(origin))) throw new Error('Configure explicit HTTP(S) browser origins without trailing slashes')
   const store = await Store.open(config.dataFile)
   const community = new Community(store)
@@ -47,9 +51,9 @@ export async function createCommsServer (config: CommsConfig) {
   let cleanupFailed = false
   const originAllowed = (origin: string | undefined) => !origin || config.allowedOrigins.includes(origin)
   const online = () => [...new Set([...peers].filter(p => p.userId && p.ws.readyState === WebSocket.OPEN).map(p => p.userId!))]
-  const validPeer = (peer: Peer) => {
+  const validPeer = (peer: Peer, snapshot = store.read()) => {
     if (!peer.token) return false
-    try { community.authenticate(peer.token); return true } catch { peer.ws.close(4001, 'Session expired or revoked'); return false }
+    try { community.authenticate(peer.token, snapshot); return true } catch { peer.ws.close(4001, 'Session expired or revoked'); return false }
   }
   const send = (peer: Peer, value: unknown) => {
     if (peer.ws.readyState !== WebSocket.OPEN) return
@@ -63,14 +67,28 @@ export async function createCommsServer (config: CommsConfig) {
       broadcastScheduled = false
       if (shuttingDown) return
       const present = online()
-      for (const peer of peers) if (validPeer(peer)) send(peer, { type: 'state', state: community.view(peer.userId!, present) })
+      const snapshot = store.read()
+      for (const peer of peers) if (validPeer(peer, snapshot)) send(peer, { type: 'state', state: community.view(peer.userId!, present, snapshot) })
     })
   }
   const flushMedia = async () => {
     try { await media.flushRetired(); cleanupFailed = false } catch (error) { cleanupFailed = true; throw error }
   }
+  const flushChanges = async (cleanup: Set<string>) => {
+    if (!cleanup.size) return
+    try { await flushMedia() } catch (error) {
+      const state = store.read()
+      if (state.retiredRooms.some(room => cleanup.has(room)) || state.removedParticipants?.some(p => cleanup.has(p.room + ':' + p.identity))) throw error
+    }
+  }
 
   app.disable('x-powered-by')
+  app.set('trust proxy', config.trustProxy ?? 0)
+  const clientIp = (req: import('node:http').IncomingMessage) => {
+    const chain = [req.socket.remoteAddress ?? 'unknown', ...(typeof req.headers['x-forwarded-for'] === 'string' ? req.headers['x-forwarded-for'].split(',').map(s => s.trim()).reverse() : [])]
+    const ip = chain[Math.min(config.trustProxy ?? 0, chain.length - 1)]
+    return isIP(ip) ? ip : req.socket.remoteAddress ?? 'unknown'
+  }
   app.use((req, res, next) => {
     res.setHeader('Cache-Control', 'no-store')
     res.setHeader('X-Content-Type-Options', 'nosniff')
@@ -80,7 +98,6 @@ export async function createCommsServer (config: CommsConfig) {
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, DELETE, OPTIONS')
     res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type')
     if (req.method === 'OPTIONS') { res.sendStatus(204); return }
-    if (!rates.allow('http:' + req.socket.remoteAddress, 600)) { res.status(429).json({ error: 'Request rate exceeded' }); return }
     next()
   })
   app.get('/health', (_req, res) => res.json({ ok: true, service: 'comms', mediaConfigured: media.configured, retirementPending: store.read().retiredRooms.length, mediaCleanupFailed: cleanupFailed }))
@@ -92,10 +109,11 @@ export async function createCommsServer (config: CommsConfig) {
     return req.body
   }
   const guest = (action: 'guest' | 'resume') => handle(async (req, res) => {
-    if (!rates.allow('guest:' + req.socket.remoteAddress, config.guestLimit ?? 10)) throw new ApiError(429, 'Guest creation/recovery rate exceeded')
-    const result = await community.execute(null, action, body(req))
+    if (!rates.allow('guest:' + (isIP(req.ip ?? '') ? req.ip : clientIp(req)), config.guestLimit ?? 10)) throw new ApiError(429, 'Guest creation/recovery rate exceeded')
+    const cleanup = new Set<string>()
+    const result = await community.execute(null, action, body(req), { cleanup })
     broadcastState()
-    try { await flushMedia() } catch (error) {
+    try { await flushChanges(cleanup) } catch (error) {
       // Recovery still returns the replacement credential; a cleanup outage must not strand the caller.
       res.status(200).json({ ...result, mediaRetirementPending: true })
       return
@@ -123,11 +141,13 @@ export async function createCommsServer (config: CommsConfig) {
   })
   const command = (action: string, params: (req: Request) => Record<string, unknown> = req => req.params) => handle(async (req, res) => {
     const payload = { ...body(req), ...params(req) }
-    const result = await community.execute(res.locals.userId, action, payload, res.locals.token)
+    const cleanup = new Set<string>()
+    const result = await community.execute(res.locals.userId, action, payload, { token: res.locals.token, cleanup })
     if (action === 'message.send') {
-      for (const peer of peers) if (validPeer(peer) && community.canRead(peer.userId!, result.channelId)) send(peer, { type: 'message', message: result })
+      const snapshot = store.read()
+      if (!result.duplicate) for (const peer of peers) if (validPeer(peer, snapshot) && community.canRead(peer.userId!, result.channelId, snapshot)) send(peer, { type: 'message', message: result })
     } else { broadcastState() }
-    try { await flushMedia() } catch {
+    try { await flushChanges(cleanup) } catch {
       res.status(503).json({ error: 'Change committed; media retirement pending. Existing old streams may continue until LiveKit is reachable.', committed: true, result })
       return
     }
@@ -140,6 +160,7 @@ export async function createCommsServer (config: CommsConfig) {
   app.post('/v1/teams/:teamId/join', command('team.join'))
   app.post('/v1/teams/:teamId/leave', command('team.leave'))
   app.post('/v1/teams/:teamId/invitations', command('team.invite'))
+  app.delete('/v1/teams/:teamId/invitations/:userId', command('team.uninvite'))
   app.post('/v1/teams/:teamId/requests/:userId', command('team.request'))
   app.post('/v1/teams/:teamId/members/:userId', command('team.member'))
   app.post('/v1/teams/:teamId/channels', command('channel.create'))
@@ -152,12 +173,12 @@ export async function createCommsServer (config: CommsConfig) {
   app.post('/v1/channels/:channelId/media', handle(async (req, res) => res.json(await media.credentials(res.locals.token, req.params.channelId))))
   app.use((_req, res) => res.status(404).json({ error: 'Route not found' }))
   app.use((error: any, _req: Request, res: Response, _next: NextFunction) => {
-    const status = error instanceof ApiError ? error.status : error.type === 'entity.too.large' ? 413 : error instanceof SyntaxError ? 400 : 500
+    const status = error instanceof ApiError || error instanceof CapacityError ? error.status : Number.isInteger(error.status) && error.status >= 400 && error.status < 500 ? error.status : error instanceof SyntaxError ? 400 : 500
     res.status(status).json({ error: status === 500 ? 'Request failed; state was not committed' : status === 413 ? 'Request body too large' : error.message })
   })
 
   server.on('upgrade', (req, socket, head) => {
-    const ip = req.socket.remoteAddress ?? 'unknown'
+    const ip = clientIp(req)
     if (shuttingDown || req.url !== '/v1/events' || !originAllowed(req.headers.origin) || peers.size >= (config.maxSockets ?? 128) || [...peers].filter(p => p.ip === ip).length >= 16 || !rates.allow('upgrade:' + ip, 30)) {
       socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n')
       return
@@ -192,9 +213,10 @@ export async function createCommsServer (config: CommsConfig) {
   server.headersTimeout = 10_000
   server.maxConnections = 256
   const heartbeat = setInterval(() => {
+    const snapshot = store.read()
     for (const peer of peers) {
       if (!peer.alive) { peer.ws.terminate(); continue }
-      if (peer.token && !validPeer(peer)) continue
+      if (peer.token && !validPeer(peer, snapshot)) continue
       peer.alive = false
       peer.ws.ping()
     }
@@ -207,6 +229,7 @@ export async function createCommsServer (config: CommsConfig) {
   return {
     server,
     async listen (port = 8090, host = '127.0.0.1') {
+      if (!['127.0.0.1', '::1', 'localhost'].includes(host) && config.media && !config.media.url.startsWith('wss://')) throw new Error('Remote hosting requires a wss:// LIVEKIT_URL')
       await new Promise<void>((resolve, reject) => {
         server.once('error', reject)
         server.listen(port, host, () => { server.removeListener('error', reject); resolve() })

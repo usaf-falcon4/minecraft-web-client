@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict'
 import fs, { mkdtemp, mkdir, readFile, rm } from 'node:fs/promises'
 import path from 'node:path'
+import { randomUUID } from 'node:crypto'
 import { afterEach, mock, test } from 'node:test'
 
 import { Store } from './store'
+import type { State } from './store'
 import { Community } from './domain'
 
 const cleanups: Array<() => Promise<void>> = []
@@ -40,6 +42,34 @@ void test('guest credentials are hashed, expire, and recover the same identity w
   assert.equal(recovered.user.id, alice.user.id)
   assert.equal(f.community.authenticate(recovered.token).id, alice.user.id)
   assert.throws(() => f.community.authenticate(alice.token), /session/i)
+})
+
+void test('M2 the real byte ceiling rejects overcapacity snapshots atomically and operator removal frees capacity', async () => {
+  const f = await fixture()
+  const owner = await f.guest('Operator test')
+  const team = await f.command(owner, 'team.create', { name: 'Remove me' })
+  await f.store.transact(s => { s.channels[team.channelId].mediaIssued = true })
+  const before = f.store.read()
+  await assert.rejects(f.store.transact(s => {
+    const template = s.users[owner.user.id]
+    for (let i = 1; i < 2000; i++) {
+      const id = randomUUID()
+      s.users[id] = { ...template, id, name: 'Guest' + i }
+    }
+    const ids = Object.keys(s.users)
+    for (let i = 0; i < 100; i++) {
+      const id = randomUUID()
+      s.teams[id] = { ...s.teams[team.id], id, invitations: [...ids], requests: [...ids], banned: [...ids], members: Object.fromEntries(ids.map((userId, index) => [userId, index ? 'member' : 'owner'])) }
+    }
+    delete s.teams[team.id]
+    s.channels[team.channelId].teamId = Object.keys(s.teams)[0]
+  }), { status: 507 })
+  assert.equal(f.store.read(), before)
+  await (f.community as any).removeTeam(team.id)
+  assert.ok(!f.store.read().teams[team.id])
+  assert.ok(!f.store.read().channels[team.channelId])
+  assert.equal(f.store.read().retiredRooms.length, 1)
+  await f.command(owner, 'team.create', { name: 'Capacity restored' })
 })
 
 void test('request and invitation policies enforce manager decisions and bans', async () => {
@@ -106,6 +136,30 @@ void test('private channels, histories, officer bases and kicks enforce server a
   assert.ok(f.store.read().retiredRooms.length > 0)
 })
 
+void test('bans are never rejected by the rotation budget and remove private access', async () => {
+  const f = await fixture()
+  const owner = await f.guest('Owner')
+  const team = await f.command(owner, 'team.create', { name: 'Vault' })
+  const members: any[] = []
+  const guests = await Promise.all(Array.from({ length: 20 }, async (_, i) => f.guest(`Raider${i}`)))
+  members.push(...guests)
+  // Invitations are issued first so every raider joins through the invite policy.
+  await Promise.all(members.map(async member => f.command(owner, 'team.invite', { teamId: team.id, userId: member.user.id })))
+  await Promise.all(members.map(async member => f.command(member, 'team.join', { teamId: team.id })))
+  // Each ban happens after a fresh media credential was issued for the team channel.
+  /* eslint-disable no-await-in-loop -- each ban must observe the state left by the previous one */
+  for (const member of members) {
+    await f.store.transact(s => { s.channels[team.channelId].mediaIssued = true })
+    await f.command(owner, 'team.member', { teamId: team.id, userId: member.user.id, action: 'ban' })
+  }
+  /* eslint-enable no-await-in-loop */
+  const state = f.store.read()
+  assert.deepEqual([...state.teams[team.id].banned].sort((a, b) => a.localeCompare(b)), members.map(m => m.user.id).sort((a, b) => a.localeCompare(b)))
+  assert.deepEqual(Object.keys(state.teams[team.id].members), [owner.user.id])
+  for (const member of members) assert.equal(f.community.canRead(member.user.id, team.channelId), false)
+  assert.equal(state.retiredRooms.length, 20)
+})
+
 void test('concurrent writes and restart preserve teams, messages and credentials', async () => {
   const f = await fixture()
   const owner = await f.guest('Owner')
@@ -161,7 +215,7 @@ void test('a queued command cannot use a credential replaced by concurrent recov
   const f = await fixture()
   const owner = await f.guest('Owner')
   const recovery = f.community.execute(null, 'resume', { userId: owner.user.id, recoveryKey: owner.recoveryKey })
-  const stale = f.community.execute(owner.user.id, 'message.send', { channelId: 'lobby', text: 'Stale request', clientId: 'stale' }, owner.token)
+  const stale = f.community.execute(owner.user.id, 'message.send', { channelId: 'lobby', text: 'Stale request', clientId: 'stale' }, { token: owner.token })
   await recovery
   await assert.rejects(stale, /session/i)
   assert.equal(f.community.history(owner.user.id, 'lobby').length, 0)
@@ -181,4 +235,148 @@ void test('transient Windows rename contention retries atomically without losing
     assert.equal(f.community.authenticate(user.token).id, user.user.id)
     assert.equal(JSON.parse(await readFile(f.file, 'utf8')).users[user.user.id].name, 'Alice')
   } finally { replacement.mock.restore() }
+})
+
+void test('M1 committed snapshots are shared, deeply immutable and indexed without read clones', async () => {
+  const f = await fixture()
+  const user = await f.guest('Reader')
+  const snapshot = f.store.read()
+  assert.equal(f.store.read(), snapshot)
+  assert.ok(Object.isFrozen(snapshot.channels.lobby.messages))
+  assert.equal(Reflect.set(snapshot.users[user.user.id], 'name', 'Changed'), false)
+  const clone = mock.method(globalThis, 'structuredClone')
+  try {
+    for (let i = 0; i < 16; i++) {
+      f.community.authenticate(user.token)
+      f.community.canRead(user.user.id, 'lobby')
+      f.community.view(user.user.id)
+    }
+    assert.equal(clone.mock.callCount(), 0)
+  } finally { clone.mock.restore() }
+})
+
+void test('m1 base creation ignores a supplied existing ID and enforces the base cap', async () => {
+  const f = await fixture()
+  const owner = await f.guest('Builder')
+  const team = await f.command(owner, 'team.create', { name: 'Bases' })
+  const payload = { teamId: team.id, label: 'First', x: 1, y: 2, z: 3, dimension: 'minecraft:overworld' }
+  const first = await f.command(owner, 'base.create', payload)
+  const second = await f.command(owner, 'base.create', { ...payload, baseId: first.id, label: 'Second' })
+  assert.notEqual(first.id, second.id)
+  await Promise.all(Array.from({ length: 48 }, async () => f.command(owner, 'base.create', payload)))
+  await assert.rejects(f.command(owner, 'base.create', { ...payload, baseId: first.id }), /capacity/i)
+})
+
+void test('m2 enrollment reclaims expired or revoked identities without team roles and their references', async () => {
+  const f = await fixture()
+  const expired = await f.guest('Reusable')
+  const owner = await f.guest('Owner')
+  const team = await f.command(owner, 'team.create', { name: 'Kept' })
+  await f.command(owner, 'team.invite', { teamId: team.id, userId: expired.user.id })
+  await f.command(expired, 'message.send', { channelId: 'lobby', text: 'old', clientId: 'old' })
+  f.advance(31 * 86_400_000)
+  const replacement = await f.guest('Reusable')
+  assert.notEqual(replacement.user.id, expired.user.id)
+  assert.ok(!f.store.read().users[expired.user.id])
+  assert.ok(f.store.read().users[owner.user.id])
+  assert.equal(f.store.read().teams[team.id].invitations.length, 0)
+  const revoked = await f.guest('Revoked')
+  await f.command(revoked, 'session.revoke')
+  await f.guest('Revoked')
+  await assert.rejects(f.community.execute(null, 'resume', { userId: revoked.user.id, recoveryKey: revoked.recoveryKey }), /credentials/i)
+})
+
+void test('m3 names reject invisible controls and compare normalized Unicode', async () => {
+  const f = await fixture()
+  await Promise.all(['\u200B', '\u202E', '\u2028', '\u2029'].map(async control => assert.rejects(f.guest('Bad' + control), /name/i)))
+  const owner = await f.guest('Alice')
+  await assert.rejects(f.guest('Ａｌｉｃｅ'), /name/i)
+  await f.command(owner, 'team.create', { name: 'Team' })
+  await assert.rejects(f.command(owner, 'team.create', { name: 'Ｔｅａｍ' }), /name/i)
+})
+
+void test('M2 one identity cannot exhaust teams, channels or message throughput', async () => {
+  const f = await fixture()
+  const owner = await f.guest('Owner')
+  const teams: Array<{ id: string }> = []
+  for (let i = 0; i < 3; i++) {
+    // eslint-disable-next-line no-await-in-loop
+    teams.push(await f.command(owner, 'team.create', { name: 'Team' + i }))
+  }
+  await assert.rejects(f.command(owner, 'team.create', { name: 'Fourth' }), /quota/i)
+  await Promise.all(Array.from({ length: 17 }, async (_, i) => f.command(owner, 'channel.create', { teamId: teams[Math.floor(i / 9)].id, name: 'Extra' + i })))
+  await assert.rejects(f.command(owner, 'channel.create', { teamId: teams[2].id, name: 'Over quota' }), /quota/i)
+  await Promise.all(Array.from({ length: 32 }, async (_, i) => f.command(owner, 'message.send', { channelId: 'lobby', text: 'x'.repeat(2000), clientId: String(i) })))
+  await assert.rejects(f.command(owner, 'message.send', { channelId: 'lobby', text: 'x'.repeat(2000), clientId: 'over' }), /quota/i)
+  assert.ok(Buffer.byteLength(JSON.stringify(f.store.read().channels.lobby.messages)) <= 16 * 1024)
+  const other = await f.guest('Other')
+  await f.command(other, 'team.create', { name: 'Other team' })
+  f.advance(60_001)
+  await f.command(owner, 'message.send', { channelId: 'lobby', text: 'works', clientId: 'new-window' })
+})
+
+void test('M2 existing snapshots adopt the byte retention cap on restart and keep newest messages', async () => {
+  const f = await fixture()
+  const guest = await f.guest('Legacy')
+  const legacy = structuredClone(f.store.read()) as State
+  legacy.sequence = 200
+  legacy.channels.lobby.messages = Array.from({ length: 200 }, (_, i) => ({ id: i + 1, channelId: 'lobby', userId: guest.user.id, text: '界'.repeat(2000), clientId: String(i), createdAt: Date.now() }))
+  await f.store.close()
+  await fs.writeFile(f.file, JSON.stringify(legacy))
+  const reopened = await Store.open(f.file)
+  cleanups.push(async () => reopened.close())
+  assert.ok(Buffer.byteLength(JSON.stringify(reopened.read().channels.lobby.messages)) <= 16 * 1024)
+  assert.equal(reopened.read().channels.lobby.messages.at(-1)?.id, 200)
+})
+
+void test('n7 managers can withdraw invitations but members cannot', async () => {
+  const f = await fixture()
+  const owner = await f.guest('Owner')
+  const target = await f.guest('Target')
+  const team = await f.command(owner, 'team.create', { name: 'Private' })
+  await f.command(owner, 'team.invite', { teamId: team.id, userId: target.user.id })
+  await assert.rejects(f.command(target, 'team.uninvite', { teamId: team.id, userId: target.user.id }), /permission/i)
+  await f.command(owner, 'team.uninvite', { teamId: team.id, userId: target.user.id })
+  await assert.rejects(f.command(target, 'team.join', { teamId: team.id }), /invitation/i)
+})
+
+void test('n5 stale temporary files are replaced before writing private state and directory is synced on POSIX', async () => {
+  const f = await fixture()
+  await fs.writeFile(f.file + '.tmp', 'leftover', { mode: 0o666 })
+  const originalOpen = fs.open
+  const opened: string[] = []
+  const spy = mock.method(fs, 'open', async (...args: Parameters<typeof fs.open>) => {
+    opened.push(String(args[0]))
+    return originalOpen(...args)
+  })
+  try {
+    await f.guest('Private')
+    if (process.platform !== 'win32') {
+      assert.equal((await fs.stat(f.file)).mode & 0o777, 0o600)
+      assert.ok(opened.includes(path.dirname(f.file)))
+    }
+    assert.ok(spy.mock.calls.some(call => call.arguments[1] === 'wx'))
+  } finally { spy.mock.restore() }
+})
+
+void test('n5 directory-sync failure warns about durability and keeps memory consistent with the renamed file', async () => {
+  const f = await fixture()
+  const platform = Object.getOwnPropertyDescriptor(process, 'platform')!
+  const originalOpen = fs.open
+  const failure = mock.method(fs, 'open', async (...args: Parameters<typeof fs.open>) => {
+    if (args[0] === path.dirname(f.file)) throw new Error('Directory sync unavailable')
+    return originalOpen(...args)
+  })
+  const warning = mock.method(console, 'warn', () => {})
+  Object.defineProperty(process, 'platform', { value: 'linux' })
+  try {
+    const guest = await f.guest('Committed')
+    assert.equal(JSON.parse(await readFile(f.file, 'utf8')).users[guest.user.id].name, 'Committed')
+    assert.equal(f.community.authenticate(guest.token).id, guest.user.id)
+    assert.match(String(warning.mock.calls[0]?.arguments[0]), /durability/i)
+  } finally {
+    Object.defineProperty(process, 'platform', platform)
+    failure.mock.restore()
+    warning.mock.restore()
+  }
 })

@@ -33,16 +33,17 @@ export class MediaRooms {
   }
 
   async credentials (token: string, channelId: string) {
-    this.community.authenticate(token)
-    if (!this.community.canRead(this.community.authenticate(token).id, channelId)) throw new ApiError(403, 'Permission denied')
+    const snapshot = this.community.store.read()
+    const user = this.community.authenticate(token, snapshot)
+    if (!this.community.canRead(user.id, channelId, snapshot)) throw new ApiError(403, 'Permission denied')
     if (!this.config) throw new ApiError(503, 'LiveKit is not configured')
-    await this.flushRetired()
     const current = await this.community.store.transact(s => {
       const user = Object.values(s.users).find(u => u.tokenHash === digest(token) && u.expiresAt > Date.now())
       const channel = Object.hasOwn(s.channels, channelId) ? s.channels[channelId] : undefined
       if (!user) throw new ApiError(401, 'Invalid or expired session')
       if (!channel || (channel.teamId && !Object.hasOwn(s.teams[channel.teamId].members, user.id))) throw new ApiError(403, 'Permission denied')
-      if (s.retiredRooms.length) throw new ApiError(503, 'Media retirement pending')
+      const prefix = `${s.instanceId}_${channel.id}_`
+      if (s.retiredRooms.some(room => room.startsWith(prefix)) || s.removedParticipants?.some(p => p.room.startsWith(prefix) && p.identity === user.id)) throw new ApiError(503, 'Media retirement pending')
       channel.mediaIssued = true
       return { user, room: roomName(s, channel) }
     })
@@ -54,26 +55,40 @@ export class MediaRooms {
   }
 
   async flushRetired (): Promise<void> {
-    if (this.flushing) return this.flushing
-    this.flushing = this.drain().finally(() => { this.flushing = undefined })
-    return this.flushing
+    do {
+      this.flushing ??= this.drain().finally(() => { this.flushing = undefined })
+      // A command can enqueue cleanup while another drain is finishing.
+      // eslint-disable-next-line no-await-in-loop
+      await this.flushing
+    } while (this.community.store.read().retiredRooms.length || this.community.store.read().removedParticipants?.length)
   }
 
   private async drain (): Promise<void> {
-    const room = this.community.store.read().retiredRooms[0]
-    if (!room) return
+    const state = this.community.store.read()
+    const tasks = [...state.retiredRooms.map(room => ({ room, identity: undefined as string | undefined })), ...(state.removedParticipants ?? [])]
+    if (!tasks.length) return
     if (!this.config) throw new ApiError(503, 'Media retirement pending: LiveKit is not configured')
-    try {
-      const response = await fetch(`${this.apiUrl}/twirp/livekit.RoomService/DeleteRoom`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${this.sign({ video: { roomCreate: true } })}` },
-        body: JSON.stringify({ room }), signal: AbortSignal.timeout(5000), redirect: 'error'
-      })
-      if (response.ok) { await response.body?.cancel() } else {
-        const error = await response.json().catch(() => ({})) as { code?: string }
-        if (!(response.status === 404 && error.code === 'not_found')) throw new Error('Room deletion failed')
-      }
-      await this.community.store.transact(s => { s.retiredRooms = s.retiredRooms.filter(old => old !== room) })
-    } catch { throw new ApiError(503, 'Media retirement pending; existing old media may continue until LiveKit is reachable') }
-    await this.drain()
+    let failed = false
+    for (const { room, identity } of tasks) {
+      try {
+        // eslint-disable-next-line no-await-in-loop
+        const response = await fetch(`${this.apiUrl}/twirp/livekit.RoomService/${identity ? 'RemoveParticipant' : 'DeleteRoom'}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${this.sign({ video: identity ? { roomAdmin: true, room } : { roomCreate: true } })}` },
+          body: JSON.stringify({ room, ...(identity ? { identity } : {}) }), signal: AbortSignal.timeout(5000), redirect: 'error'
+        })
+        // eslint-disable-next-line no-await-in-loop
+        if (response.ok) { await response.body?.cancel() } else {
+          // eslint-disable-next-line no-await-in-loop
+          const error = await response.json().catch(() => ({})) as { code?: string }
+          if (!(response.status === 404 && error.code === 'not_found')) throw new Error('Media cleanup failed')
+        }
+        // eslint-disable-next-line no-await-in-loop
+        await this.community.store.transact(s => {
+          if (identity) s.removedParticipants = s.removedParticipants?.filter(p => p.room !== room || p.identity !== identity)
+          else s.retiredRooms = s.retiredRooms.filter(old => old !== room)
+        })
+      } catch { failed = true }
+    }
+    if (failed) throw new ApiError(503, 'Media retirement pending; existing old media may continue until LiveKit is reachable')
   }
 }

@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict'
 import { mkdtemp, mkdir, rm } from 'node:fs/promises'
 import path from 'node:path'
-import { afterEach, test } from 'node:test'
+import { afterEach, mock, test } from 'node:test'
 import WebSocket from 'ws'
-import { createCommsServer } from './server'
+import { createCommsServer, RateLimits } from './server'
+import { Community } from './domain'
+import { CapacityError, Store } from './store'
+import { MediaRooms } from './media'
 
 const cleanups: Array<() => Promise<void>> = []
 // Dispose sockets/writers before their data directories.
@@ -22,8 +25,8 @@ async function fixture (extra: Record<string, unknown> = {}) {
     return { status: response.status, body: await response.json() }
   }
   const guest = async (name: string) => (await request('POST', '/v1/guests', undefined, { name })).body
-  async function events (token: string) {
-    const ws = new WebSocket(base.replace('http:', 'ws:') + '/v1/events', { origin: 'http://game.test' })
+  async function events (token: string, forwarded?: string) {
+    const ws = new WebSocket(base.replace('http:', 'ws:') + '/v1/events', { origin: 'http://game.test', headers: forwarded ? { 'X-Forwarded-For': forwarded } : {} })
     cleanups.push(async () => { ws.terminate() })
     const received: any[] = []
     const pending: Array<{ predicate: (e: any) => boolean, resolve: (e: any) => void }> = []
@@ -70,6 +73,104 @@ void test('real concurrent clients receive authorized public/private messages an
   await f.request('POST', `/v1/channels/${team.channelId}/messages`, owner.token, { text: 'After kick', clientId: 'private-2' })
   await a.next(e => e.type === 'message' && e.message.text === 'After kick')
   assert.ok(!JSON.stringify(reconnected.received).includes('After kick'))
+})
+
+void test('M1 and n3 fanout clones are constant and idempotent retries do not broadcast twice', async () => {
+  const f = await fixture()
+  const guests = await Promise.all(Array.from({ length: 8 }, async (_, i) => f.guest('Peer' + i)))
+  const clients = await Promise.all(guests.map(async guest => f.events(guest.token)))
+  await new Promise(resolve => { setImmediate(resolve) })
+  const clone = mock.method(globalThis, 'structuredClone')
+  const authenticate = mock.method(Community.prototype, 'authenticate')
+  try {
+    const body = { text: 'one delivery', clientId: 'once' }
+    await f.request('POST', '/v1/channels/lobby/messages', guests[0].token, body)
+    await Promise.all(clients.map(async client => client.next(e => e.type === 'message')))
+    assert.ok(clone.mock.callCount() <= 2, String(clone.mock.callCount()))
+    assert.ok(authenticate.mock.callCount() <= guests.length + 1)
+    await f.request('POST', '/v1/channels/lobby/messages', guests[0].token, body)
+    await new Promise(resolve => { setTimeout(resolve, 40) })
+    assert.equal(clients[0].received.filter(e => e.type === 'message').length, 1)
+  } finally { clone.mock.restore(); authenticate.mock.restore() }
+})
+
+void test('M4 proxy trust is explicit and identical for HTTP and WebSocket addresses', async () => {
+  await Promise.all([undefined, 1].map(async trustProxy => {
+    const f = await fixture({ guestLimit: 1, trustProxy })
+    const enroll = async (name: string, ip: string) => fetch(f.base + '/v1/guests', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': ip }, body: JSON.stringify({ name }) })
+    const first = await enroll('First', '192.0.2.1')
+    assert.equal(first.status, 201)
+    const user = await first.json()
+    const second = await enroll('Second', '192.0.2.2')
+    assert.equal(second.status, trustProxy ? 201 : 429)
+    if (trustProxy) {
+      const peers = await Promise.all(Array.from({ length: 17 }, async (_, i) => {
+        const response = i < 2 ? (i === 0 ? user : await second.json()) : await (await enroll('Peer' + i, '192.0.2.' + (i + 1))).json()
+        return f.events(response.token, '198.51.100.' + (i + 1))
+      }))
+      assert.equal(peers.length, 17)
+    }
+  }))
+})
+
+void test('M4 health and unknown routes cannot consume the authenticated HTTP bucket', async () => {
+  const f = await fixture()
+  for (let i = 0; i < 610; i++) {
+    // Keep the regression below the service's simultaneous-connection bound.
+    // eslint-disable-next-line no-await-in-loop
+    await fetch(f.base + (i % 2 ? '/health' : '/missing'))
+  }
+  const guest = await f.guest('Available')
+  assert.equal((await f.request('GET', '/v1/state', guest.token)).status, 200)
+})
+
+void test('n1 parser errors preserve client HTTP status', async () => {
+  const f = await fixture()
+  const response = await fetch(f.base + '/v1/guests', { method: 'POST', headers: { 'Content-Type': 'application/json; charset=invalid' }, body: '{}' })
+  assert.equal(response.status, 415)
+})
+
+void test('n6 non-loopback listeners reject plaintext LiveKit URLs', async () => {
+  const f = await fixture({ media: { url: 'ws://127.0.0.1:7880', apiKey: 'key', apiSecret: 'x'.repeat(32) } })
+  await assert.rejects(f.service.listen(0, '0.0.0.0'), /wss/i)
+})
+
+void test('M2 full storage returns an honest capacity status without changing committed state', async () => {
+  const f = await fixture()
+  const guest = await f.guest('Capacity')
+  const persist = mock.method(Store.prototype as any, 'persist', async () => {
+    throw new CapacityError('Communications state capacity reached')
+  })
+  try {
+    const result = await f.request('POST', '/v1/teams', guest.token, { name: 'No room' })
+    assert.equal(result.status, 507)
+    assert.match(result.body.error, /capacity/i)
+  } finally { persist.mock.restore() }
+  assert.equal((await f.request('GET', '/v1/state', guest.token)).body.myTeams.length, 0)
+})
+
+void test('n4 a full limiter evicts the least recently used key instead of denying every new key', () => {
+  const rates = new RateLimits()
+  for (let i = 0; i < 10_000; i++) assert.equal(rates.allow(String(i), 1), true)
+  assert.equal(rates.allow('0', 1), false)
+  assert.equal(rates.allow('new', 1), true)
+  assert.equal(rates.allow('0', 1), false)
+})
+
+void test('M3 and n2 commands report their own pending cleanup without blocking unrelated chat or enrollment', async () => {
+  const f = await fixture({ media: { url: 'ws://127.0.0.1:7880', apiKey: 'key', apiSecret: 'x'.repeat(32) } })
+  const guest = await f.guest('Media member')
+  assert.equal((await f.request('POST', '/v1/channels/lobby/media', guest.token, {})).status, 200)
+  const flush = mock.method(MediaRooms.prototype, 'flushRetired', async () => { throw new Error('Cleanup outage') })
+  try {
+    const revoked = await f.request('DELETE', '/v1/session', guest.token)
+    assert.equal(revoked.status, 503)
+    assert.equal(revoked.body.committed, true)
+    const other = await f.request('POST', '/v1/guests', undefined, { name: 'Unaffected' })
+    assert.equal(other.status, 201)
+    assert.equal((await f.request('POST', '/v1/channels/lobby/messages', other.body.token, { text: 'still works', clientId: 'works' })).status, 200)
+    assert.equal(flush.mock.callCount(), 1)
+  } finally { flush.mock.restore() }
 })
 
 void test('revoked sessions lose HTTP and live WebSocket access; recovery restores the same identity', async () => {
