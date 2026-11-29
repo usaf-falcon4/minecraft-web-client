@@ -38,7 +38,7 @@ Every byte that moves from a JAR into a package goes through `pnpm modpipe` (sou
 ### Hard rules
 
 - **Source installs are read-only.** The CurseForge instance folders referenced by `docs/modpack-parity-spec/evidence/` are never written to.
-- **Rights are unresolved.** Extracted files, packages and capture PNGs stay in gitignored locations (`.modpack-work/`, `docs/modpack-parity-spec/jobs/*/captures/*.png`). Never commit real mod assets or renders of them. `modpipe build --distributable` refuses while rights are `unresolved` or `restricted`.
+- **Rights are unresolved.** Extracted files, packages, capture PNGs and in-game reference screenshots stay in gitignored locations (`.modpack-work/`, `docs/modpack-parity-spec/jobs/*/captures/*.png`, `docs/modpack-parity-spec/reference-capture/**/*.png`). Never commit real mod assets or renders of them. `modpipe build --distributable` refuses while rights are `unresolved` or `restricted`.
 - **Strict criteria, no soft passes.** Exact-tier checks must be at 100%. A failure is fixed, the scope is changed through a recorded scope change, or the judge approves a waiver for that specific check and subject. Unknown-tier items (Java-generated content) are always listed and never counted as passing.
 - **Frozen tolerances and denominators.** The selection, denominator and acceptance checks are frozen when a job is created. Relaxing a tolerance or shrinking a denominator to get a pass is a defect; the `acceptance-integrity` check and the judge both look for it.
 - **Worker and judge are separate.** The worker never writes `review.md`/`review.json` or approves waivers. The judge never edits the worker's outputs.

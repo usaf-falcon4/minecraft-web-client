@@ -1,0 +1,3 @@
+# reference-capture/verify_handoff.py hashes these files' bytes, so every platform must check them out alike.
+docs/modpack-parity-spec/** text=auto eol=lf
+docs/superpowers/** text=auto eol=lf
