@@ -1,6 +1,6 @@
 # GeckoLib capture tool: spec and plan
 
-Status: proposed. Needs explicit approval before any code is written (new tool, repo rule: vet new tools first).
+Status: approved by the user on 2026-11-29 (all decisions: approve the spike; entity: an animal, bat first; captures stay local under .tmp/ or .data/). Implementation may start.
 Owner: parity authority, with the modpipe judge for acceptance. Entry: this document. Priority context: docs/superpowers/PROJECT-ORDER.md, P1 reference work (R2, F6) and the GeckoLib animation batch.
 
 ## 1. Problem
@@ -101,3 +101,11 @@ Rule: prefer CLI for anything that must be repeated or checked; MCP for model in
 3. Confirm that capture data may stay local and only derived evidence is committed.
 
 Until 1 is approved, nothing below M0 is started.
+
+
+## 10. Decisions recorded after approval (2026-11-29)
+
+- Entity order: animal, object, plant, person. First: bat.
+- Finding: the GeckoLib jar contains example entities (BikeEntity, TestEntity, ExtendedRendererEntity and others) but no bat entity class, and the pack's registry export has no GeckoLib entity types. So bat.animation and bike.animation are not played by any entity in this pack.
+- Ruling: the spike mod registers its own GeckoLib bat entity that plays the pack's bat.animation with its geometry. The captured motion is then the same file played through GeckoLib in-game. Consequence: the capture tests the file-to-motion path, not a shipped in-pack entity; this must be stated in every evidence record.
+- Capture location: .tmp/geckolib-capture/ for the spike project; captures under .data/geckolib-captures/ (gitignored).
