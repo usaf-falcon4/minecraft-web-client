@@ -8,9 +8,9 @@ Keep the existing Minecraft client and renderer integration. First establish rep
 
 The largest near-term opportunities are display-resolution control, texture compatibility, color/material correctness, selective shadows, and water. The newest API alone does not supply these improvements. Desktop and mobile should expose the same controls and receive equal correctness testing; the effective resolutions, distances, and effects must fit each device.
 
-Read the companion proposals for [settings and lifecycle](settings-and-lifecycle.md) and [implementation prerequisites, tooling, and verification](implementation-and-tooling.md).
+Read the companion proposals for [settings and lifecycle](settings-and-lifecycle.md), [implementation prerequisites, tooling, and verification](implementation-and-tooling.md), [frameworks and capabilities](frameworks-and-capabilities.md), and the [extension blueprint](extension-blueprint.md) (synthetic demo vs viewer vs whole-game stages).
 
-The [code evidence map](code-evidence.md) records the specific rendering surfaces, gates, and source references that an implementer should revisit.
+The [code evidence map](code-evidence.md) records the specific rendering surfaces, gates, and source references that an implementer should revisit. A dev-only synthetic comparison lives at `/asset-viewer.html?graphics-demo=1` once the demo modules are present; it is not a substitute for viewer or game parity.
 
 ## What the code actually does
 
