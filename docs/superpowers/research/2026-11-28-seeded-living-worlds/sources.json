@@ -1954,7 +1954,7 @@
     }
   ],
   "localEvidence": {
-    "root": "C:/Users/parke/Documents/github/minecraft-web-client",
+    "root": ".",
     "hashAlgorithm": "sha256",
     "files": [
       {
@@ -2008,7 +2008,7 @@
       "deepslate@0.23.5": "sha512-FjBBbuPUI1Y/dXtUc4WiCJSA7s7yRAXepD7qWRF6wX5m/q7AVRauMEShu8lphRvqCtJyxcYFZmISwX5OOH/tWw=="
     },
     "cachedVanillaJar": {
-      "path": "C:/Users/parke/.cache/mc-worldgen/client.jar",
+      "path": "~/.cache/mc-worldgen/client.jar",
       "sha256": "4508d006323f24fa02876310c192d739af56516eb259000ac50f0909a68c9a2d",
       "observation": "Read-only ZIP version.json + file hash; no official metadata digest cross-check",
       "declaredId": "26.3",

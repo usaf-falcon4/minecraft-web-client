@@ -41,7 +41,7 @@ No open blocker or major findings in the reviewed scope.
 ## Checks run
 
 - Read AGENTS.md; milestone-bouncer and its five references; canonical prepare-new-workbench, state template, project-orchestrator and project-workflow; complete named instruction/workflow changes and wrapper deltas. Inspected the existing synchronization implementation to confirm source-to-generated mapping.
-- Direct repository binary equivalent of `pnpm agents:check`: `C:/Users/parke/Documents/github/minecraft-web-client/node_modules/.bin/tsx.cmd scripts/syncAgentConfigs.ts --check` — pass: 7 skills, 4 agents, 38 generated files.
+- Direct repository binary equivalent of `pnpm agents:check`: `node_modules/.bin/tsx.cmd scripts/syncAgentConfigs.ts --check` — pass: 7 skills, 4 agents, 38 generated files.
 - `git diff --check b6494ea5...4741c7026073d244e38d34cb02dd70ac1fc4c0f5` — pass.
 - Read-only Node/Git comparison: all 18 wrapped documents preserve their original canonical Git body bytes exactly. Historical communications signatures therefore remain confined to their reviewed bodies; the new agreement note correctly excludes later navigation from those signatures.
 - Read-only added-link check: 70 added relative links/heading anchors resolve. Changed Markdown fences are balanced.
