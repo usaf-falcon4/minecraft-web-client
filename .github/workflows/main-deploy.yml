@@ -1,36 +1,25 @@
-name: Vercel Deploy Main (Beta)
+name: Main build and smoke tests
 env:
-  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
   ALIASES: ${{ vars.ALIASES }}
   MAIN_MENU_LINKS: ${{ vars.MAIN_MENU_LINKS }}
-  # A fork without Vercel credentials still builds and smoke-tests; only the deploy steps are skipped.
-  VERCEL_CONFIGURED: ${{ secrets.VERCEL_TOKEN != '' }}
 on:
   push:
     branches:
       - main
 jobs:
-  deploy:
+  build-and-test:
     runs-on: ubuntu-latest
-    permissions:
-      pull-requests: write
+    timeout-minutes: 30
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Install pnpm
         uses: pnpm/action-setup@v4
-      - name: Install Global Dependencies
-        if: env.VERCEL_CONFIGURED == 'true'
-        run: pnpm add -g vercel
       - name: Install Dependencies
         run: pnpm install
-      - name: Pull Vercel Environment Information
-        if: env.VERCEL_CONFIGURED == 'true'
-        run: vercel pull --yes --environment=preview --token=${{ secrets.VERCEL_TOKEN }}
       - name: Write Release Info
         run: |
           echo "{\"latestTag\": \"$(git rev-parse --short $GITHUB_SHA)\", \"isCommit\": true}" > assets/release.json
@@ -38,29 +27,11 @@ jobs:
         run: node scripts/downloadSoundsMap.mjs
       - name: Download worldgen extension datapack
         run: node scripts/downloadGendataExt.mjs
-      - name: Build Project Artifacts
-        if: env.VERCEL_CONFIGURED == 'true'
-        run: vercel build --token=${{ secrets.VERCEL_TOKEN }}
-        env:
-          CONFIG_JSON_SOURCE: BUNDLED
-          LOCAL_CONFIG_FILE: config.mcraft-only.json
-      - name: Build without Vercel
-        if: env.VERCEL_CONFIGURED != 'true'
+      - name: Build
         run: pnpm build
         env:
           CONFIG_JSON_SOURCE: BUNDLED
           LOCAL_CONFIG_FILE: config.mcraft-only.json
-      # - name: Copy playground files
-      #   run: |
-      #     mkdir -p .vercel/output/static/playground
-      #     pnpm build-playground
-      #     cp -r renderer/dist/* .vercel/output/static/playground/
-      - name: Deploy Project Artifacts to Vercel
-        if: env.VERCEL_CONFIGURED == 'true'
-        uses: mathiasvr/command-output@v2.0.0
-        with:
-          run: vercel deploy --prebuilt --token=${{ secrets.VERCEL_TOKEN }}
-        id: deploy
       - name: Install Playwright browser
         run: pnpm exec playwright install --with-deps chromium
       # Playwright starts `pnpm prod-start` itself (playwright.config.ts webServer)
@@ -74,33 +45,3 @@ jobs:
           path: |
             test-results/
             playwright-report/
-      - name: Set deployment aliases
-        if: env.VERCEL_CONFIGURED == 'true'
-        run: |
-          for alias in $(echo ${{ vars.TEST_PREVIEW_DOMAIN }} | tr "," "\n"); do
-            vercel alias set ${{ steps.deploy.outputs.stdout }} $alias --token=${{ secrets.VERCEL_TOKEN }} --scope=zaro
-          done
-
-      - name: Create Release Pull Request
-        if: env.VERCEL_CONFIGURED == 'true'
-        uses: actions/github-script@v6
-        with:
-          script: |
-            const { data: pulls } = await github.rest.pulls.list({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              head: `${context.repo.owner}:main`,
-              base: 'release',
-              state: 'open'
-            });
-
-            if (pulls.length === 0) {
-              await github.rest.pulls.create({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                title: 'Release',
-                head: 'main',
-                base: 'release',
-                body: 'PR was created automatically by the release workflow, hope you release it as soon as possible!',
-              });
-            }
