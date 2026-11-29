@@ -36,6 +36,9 @@ patchedDependencies:
   pixelarticons@1.8.1:
     hash: 533230072bc402f425c86abd3d0356fe087b14cab2a254d93f419b083f2d8dfa
     path: patches/pixelarticons@1.8.1.patch
+  prismarine-world@3.6.3:
+    hash: 321612a7af1a80862258e5b8b5e5a8e8a50fdfbb1893c8cb30558498cb127a23
+    path: patches/prismarine-world@3.6.3.patch
 
 importers:
 
@@ -11469,7 +11472,7 @@ snapshots:
       prismarine-nbt: 2.8.0
       prismarine-provider-anvil: https://codeload.github.com/zardoy/prismarine-provider-anvil/tar.gz/c4c47c0ffcc6cebcc85a414d73b1795cbfa2c6b9
       prismarine-windows: 2.9.0
-      prismarine-world: https://codeload.github.com/zardoy/prismarine-world/tar.gz/ab2146c9933eef3247c3f64446de4ccc2c484c7c
+      prismarine-world: https://codeload.github.com/zardoy/prismarine-world/tar.gz/ab2146c9933eef3247c3f64446de4ccc2c484c7c(patch_hash=321612a7af1a80862258e5b8b5e5a8e8a50fdfbb1893c8cb30558498cb127a23)
       rambda: 9.4.2
       random-seed: 0.3.0
       range: 0.0.3
@@ -11505,7 +11508,7 @@ snapshots:
       prismarine-nbt: 2.8.0
       prismarine-provider-anvil: https://codeload.github.com/zardoy/prismarine-provider-anvil/tar.gz/c4c47c0ffcc6cebcc85a414d73b1795cbfa2c6b9
       prismarine-windows: 2.9.0
-      prismarine-world: https://codeload.github.com/zardoy/prismarine-world/tar.gz/ab2146c9933eef3247c3f64446de4ccc2c484c7c
+      prismarine-world: https://codeload.github.com/zardoy/prismarine-world/tar.gz/ab2146c9933eef3247c3f64446de4ccc2c484c7c(patch_hash=321612a7af1a80862258e5b8b5e5a8e8a50fdfbb1893c8cb30558498cb127a23)
       rambda: 9.4.2
       random-seed: 0.3.0
       range: 0.0.3
@@ -14721,7 +14724,7 @@ snapshots:
       change-case: 5.4.4
       debug: 4.4.3
       prismarine-item: 1.18.0
-      prismarine-world: https://codeload.github.com/zardoy/prismarine-world/tar.gz/ab2146c9933eef3247c3f64446de4ccc2c484c7c
+      prismarine-world: https://codeload.github.com/zardoy/prismarine-world/tar.gz/ab2146c9933eef3247c3f64446de4ccc2c484c7c(patch_hash=321612a7af1a80862258e5b8b5e5a8e8a50fdfbb1893c8cb30558498cb127a23)
     transitivePeerDependencies:
       - supports-color
 
@@ -14742,7 +14745,7 @@ snapshots:
       prismarine-recipe: 1.5.0(prismarine-registry@1.11.0)
       prismarine-registry: 1.11.0
       prismarine-windows: 2.9.0
-      prismarine-world: https://codeload.github.com/zardoy/prismarine-world/tar.gz/ab2146c9933eef3247c3f64446de4ccc2c484c7c
+      prismarine-world: https://codeload.github.com/zardoy/prismarine-world/tar.gz/ab2146c9933eef3247c3f64446de4ccc2c484c7c(patch_hash=321612a7af1a80862258e5b8b5e5a8e8a50fdfbb1893c8cb30558498cb127a23)
       protodef: 1.18.0
       typed-emitter: 1.4.0
       uuid-1345: 1.0.2
@@ -15447,7 +15450,7 @@ snapshots:
       prismarine-registry: 1.12.0
       typed-emitter: 2.1.0
 
-  prismarine-world@https://codeload.github.com/zardoy/prismarine-world/tar.gz/ab2146c9933eef3247c3f64446de4ccc2c484c7c:
+  prismarine-world@https://codeload.github.com/zardoy/prismarine-world/tar.gz/ab2146c9933eef3247c3f64446de4ccc2c484c7c(patch_hash=321612a7af1a80862258e5b8b5e5a8e8a50fdfbb1893c8cb30558498cb127a23):
     dependencies:
       vec3: 0.1.10
 

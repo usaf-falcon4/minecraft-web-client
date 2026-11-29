@@ -1,0 +1,69 @@
+diff --git a/src/world.js b/src/world.js
+index 741a5c39..0695ed8f 100644
+--- a/src/world.js
++++ b/src/world.js
+@@ -2,7 +2,6 @@ const { Vec3 } = require('vec3')
+ const { EventEmitter } = require('events')
+ const { RaycastIterator } = require('./iterators')
+ const WorldSync = require('./worldsync')
+-const { once } = require('events')
+ 
+ function columnKeyXZ (chunkX, chunkZ) {
+   return chunkX + ',' + chunkZ
+@@ -147,16 +146,21 @@ class World extends EventEmitter {
+     }
+     // We could set a limit on the number of chunks to save at each
+     // interval. The set structure is maintaining the order of insertion
+-    for (const [key, { chunkX, chunkZ }] of this.savingQueue.entries()) {
+-      this.finishedSaving = Promise.all([this.finishedSaving,
+-        this.storageProvider.save(chunkX, chunkZ, this.columns[key])
+-      ])
+-    }
++    // An entry leaves the queue only when its own write succeeded and the chunk was not queued again meanwhile
++    // (queueSaving stores a new object), so a change made during the write, or a failed write, is saved next time.
++    const writes = [...this.savingQueue].map(async ([key, entry]) => {
++      const column = this.columns[key]
++      if (column !== undefined) await this.storageProvider.save(entry.chunkX, entry.chunkZ, column)
++      if (this.savingQueue.get(key) === entry) this.savingQueue.delete(key)
++    })
++    const settled = Promise.allSettled(writes)
++    this.finishedSaving = Promise.all([this.finishedSaving, settled])
+     await this.finishedSaving
+-    this.savingQueue.clear()
+     for (const [key, { chunkX, chunkZ }] of this.unloadQueue.entries()) {
+-      this.forceUnloadColumn(key, chunkX, chunkZ)
++      if (!this.savingQueue.has(key)) this.forceUnloadColumn(key, chunkX, chunkZ)
+     }
++    const failed = (await settled).find(result => result.status === 'rejected')
++    if (failed) throw failed.reason
+     this.emit('doneSaving')
+   }
+ 
+@@ -164,17 +168,21 @@ class World extends EventEmitter {
+     this.savingInt = setInterval(async () => {
+       if (this.currentlySaving === false) {
+         this.currentlySaving = true
+-        await this.saveNow()
+-        this.currentlySaving = false
++        try {
++          await this.saveNow()
++        } catch (err) {
++          console.warn('Could not save chunks, trying again', err)
++        } finally {
++          this.currentlySaving = false
++        }
+       }
+     }, this.savingInterval)
+   }
+ 
+   async waitSaving () {
+-    await this.saveNow()
+-    if (this.savingQueue.size > 0) {
+-      await once(this, 'doneSaving')
+-    }
++    do {
++      await this.saveNow()
++    } while (this.savingQueue.size > 0)
+     await this.finishedSaving
+   }
+ 
