@@ -39,6 +39,8 @@ JAR bytes still move exclusively through modpipe; worker and judge remain separa
 
 ## Up to two full projects at once
 
+Use [prepare-new-workbench](../../.agents/skills/prepare-new-workbench/SKILL.md) and the [execution/review protocol](WORKBENCH-WORKFLOW.md) to initialize and resume project state, task leases and all review gates. Harness → orchestrator → short-lived dedicated task agents is the execution hierarchy; this roadmap determines priority, not permission to start code.
+
 Two active projects are allowed when independent; concurrency is an option, not a quota.
 
 | Stage | Recommended pair | Constraint |
@@ -48,7 +50,7 @@ Two active projects are allowed when independent; concurrency is an option, not 
 | Ship/shared simulation ready | P2 content + P4 effects | No competing owner of physics/event contracts; gate dependencies first |
 | Later | P5 communications + P6 dedicated-host work, if capacity permits | Shared identity/host interfaces must be frozen and changes serialized |
 
-Each active project has its own `codex/feature/<project>` milestone branch and project-local `.worktrees/<project>/`; task branches sit below it. Maintain an active-project ledger with owner, branch, baseline SHA, owned files, consumed contract version, next visible demo and blockers. Initially no implementation projects are marked active by this document.
+Each active project has its own `codex/feature/<project>` orchestrator/project branch and project-local `.worktrees/<project>/`; milestone branches derive from it and task branches derive from their milestone. A single-milestone feature may explicitly alias feature and milestone integration. Maintain durable state with owner, branch, baseline SHA, owned files, consumed contract version, next visible demo and blockers. Initially no implementation projects are marked active by this document.
 
 Assign disjoint files/modules. Workers are not alone and must preserve others' edits. Shared registries, saves, packet/schema contracts, dependency manifests and renderer interfaces have one integrator/owner; serialize changes or land a small shared prerequisite first. Do not integrate two conflicting framework changes merely because they are on different branches. Each milestone independently passes its review/test gate before integration; the combined build gets relevant integration checks.
 
