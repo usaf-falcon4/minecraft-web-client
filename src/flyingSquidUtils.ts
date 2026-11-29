@@ -1,8 +1,11 @@
 import * as crypto from 'crypto'
 import UUID from 'uuid-1345'
+import { proxy, subscribe } from 'valtio'
 import { setLoadingScreenStatus } from './appStatus'
+import { activeModalStack } from './globalState'
 import { fsState } from './loadSave'
 import { showNotification } from './react/NotificationProvider'
+import { showOptionsModal } from './react/SelectOption'
 import { storePendingWrites } from './storageWrites'
 
 
@@ -88,27 +91,74 @@ export const saveServerInBackground = () => {
     console.warn('World save failed', err)
   })
 }
-let leaving = false
-/** True while the world is saved before leaving it. */
-export const isLeavingWorld = () => leaving
 
-export const disconnect = async () => {
+/** `asking`: the save failed and the player has not yet decided whether to leave anyway. */
+export const worldLeaveState = proxy({ step: null as null | 'saving' | 'asking' | 'leaving' })
+/** True while the world is saved before leaving it, and while it is being left. */
+export const isLeavingWorld = () => worldLeaveState.step === 'saving' || worldLeaveState.step === 'leaving'
+
+const STAY = 'Stay in world'
+const LEAVE_UNSAVED = 'Leave without saving'
+
+/** True only when the player picks leaving. Staying is the first choice, so it is the one that has the focus. */
+const askToLeaveUnsaved = async () => {
+  const answer = showOptionsModal('The world could not be saved. Leaving now loses all progress that is not saved yet.', [STAY, LEAVE_UNSAVED], {
+    cancel: false,
+    descriptions: ['Keep playing and leave later. Nothing is thrown away.', 'Changes that are not saved yet are lost for good.']
+  })
+  // Escape (Back on a gamepad) closes the question without answering it
+  let unsubscribe = () => {}
+  const dismissed = new Promise<undefined>(resolve => {
+    unsubscribe = subscribe(activeModalStack, () => {
+      // resolved a task later: the question also closes after a choice, which must win
+      if (!activeModalStack.some(modal => modal.reactType === 'general-select')) setTimeout(resolve)
+    })
+  })
+  try {
+    return await Promise.race([answer, dismissed]) === LEAVE_UNSAVED
+  } finally {
+    unsubscribe()
+  }
+}
+
+const leaveWorld = async () => {
   if (localServer) {
-    leaving = true
+    worldLeaveState.step = 'saving'
     // Saving takes many small steps. The game does not draw behind a loading screen, so the steps do not wait for frames
     // (about 10 s instead of well under 1 s on a device that renders slowly).
     setLoadingScreenStatus('Saving world')
     try {
       await saveServer()
     } catch (err) {
-      leaving = false
+      console.error('Could not save the world before leaving it', err)
+      worldLeaveState.step = 'asking'
       setLoadingScreenStatus(undefined)
-      showNotification('Could not save the world', err.message, true)
-      throw err
+      showNotification('Could not save the world', String(err?.message ?? err), true)
+      if (!await askToLeaveUnsaved()) {
+        worldLeaveState.step = null
+        return false
+      }
+      setLoadingScreenStatus('Leaving world')
     }
+    worldLeaveState.step = 'leaving'
     void localServer.quit() // todo investigate we should await
   }
   window.history.replaceState({}, '', `${window.location.pathname}`) // remove qs
   bot.end('You left the server')
   location.reload()
+  return true
+}
+
+let activeLeave: Promise<boolean> | undefined
+
+/**
+ * Leaves the world, saving a single-player one first. When that save fails the player chooses between staying and leaving without
+ * saving. Resolves to false when the player stays.
+ */
+export const disconnect = async () => {
+  // asked again while saving or asking: the attempt under way answers
+  activeLeave ??= leaveWorld().finally(() => {
+    activeLeave = undefined
+  })
+  return activeLeave
 }

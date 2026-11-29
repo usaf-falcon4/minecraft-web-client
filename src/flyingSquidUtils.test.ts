@@ -1,11 +1,18 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
-import { saveServer } from './flyingSquidUtils'
+import { disconnect, saveServer, worldLeaveState } from './flyingSquidUtils'
+import { activeModalStack } from './globalState'
+import { showOptionsModal } from './react/SelectOption'
 import { createStoredHandle, storePendingWrites } from './storageWrites'
 
 // the interface around saving: these load the whole app
 vi.mock('./appStatus', () => ({ setLoadingScreenStatus: vi.fn() }))
 vi.mock('./loadSave', () => ({ fsState: { isReadonly: false } }))
 vi.mock('./react/NotificationProvider', () => ({ showNotification: vi.fn() }))
+vi.mock('./globalState', async () => {
+  const { proxy } = await import('valtio')
+  return { activeModalStack: proxy([] as Array<{ reactType: string }>) }
+})
+vi.mock('./react/SelectOption', () => ({ showOptionsModal: vi.fn() }))
 
 /** A promise settled by hand. */
 const deferred = () => {
@@ -109,5 +116,106 @@ describe('saving a single-player world', () => {
     await expect(saveServer()).rejects.toThrow('level.dat failed')
 
     expect(saveNow).toHaveBeenCalledTimes(1)
+  })
+})
+
+/** The question on screen: choosing answers and closes it, as the list of choices does. */
+const questions = () => {
+  const asked: Array<{ options: string[], choose: (option: string) => void }> = []
+  vi.mocked(showOptionsModal).mockImplementation(async (_title, options) => {
+    activeModalStack.push({ reactType: 'general-select' })
+    return new Promise<any>(resolve => {
+      asked.push({
+        options,
+        choose (option) {
+          resolve(option)
+          activeModalStack.pop()
+        }
+      })
+    })
+  })
+  return asked
+}
+
+describe('leaving a single-player world', () => {
+  let reload: ReturnType<typeof vi.fn>
+  let quit: ReturnType<typeof vi.fn>
+
+  const world = (saveNow: () => Promise<void>) => {
+    quit = vi.fn(succeed)
+    serverWith({ quit, worlds: { overworld: { saveNow } } })
+  }
+
+  beforeEach(() => {
+    reload = vi.fn()
+    vi.stubGlobal('location', { href: 'http://localhost/', reload })
+    vi.stubGlobal('window', { location: { pathname: '/' }, history: { replaceState: vi.fn() } })
+    vi.stubGlobal('bot', { end: vi.fn() })
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    vi.mocked(showOptionsModal).mockReset()
+    activeModalStack.splice(0)
+    worldLeaveState.step = null
+  })
+
+  test('a world that saved is left without a question', async () => {
+    world(succeed)
+
+    await expect(disconnect()).resolves.toBe(true)
+
+    expect(showOptionsModal).not.toHaveBeenCalled()
+    expect(quit).toHaveBeenCalled()
+    expect(reload).toHaveBeenCalled()
+  })
+
+  test('after a failed save nothing is left until the player picks leaving, which is not the first choice', async () => {
+    world(fail('storage is full'))
+    const asked = questions()
+
+    const left = disconnect()
+    await settleDown()
+    expect(asked[0]!.options).toEqual(['Stay in world', 'Leave without saving'])
+    expect(quit).not.toHaveBeenCalled()
+    expect(reload).not.toHaveBeenCalled()
+    asked[0]!.choose('Leave without saving')
+
+    await expect(left).resolves.toBe(true)
+    expect(quit).toHaveBeenCalled()
+    expect(reload).toHaveBeenCalled()
+  })
+
+  test.each([
+    ['picking to stay', (choose: (option: string) => void) => choose('Stay in world')],
+    ['closing the question', () => activeModalStack.pop()]
+  ])('%s keeps the world open, and leaving can be tried again', async (_name, answer) => {
+    world(fail('storage is full'))
+    const asked = questions()
+
+    const left = disconnect()
+    await settleDown()
+    answer(asked[0]!.choose)
+
+    await expect(left).resolves.toBe(false)
+    expect(quit).not.toHaveBeenCalled()
+    expect(reload).not.toHaveBeenCalled()
+    expect(worldLeaveState.step).toBe(null)
+    void disconnect()
+    await settleDown()
+    expect(asked).toHaveLength(2)
+    asked[1]!.choose('Stay in world')
+    await settleDown()
+  })
+
+  test('asking to leave again while the question is open does not ask twice', async () => {
+    world(fail('storage is full'))
+    const asked = questions()
+
+    const first = disconnect()
+    await settleDown()
+    const second = disconnect()
+    await settleDown()
+    asked[0]!.choose('Stay in world')
+
+    await expect(Promise.all([first, second])).resolves.toEqual([false, false])
+    expect(asked).toHaveLength(1)
   })
 })

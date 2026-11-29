@@ -1,4 +1,4 @@
-import { saveServer } from './flyingSquidUtils'
+import { saveServerInBackground } from './flyingSquidUtils'
 import { isGameActive, activeModalStack } from './globalState'
 import { options } from './optionsStorage'
 import { isInRealGameSession } from './utils'
@@ -7,14 +7,14 @@ window.addEventListener('unload', (e) => {
   if (!window.justReloaded) {
     sessionStorage.justReloaded = false
   }
-  void saveServer()
+  saveServerInBackground()
 })
 
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden') void saveServer()
+  if (document.visibilityState === 'hidden') saveServerInBackground()
 })
 document.addEventListener('blur', () => {
-  void saveServer()
+  saveServerInBackground()
 })
 
 window.addEventListener('beforeunload', (event) => {

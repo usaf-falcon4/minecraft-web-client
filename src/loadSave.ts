@@ -70,7 +70,8 @@ export const getPlayableVersion = (version = '1.8.8') => {
 export const loadSave = async (root = '/world', connectOptions?: Partial<ConnectOptions>, loadOptions: LoadSaveOptions = {}) => {
   // todo test
   if (miscUiState.gameLoaded) {
-    await disconnect()
+    // false: the current world could not be saved and the player stays in it
+    if (!await disconnect()) return
     await new Promise(resolve => {
       setTimeout(resolve)
     })
