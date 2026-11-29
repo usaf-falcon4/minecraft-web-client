@@ -32,7 +32,7 @@ Production presets, minimum devices, exact artistic direction, Java-version cove
 The original comparison/research were integrated into main externally during this session (`b1a3a156` research, `4bbd065e` original demo). The follow-up settings and dossier were developed from `4bbd065e` in:
 
 ```text
-C:/Users/parke/Documents/github/minecraft-web-client/.worktrees/graphics-controls
+.worktrees/graphics-controls
 codex/task/graphics-controls-integration
 feature parent: codex/feature/graphics-controls
 ```

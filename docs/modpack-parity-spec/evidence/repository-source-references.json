@@ -1,7 +1,7 @@
 {
   "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
   "reviewedOn": "2026-11-28",
-  "origin": "https://github.com/usaf-falcon4/minecraft-web-client",
+  "origin": "https://github.com/zardoy/minecraft-web-client",
   "references": [
     {
       "id": "CODE-001",
@@ -12,8 +12,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/clientMods.ts:139",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/clientMods.ts#L139",
+      "localReference": "src/clientMods.ts:139",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/clientMods.ts#L139",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -25,8 +25,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/clientMods.ts:160",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/clientMods.ts#L160",
+      "localReference": "src/clientMods.ts:160",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/clientMods.ts#L160",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -38,8 +38,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/clientMods.ts:239",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/clientMods.ts#L239",
+      "localReference": "src/clientMods.ts:239",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/clientMods.ts#L239",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -51,8 +51,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/clientMods.ts:267",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/clientMods.ts#L267",
+      "localReference": "src/clientMods.ts:267",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/clientMods.ts#L267",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -64,8 +64,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/clientMods.ts:585",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/clientMods.ts#L585",
+      "localReference": "src/clientMods.ts:585",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/clientMods.ts#L585",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -77,8 +77,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/clientMods.ts:599",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/clientMods.ts#L599",
+      "localReference": "src/clientMods.ts:599",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/clientMods.ts#L599",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -90,8 +90,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/clientMods.ts:679",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/clientMods.ts#L679",
+      "localReference": "src/clientMods.ts:679",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/clientMods.ts#L679",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -103,8 +103,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/clientMods.ts:737",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/clientMods.ts#L737",
+      "localReference": "src/clientMods.ts:737",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/clientMods.ts#L737",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -116,8 +116,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/resourcePack.ts:73",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/resourcePack.ts#L73",
+      "localReference": "src/resourcePack.ts:73",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/resourcePack.ts#L73",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -129,8 +129,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/resourcePack.ts:170",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/resourcePack.ts#L170",
+      "localReference": "src/resourcePack.ts:170",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/resourcePack.ts#L170",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -142,8 +142,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/resourcePack.ts:313",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/resourcePack.ts#L313",
+      "localReference": "src/resourcePack.ts:313",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/resourcePack.ts#L313",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -155,8 +155,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/resourcePack.ts:359",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/resourcePack.ts#L359",
+      "localReference": "src/resourcePack.ts:359",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/resourcePack.ts#L359",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -168,8 +168,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/resourcePack.ts:585",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/resourcePack.ts#L585",
+      "localReference": "src/resourcePack.ts:585",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/resourcePack.ts#L585",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -181,8 +181,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/resourcePackItemDefinitions.ts:30",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/resourcePackItemDefinitions.ts#L30",
+      "localReference": "src/resourcePackItemDefinitions.ts:30",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/resourcePackItemDefinitions.ts#L30",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -194,8 +194,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/customChannels.ts:18",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/customChannels.ts#L18",
+      "localReference": "src/customChannels.ts:18",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/customChannels.ts#L18",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -207,8 +207,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/customChannels.ts:44",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/customChannels.ts#L44",
+      "localReference": "src/customChannels.ts:44",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/customChannels.ts#L44",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -220,8 +220,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/customChannels.ts:221",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/customChannels.ts#L221",
+      "localReference": "src/customChannels.ts:221",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/customChannels.ts#L221",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -233,8 +233,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/customChannels.ts:262",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/customChannels.ts#L262",
+      "localReference": "src/customChannels.ts:262",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/customChannels.ts#L262",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -246,8 +246,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/customChannels.ts:342",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/customChannels.ts#L342",
+      "localReference": "src/customChannels.ts:342",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/customChannels.ts#L342",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -259,8 +259,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/gameUnload.ts:4",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/gameUnload.ts#L4",
+      "localReference": "src/gameUnload.ts:4",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/gameUnload.ts#L4",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -272,8 +272,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/react/extendableSystem.tsx:6",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/react/extendableSystem.tsx#L6",
+      "localReference": "src/react/extendableSystem.tsx:6",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/react/extendableSystem.tsx#L6",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -285,8 +285,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/react/extendableSystem.tsx:63",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/react/extendableSystem.tsx#L63",
+      "localReference": "src/react/extendableSystem.tsx:63",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/react/extendableSystem.tsx#L63",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -298,8 +298,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/reactUi.tsx:309",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/reactUi.tsx#L309",
+      "localReference": "src/reactUi.tsx:309",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/reactUi.tsx#L309",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -311,8 +311,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/react/CreateWorldProvider.tsx:65",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/react/CreateWorldProvider.tsx#L65",
+      "localReference": "src/react/CreateWorldProvider.tsx:65",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/react/CreateWorldProvider.tsx#L65",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -324,8 +324,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/index.ts:436",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/index.ts#L436",
+      "localReference": "src/index.ts:436",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/index.ts#L436",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -337,8 +337,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/index.ts:458",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/index.ts#L458",
+      "localReference": "src/index.ts:458",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/index.ts#L458",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -350,8 +350,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/index.ts:562",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/index.ts#L562",
+      "localReference": "src/index.ts:562",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/index.ts#L562",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -363,8 +363,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/customClient.js:9",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/customClient.js#L9",
+      "localReference": "src/customClient.js:9",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/customClient.js#L9",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -376,8 +376,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/customClient.js:72",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/customClient.js#L72",
+      "localReference": "src/customClient.js:72",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/customClient.js#L72",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -389,8 +389,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/localServerMultiplayer.ts:66",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/localServerMultiplayer.ts#L66",
+      "localReference": "src/localServerMultiplayer.ts:66",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/localServerMultiplayer.ts#L66",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -402,8 +402,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/supportedVersions.mjs:21",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/supportedVersions.mjs#L21",
+      "localReference": "src/supportedVersions.mjs:21",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/supportedVersions.mjs#L21",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -415,8 +415,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/defaultOptions.ts:58",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/defaultOptions.ts#L58",
+      "localReference": "src/defaultOptions.ts:58",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/defaultOptions.ts#L58",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -428,8 +428,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/browserfs.ts:564",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/browserfs.ts#L564",
+      "localReference": "src/browserfs.ts:564",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/browserfs.ts#L564",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -441,8 +441,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/loadSave.ts:87",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/loadSave.ts#L87",
+      "localReference": "src/loadSave.ts:87",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/loadSave.ts#L87",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -454,8 +454,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/flyingSquidUtils.ts:28",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/flyingSquidUtils.ts#L28",
+      "localReference": "src/flyingSquidUtils.ts:28",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/flyingSquidUtils.ts#L28",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -467,8 +467,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/inventoryWindows.ts:86",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/inventoryWindows.ts#L86",
+      "localReference": "src/inventoryWindows.ts:86",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/inventoryWindows.ts#L86",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -480,8 +480,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/builtinCommands.ts:36",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/builtinCommands.ts#L36",
+      "localReference": "src/builtinCommands.ts:36",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/builtinCommands.ts#L36",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -493,8 +493,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/server.js:31",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/server.js#L31",
+      "localReference": "server.js:31",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/server.js#L31",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -506,7 +506,7 @@
       "baselineCommit": null,
       "dependencyPackage": "@zardoy/flying-squid",
       "dependencyVersion": "0.0.122",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/flying-squid/dist/index.js:87",
+      "localReference": "node_modules/flying-squid/dist/index.js:87",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -519,7 +519,7 @@
       "baselineCommit": null,
       "dependencyPackage": "@zardoy/flying-squid",
       "dependencyVersion": "0.0.122",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/flying-squid/dist/lib/modules/pluginsFolder.js:43",
+      "localReference": "node_modules/flying-squid/dist/lib/modules/pluginsFolder.js:43",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -532,7 +532,7 @@
       "baselineCommit": null,
       "dependencyPackage": "@zardoy/flying-squid",
       "dependencyVersion": "0.0.122",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/flying-squid/dist/lib/modules/pluginsFolder.js:59",
+      "localReference": "node_modules/flying-squid/dist/lib/modules/pluginsFolder.js:59",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -545,7 +545,7 @@
       "baselineCommit": null,
       "dependencyPackage": "@zardoy/flying-squid",
       "dependencyVersion": "0.0.122",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/flying-squid/dist/lib/modules/world.js:101",
+      "localReference": "node_modules/flying-squid/dist/lib/modules/world.js:101",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -558,7 +558,7 @@
       "baselineCommit": null,
       "dependencyPackage": "@zardoy/flying-squid",
       "dependencyVersion": "0.0.122",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/flying-squid/dist/lib/modules/world.js:167",
+      "localReference": "node_modules/flying-squid/dist/lib/modules/world.js:167",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -571,7 +571,7 @@
       "baselineCommit": null,
       "dependencyPackage": "@zardoy/flying-squid",
       "dependencyVersion": "0.0.122",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/flying-squid/dist/lib/modules/world.js:409",
+      "localReference": "node_modules/flying-squid/dist/lib/modules/world.js:409",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -584,7 +584,7 @@
       "baselineCommit": null,
       "dependencyPackage": "@zardoy/flying-squid",
       "dependencyVersion": "0.0.122",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/flying-squid/dist/levelDat.js:34",
+      "localReference": "node_modules/flying-squid/dist/levelDat.js:34",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -597,7 +597,7 @@
       "baselineCommit": null,
       "dependencyPackage": "@zardoy/flying-squid",
       "dependencyVersion": "0.0.122",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/flying-squid/dist/lib/modules/chest.js:68",
+      "localReference": "node_modules/flying-squid/dist/lib/modules/chest.js:68",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -610,7 +610,7 @@
       "baselineCommit": null,
       "dependencyPackage": "@zardoy/flying-squid",
       "dependencyVersion": "0.0.122",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/flying-squid/dist/lib/modules/inventory.js:15",
+      "localReference": "node_modules/flying-squid/dist/lib/modules/inventory.js:15",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -623,7 +623,7 @@
       "baselineCommit": null,
       "dependencyPackage": "@zardoy/flying-squid",
       "dependencyVersion": "0.0.122",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/flying-squid/dist/lib/modules/playerLogin.js:242",
+      "localReference": "node_modules/flying-squid/dist/lib/modules/playerLogin.js:242",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -636,7 +636,7 @@
       "baselineCommit": null,
       "dependencyPackage": "@zardoy/flying-squid",
       "dependencyVersion": "0.0.122",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/flying-squid/dist/lib/playerDat.js:80",
+      "localReference": "node_modules/flying-squid/dist/lib/playerDat.js:80",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -649,7 +649,7 @@
       "baselineCommit": null,
       "dependencyPackage": "prismarine-provider-anvil",
       "dependencyVersion": "2.13.0",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/prismarine-provider-anvil/src/chunk.js:3",
+      "localReference": "node_modules/prismarine-provider-anvil/src/chunk.js:3",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -662,7 +662,7 @@
       "baselineCommit": null,
       "dependencyPackage": "prismarine-provider-anvil",
       "dependencyVersion": "2.13.0",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/prismarine-provider-anvil/src/1.8/chunk.js:14",
+      "localReference": "node_modules/prismarine-provider-anvil/src/1.8/chunk.js:14",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -675,7 +675,7 @@
       "baselineCommit": null,
       "dependencyPackage": "prismarine-provider-anvil",
       "dependencyVersion": "2.13.0",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/prismarine-provider-anvil/src/1.8/chunk.js:82",
+      "localReference": "node_modules/prismarine-provider-anvil/src/1.8/chunk.js:82",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -688,7 +688,7 @@
       "baselineCommit": null,
       "dependencyPackage": "prismarine-provider-anvil",
       "dependencyVersion": "2.13.0",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/prismarine-provider-anvil/src/1.8/chunk.js:98",
+      "localReference": "node_modules/prismarine-provider-anvil/src/1.8/chunk.js:98",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -701,7 +701,7 @@
       "baselineCommit": null,
       "dependencyPackage": "prismarine-provider-anvil",
       "dependencyVersion": "2.13.0",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/prismarine-provider-anvil/src/anvil.js:32",
+      "localReference": "node_modules/prismarine-provider-anvil/src/anvil.js:32",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -714,7 +714,7 @@
       "baselineCommit": null,
       "dependencyPackage": "mineflayer",
       "dependencyVersion": "8.0.0",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/mineflayer/lib/loader.js:119",
+      "localReference": "node_modules/mineflayer/lib/loader.js:119",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -727,7 +727,7 @@
       "baselineCommit": null,
       "dependencyPackage": "mineflayer",
       "dependencyVersion": "8.0.0",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/mineflayer/lib/plugins/game.js:95",
+      "localReference": "node_modules/mineflayer/lib/plugins/game.js:95",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -740,7 +740,7 @@
       "baselineCommit": null,
       "dependencyPackage": "mineflayer",
       "dependencyVersion": "8.0.0",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/mineflayer/lib/plugins/entities.js:185",
+      "localReference": "node_modules/mineflayer/lib/plugins/entities.js:185",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -753,8 +753,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/appViewer.ts:3",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/appViewer.ts#L3",
+      "localReference": "src/appViewer.ts:3",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/appViewer.ts#L3",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -766,8 +766,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/appViewer.ts:111",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/appViewer.ts#L111",
+      "localReference": "src/appViewer.ts:111",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/appViewer.ts#L111",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -779,8 +779,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/appViewerLoad.ts:10",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/appViewerLoad.ts#L10",
+      "localReference": "src/appViewerLoad.ts:10",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/appViewerLoad.ts#L10",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -792,7 +792,7 @@
       "baselineCommit": null,
       "dependencyPackage": "minecraft-renderer",
       "dependencyVersion": "0.1.99",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/minecraft-renderer/src/three/graphicsBackendBase.ts:30",
+      "localReference": "node_modules/minecraft-renderer/src/three/graphicsBackendBase.ts:30",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -805,7 +805,7 @@
       "baselineCommit": null,
       "dependencyPackage": "minecraft-renderer",
       "dependencyVersion": "0.1.99",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/minecraft-renderer/src/three/graphicsBackendBase.ts:127",
+      "localReference": "node_modules/minecraft-renderer/src/three/graphicsBackendBase.ts:127",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -818,7 +818,7 @@
       "baselineCommit": null,
       "dependencyPackage": "minecraft-renderer",
       "dependencyVersion": "0.1.99",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/minecraft-renderer/src/three/graphicsBackendOffThread.ts:14",
+      "localReference": "node_modules/minecraft-renderer/src/three/graphicsBackendOffThread.ts:14",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -831,7 +831,7 @@
       "baselineCommit": null,
       "dependencyPackage": "minecraft-renderer",
       "dependencyVersion": "0.1.99",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/minecraft-renderer/src/three/rendererModuleSystem.ts:7",
+      "localReference": "node_modules/minecraft-renderer/src/three/rendererModuleSystem.ts:7",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -844,7 +844,7 @@
       "baselineCommit": null,
       "dependencyPackage": "minecraft-renderer",
       "dependencyVersion": "0.1.99",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/minecraft-renderer/src/three/entity/EntityMesh.ts:64",
+      "localReference": "node_modules/minecraft-renderer/src/three/entity/EntityMesh.ts:64",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -857,7 +857,7 @@
       "baselineCommit": null,
       "dependencyPackage": "minecraft-renderer",
       "dependencyVersion": "0.1.99",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/minecraft-renderer/src/three/entity/EntityMesh.ts:501",
+      "localReference": "node_modules/minecraft-renderer/src/three/entity/EntityMesh.ts:501",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -870,7 +870,7 @@
       "baselineCommit": null,
       "dependencyPackage": "minecraft-renderer",
       "dependencyVersion": "0.1.99",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/minecraft-renderer/src/three/entity/EntityMesh.ts:547",
+      "localReference": "node_modules/minecraft-renderer/src/three/entity/EntityMesh.ts:547",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -883,7 +883,7 @@
       "baselineCommit": null,
       "dependencyPackage": "minecraft-renderer",
       "dependencyVersion": "0.1.99",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/minecraft-renderer/src/three/entity/EntityMesh.ts:572",
+      "localReference": "node_modules/minecraft-renderer/src/three/entity/EntityMesh.ts:572",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -896,7 +896,7 @@
       "baselineCommit": null,
       "dependencyPackage": "minecraft-renderer",
       "dependencyVersion": "0.1.99",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/minecraft-renderer/src/three/entity/gltfAnimationUtils.ts:44",
+      "localReference": "node_modules/minecraft-renderer/src/three/entity/gltfAnimationUtils.ts:44",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -909,7 +909,7 @@
       "baselineCommit": null,
       "dependencyPackage": "minecraft-renderer",
       "dependencyVersion": "0.1.99",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/minecraft-renderer/src/three/entities.ts:544",
+      "localReference": "node_modules/minecraft-renderer/src/three/entities.ts:544",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -922,7 +922,7 @@
       "baselineCommit": null,
       "dependencyPackage": "minecraft-renderer",
       "dependencyVersion": "0.1.99",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/minecraft-renderer/src/three/entities.ts:1841",
+      "localReference": "node_modules/minecraft-renderer/src/three/entities.ts:1841",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -935,8 +935,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/entityMovementAnimationPipeline.ts:79",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/entityMovementAnimationPipeline.ts#L79",
+      "localReference": "src/entityMovementAnimationPipeline.ts:79",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/entityMovementAnimationPipeline.ts#L79",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -948,8 +948,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/entities.ts:83",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/entities.ts#L83",
+      "localReference": "src/entities.ts:83",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/entities.ts#L83",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -961,7 +961,7 @@
       "baselineCommit": null,
       "dependencyPackage": "minecraft-renderer",
       "dependencyVersion": "0.1.99",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/minecraft-renderer/src/three/holdingBlock.ts:425",
+      "localReference": "node_modules/minecraft-renderer/src/three/holdingBlock.ts:425",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -974,7 +974,7 @@
       "baselineCommit": null,
       "dependencyPackage": "minecraft-renderer",
       "dependencyVersion": "0.1.99",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/minecraft-renderer/src/three/worldRendererThree.ts:1638",
+      "localReference": "node_modules/minecraft-renderer/src/three/worldRendererThree.ts:1638",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -987,7 +987,7 @@
       "baselineCommit": null,
       "dependencyPackage": "minecraft-renderer",
       "dependencyVersion": "0.1.99",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/minecraft-renderer/src/three/chunkMeshManager.ts:888",
+      "localReference": "node_modules/minecraft-renderer/src/three/chunkMeshManager.ts:888",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -1000,7 +1000,7 @@
       "baselineCommit": null,
       "dependencyPackage": "minecraft-renderer",
       "dependencyVersion": "0.1.99",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/minecraft-renderer/src/graphicsBackend/config.ts:24",
+      "localReference": "node_modules/minecraft-renderer/src/graphicsBackend/config.ts:24",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -1013,7 +1013,7 @@
       "baselineCommit": null,
       "dependencyPackage": "minecraft-renderer",
       "dependencyVersion": "0.1.99",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/minecraft-renderer/src/lib/worldrendererCommon.ts:334",
+      "localReference": "node_modules/minecraft-renderer/src/lib/worldrendererCommon.ts:334",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -1026,8 +1026,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/mineflayer/plugins/mapChunkListener.ts:83",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/mineflayer/plugins/mapChunkListener.ts#L83",
+      "localReference": "src/mineflayer/plugins/mapChunkListener.ts:83",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/mineflayer/plugins/mapChunkListener.ts#L83",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -1039,7 +1039,7 @@
       "baselineCommit": null,
       "dependencyPackage": "minecraft-renderer",
       "dependencyVersion": "0.1.99",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/minecraft-renderer/src/three/threeJsUtils.ts:79",
+      "localReference": "node_modules/minecraft-renderer/src/three/threeJsUtils.ts:79",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -1052,7 +1052,7 @@
       "baselineCommit": null,
       "dependencyPackage": "minecraft-renderer",
       "dependencyVersion": "0.1.99",
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/node_modules/minecraft-renderer/src/three/signTextureCache.ts:7",
+      "localReference": "node_modules/minecraft-renderer/src/three/signTextureCache.ts:7",
       "upstreamReference": null,
       "evidenceType": "static-code-inspection; no execution"
     },
@@ -1065,8 +1065,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/benchmark.ts:124",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/benchmark.ts#L124",
+      "localReference": "src/benchmark.ts:124",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/benchmark.ts#L124",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -1078,8 +1078,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/benchmarkAdapter.ts:3",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/benchmarkAdapter.ts#L3",
+      "localReference": "src/benchmarkAdapter.ts:3",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/benchmarkAdapter.ts#L3",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -1091,8 +1091,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/cypress/e2e/rendering_performance.spec.ts:5",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/cypress/e2e/rendering_performance.spec.ts#L5",
+      "localReference": "cypress/e2e/rendering_performance.spec.ts:5",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/cypress/e2e/rendering_performance.spec.ts#L5",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -1104,8 +1104,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/cypress/e2e/smoke.spec.ts:8",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/cypress/e2e/smoke.spec.ts#L8",
+      "localReference": "cypress/e2e/smoke.spec.ts:8",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/cypress/e2e/smoke.spec.ts#L8",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -1117,8 +1117,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/entityMovementAnimationPipeline.test.ts:26",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/entityMovementAnimationPipeline.test.ts#L26",
+      "localReference": "src/entityMovementAnimationPipeline.test.ts:26",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/entityMovementAnimationPipeline.test.ts#L26",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -1130,8 +1130,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/sounds/soundsMap.ts:89",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/sounds/soundsMap.ts#L89",
+      "localReference": "src/sounds/soundsMap.ts:89",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/sounds/soundsMap.ts#L89",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -1143,8 +1143,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/sounds/soundsMap.test.ts:87",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/sounds/soundsMap.test.ts#L87",
+      "localReference": "src/sounds/soundsMap.test.ts:87",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/sounds/soundsMap.test.ts#L87",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -1156,8 +1156,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/localServerMultiplayer.ts:51",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/localServerMultiplayer.ts#L51",
+      "localReference": "src/localServerMultiplayer.ts:51",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/localServerMultiplayer.ts#L51",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -1169,8 +1169,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/localServerMultiplayer.ts:99",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/localServerMultiplayer.ts#L99",
+      "localReference": "src/localServerMultiplayer.ts:99",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/localServerMultiplayer.ts#L99",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -1182,8 +1182,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/localServerMultiplayer.ts:182",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/localServerMultiplayer.ts#L182",
+      "localReference": "src/localServerMultiplayer.ts:182",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/localServerMultiplayer.ts#L182",
       "evidenceType": "static-code-inspection; no execution"
     },
     {
@@ -1195,8 +1195,8 @@
       "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
       "dependencyPackage": null,
       "dependencyVersion": null,
-      "localReference": "C:/Users/parke/Documents/github/minecraft-web-client/src/voice/voiceChat.ts:267",
-      "upstreamReference": "https://github.com/usaf-falcon4/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/voice/voiceChat.ts#L267",
+      "localReference": "src/voice/voiceChat.ts:267",
+      "upstreamReference": "https://github.com/zardoy/minecraft-web-client/blob/4f5243c245c96aac44bbe147c61a4ea5612338f9/src/voice/voiceChat.ts#L267",
       "evidenceType": "static-code-inspection; no execution"
     }
   ]

@@ -4,7 +4,7 @@ Status: design choices approved for detailed planning on November 28, 2026. The 
 
 Builder-check status: the fresh review is complete. The user subsequently agreed to the eight visual-review choices, including existing native web-world support with safe-copy migration. Exact tested version coverage remains a future evidence gate. Other questions were resolved from stated requirements or recorded builder calls.
 
-Date: November 28, 2026. Repository: `C:\Users\parke\Documents\github\minecraft-web-client`. Inspected source baseline: `4f5243c245c96aac44bbe147c61a4ea5612338f9`.
+Date: November 28, 2026. Repository: `minecraft-web-client`. Inspected source baseline: `4f5243c245c96aac44bbe147c61a4ea5612338f9`.
 
 This is the Superpowers brainstorming design built from the completed static research, repository assessment and subsequent user clarifications. It supersedes the earlier draft's separate-product-profile and undecided-offline assumptions. It does not claim runtime parity, successful benchmarks, or an implementation-ready ticket for every unobserved registry entry.
 

@@ -58,7 +58,7 @@ def main():
     document = {
         "basis": "Historical installation logs. Values are dated only by their source file and its digest.",
         "limits": "A marker records what the named log reported. It does not identify all active content, certify current pack bytes or verify fresh Survival progression.",
-        "packs": {name: observe(Path(pack["sourceRoot"]) / "logs/latest.log")
+        "packs": {name: observe(Path(pack["sourceRoot"]).expanduser() / "logs/latest.log")
                   for name, pack in packs.items()},
     }
     serialized = json.dumps(document, indent=2) + "\n"

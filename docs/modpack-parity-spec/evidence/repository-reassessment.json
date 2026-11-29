@@ -1,6 +1,6 @@
 {
   "reviewedOn": "2026-11-28",
-  "repository": "C:/Users/parke/Documents/github/minecraft-web-client",
+  "repository": ".",
   "baselineCommit": "4f5243c245c96aac44bbe147c61a4ea5612338f9",
   "reviewers": [
     "client_extension_audit",

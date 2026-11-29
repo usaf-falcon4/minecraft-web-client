@@ -21,8 +21,8 @@
     },
     {
       "path": "CURRENT_STATE_AND_EXTENSION_PLAN.md",
-      "bytes": 15975,
-      "sha256": "73c85c0b14935425f73f157dd94378ebf63e5a497790a51dfafdcb4d76bb35d7"
+      "bytes": 15943,
+      "sha256": "305639ab180a9010dd530ec12ad4525d9ad1a2f1914a9fd0e618eb9857827315"
     },
     {
       "path": "DEPENDENCIES_AND_PERFORMANCE.md",
@@ -91,8 +91,8 @@
     },
     {
       "path": "evidence/inventory.json",
-      "bytes": 1205539,
-      "sha256": "59da7f0b0422c2d433bcb451748e487e9ec45ede592a271435449b77f218844e"
+      "bytes": 1205501,
+      "sha256": "712e4bfe359e89d1276c18842c2a5e5716fed355f0de4bade6dfe6c78a470faa"
     },
     {
       "path": "evidence/overlapping-resource-paths.json",
@@ -106,8 +106,8 @@
     },
     {
       "path": "evidence/planning-skill-references.json",
-      "bytes": 958,
-      "sha256": "2916e4313180c4623346911e35f67dbc2fb6055c839b9058f7cfd268e38e234b"
+      "bytes": 919,
+      "sha256": "f9cc3efc91c2dd0208e0730590b7cb7ed1108fbb2365e4bc4818812dbadfabb3"
     },
     {
       "path": "evidence/program-task-backlog.json",
@@ -126,18 +126,18 @@
     },
     {
       "path": "evidence/relocation-and-reassessment-verification.json",
-      "bytes": 907,
-      "sha256": "b772c5a0ca1b89418a6cb30465c0d9fc870eec9b6fdea823fb5f3e54999aa9ca"
+      "bytes": 854,
+      "sha256": "467ab6ba6f3624e7dc7075ed3d4b91a2b43f7f0aa154d76f672d0132df7fed30"
     },
     {
       "path": "evidence/repository-reassessment.json",
-      "bytes": 5906,
-      "sha256": "e43e6a656250abcec078bafce32c09ac76e3a6688be74d2fb5cc990534d1cce9"
+      "bytes": 5855,
+      "sha256": "f4c959754e2604070a7799cfa8db0d9509040ce9629772372c66fbd08b90461f"
     },
     {
       "path": "evidence/repository-source-references.json",
-      "bytes": 61788,
-      "sha256": "4d7db11638c6de7905ff7677fbb0b98e9301a936edd91d9ccf0b5ad75f5b378c"
+      "bytes": 56576,
+      "sha256": "1a103f1f00281e07700b4b3c74cb65c4066b2ee69dc7c87ac468379ae35bfe58"
     },
     {
       "path": "evidence/source-files.jsonl",
@@ -151,8 +151,8 @@
     },
     {
       "path": "evidence/verification-report.json",
-      "bytes": 3843,
-      "sha256": "ee476e83c979cad80b40ebe7d554e512bccffea93135ec3a5e8fe0530959e5f8"
+      "bytes": 3790,
+      "sha256": "ff68c12f1c97670393c4b79c90e7030681dcebe61600b79f4aa1edb9fb6f447d"
     },
     {
       "path": "EXECUTION_BACKLOG.md",
@@ -231,13 +231,13 @@
     },
     {
       "path": "PROJECT_PLAN.md",
-      "bytes": 9750,
-      "sha256": "ef236d611d2d13aaae5ff0b7197175ff1b1c8f07cff59eff4e50f1bf91d5a8d8"
+      "bytes": 9718,
+      "sha256": "bb55ccfc8e00e26de452485a4192053ee1afbd12716ebfe0e502733e0bae3cb2"
     },
     {
       "path": "README.md",
-      "bytes": 8390,
-      "sha256": "301b90be7d5b281d0f1a3e05df2e91fc638970d361679322b0b75402827d3f3f"
+      "bytes": 8358,
+      "sha256": "c03dcb0a6dbb79693027287d8ee10e6bd1e7883d9950d0a720116ba1b7036cfe"
     },
     {
       "path": "reference-capture/compare_profile_settings.py",
@@ -311,8 +311,8 @@
     },
     {
       "path": "reference-capture/create-observer/README.md",
-      "bytes": 3296,
-      "sha256": "0078d2a686d29e666096dd2ba02198b10ecca621270d57671a28610f8cef1e6e"
+      "bytes": 3269,
+      "sha256": "a30a372d9d8ddaa21750e0f5511bd1b7a4f992e877ef942fe2e099cfd17f58ba"
     },
     {
       "path": "reference-capture/create-observer/recipe-book-comparison.json",
@@ -336,13 +336,13 @@
     },
     {
       "path": "reference-capture/read_historical_markers.py",
-      "bytes": 3077,
-      "sha256": "4c11a605b2b32eaea86142c341448f90fd70ea78f1ecbd6471629692696a2046"
+      "bytes": 3090,
+      "sha256": "85ab62e322dac9a8d0405efc5e8362a2de76dc73f9fe9ff924a44d6137adbecb"
     },
     {
       "path": "reference-capture/read_input_reference.py",
-      "bytes": 2296,
-      "sha256": "0829b8646852ca9d1f894c1b4c6a314285bcb6248d74d4f53fe8d751770b5136"
+      "bytes": 2309,
+      "sha256": "05d5e8773e489a97dc8ba0fc56509508a739117f49671ffd16754d09285147be"
     },
     {
       "path": "reference-capture/SURVIVAL.md",
@@ -351,8 +351,8 @@
     },
     {
       "path": "reference-capture/verify_handoff.py",
-      "bytes": 3979,
-      "sha256": "c088b9f751acbf5a8b9f8c4a2d9391eb0e41cdd80ebb408188fbb4c403069683"
+      "bytes": 3992,
+      "sha256": "b27a4dcb598fd046e5a0be7d53024f7375a16805d10a5efdabf3f5988799fe48"
     },
     {
       "path": "reference-capture/voltz/capture.py",
@@ -426,18 +426,18 @@
     },
     {
       "path": "RESEARCH_FINDINGS.md",
-      "bytes": 17968,
-      "sha256": "cb55f60d1949651fc39553216022f19012f2c76f6fd3e9bb4c450a1acfa246f9"
+      "bytes": 17934,
+      "sha256": "f9e87440644e6314d547b8d6bc6997bf30470464d5409aa654f76c10e4debb3d"
     },
     {
       "path": "SOURCE_REFERENCES.md",
-      "bytes": 36740,
-      "sha256": "89fda7b9621c85938b5b3a070021fef2381ecd232192d71bc77b6d9ab7bd2371"
+      "bytes": 32178,
+      "sha256": "df1cf7749fed77db8f1a9e77bff0d419ea3ce176ae86de20bad9ad1f5e3709c5"
     },
     {
       "path": "SUPERPOWERS_WORKFLOW.md",
-      "bytes": 6233,
-      "sha256": "0cdb65af342b4f9699d8bb3de14390c40e0063f69d9a2f42d0579a4142c8b9d6"
+      "bytes": 6194,
+      "sha256": "6841376fcabee0d7a3fa8028db97a27abfeca049ac0c3336c96bac1ba570ffe7"
     },
     {
       "path": "VERIFICATION_AND_ROADMAP.md",
@@ -526,8 +526,8 @@
     },
     {
       "path": "../superpowers/specs/2026-11-28-offline-modpack-extension-design.md",
-      "bytes": 38005,
-      "sha256": "655d32626b360616635c597f1850ecdd6cf5a73504a941713839073161ed3c1a"
+      "bytes": 37973,
+      "sha256": "e3e79887d536ff24fcc58d374085bb331583bbdea55e425b41fe418d0245fc36"
     }
   ],
   "referenceHandoff": "docs/modpack-parity-spec/REFERENCE_CAPTURE_HANDOFF.md"

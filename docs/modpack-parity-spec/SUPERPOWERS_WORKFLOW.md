@@ -34,8 +34,8 @@ The upstream links were reviewed on November 28, 2026 and target mutable main-br
 
 Installed references for this machine:
 
-- [Using Superpowers](C:/Users/parke/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md)
-- [Brainstorming](C:/Users/parke/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/brainstorming/SKILL.md)
-- [Writing plans](C:/Users/parke/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/writing-plans/SKILL.md)
+- Using Superpowers: `~/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md`
+- Brainstorming: `~/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/brainstorming/SKILL.md`
+- Writing plans: `~/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/writing-plans/SKILL.md`
 
 The offline question is settled: all required local gameplay must work without internet, through the current app. Both collections belong together. The user accepted the existing native-world scope, preservation/reload and grouping defaults. Approval advanced detailed planning only; the user's planning-only instruction remains in force.
