@@ -5,9 +5,99 @@
   "programPlan": "docs/superpowers/plans/2026-11-28-modpack-extension-program.md",
   "files": [
     {
+      "path": "../superpowers/plans/2026-11-28-assets-animation-and-tester.md",
+      "bytes": 21112,
+      "sha256": "383ffd15f822f54a5dc938de74ba85379a5641926919b4e5872819ff3670a191"
+    },
+    {
+      "path": "../superpowers/plans/2026-11-28-authority-and-worlds.md",
+      "bytes": 26622,
+      "sha256": "2b9ea4b9759621501c188ff0aef1b22f0a891235e3cbd31e2d98d57918ad0b0b"
+    },
+    {
+      "path": "../superpowers/plans/2026-11-28-component-dispatch-index.json",
+      "bytes": 190152,
+      "sha256": "d2870eed6caaa0fba9771eaf9b532756676ffbdc6a762e9c6b621b78abe4bbe5"
+    },
+    {
+      "path": "../superpowers/plans/2026-11-28-content-and-integrations.md",
+      "bytes": 20142,
+      "sha256": "de4fdb3bc1888b5892eaaadeb1282a2a0b4e92d58f1fcff0d1dbf6952f7462d1"
+    },
+    {
+      "path": "../superpowers/plans/2026-11-28-extension-contracts.md",
+      "bytes": 12419,
+      "sha256": "161a3c66a6d6658d7d830efe9ab2865ca38f3f77e7b22b963c16ddbb599eb426"
+    },
+    {
+      "path": "../superpowers/plans/2026-11-28-functional-cases.json",
+      "bytes": 11375,
+      "sha256": "bac765abe1e1c11e88bc7c39e17ec57ca6f11fb4ff73c26eaed212f3eb20336f"
+    },
+    {
+      "path": "../superpowers/plans/2026-11-28-functional-review.md",
+      "bytes": 16970,
+      "sha256": "19da87de6cffede9584648d6922fea262caaa106d441704a779c7849a2425339"
+    },
+    {
+      "path": "../superpowers/plans/2026-11-28-modpack-extension-program.md",
+      "bytes": 13215,
+      "sha256": "9fb7c73dd62efde3b38259976bc302ef868ff86396af4b7f6c1fea61cda83d70"
+    },
+    {
+      "path": "../superpowers/plans/2026-11-28-packages-offline-lifecycle.md",
+      "bytes": 20896,
+      "sha256": "633cd266f55a18cc1e7e18ea050df14d1d3d9f1ff6fe46374851021e81c4ef61"
+    },
+    {
+      "path": "../superpowers/plans/2026-11-28-plan-self-review.md",
+      "bytes": 5633,
+      "sha256": "8236857ba5eb5f46e3ffb2e2ef0c55397ab613bea530fa60f41c79be0549c639"
+    },
+    {
+      "path": "../superpowers/plans/2026-11-28-program-task-map.json",
+      "bytes": 83750,
+      "sha256": "8d52ad8386e3d87a39cca2f727b99981de8653ede7602c7f6ea0e62923e3b200"
+    },
+    {
+      "path": "../superpowers/plans/2026-11-28-reference-and-capabilities.md",
+      "bytes": 18775,
+      "sha256": "715220db7e2e3e09e9ae2eada1f78c01e57d35d84d7049a9cd17b5abe04957c6"
+    },
+    {
+      "path": "../superpowers/plans/2026-11-28-shared-simulation-gates.md",
+      "bytes": 24761,
+      "sha256": "8966dd8fe19498a905b64e7c382e2370e2f818bd43eab590aeba2eb8998cb646"
+    },
+    {
+      "path": "../superpowers/plans/2026-11-28-task-dispatch-index.json",
+      "bytes": 82916,
+      "sha256": "f23684831f8d64162a9a42848e6e9ccf086b8a1c561f8000222025e56e854b7e"
+    },
+    {
+      "path": "../superpowers/plans/2026-11-28-verification-release-extension.md",
+      "bytes": 25001,
+      "sha256": "f7e4789d3c0f09dc7c38d6d88f2c803422b2ad944fc2c871d78a4fc175085669"
+    },
+    {
+      "path": "../superpowers/plans/planning-verification.json",
+      "bytes": 1978,
+      "sha256": "a0be4b25dcc939d086642c57ea707d543c575c19f9a08723e5508444d9a2f837"
+    },
+    {
+      "path": "../superpowers/specs/2026-11-28-offline-modpack-extension-design.md",
+      "bytes": 38289,
+      "sha256": "1acd8de35d060d9d665e04581e892372d04db80c9133d784bd837976a0d53e41"
+    },
+    {
+      "path": "AGENT_ACCEPTANCE_GUIDE.md",
+      "bytes": 9391,
+      "sha256": "9b773f5e2215cc25736dea4d76b52ebc4834dda1b7be355e9d732371c6e134c0"
+    },
+    {
       "path": "ANIMATION_AND_AGENT_PLAN.md",
-      "bytes": 13673,
-      "sha256": "fa7fb46a59db38788f366bbd75739bdec171314e59aaf0d6295d87105c6e37cc"
+      "bytes": 13784,
+      "sha256": "4a7ac7162857de0b607710fb0773538f641ccb0ed6477fdc195acf32d1bb49bd"
     },
     {
       "path": "CONFIDENCE_AND_GATES.md",
@@ -16,8 +106,8 @@
     },
     {
       "path": "CURRENT_STATE_AND_EXTENSION_PLAN.md",
-      "bytes": 15933,
-      "sha256": "8df70a3427e47f7d83c79beaf601b175b1212b947c08538919f52892be6ab130"
+      "bytes": 16090,
+      "sha256": "6c01c32459ad6f89c29f6737db942cbadd045843c73854b7be4baa908ea66b49"
     },
     {
       "path": "DEPENDENCIES_AND_PERFORMANCE.md",
@@ -51,8 +141,8 @@
     },
     {
       "path": "evidence/component-requirements.json",
-      "bytes": 32204,
-      "sha256": "64306e7ddb4513b57f9fc95e420f354b361ff068916d8f0d174ba2a0057443ee"
+      "bytes": 33136,
+      "sha256": "752c6f15adb8d187d4f6c9ad79c0f8b4f47258d152072564b248fe10da16a4d9"
     },
     {
       "path": "evidence/component-task-backlog.json",
@@ -155,6 +245,61 @@
       "sha256": "0ae3537759c0129ee87a7d010c302341025c82895f75169459788a48a8ea7df0"
     },
     {
+      "path": "jobs/20261128-forgemultipart-static/captures/capture.json",
+      "bytes": 5809,
+      "sha256": "940abd387aee7501ccd8e7238aada626425231e4f7f2a173714d7d1aaea1931d"
+    },
+    {
+      "path": "jobs/20261128-forgemultipart-static/handoff.md",
+      "bytes": 3634,
+      "sha256": "a4b448f2d222d8a2734799e84ca3f8fe3dc11138df200814bf8719a7ac947612"
+    },
+    {
+      "path": "jobs/20261128-forgemultipart-static/job.json",
+      "bytes": 7227,
+      "sha256": "ff56ca722f0e62c1987bc23a45e3aee4cb35f002fe6aab22995d709cd4d6a490"
+    },
+    {
+      "path": "jobs/20261128-forgemultipart-static/reflection.md",
+      "bytes": 3427,
+      "sha256": "ed242b60964501cdf213f7b988cb276635515ba00966fe9cc8df7815f1ac0a9a"
+    },
+    {
+      "path": "jobs/20261128-forgemultipart-static/report.json",
+      "bytes": 5375,
+      "sha256": "b1d315296df85feef22524743eab39a6f7b2f8613939e7036aae5a3a757dd6c1"
+    },
+    {
+      "path": "jobs/20261128-forgemultipart-static/review-validate.json",
+      "bytes": 5375,
+      "sha256": "081ba62f2dcc0b7c902b2e36f3f2dafa58701a2b6a18236944b37fa7ca3b7395"
+    },
+    {
+      "path": "jobs/20261128-forgemultipart-static/review.json",
+      "bytes": 2253,
+      "sha256": "bc72f9131c7cfa605fde580d9598d516f9554e55b83e03e5fef54d7d39614edb"
+    },
+    {
+      "path": "jobs/20261128-forgemultipart-static/review.md",
+      "bytes": 2574,
+      "sha256": "9b921534df1d22e24207e708542a9d56279efd1a52f2084126f4f638ce565b69"
+    },
+    {
+      "path": "jobs/20261128-forgemultipart-static/waivers.json",
+      "bytes": 46,
+      "sha256": "30fa27b31046f39d7d61ae371041d54858c2d991904058b27a7b3bd62492b37a"
+    },
+    {
+      "path": "jobs/README.md",
+      "bytes": 5016,
+      "sha256": "277190cf090ef7450ad6465633bac7b0148fe02a315889cf7fbb044b819237d0"
+    },
+    {
+      "path": "LESSONS.md",
+      "bytes": 2251,
+      "sha256": "cd7fda61f5ebf7393541663c0b8a0fda1552e82a8d06d607be52050a1ce2da24"
+    },
+    {
       "path": "MOD_COVERAGE.md",
       "bytes": 160010,
       "sha256": "0739065fff025f619921900867a1cf47097763f9c53c86ad7d1fced30775ac40"
@@ -166,8 +311,8 @@
     },
     {
       "path": "PROJECT_PLAN.md",
-      "bytes": 9790,
-      "sha256": "daf86f514dcd74794cb899c7e6aa94766ac7bb7e4688bda4c3048b799b55c942"
+      "bytes": 9837,
+      "sha256": "01a41a6f8c953e632816a07ec2385fc47d81881ab501ef3039bceb6e2f2fc1c7"
     },
     {
       "path": "README.md",
@@ -175,54 +320,19 @@
       "sha256": "5470ba5ebfc6fc12cbeaaed0e19d21fe3eef6385a0a8feb4426906715fdf70f7"
     },
     {
+      "path": "REFERENCE_CAPTURE_HANDOFF.md",
+      "bytes": 11869,
+      "sha256": "1d56ff7f7d0a5618c7308bd3968a4daa6778c6307ff22cc17889fdbaf59e4de2"
+    },
+    {
+      "path": "REFERENCE_CATALOG.md",
+      "bytes": 66338,
+      "sha256": "4d43b006425b7019fff248e0b7bc324e1198a69e229d1900dc1259f52e2bf3ab"
+    },
+    {
       "path": "reference-capture/compare_profile_settings.py",
-      "bytes": 3327,
-      "sha256": "72e0b724dadc0486f8b35dd2a17769a11f6c2ed95825a611a4543f47ad2adad6"
-    },
-    {
-      "path": "reference-capture/create/diagnostic-copy.cjs",
-      "bytes": 836,
-      "sha256": "26488c99a4a8d0f45a6ef764094867673003aad7b483462146227cc214c121fb"
-    },
-    {
-      "path": "reference-capture/create/diagnostic-recipe-book.txt",
-      "bytes": 502853,
-      "sha256": "905bd3bbb1cb7b09285af67da8fa247f985ffe3bc34379b530eda510f523c994"
-    },
-    {
-      "path": "reference-capture/create/prepare.py",
-      "bytes": 4104,
-      "sha256": "5a8b40ff1ddf0df7426b1cc0b45a76d07734a6b4a8f9385fda3ce81e53fdb49c"
-    },
-    {
-      "path": "reference-capture/create/read-world.cjs",
-      "bytes": 2052,
-      "sha256": "48806e026fdb08eb3949fc8c96e1e29596e5f6549cefa0fbac1d609363f37056"
-    },
-    {
-      "path": "reference-capture/create/README.md",
-      "bytes": 5584,
-      "sha256": "ae98c942bf67a5bc3a10469cc2030da4fea9f3a16e67abae23ae72ec41026703"
-    },
-    {
-      "path": "reference-capture/create/registry-ids.jsonl",
-      "bytes": 1782256,
-      "sha256": "69be0be2aa4c4ea9d06858de099d22574157ed25e49e249bff537a0a51225b03"
-    },
-    {
-      "path": "reference-capture/create/registry-metadata.json",
-      "bytes": 1749,
-      "sha256": "ddb92785f7a4c8d69c6538defd924ef39eb1fb1c63e491e342af41333917eb86"
-    },
-    {
-      "path": "reference-capture/create/survival-spawn.png",
-      "bytes": 219360,
-      "sha256": "cfb816128fc4443ccd146c889200de25d26978592e2aa63edc50e29156af2d37"
-    },
-    {
-      "path": "reference-capture/create/world.json",
-      "bytes": 11521,
-      "sha256": "afd9737c25ae993a3cb7b9eaa0a450a2812e4b5406f98cf4c71d8dc7e0df7374"
+      "bytes": 3400,
+      "sha256": "21a6d2344c8bff636adb8551977bb9babf135b64f8efc0630ca139fa4cbde431"
     },
     {
       "path": "reference-capture/create-config-comparison.json",
@@ -231,8 +341,8 @@
     },
     {
       "path": "reference-capture/create-observer/build_observer.py",
-      "bytes": 1991,
-      "sha256": "fbe040139a988a1a2e000b25870fcecf8380215878fbc223212e540e68226c27"
+      "bytes": 2033,
+      "sha256": "76f4b8bec7777ff4791944fd594d46a612326a716ead119901584765559fa4fd"
     },
     {
       "path": "reference-capture/create-observer/debug-profile.json",
@@ -241,18 +351,18 @@
     },
     {
       "path": "reference-capture/create-observer/inspect_server_reference.py",
-      "bytes": 3421,
-      "sha256": "2e69c3f0a7a7973992b1475b98093c600008f3ec22bdbeec96d856a925f0552f"
+      "bytes": 3500,
+      "sha256": "025859dc839f9199bbad2e6572686a44ca75bc166a6282b646da26b2520b5eff"
     },
     {
       "path": "reference-capture/create-observer/read_debug_profile.py",
-      "bytes": 2207,
-      "sha256": "46664e7ffb95fd0c21421a4bd86dd5f476ff61ad8d732e282231d5bcaf6b5b3a"
+      "bytes": 2257,
+      "sha256": "5d1d7a53ac59f7ab4b84d16d5e3d8cdaaf32e84879b9b35aa24aff8f0cef60c4"
     },
     {
       "path": "reference-capture/create-observer/README.md",
-      "bytes": 3296,
-      "sha256": "0078d2a686d29e666096dd2ba02198b10ecca621270d57671a28610f8cef1e6e"
+      "bytes": 3325,
+      "sha256": "b2419c7febf5fd92711d6e76be54c48d1e6b2310d024ada13967e4eb12f0e241"
     },
     {
       "path": "reference-capture/create-observer/recipe-book-comparison.json",
@@ -261,8 +371,53 @@
     },
     {
       "path": "reference-capture/create-observer/RecipeObserver.java",
-      "bytes": 6516,
-      "sha256": "a15cda3e39ab13a2b06413ebeb51eade646cc8488f2a8651ed54abd7cb8617a3"
+      "bytes": 6665,
+      "sha256": "ca7df96b3ed0900a40c7950977786824853511ab27855df8c5f1230d0b56af17"
+    },
+    {
+      "path": "reference-capture/create/diagnostic-copy.cjs",
+      "bytes": 854,
+      "sha256": "dfdb73e5740a06cd528c841fc4b4fd8ef64de4fbebd802a15432229fa7a96bb6"
+    },
+    {
+      "path": "reference-capture/create/diagnostic-recipe-book.txt",
+      "bytes": 512987,
+      "sha256": "afa1f3640315c60d8823fa2b7560abc6b6ff8f54a82cdb734e2afc8b288aa30e"
+    },
+    {
+      "path": "reference-capture/create/prepare.py",
+      "bytes": 4185,
+      "sha256": "599ff192ba325b7f3c0a1fda612f0bef1cca1935e5382c64ff4bd3a82ec8a63b"
+    },
+    {
+      "path": "reference-capture/create/read-world.cjs",
+      "bytes": 2084,
+      "sha256": "dde9da1dac60349a1f9d99ef786cad8c63bbb8d8653ad34356a49c47e5df53b0"
+    },
+    {
+      "path": "reference-capture/create/README.md",
+      "bytes": 5627,
+      "sha256": "e2a5b8d253ae8ffefd96282b837a597a26bfc915df844e2a74d1946706896023"
+    },
+    {
+      "path": "reference-capture/create/registry-ids.jsonl",
+      "bytes": 1803455,
+      "sha256": "220a6ec35a1a88e76f53205b7eb9900b1c45e0d3f10525440a986cb9068bef76"
+    },
+    {
+      "path": "reference-capture/create/registry-metadata.json",
+      "bytes": 1844,
+      "sha256": "6ea2cb3f644e599990b49a3e3d085c8b4d13a2453f7949fd05f2252d8b17ddc9"
+    },
+    {
+      "path": "reference-capture/create/survival-spawn.png",
+      "bytes": 219360,
+      "sha256": "cfb816128fc4443ccd146c889200de25d26978592e2aa63edc50e29156af2d37"
+    },
+    {
+      "path": "reference-capture/create/world.json",
+      "bytes": 12065,
+      "sha256": "a1541385169ec21e005fc1e4d6747ad6b7b5d0235bd619ca3a9f574bb4d3d54a"
     },
     {
       "path": "reference-capture/historical-markers.json",
@@ -271,38 +426,43 @@
     },
     {
       "path": "reference-capture/installed-inputs.json",
-      "bytes": 21607,
-      "sha256": "fbe902776eef045ff3672ba36b35a859a20ac45fc9a74c4249e8494cf087e00d"
+      "bytes": 22089,
+      "sha256": "3f500a606ed729480150c6f9026ace926dd256028fc5b0afde5ddb141ab91e25"
     },
     {
       "path": "reference-capture/read_historical_markers.py",
-      "bytes": 3063,
-      "sha256": "64fe7aed77232203a2d69fb1c582112a31e8752ebbca80222fdff551cd7449e3"
+      "bytes": 3135,
+      "sha256": "7143721c617a713d94b54d5150624bb950a79f2966dcb170070cdc929284ef86"
     },
     {
       "path": "reference-capture/read_input_reference.py",
-      "bytes": 2296,
-      "sha256": "0829b8646852ca9d1f894c1b4c6a314285bcb6248d74d4f53fe8d751770b5136"
+      "bytes": 2352,
+      "sha256": "933a95eeccc00bf13c8c68e96d537ec63b98179bc2c0dd56d4a0c47120ddf018"
     },
     {
       "path": "reference-capture/SURVIVAL.md",
-      "bytes": 18674,
-      "sha256": "b02cf0975d4bce1e9bdfdcb019cadec16acf6f0032539aeb8f2ca68a817e184e"
+      "bytes": 18737,
+      "sha256": "d8ea633dd272b79727c55240d5749060cc2b327414a482477609b6fd3414cd9e"
     },
     {
       "path": "reference-capture/verify_handoff.py",
-      "bytes": 3564,
-      "sha256": "498aa643bef904b1d5fc703a2d4f91432dc3c31714aa37be3e9507a32331fe7a"
+      "bytes": 3648,
+      "sha256": "fa8979a0e91c8bc1ab207a7e2badf317aa5f2d5142d287a510b16cd45042f029"
+    },
+    {
+      "path": "reference-capture/voltz-config-comparison.json",
+      "bytes": 67251,
+      "sha256": "c24f483bb9dc20d61c45b567df7db6cb11eae028febf72433ee1e6568339879b"
     },
     {
       "path": "reference-capture/voltz/capture.py",
-      "bytes": 5151,
-      "sha256": "b7b049611b95fa3c3144a656f9529c2fda500f367fde13d895b9a8862ad07673"
+      "bytes": 5259,
+      "sha256": "1c167d3cf3f640b0a360eb65aa9454ea0488cc763ddadc1cb6f45afbd0bc9d52"
     },
     {
       "path": "reference-capture/voltz/check-save.cjs",
-      "bytes": 2483,
-      "sha256": "97a67dc233e11bfcf6ea572dbeb287acb588704995ef98f45cfc5f8250e5811c"
+      "bytes": 2530,
+      "sha256": "ec88f8759ea7f69dcfdda0ab538cc356fb82ec1c60a42b50ca38b01eb1a08fbc"
     },
     {
       "path": "reference-capture/voltz/crafting.json",
@@ -311,8 +471,8 @@
     },
     {
       "path": "reference-capture/voltz/export.py",
-      "bytes": 5079,
-      "sha256": "d3274eb21acbeb812fd6b6b706593be37dc60f5c29ef1b77507e453c38c54ff6"
+      "bytes": 5186,
+      "sha256": "ec79a1b8231310dd40e905bc42d098032b85704936af7235fc5667da656724d1"
     },
     {
       "path": "reference-capture/voltz/quest-graph.json",
@@ -321,13 +481,13 @@
     },
     {
       "path": "reference-capture/voltz/README.md",
-      "bytes": 5805,
-      "sha256": "82d7980e15e8f578503b7a3effa192ceb2f6a095c7b7927a7a35253fbb9fcb65"
+      "bytes": 5841,
+      "sha256": "5032ab1f68290b5a7cf8b47a35cd71bf2b2bfb5d3db141bd19a68bed71abed1d"
     },
     {
       "path": "reference-capture/voltz/ReferenceObserver.java",
-      "bytes": 10910,
-      "sha256": "e245ea98b473a86d741f559f4b0aae49d4b4c464405523b72cc96ddb4e47148b"
+      "bytes": 11112,
+      "sha256": "108474e577d2d0204cf96951b6e64cd1dc7118e7b42c9d8c11521428f176814d"
     },
     {
       "path": "reference-capture/voltz/registries.json",
@@ -350,29 +510,14 @@
       "sha256": "43f2b8ddc61ea0e6d872d566d5f7583af0576e3ae8426b19e5f604d0ae4b80ab"
     },
     {
-      "path": "reference-capture/voltz-config-comparison.json",
-      "bytes": 67251,
-      "sha256": "c24f483bb9dc20d61c45b567df7db6cb11eae028febf72433ee1e6568339879b"
-    },
-    {
-      "path": "REFERENCE_CAPTURE_HANDOFF.md",
-      "bytes": 11658,
-      "sha256": "e2b3a8129faed89b677c02b901dddeb8b884b7c2b2d867e128f5ffa7156c8640"
-    },
-    {
-      "path": "REFERENCE_CATALOG.md",
-      "bytes": 66338,
-      "sha256": "4d43b006425b7019fff248e0b7bc324e1198a69e229d1900dc1259f52e2bf3ab"
-    },
-    {
       "path": "RESEARCH_FINDINGS.md",
       "bytes": 18114,
       "sha256": "2e9f3274ed47bc9c093d652397b9e535f2dbe1b3394f0e6a00d53555a12c7f0b"
     },
     {
       "path": "SOURCE_REFERENCES.md",
-      "bytes": 37265,
-      "sha256": "741b57c76adab150667ceb1ac2162ee9a5fed137dd2987ccf117c0a670410e98"
+      "bytes": 37297,
+      "sha256": "135bcf29220743b65ab4a570a644c9ae0615c0b0126c03cf04a38a47a111a843"
     },
     {
       "path": "SUPERPOWERS_WORKFLOW.md",
@@ -383,91 +528,6 @@
       "path": "VERIFICATION_AND_ROADMAP.md",
       "bytes": 28009,
       "sha256": "46ad2232c4c948a68258f758bd3216354c2f7ac4ecbb83e4a6fc9c045e3b3dfa"
-    },
-    {
-      "path": "../superpowers/plans/2026-11-28-assets-animation-and-tester.md",
-      "bytes": 21112,
-      "sha256": "383ffd15f822f54a5dc938de74ba85379a5641926919b4e5872819ff3670a191"
-    },
-    {
-      "path": "../superpowers/plans/2026-11-28-authority-and-worlds.md",
-      "bytes": 26622,
-      "sha256": "2b9ea4b9759621501c188ff0aef1b22f0a891235e3cbd31e2d98d57918ad0b0b"
-    },
-    {
-      "path": "../superpowers/plans/2026-11-28-component-dispatch-index.json",
-      "bytes": 190152,
-      "sha256": "d2870eed6caaa0fba9771eaf9b532756676ffbdc6a762e9c6b621b78abe4bbe5"
-    },
-    {
-      "path": "../superpowers/plans/2026-11-28-content-and-integrations.md",
-      "bytes": 20142,
-      "sha256": "de4fdb3bc1888b5892eaaadeb1282a2a0b4e92d58f1fcff0d1dbf6952f7462d1"
-    },
-    {
-      "path": "../superpowers/plans/2026-11-28-extension-contracts.md",
-      "bytes": 12419,
-      "sha256": "161a3c66a6d6658d7d830efe9ab2865ca38f3f77e7b22b963c16ddbb599eb426"
-    },
-    {
-      "path": "../superpowers/plans/2026-11-28-functional-cases.json",
-      "bytes": 11190,
-      "sha256": "d1d4fec4e05cbad361a396694f566de71314266ae7f6bb001d03212a43b2a4ee"
-    },
-    {
-      "path": "../superpowers/plans/2026-11-28-functional-review.md",
-      "bytes": 16970,
-      "sha256": "19da87de6cffede9584648d6922fea262caaa106d441704a779c7849a2425339"
-    },
-    {
-      "path": "../superpowers/plans/2026-11-28-modpack-extension-program.md",
-      "bytes": 13029,
-      "sha256": "7ab6b0f5fac8604f3374ac3fa5f1b6c6fadbf0effeebcf26e5f62b0a63c96795"
-    },
-    {
-      "path": "../superpowers/plans/2026-11-28-packages-offline-lifecycle.md",
-      "bytes": 20896,
-      "sha256": "633cd266f55a18cc1e7e18ea050df14d1d3d9f1ff6fe46374851021e81c4ef61"
-    },
-    {
-      "path": "../superpowers/plans/2026-11-28-plan-self-review.md",
-      "bytes": 5633,
-      "sha256": "8236857ba5eb5f46e3ffb2e2ef0c55397ab613bea530fa60f41c79be0549c639"
-    },
-    {
-      "path": "../superpowers/plans/2026-11-28-program-task-map.json",
-      "bytes": 83750,
-      "sha256": "8d52ad8386e3d87a39cca2f727b99981de8653ede7602c7f6ea0e62923e3b200"
-    },
-    {
-      "path": "../superpowers/plans/2026-11-28-reference-and-capabilities.md",
-      "bytes": 18775,
-      "sha256": "715220db7e2e3e09e9ae2eada1f78c01e57d35d84d7049a9cd17b5abe04957c6"
-    },
-    {
-      "path": "../superpowers/plans/2026-11-28-shared-simulation-gates.md",
-      "bytes": 24761,
-      "sha256": "8966dd8fe19498a905b64e7c382e2370e2f818bd43eab590aeba2eb8998cb646"
-    },
-    {
-      "path": "../superpowers/plans/2026-11-28-task-dispatch-index.json",
-      "bytes": 82916,
-      "sha256": "f23684831f8d64162a9a42848e6e9ccf086b8a1c561f8000222025e56e854b7e"
-    },
-    {
-      "path": "../superpowers/plans/2026-11-28-verification-release-extension.md",
-      "bytes": 25001,
-      "sha256": "f7e4789d3c0f09dc7c38d6d88f2c803422b2ad944fc2c871d78a4fc175085669"
-    },
-    {
-      "path": "../superpowers/plans/planning-verification.json",
-      "bytes": 1978,
-      "sha256": "a0be4b25dcc939d086642c57ea707d543c575c19f9a08723e5508444d9a2f837"
-    },
-    {
-      "path": "../superpowers/specs/2026-11-28-offline-modpack-extension-design.md",
-      "bytes": 38289,
-      "sha256": "1acd8de35d060d9d665e04581e892372d04db80c9133d784bd837976a0d53e41"
     }
   ],
   "referenceHandoff": "docs/modpack-parity-spec/REFERENCE_CAPTURE_HANDOFF.md"

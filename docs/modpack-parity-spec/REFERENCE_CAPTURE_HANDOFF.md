@@ -4,6 +4,8 @@ Both pinned modpacks reached fresh, local, fixed-seed Survival worlds on Novembe
 
 ## Start here
 
+Use the [agent acceptance guide](AGENT_ACCEPTANCE_GUIDE.md) to determine the evidence and review needed for each phase and the final candidate.
+
 The requested web extension includes [Ammo mode](../superpowers/specs/2026-11-28-offline-modpack-extension-design.md#ammo-mode). P5 owns the game setting and per-player paint color, S4 owns hit outcomes, A3/A4 own shot visuals and target stains, and V3 verifies agreement between LAN clients. Use `normal` for original-pack visual comparisons. Test `none` and `paintball` against the web extension spec.
 
 | | Voltz Community Modpack 1.5.8 | Create Guns & Boats 3.0 |

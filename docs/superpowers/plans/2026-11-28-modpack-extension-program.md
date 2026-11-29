@@ -10,6 +10,8 @@
 
 **Spec:** [Accepted design](../specs/2026-11-28-offline-modpack-extension-design.md); [eight-choice approval](../../modpack-parity-spec/evidence/design-approval.json).
 
+**Acceptance:** [Agent acceptance guide](../../modpack-parity-spec/AGENT_ACCEPTANCE_GUIDE.md) specifies the evidence required for the full outcome and the first source-to-web pilots.
+
 ## Global Constraints
 
 - This is an extension of the current game, rather than a new launcher or a separate game product.
