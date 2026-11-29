@@ -13,6 +13,8 @@ import CreateWorldProvider from './react/CreateWorldProvider'
 import AppStatusProvider from './react/AppStatusProvider'
 import SelectOption from './react/SelectOption'
 import SettingReloadModal from './react/SettingReloadModal'
+import DroppedWorldScreen from './react/worldDrop/DroppedWorldScreen'
+import DropZoneOverlay from './react/worldDrop/DropZoneOverlay'
 import AutoFillLoginModal from './react/AutoFillLoginModal'
 import MobilePortraitButtons from './react/MobilePortraitButtons'
 import ChatProvider from './react/ChatProvider'
@@ -25,6 +27,7 @@ import MinimapProvider, { DrawerAdapterImpl } from './react/MinimapProvider'
 import HudBarsProvider from './react/HudBarsProvider'
 import XPBarProvider from './react/XPBarProvider'
 import DebugOverlay from './react/DebugOverlay'
+import VisualEffectsPanel from './react/VisualEffectsPanel'
 import MobileTopButtons from './react/MobileTopButtons'
 import PauseScreen from './react/PauseScreen'
 import SoundMuffler from './react/SoundMuffler'
@@ -64,12 +67,14 @@ import ConnectOnlyServerUi from './react/ConnectOnlyServerUi'
 import ControDebug from './react/ControDebug'
 import ChunksDebug from './react/ChunksDebug'
 import ChunksDebugScreen from './react/ChunksDebugScreen'
+import RecipeEditorScreen from './react/RecipeEditorScreen'
 import DebugResponseTimeIndicator from './react/debugs/DebugResponseTimeIndicator'
 import RendererDebugMenu from './react/RendererDebugMenu'
 import CreditsAboutModal from './react/CreditsAboutModal'
 import GlobalOverlayHints from './react/GlobalOverlayHints'
 import FullscreenTime from './react/FullscreenTime'
 import StorageConflictModal from './react/StorageConflictModal'
+import ProxiesList from './react/ProxiesList'
 import FireRenderer from './react/FireRenderer'
 import MonacoEditor from './react/MonacoEditor'
 import IframeModal from './react/IframeModal'
@@ -176,7 +181,6 @@ const InGameUi = () => {
           {!disabledUiParts.includes('mobile-top-buttons') && <MobileTopButtons />}
           {!disabledUiParts.includes('players-list') && <PlayerListOverlayProvider />}
           {!disabledUiParts.includes('chat') && <ChatProvider />}
-          <SoundMuffler />
           {showMinimap !== 'never' && <MinimapProvider adapter={adapter} displayMode='minimapOnly' />}
           {!disabledUiParts.includes('title') && <TitleProvider />}
           {!disabledUiParts.includes('scoreboard') && <ScoreboardProvider />}
@@ -186,6 +190,7 @@ const InGameUi = () => {
           {!disabledUiParts.includes('bossbars') && displayBossBars && <BossBarOverlayProvider />}
           <VoiceMicrophone />
           <ChunksDebugScreen />
+          <RecipeEditorScreen />
           <RendererDebugMenu />
           {!disabledUiParts.includes('fire') && <FireRenderer />}
         </PerComponentErrorBoundary>
@@ -259,6 +264,9 @@ const AppBase = () => {
             <VoiceChatMenuProvider />
             <ServersListProvider />
             <OptionsRenderApp />
+            {/* opened from Audio settings, also from the main menu */}
+            <SoundMuffler />
+            <VisualEffectsPanel />
             <MainMenuRenderApp />
             <ConnectOnlyServerUi />
             <TouchAreasControlsProvider />
@@ -268,10 +276,12 @@ const AppBase = () => {
             <ModsPage />
             <SelectOption />
             <SettingReloadModal />
+            <DroppedWorldScreen />
             <AutoFillLoginModal />
             <CreditsAboutModal />
             <AllSettingsEditor />
             <NoModalFoundProvider />
+            <ProxiesList />
           </RobustPortal>
           <RobustPortal to={document.body}>
             <div className='overlay-top-scaled'>
@@ -284,6 +294,7 @@ const AppBase = () => {
             <IframeModal />
             <DebugResponseTimeIndicator />
             <CornerIndicatorStats />
+            <DropZoneOverlay />
           </RobustPortal>
         </ButtonAppProvider>
       </div>

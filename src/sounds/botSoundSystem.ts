@@ -9,8 +9,11 @@ import { loadOrPlaySound } from '../basicSounds'
 import { getActiveResourcepackBasePath, resourcePackState } from '../resourcePack'
 import { showNotification } from '../react/NotificationProvider'
 import { pixelartIcons } from '../react/PixelartIcon'
+import { watchUnloadForCleanup } from '../gameUnload'
 import { createSoundMap, SoundMap } from './soundsMap'
+import { isWaterBlock, UNDERWATER_ENTER_SOUND, UNDERWATER_EXIT_SOUND, WaterSoundTracker } from './waterSounds'
 import { musicSystem } from './musicSystem'
+import { loadEmbeddedSounds } from './embeddedSounds'
 import './customSoundSystem'
 
 let soundMap: SoundMap | undefined
@@ -169,9 +172,28 @@ subscribeKey(miscUiState, 'gameLoaded', async () => {
     await playHardcodedSound(sound, position, 0.6, 1)
   }
 
+  const waterSoundTracker = new WaterSoundTracker()
+  const waterMovementHappening = () => {
+    if (!bot.entity || !soundMap) return
+    if (appViewer.playerState.reactive.gameMode === 'spectator') return
+    const inWater = isWaterBlock(bot.world.getBlock(bot.entity.position.floored()))
+    for (const { sound, volume, pitch } of waterSoundTracker.update(bot.entity.position, bot.entity.velocity, inWater)) {
+      void playHardcodedSound(sound, undefined, volume, pitch)
+    }
+  }
+
   const registerEvents = () => {
     bot.on('move', () => {
       void movementHappening()
+      waterMovementHappening()
+    })
+    // Camera going under/over the surface (separate from the body-in-water state used for splashes).
+    const unsubscribeUnderwater = subscribeKey(appViewer.playerState.reactive, 'inWater', () => {
+      void playHardcodedSound(appViewer.playerState.reactive.inWater ? UNDERWATER_ENTER_SOUND : UNDERWATER_EXIT_SOUND)
+    })
+    watchUnloadForCleanup(() => {
+      unsubscribeUnderwater()
+      waterSoundTracker.reset()
     })
     bot._client.on('world_event', async ({ effectId, location, data, global: disablePosVolume }) => {
       const position = disablePosVolume ? undefined : new Vec3(location.x, location.y, location.z)
@@ -209,13 +231,28 @@ subscribeKey(miscUiState, 'gameLoaded', async () => {
       }
     })
 
+    // the block that is dug comes with the event: the block under the cursor ray is not it for thin blocks like snow layers (they were silent)
     let diggingBlock: Block | null = null
-    customEvents.on('digStart', () => {
-      diggingBlock = bot.blockAtCursor(5)
+    bot.on('startDigging', (block) => {
+      diggingBlock = block ?? bot.blockAtCursor(5)
     })
     bot.on('diggingCompleted', async () => {
       if (diggingBlock) {
         await playBlockBreak(diggingBlock.name, diggingBlock.position)
+      }
+    })
+
+    // a tool that is used up: the server removes it and sends the break status (47 main hand, 48 off hand, 49-52 armour)
+    bot._client.on('entity_status', async ({ entityId, entityStatus }: { entityId: number, entityStatus: number }) => {
+      if (entityStatus < 47 || entityStatus > 52) {
+        return
+      }
+      const pitch = 0.8 + Math.random() * 0.4
+      if (entityId === bot.entity?.id) {
+        await playHardcodedSound('entity.item.break', undefined, 0.8, pitch)
+      } else {
+        const e = bot.entities[entityId]
+        if (e?.position) await playHardcodedSound('entity.item.break', e.position, 0.8, pitch)
       }
     })
   }
@@ -252,8 +289,8 @@ subscribeKey(miscUiState, 'gameLoaded', () => {
   }
 
   let diggingBlock: Block | null = null
-  customEvents.on('digStart', () => {
-    diggingBlock = bot.blockAtCursor(5)
+  bot.on('startDigging', (block) => {
+    diggingBlock = block ?? bot.blockAtCursor(5)
   })
   bot.on('diggingCompleted', () => {
     if (diggingBlock) {
@@ -296,6 +333,8 @@ subscribeKey(resourcePackState, 'resourcePackInstalled', async () => {
 
 export const downloadSoundsIfNeeded = async () => {
   if (!window.allSoundsMap) {
+    // single file builds: the small inline sound pack, there is no sounds.js next to the page
+    if (loadEmbeddedSounds()) return
     try {
       await loadScript('./sounds.js')
     } catch (err) {
