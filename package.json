@@ -227,7 +227,8 @@
       "mineflayer-item-map-downloader@1.2.0": "patches/mineflayer-item-map-downloader@1.2.0.patch",
       "minecraft-protocol": "patches/minecraft-protocol@1.68.0.patch",
       "browserfs@2.0.0-zardoy": "patches/browserfs@2.0.0-zardoy.patch",
-      "prismarine-world@3.6.3": "patches/prismarine-world@3.6.3.patch"
+      "prismarine-world@3.6.3": "patches/prismarine-world@3.6.3.patch",
+      "prismarine-block@1.23.0": "patches/prismarine-block@1.23.0.patch"
     },
     "ignoredBuiltDependencies": [
       "canvas",

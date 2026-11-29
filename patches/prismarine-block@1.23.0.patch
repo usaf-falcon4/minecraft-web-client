@@ -1,0 +1,15 @@
+diff --git a/index.js b/index.js
+index 993a9e5fb9a95ec2253944526e02d0da4dfe475c..685636bdff7a36f702bdb7c761f53fdbfea3303f 100644
+--- a/index.js
++++ b/index.js
+@@ -510,7 +510,9 @@ function provider (registry, { Biome, version }) {
+       if (value === false || value === 'false') return 1
+     }
+     if (state.type === 'int') {
+-      return value
++      // A state number counts from the first allowed value, which is not always 0 (leaf distance, snow layers).
++      const index = state.values ? state.values.indexOf(String(value)) : -1
++      return index === -1 ? value : index
+     }
+     // Assume by-name mapping for unknown properties
+     return state.values?.indexOf(value.toString()) ?? 0
