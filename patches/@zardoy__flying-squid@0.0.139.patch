@@ -1,0 +1,17 @@
+diff --git a/dist/lib/modules/placeBlock.js b/dist/lib/modules/placeBlock.js
+index 936997fb35f7a6d662cc5b260eafdb5ce4dd1eec..3a1ce29db0d788cd677db114afa534ca4a24cad7 100644
+--- a/dist/lib/modules/placeBlock.js
++++ b/dist/lib/modules/placeBlock.js
+@@ -84,7 +84,11 @@ const server = (serv, { version }) => {
+                 let value = baseData % prop.num_values;
+                 baseData = Math.floor(baseData / prop.num_values);
+                 if (properties[prop.name]) {
+-                    value = parseValue(properties[prop.name], prop);
++                    // an enum value the block does not allow (a click's `bottom` for a door, whose halves are upper / lower) keeps the
++                    // default: its index -1 would turn the state into one with another value, or into the block before this one
++                    const asked = parseValue(properties[prop.name], prop);
++                    if (asked !== -1)
++                        value = asked;
+                 }
+                 data += offset * value;
+                 offset *= prop.num_values;
