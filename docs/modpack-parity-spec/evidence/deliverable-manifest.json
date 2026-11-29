@@ -166,8 +166,8 @@
     },
     {
       "path": "jobs/20261128-forgemultipart-static/captures/capture.json",
-      "bytes": 5809,
-      "sha256": "940abd387aee7501ccd8e7238aada626425231e4f7f2a173714d7d1aaea1931d"
+      "bytes": 5987,
+      "sha256": "cd8b2ea83508ce0d308b287659e59041d96adb84f0fb718f45da138e0d1d56d5"
     },
     {
       "path": "jobs/20261128-forgemultipart-static/handoff.md",
@@ -266,8 +266,8 @@
     },
     {
       "path": "reference-capture/create/README.md",
-      "bytes": 5627,
-      "sha256": "e2a5b8d253ae8ffefd96282b837a597a26bfc915df844e2a74d1946706896023"
+      "bytes": 5772,
+      "sha256": "96303fdebaa67bec847015309a046f5b47207dece839fbccbe42740329636738"
     },
     {
       "path": "reference-capture/create/registry-ids.jsonl",
@@ -278,11 +278,6 @@
       "path": "reference-capture/create/registry-metadata.json",
       "bytes": 1844,
       "sha256": "6ea2cb3f644e599990b49a3e3d085c8b4d13a2453f7949fd05f2252d8b17ddc9"
-    },
-    {
-      "path": "reference-capture/create/survival-spawn.png",
-      "bytes": 219360,
-      "sha256": "cfb816128fc4443ccd146c889200de25d26978592e2aa63edc50e29156af2d37"
     },
     {
       "path": "reference-capture/create/world.json",
@@ -356,8 +351,8 @@
     },
     {
       "path": "reference-capture/verify_handoff.py",
-      "bytes": 3990,
-      "sha256": "947a2a5aff2013010c45f1dfbcaebcca6d57cb85090da4eedf0ca014e1e3551b"
+      "bytes": 4073,
+      "sha256": "dc2baa7d525721810eeda13d9c84590a588cbea00bdf09cd4283d7cf71e02235"
     },
     {
       "path": "reference-capture/voltz/capture.py",
@@ -421,8 +416,8 @@
     },
     {
       "path": "REFERENCE_CAPTURE_HANDOFF.md",
-      "bytes": 11926,
-      "sha256": "420db3a59a23c955e497e57eaa97b1b1703d14e85a48dd43239414f603237524"
+      "bytes": 11965,
+      "sha256": "827b468ae9cd3d74a328ccfb5e563b9239a160bf515725404e0324f632012dcc"
     },
     {
       "path": "REFERENCE_CATALOG.md",

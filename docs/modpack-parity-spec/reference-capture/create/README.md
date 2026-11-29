@@ -11,7 +11,7 @@ After spawning, the client took the in-game F2 screenshot and saved via **Save a
 | [world.json](world.json) | SHA-256 of the closed level.dat, seed, settings, spawn, selected player fields, 97 loaded mod/version pairs, 100 enabled datapacks in saved order, and 14 Forge registry counts |
 | [registry-ids.jsonl](registry-ids.jsonl) | All 21,199 name / numeric ID pairs serialized by Forge in the baseline world's registry snapshots, including 8,299 blocks and 9,966 items |
 | [registry-metadata.json](registry-metadata.json) | Remaining Forge snapshot fields such as aliases, overrides and blocked IDs |
-| [survival-spawn.png](survival-spawn.png) | In-game F2 capture at spawn with starter book, minimap, hunger and health |
+| [survival-spawn.png](survival-spawn.png) | In-game F2 capture at spawn with starter book, minimap, hunger and health. Local only (gitignored, not packaged) because it renders mod assets. SHA-256 `cfb816128fc4443ccd146c889200de25d26978592e2aa63edc50e29156af2d37` |
 | [diagnostic-recipe-book.txt](diagnostic-recipe-book.txt) | 10,134 recipe IDs in the diagnostic copy's saved player recipe book after the command below |
 
 The level snapshot covers the 14 registries Forge actually persisted. Worldgen objects, runtime-only registries, creative tabs, recipe serializers and item behavior require additional evidence. The screenshot and spawn establish a new-world checkpoint. They do not establish machinery progression.

@@ -25,6 +25,8 @@ src/react/npmReactComponents.ts
 .modpack-work/
 # Viewer captures render mod art with unresolved rights; capture.json (hashes + settings) is committed instead.
 docs/modpack-parity-spec/jobs/*/captures/*.png
+# In-game reference screenshots are renders too; keep them locally beside their notes.
+docs/modpack-parity-spec/reference-capture/**/*.png
 .env*.local
 .tmp/
 .worktrees/

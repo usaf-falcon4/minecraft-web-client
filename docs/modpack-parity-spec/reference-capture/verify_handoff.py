@@ -28,18 +28,20 @@ def check(condition, message):
         raise ValueError(message)
 
 
-def is_capture_png(path):
-    """Job captures render mod assets. They stay gitignored and outside the package."""
+def is_local_render(path):
+    """Job captures and reference screenshots render mod assets: gitignored, never packaged."""
     parts = path.relative_to(DOCS).parts
-    return (len(parts) == 5 and parts[:2] == (RESEARCH.name, "jobs")
-            and parts[3] == "captures" and path.suffix == ".png")
+    if path.suffix != ".png" or parts[0] != RESEARCH.name:
+        return False
+    return (parts[1] == "reference-capture"
+            or len(parts) == 5 and parts[1] == "jobs" and parts[3] == "captures")
 
 
 def verify_package(archive):
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     expected = {f.resolve() for folder in [RESEARCH, DOCS / "superpowers"]
                 for f in folder.rglob("*")
-                if f.is_file() and "__pycache__" not in f.parts and not is_capture_png(f)}
+                if f.is_file() and "__pycache__" not in f.parts and not is_local_render(f)}
     seen = {MANIFEST.resolve()}
     for row in manifest["files"]:
         path = (RESEARCH / row["path"]).resolve()
