@@ -3,12 +3,15 @@
 //  - `gendata-ext.zip` next to the app (regular builds only, downloaded at build time, see rsbuild.config.ts; never part of single file builds),
 //  - an optional pack the player loads themselves (a worldgen datapack .jar / .zip). It is stored in IndexedDB on this device and layered on top of vanilla;
 //    it is never part of the app bundle (third-party datapacks usually do not allow redistribution).
+// A saved world keeps the layers it was first generated with (worldLayers.ts); the choices here apply to worlds without them.
 // The noise generator adapter (flying-squid `worldGenerations/noise.ts`) reads `globalThis.__MC_WORLDGEN_DATAPACK_URL`: a function returning the pack URLs (lowest priority first).
 // The vanilla zip is emitted as a file (regular build) or inlined as a data: url (single file build), see the .zip rule in rsbuildSharedConfig.ts.
+import fs from 'fs'
 import { proxy } from 'valtio'
 import { filterDatapack } from 'minecraft-worldgen/dist/data/pack'
 // `generated/mc-worldgen-data.zip`, or `mc-worldgen-data-slim-structures.zip` (essential structures only) in the slim build (see the alias in rsbuildSharedConfig.ts)
 import bundledUrl from 'worldgen-bundled-pack.zip'
+import { createLayerSession, type CurrentLayers, type LayerFs, type LayerWorld, type Overlay } from './worldLayers'
 
 export const worldgenPackState = proxy({
   /** `gendata-ext.zip` was found next to the app and is layered on top of vanilla for every new world */
@@ -36,11 +39,13 @@ const idb = async <T>(run: (store: IDBObjectStore) => IDBRequest<T>, mode: IDBTr
 })
 
 interface StoredPack { name: string, files: number, data: Blob }
-let extraUrl: string | undefined
+let extraPack: StoredPack | undefined
+/** the stored pack could not be read, so there may be one */
+let extraUnchecked = false
 
 const setExtra = (pack: StoredPack | undefined) => {
-  if (extraUrl) URL.revokeObjectURL(extraUrl)
-  extraUrl = pack ? URL.createObjectURL(pack.data) : undefined
+  extraPack = pack
+  extraUnchecked = false
   worldgenPackState.status = pack ? 'loaded' : 'none'
   worldgenPackState.name = pack?.name ?? ''
   worldgenPackState.files = pack?.files ?? 0
@@ -48,6 +53,8 @@ const setExtra = (pack: StoredPack | undefined) => {
 }
 
 let builtinExtUrl: string | undefined
+/** neither found nor clearly absent: offline, or the server failed */
+let builtinExtUnchecked = false
 const detectBuiltinExt = async () => {
   if (process.env.SINGLE_FILE_BUILD === 'true') return
   try {
@@ -57,8 +64,12 @@ const detectBuiltinExt = async () => {
     if (res.ok && !(res.headers.get('content-type') ?? '').includes('text/html')) {
       builtinExtUrl = url
       worldgenPackState.builtinExt = true
+    } else if (!res.ok && res.status !== 404) {
+      builtinExtUnchecked = true
     }
-  } catch {}
+  } catch {
+    builtinExtUnchecked = true
+  }
 }
 
 const ready = (async () => {
@@ -68,13 +79,65 @@ const ready = (async () => {
   } catch (err) {
     console.warn('worldgen datapack storage unavailable', err)
     setExtra(undefined)
+    extraUnchecked = true
   }
 })()
 
-/** URLs of the datapack zips, lowest priority first; awaits the stored pack so a world started right after page load still sees it */
-;(globalThis as any).__MC_WORLDGEN_DATAPACK_URL = async () => {
+const fetchPack = async (url: string) => {
+  const res = await fetch(url)
+  if (!res.ok) throw new Error(`worldgen datapack fetch failed ${res.status}: ${url.slice(0, 120)}`)
+  return new Uint8Array(await res.arrayBuffer())
+}
+
+const currentLayers = async (): Promise<CurrentLayers> => {
   await ready
-  return [bundledUrl, ...(builtinExtUrl ? [builtinExtUrl] : []), ...(extraUrl ? [extraUrl] : [])]
+  const overlays: Overlay[] = []
+  if (builtinExtUrl) overlays.push({ role: 'extension', data: await fetchPack(builtinExtUrl) })
+  if (extraPack) overlays.push({ role: 'extra', data: new Uint8Array(await extraPack.data.arrayBuffer()) })
+  return { overlays, uncertain: builtinExtUnchecked || extraUnchecked }
+}
+
+const worldFs: LayerFs = {
+  readFile: async file => fs.promises.readFile(file) as any,
+  writeFile: async (file, data) => fs.promises.writeFile(file, Buffer.from(data) as any),
+  mkdir: async dir => fs.promises.mkdir(dir),
+  rename: async (from, to) => fs.promises.rename(from, to),
+  readdir: async dir => fs.promises.readdir(dir) as any,
+  stat: async file => fs.promises.stat(file) as any
+}
+
+let sessionUrls: (() => Promise<string[]>) | undefined
+let issuedUrls: string[] = []
+
+/** Called before a local server starts: from here on the generator gets the layers of this world. */
+export const startWorldgenSession = (world: LayerWorld) => {
+  for (const url of issuedUrls) URL.revokeObjectURL(url)
+  issuedUrls = []
+  const layers = createLayerSession(world, {
+    fs: worldFs,
+    variant: process.env.SLIM_BUILD === 'true' ? 'slim' : 'full',
+    bundled: async () => fetchPack(bundledUrl),
+    current: currentLayers,
+    notify (message, isError) { globalThis.showNotification?.(message, '', isError) }
+  })
+  let urls: Promise<string[]> | undefined
+  sessionUrls = async () => {
+    urls ??= layers().then(list => {
+      issuedUrls = list.map(data => URL.createObjectURL(new Blob([data], { type: 'application/zip' })))
+      return issuedUrls
+    })
+    return urls
+  }
+}
+
+/**
+ * URLs of the datapack zips, lowest priority first. Without a server session (the perf page) these are the device's current packs,
+ * read after the stored pack is loaded.
+ */
+;(globalThis as any).__MC_WORLDGEN_DATAPACK_URL = async () => {
+  if (sessionUrls) return sessionUrls()
+  const { overlays } = await currentLayers()
+  return [bundledUrl, ...overlays.map(overlay => URL.createObjectURL(new Blob([overlay.data], { type: 'application/zip' })))]
 }
 
 /** reads a datapack (.jar / .zip) chosen by the player, keeps only what the generator reads and stores it on this device */

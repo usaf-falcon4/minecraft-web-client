@@ -1,6 +1,7 @@
 // Adds OpenCraft's own world generator and game rules to the single-player server.
 // The server library keeps its generators and plugins in plain lists, so they can be added before a server starts.
 import { Vec3 } from 'vec3'
+import { WORLD_LAYERS_DIR } from '../worldgen/worldLayers'
 import { lifePlugin, quietFallPlugin } from './life/plugin'
 import { OPENCRAFT_GENERATOR, openCraftGeneration, type OpenCraftGenerator } from './worldgen'
 import { CLASSIC_GENERATOR, classicGeneration, keepsClassicTerrain } from './worldgen/classic'
@@ -9,6 +10,7 @@ import { legacySeed } from './worldgen/noise'
 const generations = require('flying-squid/dist/lib/generations') as Record<string, (options: any) => OpenCraftGenerator>
 const { builtinPlugins } = require('flying-squid/dist/lib/modules') as { builtinPlugins: Record<string, unknown> }
 const levelDat = require('flying-squid/dist/levelDat') as { numberToLongArray: (value: number | bigint) => number[] }
+const { usedServerPathsV1 } = require('flying-squid/dist/lib/modules/world') as { usedServerPathsV1: string[] }
 
 /** The OpenCraft world behind a running server, when its overworld was made by the OpenCraft generator. */
 export const openCraftWorldOf = (serv: any) => (serv.overworldOriginalGenerator as OpenCraftGenerator | undefined)?.openCraft
@@ -63,7 +65,13 @@ const writeSignedLongs = () => {
   }
 }
 
+/** Saving a copy of a world takes only the paths listed here, and a noise world needs its datapacks to stay the same. */
+const copyWorldDatapacks = () => {
+  if (!usedServerPathsV1.includes(WORLD_LAYERS_DIR)) usedServerPathsV1.push(WORLD_LAYERS_DIR)
+}
+
 export const registerOpenCraft = () => {
+  copyWorldDatapacks()
   writeSignedLongs()
   keepOldNether()
   generations[CLASSIC_GENERATOR] ??= classicGeneration

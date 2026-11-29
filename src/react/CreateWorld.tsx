@@ -86,6 +86,7 @@ const DatapackField = () => {
         </Button>
         {status === 'loaded' && <Button onClick={() => { void removeExtraDatapack() }}>Remove</Button>}
       </div>
+      <div className='muted' style={{ fontSize: 8, textAlign: 'center' }}>Applies to new worlds. A saved world keeps the datapacks it was made with.</div>
       {error && <div style={{ fontSize: 8, color: '#ff8a8a', maxWidth: 300, textAlign: 'center' }}>{error}</div>}
     </div>
   )
