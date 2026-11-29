@@ -1,11 +1,15 @@
 ---
 name: modpack-inspect-extract
-description: Choose a bounded batch of static assets from a pinned Java modpack JAR, create a modpipe job that freezes the scope, and extract it with hash verification. Use when starting a modpack porting job, picking which textures/models/blockstates/lang to port next, or when inspect reports drift between a JAR and the evidence ledger.
+description: Choose a bounded batch of static assets from a pinned Java modpack JAR, create a modpipe job that freezes the scope, and extract it with hash verification. Use when starting a modpack porting job, finding vanilla or modded source assets in a Java JAR, picking which textures/models/blockstates/lang to port next, or when inspect reports drift between a JAR and the evidence ledger.
 ---
 
 # Inspect and extract a modpack batch
 
 All bytes move through `pnpm modpipe`. You choose scope and read results; you never copy files from a JAR yourself. Source installs are read-only.
+
+## Source inventory by subject
+
+For a read-only search of a vanilla client or other local JAR, run `pnpm modpipe source-inventory --jar "<path-to-jar>" --subject wolf`. It prints candidate entry paths, entry hashes and the archive hash as JSON; it extracts nothing. The subject is a simple case-insensitive name (letters, digits, `_`, `-`). Filename matches are not a complete dependency list: shared and obfuscated files, Java-generated geometry and animation, states and events remain unknown. Never infer parity from this inventory. For pinned modpack assets, continue through the frozen, hash-verified job workflow below; do not manually extract files.
 
 ## 1. Find a container
 
