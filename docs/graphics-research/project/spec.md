@@ -1,3 +1,5 @@
+> **Current navigation:** This document contains historical status and baseline statements. See the [project README](README.md) for current workflow, success gates and reevaluation rules; verify claims against current code and evidence.
+
 # Switchable enhanced graphics: project specification
 
 Status: **proposed production design; authorized isolated demonstration work is in progress**.

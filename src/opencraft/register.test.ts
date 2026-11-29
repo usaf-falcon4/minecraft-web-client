@@ -99,6 +99,20 @@ describe('worlds on the server library', () => {
     expect(again.seed).toBe(BigInt(seed))
   }, 60_000)
 
+  it('reopens a new noise world as noise, also with a seed that looks like an older save', async () => {
+    const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'opencraft-world-'))
+    cleanUp.push(() => fs.rmSync(folder, { recursive: true, force: true }))
+    // An empty low word is how older saves stored their seed.
+    const seed = String(7n << 32n)
+    const first = await open('1.18.2', 'noise', folder, seed)
+    await first.writeLevelDat()
+    await first.quit()
+    cleanUp.pop()
+    const again = await open('1.18.2', 'opencraft', folder)
+    expect(again.overworld.generatorName).toBe('noise')
+    expect(again.seed).toBe(BigInt(seed))
+  }, 60_000)
+
   it('gives the Nether of an older world the number its seed was', async () => {
     registerOpenCraft()
     const chunk = async (seed: unknown) => chunkOf(generations.nether({ version: '1.16.5', seed, worldHeight: 256, minY: 0 }))

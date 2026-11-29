@@ -8,6 +8,7 @@ import { getProxyDetails } from '../microsoftAuthflow'
 import { downloadAutoCapturedPackets, getLastAutoCapturedPackets } from '../mineflayer/plugins/packetsRecording'
 import { appQueryParams } from '../appParams'
 import { lastConnectOptions } from '../appStatus'
+import { isLeavingWorld } from '../flyingSquidUtils'
 import { loadingProgressState } from '../loadingProgress'
 import { useLoadingStall } from './useLoadingStall'
 import AppStatus from './AppStatus'
@@ -125,7 +126,7 @@ const AppStatusProviderBase = () => {
       if ('input textarea select'.split(' ').includes((e.target as HTMLElement).tagName?.toLowerCase() ?? '')) return
       if (activeModalStack.at(-1)?.reactType !== 'app-status') return
       // todo do only if reconnect is possible
-      if (e.code !== 'KeyR' || !lastConnectOptions.value) return
+      if (e.code !== 'KeyR' || !lastConnectOptions.value || isLeavingWorld()) return
       quickDevReconnect()
     }, {
       signal: controller.signal

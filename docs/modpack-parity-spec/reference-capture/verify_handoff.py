@@ -37,22 +37,27 @@ def is_local_render(path):
             or len(parts) == 5 and parts[1] == "jobs" and parts[3] == "captures")
 
 
+def is_package_file(path):
+    return path.is_file() and "__pycache__" not in path.parts
+
+
 def verify_package(archive):
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    expected = {f.resolve() for folder in [RESEARCH, DOCS / "superpowers"]
-                for f in folder.rglob("*")
-                if f.is_file() and "__pycache__" not in f.parts and not is_local_render(f)}
+    # Every research file must be listed. Other work shares docs/superpowers, so only the
+    # documents the manifest lists from that folder belong to the package.
+    required = {f.resolve() for f in RESEARCH.rglob("*") if is_package_file(f) and not is_local_render(f)}
     seen = {MANIFEST.resolve()}
     for row in manifest["files"]:
         path = (RESEARCH / row["path"]).resolve()
-        check(path in expected and path not in seen, f"Unexpected, duplicate or missing path {row['path']}")
+        listable = path in required or path.is_relative_to(DOCS / "superpowers") and is_package_file(path)
+        check(listable and path not in seen, f"Unexpected, duplicate or missing path {row['path']}")
         seen.add(path)
         check(path.stat().st_size == row["bytes"] and fingerprint(path) == row["sha256"],
               f"Changed file {row['path']}")
-    check(seen == expected, f"Unlisted files {expected - seen}")
+    check(required <= seen, f"Unlisted files {required - seen}")
     if archive:
         with ZipFile(archive) as bundle:
-            names = {f.relative_to(DOCS).as_posix() for f in expected}
+            names = {f.relative_to(DOCS).as_posix() for f in seen}
             check(len(bundle.namelist()) == len(names) and set(bundle.namelist()) == names,
                   "ZIP file list differs from the handoff")
             for name in names:

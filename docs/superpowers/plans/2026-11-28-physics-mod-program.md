@@ -1,3 +1,8 @@
+<!-- project-order:start -->
+> **PROJECT HANDOFF — P4 — Physics effects and environment**
+> Read [PROJECT-ORDER](../PROJECT-ORDER.md) first: prioritize playable P1/P2/P3 progress, use at most two independent project branches, and preserve this document's prerequisites. This is navigation, not implementation authorization.
+<!-- project-order:end -->
+
 # Physics Mod parity program
 
 **Status:** research-stage program, not an implementation-ready plan or an approved design. [Research and feature ledger](../specs/2026-11-28-physics-mod-research.md). No dependency has been approved or selected. No tests or benchmarks have been run. Each phase produces evidence before its successor; the complete ledger, not a first slice, defines release.
@@ -65,3 +70,9 @@ Trace existing player physics (`mineflayer/lib/plugins/physics.js`), separate Op
 ### P4-A Evidence and delivery
 
 Maintain a case-level trace from PM ID to reference build, observed behavior, source evidence, owner, fixture, test result, device/backend and unresolved status. For every accepted case retain logs, deterministic or repeated measurement where appropriate and visual motion evidence. Verify both ordinary remote servers (cosmetic-only behavior unless negotiated) and an explicitly supported authoritative multiplayer mode. Perform the project-wide changed-scope checks and independent review after implementation is actually authorized. The design, thresholds, exact engine and full denominator remain unapproved and cannot be represented as finished implementation.
+
+
+<!-- project-order:continue -->
+> **CONTINUE — P4 — Physics effects and environment**
+> Return to [PROJECT-ORDER](../PROJECT-ORDER.md#continue-from-here). Record converted/registered/accepted-in-game counts and evidence; take the next dependency-ready task or independent batch. After complete project acceptance, perform its serialized minor-version checkpoint, then continue to the next ready project. Do not push or treat this handoff as permission to implement.
+<!-- project-order:continue-end -->

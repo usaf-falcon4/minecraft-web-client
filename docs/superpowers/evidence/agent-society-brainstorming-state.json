@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-28",
+  "phase": "detailed-plans-delivered-planning-only",
+  "skill": "superpowers:brainstorming → writing-plans",
+  "design": "docs/superpowers/specs/2026-11-28-agent-society-design.md",
+  "programPlan": "docs/superpowers/plans/2026-11-28-agent-society-program.md",
+  "designApproval": true,
+  "designApprovalSource": "User authorized completion without further interactive gates after locked brainstorming answers; architecture and components sections explicitly approved yes.",
+  "detailedWritingPlanStarted": true,
+  "implementationStarted": false,
+  "implementationAuthorized": false,
+  "classification": "architectural",
+  "chosenApproach": "society-and-seats-on-node-host",
+  "confirmedRequirements": [
+    {
+      "id": "U1",
+      "requirement": "Peer-first; spectator/director later.",
+      "source": "User: C"
+    },
+    {
+      "id": "U2",
+      "requirement": "While the server process runs, agents stay connected and everyone keeps playing.",
+      "source": "User: as long as the server is running they can stay connected and everyone can keep playing."
+    },
+    {
+      "id": "U3",
+      "requirement": "Dedicated host process; web client joins as human.",
+      "source": "User: A"
+    },
+    {
+      "id": "U4",
+      "requirement": "External minds only via MCP/CLI; no built-in Andy loop in M1.",
+      "source": "User: B"
+    },
+    {
+      "id": "U5",
+      "requirement": "M1 ~3-agent crew then M2 village ~8-12 staged.",
+      "source": "User: A"
+    },
+    {
+      "id": "U6",
+      "requirement": "M1 acceptance you+~3 agents; multi-human-capable citizen model.",
+      "source": "User: A"
+    },
+    {
+      "id": "U7",
+      "requirement": "M1 durable friendship + group + shared plan + basic claims.",
+      "source": "User: A"
+    },
+    {
+      "id": "U8",
+      "requirement": "Node host from flying-squid/local-server lineage.",
+      "source": "User: B"
+    },
+    {
+      "id": "U9",
+      "requirement": "Approach 1: society + seats on Node host.",
+      "source": "User: A"
+    },
+    {
+      "id": "U10",
+      "requirement": "Strict 100% confidence and parity; no soft passes.",
+      "source": "User: assume yes; success and goal criteria strict 100% confidence and parity."
+    }
+  ],
+  "builderCalls": [
+    "Society persistence: canonical JSON beside world folder with atomic replace.",
+    "Package layout: packages/agent-play + scripts/agent-host; MCP and CLI adapters share skill schema.",
+    "Default MCP/CLI bind localhost-only for M1.",
+    "New MCP SDK dependency requires separate vetting before install."
+  ],
+  "resumeInstruction": "Planning delivered. Implementation not authorized. Next authorized step after user review: execute subsystem plans under project-workflow worktrees, or revise docs from Codex review findings."
+}

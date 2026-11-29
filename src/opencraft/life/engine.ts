@@ -688,7 +688,8 @@ export class Life {
     }
     mob.age++
     // A spawner block marks its creatures just after they appear. They come and go like wild ones, so they do not pile up.
-    if (!mob.keep || (mob.entity.spawnerKey && !mob.follow)) {
+    // One that joined the Guard, such as a tamed wolf, stays.
+    if (!mob.keep || (mob.entity.spawnerKey && mob.team !== 'ally')) {
       if (nearest > DESPAWN_RANGE * DESPAWN_RANGE || (mob.team === 'monster' && nearest > 48 * 48 && mob.age > 20 * 90 && this.random() < 0.002)) {
         this.remove(mob)
         return

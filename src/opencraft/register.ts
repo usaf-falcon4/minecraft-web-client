@@ -13,12 +13,27 @@ const levelDat = require('flying-squid/dist/levelDat') as { numberToLongArray: (
 /** The OpenCraft world behind a running server, when its overworld was made by the OpenCraft generator. */
 export const openCraftWorldOf = (serv: any) => (serv.overworldOriginalGenerator as OpenCraftGenerator | undefined)?.openCraft
 
+/**
+ * The library saves a noise world as `default`, the name older Classic worlds have, so one whose seed looks like theirs
+ * (its low 32 bits empty) would reopen as Classic. A new one is saved as `noise`.
+ */
+const saveAsNoise = (serv: any) => {
+  const write = serv.writeLevelDat
+  serv.writeLevelDat = async () => {
+    // set here, not earlier: the library takes a world without level data for a new one and writes its level.dat at once
+    serv.levelData = { ...serv.levelData, generatorName: 'noise' }
+    return write()
+  }
+}
+
 const worldPlugin = {
   server (serv: any, options: any) {
     // Sent after the saved level has been read and before the generator is picked by `options.generation.name`.
     serv.once('seed', (seed: unknown) => {
       const { generation } = options
-      if (generation && keepsClassicTerrain(serv.levelData?.generatorName, seed, generation.name)) generation.name = CLASSIC_GENERATOR
+      if (!generation) return
+      if (keepsClassicTerrain(serv.levelData?.generatorName, seed, generation.name)) generation.name = CLASSIC_GENERATOR
+      else if (generation.name === 'noise' && !serv.levelData) saveAsNoise(serv)
     })
     serv.once('pluginsReady', () => {
       const world = openCraftWorldOf(serv)

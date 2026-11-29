@@ -5,6 +5,8 @@ description: Use when changing code or project tooling in this repository, or pr
 
 # Project workflow
 
+For multi-task project setup/resume, use `prepare-new-workbench` and read `docs/superpowers/WORKBENCH-WORKFLOW.md`. The harness delegates one project to its orchestrator; short-lived workers own dedicated tasks and receive focused independent change review before milestone integration. Durable state and file leases belong to the orchestrator. Setup does not authorize implementation.
+
 ## Worktrees and branches
 
 **Non-negotiable: every worktree lives inside the primary project folder's `.worktrees/` directory. Never use a global, sibling or temporary directory, even if a tool defaults there. Never develop or commit directly on `main`.**
@@ -12,6 +14,10 @@ description: Use when changing code or project tooling in this repository, or pr
 Before editing, confirm the primary repository root, worktree, branch and existing changes. Reuse a suitable project-local worktree and ensure `.worktrees/` is ignored. Use tooling that honors this path. If the host prevents compliant placement, report the blocker; urgency never permits another location or editing `main`.
 
 Create `codex/feature/<feature>` from `main` in `<project>/.worktrees/<feature>/`. Each task uses `codex/task/<feature>-<task>` in `<project>/.worktrees/<feature>-<task>/`, based on the feature branch. Attach a branch before editing a detached checkout. Assign parallel file ownership; serialize shared-contract edits.
+
+For projects with multiple milestones, create `codex/milestone/<project>-<milestone>` from the feature/project branch and `codex/task/<project>-<milestone>-<task>` from that milestone, using compliant project-local worktrees. The preceding single-feature convention is the explicit single-milestone case. Independently accepted milestones integrate into the project branch; tasks never bypass that gate.
+
+Before final project/main integration, follow the linked workflow's project review + independent Codex review, reconciliation, critique, adversarial pass and final exact-head agreement. A provisional review does not waive later findings; changed code invalidates affected sign-offs. Record all actual reviewer identities and evidence, not fabricated signatures. At most two independent projects may run concurrently; one integrator serializes shared contracts and release versions.
 
 Hierarchy: **project → milestone (collection of tasks) → task**. Integrate finished tasks into the milestone/feature branch with light verify only. **Do not** merge a milestone into the project until the `milestone-bouncer` agent/skill completes one adversarial/multi review, fixes are in, changed-file lint/format is clean, confidence-expanded tests pass, and consensus sign-off is `accept`. That gate runs once per milestone merge — not after every task. Prefer a fresh context / other host (Codex or Claude) for the bouncer when available; optional slash `/review-bugbot` and `/review-security` feed the sign-off but do not replace it.
 

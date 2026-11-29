@@ -1,3 +1,8 @@
+<!-- project-order:start -->
+> **PROJECT HANDOFF — P4 — Physics effects and environment**
+> Read [PROJECT-ORDER](../PROJECT-ORDER.md) first: prioritize playable P1/P2/P3 progress, use at most two independent project branches, and preserve this document's prerequisites. This is navigation, not implementation authorization.
+<!-- project-order:end -->
+
 # Physics Mod: research and parity discovery
 
 Status: research in progress; no implementation or parity claims. Baseline client commit `f9ebc03a82d7f2ae5e2487fc5499f550b83b2340`. Research date: 2026-11-28. This is a separate project from Eureka. Offline local play is the first priority; multiplayer remains required. Full parity includes publicly documented Pro features. The requested scope is not satisfied by a partial demonstration.
@@ -135,3 +140,9 @@ Prepare a candidate matrix with exact package version/hash, feature availability
 ## Definition of evidence and release gate
 
 For every PM ID, expand rows into reference build × feature variant × trigger × configuration × supported content × runtime mode × browser/renderer cases. Mark each `unobserved`, `specified`, `implemented`, `verified`, `failed` or `blocked` with links to independent evidence and a responsible task; do not turn unknown into excluded. Check implementation against source reference rather than only self-generated expected behavior. Visual fidelity combines image/recorded motion comparison with semantic assertions (correct material, contact and lifetime), with random-seed handling and tolerances established from reference variation. Audio, settings, persistence, multiplayer convergence, offline startup, safety of disable/re-enable, performance and cleanup are separate dimensions; a successful screenshot cannot pass them. Progress percentages are meaningless until denominators are sealed. Release requires every applicable case verified; additions or better-than-reference features need separately named acceptance criteria.
+
+
+<!-- project-order:continue -->
+> **CONTINUE — P4 — Physics effects and environment**
+> Return to [PROJECT-ORDER](../PROJECT-ORDER.md#continue-from-here). Record converted/registered/accepted-in-game counts and evidence; take the next dependency-ready task or independent batch. After complete project acceptance, perform its serialized minor-version checkpoint, then continue to the next ready project. Do not push or treat this handoff as permission to implement.
+<!-- project-order:continue-end -->

@@ -28,5 +28,5 @@ export const classicGeneration = (options: any): Generator => diamondSquare({ ..
  */
 export const keepsClassicTerrain = (savedName: unknown, seed: unknown, chosen: string) => {
   if (typeof savedName !== 'string' || savedName === 'noise' || savedName === 'empty') return false
-  return chosen === 'empty' || (chosen === 'noise' && (seed === 0n || legacySeed(seed) !== undefined))
+  return chosen === 'empty' || (chosen === 'noise' && legacySeed(seed) !== undefined)
 }

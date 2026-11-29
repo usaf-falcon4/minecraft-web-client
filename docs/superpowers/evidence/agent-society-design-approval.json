@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-28",
+  "design": "docs/superpowers/specs/2026-11-28-agent-society-design.md",
+  "approved": true,
+  "approvalMode": "user-authorized-completion-without-further-gates",
+  "explicitSectionApprovals": {
+    "architecture": true,
+    "components": true,
+    "assumeSubsequentSections": true,
+    "strictParityCriteria": true
+  },
+  "implementationAuthorized": false,
+  "notes": "User said go ahead and complete Superpowers spec/plan/refs with Codex review using locked brainstorming answers."
+}

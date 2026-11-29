@@ -1,6 +1,9 @@
 import * as crypto from 'crypto'
 import UUID from 'uuid-1345'
+import { setLoadingScreenStatus } from './appStatus'
 import { fsState } from './loadSave'
+import { showNotification } from './react/NotificationProvider'
+import { storePendingWrites } from './storageWrites'
 
 
 // https://github.com/PrismarineJS/node-minecraft-protocol/blob/cf1f67117d586b5e6e21f0d9602da12e9fcf46b6/src/server/login.js#L170
@@ -32,11 +35,19 @@ const writeServerToStorage = async (autoSave: boolean) => {
   if (!server) return
   console.time('save server')
   try {
-    const worlds = [(server as any).overworld] as Array<import('prismarine-world').world.World>
+    // every dimension and extra world, not only the overworld
+    const { overworld, worlds = { overworld }, savePortals, saveAllPlayerDataToDisk } = server as any
     // level.dat goes first and alone. The player save reads level.dat back and rewrites it, so running
     // both at once failed on a new world (no file yet) and could leave either version on top.
     await server.writeLevelDat()
-    await Promise.all([savePlayers(autoSave), ...worlds.map(async world => world.saveNow())])
+    await Promise.all([
+      savePlayers(autoSave),
+      ...Object.values<import('prismarine-world').world.World>(worlds).map(async world => world.saveNow()),
+      savePortals?.(),
+      saveAllPlayerDataToDisk?.()
+    ])
+    // region files are open files: the save is complete once they are in storage
+    await storePendingWrites()
   } finally {
     console.timeEnd('save server')
   }
@@ -66,9 +77,24 @@ export const saveServerInBackground = () => {
     console.warn('World save failed', err)
   })
 }
+let leaving = false
+/** True while the world is saved before leaving it. */
+export const isLeavingWorld = () => leaving
+
 export const disconnect = async () => {
   if (localServer) {
-    await saveServer()
+    leaving = true
+    // Saving takes many small steps. The game does not draw behind a loading screen, so the steps do not wait for frames
+    // (about 10 s instead of well under 1 s on a device that renders slowly).
+    setLoadingScreenStatus('Saving world')
+    try {
+      await saveServer()
+    } catch (err) {
+      leaving = false
+      setLoadingScreenStatus(undefined)
+      showNotification('Could not save the world', err.message, true)
+      throw err
+    }
     void localServer.quit() // todo investigate we should await
   }
   window.history.replaceState({}, '', `${window.location.pathname}`) // remove qs

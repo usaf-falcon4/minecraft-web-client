@@ -1,3 +1,8 @@
+<!-- project-order:start -->
+> **PROJECT HANDOFF — P1/P2 — Shared foundations and content support**
+> Read [PROJECT-ORDER](../PROJECT-ORDER.md) first: prioritize playable P1/P2/P3 progress, use at most two independent project branches, and preserve this document's prerequisites. This is navigation, not implementation authorization.
+<!-- project-order:end -->
+
 # Shared contracts and task conventions
 
 These are planning decisions for the [program](2026-11-28-modpack-extension-program.md), derived from the [accepted design](../specs/2026-11-28-offline-modpack-extension-design.md). The named files and APIs do not exist yet. Their purpose is to let implementers agree on boundaries before writing code. Freeze ABI v1 only after the first slice/capability gates; an incompatible change requires updating every consumer and its tests.
@@ -131,3 +136,9 @@ Tests for stateful tasks inject write failure, duplicate action, stale revision 
 - `verified`: future execution produced accepted evidence for every relevant requirement; no task in these plans has this status today.
 
 The dependency index gives hard prerequisites. A prototype may run earlier using isolated interfaces, but its integration task cannot pass until prerequisites are verified. Time spent, agent completion and static inventory counts do not change readiness.
+
+
+<!-- project-order:continue -->
+> **CONTINUE — P1/P2 — Shared foundations and content support**
+> Return to [PROJECT-ORDER](../PROJECT-ORDER.md#continue-from-here). Record converted/registered/accepted-in-game counts and evidence; take the next dependency-ready task or independent batch. After complete project acceptance, perform its serialized minor-version checkpoint, then continue to the next ready project. Do not push or treat this handoff as permission to implement.
+<!-- project-order:continue-end -->

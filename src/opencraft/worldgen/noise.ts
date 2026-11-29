@@ -30,12 +30,11 @@ export const legacySeed = (seed: unknown) => {
 
 /** Turns a text or number seed into a 32-bit number. */
 export const toSeedNumber = (seed: unknown) => {
-  // Older saves come back as `n << 32`, or as 0. Any other bigint is hashed as text below: worlds made since the
-  // server library switched to bigints were built that way.
-  if (typeof seed === 'bigint') {
-    const old = seed === 0n ? 0 : legacySeed(seed)
-    if (old !== undefined) return old
-  }
+  // Older saves come back as `n << 32`. Any other bigint, 0 included, is hashed as text below: worlds made since
+  // the server library switched to bigints were built that way. (An older save that drew exactly 0, about one in
+  // two billion, cannot be told apart from a typed 0.)
+  const old = legacySeed(seed)
+  if (old !== undefined) return old
   if (typeof seed === 'number' && Number.isFinite(seed)) return int32(Math.trunc(seed))
   let h = 0x81_1C_9D_C5
   for (const char of String(seed)) h = Math.imul(h ^ (char.codePointAt(0) ?? 0), 0x01_00_01_93)

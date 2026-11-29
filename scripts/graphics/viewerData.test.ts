@@ -44,6 +44,19 @@ describe('actual default-state models', () => {
     expect(potion.spriteTints?.[0]).toBe((-13083194) & 0xff_ff_ff)
   })
 
+  it('never rate-limits the entity textures the game itself loads, and passes on the ones it lacks', async () => {
+    const middleware = graphicsViewerMiddleware()
+    const request = async (url: string) => new Promise<number | 'next'>(resolve => {
+      const response = { statusCode: 0, setHeader () {}, end () { resolve(response.statusCode) } }
+      middleware({ url, method: 'GET' } as any, response as any, () => resolve('next'))
+    })
+
+    const burst = await Promise.all(Array.from({ length: 24 }, async () => request('/textures/entity/creeper/creeper.png')))
+    expect(burst).toEqual(Array.from({ length: 24 }, () => 200))
+    expect(await request('/textures/entity/not_a_creature.png')).toBe('next')
+    expect(await request('/textures/entity/..%2F..%2Fpackage.png')).toBe(422)
+  })
+
   it('ignores unrelated requests and refuses non-GET graphics requests', async () => {
     const middleware = graphicsViewerMiddleware()
     let next = false

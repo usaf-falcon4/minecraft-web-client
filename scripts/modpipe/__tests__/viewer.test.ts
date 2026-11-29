@@ -6,6 +6,7 @@ import { extractJob } from '../commands/extract'
 import { buildJob } from '../commands/validateBuild'
 import { listViewerPackages, saveCapture } from '../viewerServer'
 import { TEXEL_PARITY, verifySpriteCapture } from '../commands/capture'
+import { viewerUrl } from '../commands/view'
 import { jobFiles } from '../jobs'
 import { readJson, sha256 } from '../util'
 import { CONTAINER, createFixture, defaultEntries, makePng, type Fixture } from './fixture'
@@ -23,6 +24,13 @@ const builtJob = async () => {
   const build = await buildJob(job.id)
   return { jobId: job.id, packageRef: path.basename(build.outDir), buildDigest: build.buildDigest }
 }
+
+describe('viewer links', () => {
+  it('asks for the package library when no package is named, since a bare page opens the graphics demo', () => {
+    expect(viewerUrl({})).toBe('http://localhost:3000/asset-viewer.html?library=1')
+    expect(viewerUrl({ packageRef: 'pkg@1', port: 3001 })).toBe('http://localhost:3001/asset-viewer.html?package=pkg%401')
+  })
+})
 
 describe('sprite texel parity', () => {
   const sprite = async (pixels: (x: number, y: number) => [number, number, number, number], size = 16) => {

@@ -1,3 +1,5 @@
+> **Current navigation:** This document contains historical status and baseline statements. See the [project README](README.md) for current workflow, success gates and reevaluation rules; verify claims against current code and evidence.
+
 # Graphics project session handoff
 
 Recorded November 28, 2026. Read [the specification](spec.md), [implementation plan](implementation-plan.md), and [demo verification](../demo.md) before continuing. The research library is linked from [the project index](README.md).

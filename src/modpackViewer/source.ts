@@ -90,7 +90,7 @@ export const openFileSystemSource = async (): Promise<ViewerSource> => {
   await addPackage(root.name, root)
   if (packages.length === 0) {
     for await (const entry of root.values()) {
-      if (entry.kind === 'directory') await addPackage(entry.name, entry as FileSystemDirectoryHandle)
+      if (entry.kind === 'directory') await addPackage(entry.name, entry)
     }
   }
   if (packages.length === 0) throw new Error(`${root.name} has no manifest.json and no package folders`)

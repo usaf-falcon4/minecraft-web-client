@@ -160,7 +160,7 @@
     "http-server": "^14.1.1",
     "https-browserify": "^1.0.0",
     "mc-assets": "^0.2.91",
-    "minecraft-worldgen": "^0.1.6",
+    "minecraft-worldgen": "^0.1.7",
     "mineflayer": "0.0.0",
     "mineflayer-mouse": "0.1.28",
     "npm-run-all": "^4.1.5",
@@ -225,7 +225,9 @@
     "patchedDependencies": {
       "pixelarticons@1.8.1": "patches/pixelarticons@1.8.1.patch",
       "mineflayer-item-map-downloader@1.2.0": "patches/mineflayer-item-map-downloader@1.2.0.patch",
-      "minecraft-protocol": "patches/minecraft-protocol@1.68.0.patch"
+      "minecraft-protocol": "patches/minecraft-protocol@1.68.0.patch",
+      "browserfs@2.0.0-zardoy": "patches/browserfs@2.0.0-zardoy.patch",
+      "prismarine-world@3.6.3": "patches/prismarine-world@3.6.3.patch"
     },
     "ignoredBuiltDependencies": [
       "canvas",

@@ -5,7 +5,7 @@ import { framePreviewObject } from './objectPreviewBounds'
 describe('preview framing after skin binding', () => {
   it('frames an attached skin scaled after binding at its actual posed size', () => {
     const geometry = new THREE.BoxGeometry(16, 16, 16)
-    const count = geometry.attributes.position!.count
+    const { count } = geometry.attributes.position!
     geometry.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(new Uint16Array(count * 4), 4))
     const weights = new Float32Array(count * 4)
     for (let i = 0; i < count; i++) weights[i * 4] = 1

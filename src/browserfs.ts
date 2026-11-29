@@ -20,6 +20,7 @@ import { showNotification } from './react/NotificationProvider'
 import { showOptionsModal } from './react/SelectOption'
 import { resetAppStorage } from './react/appStorageProvider'
 import { ConnectOptions } from './connect'
+import { createStoredHandle, findUnstoredHandle, replaceFile } from './storageWrites'
 // Google Drive world provider: DISABLED (commented out). Nobody uses it; it was a custom BrowserFS-only backend (google-drive-browserfs) and is NOT migrated to ZenFS (issue #113).
 // const { GoogleDriveFileSystem } = require('google-drive-browserfs/src/backends/GoogleDrive')
 
@@ -68,7 +69,7 @@ window.fs = fs
 fs.promises = new Proxy(Object.fromEntries(['readFile', 'writeFile', 'stat', 'mkdir', 'rmdir', 'unlink', 'rename', /* 'copyFile',  */'readdir'].map(key => [key, promisify(fs[key])])), {
   get (target, p: string, receiver) {
     if (!target[p]) throw new Error(`Not implemented fs.promises.${p}`)
-    return (...args) => {
+    return async (...args) => {
       // browser fs bug: if path doesn't start with / dirname will return . which would cause infinite loop, so we need to normalize paths
       if (typeof args[0] === 'string' && !args[0].startsWith('/')) args[0] = '/' + args[0]
       const toRemap = Object.entries(forceRedirectPaths).find(([from]) => args[0].startsWith(from))
@@ -81,27 +82,37 @@ fs.promises = new Proxy(Object.fromEntries(['readFile', 'writeFile', 'stat', 'mk
       if (readonly) {
         if (oneOf(p, 'readFile', 'writeFile') && forceCachedDataPaths[args[0]]) {
           if (p === 'readFile') {
-            return Promise.resolve(forceCachedDataPaths[args[0]])
+            return forceCachedDataPaths[args[0]]
           } else if (p === 'writeFile') {
             forceCachedDataPaths[args[0]] = args[1]
             console.debug('Skipped writing to readonly fs', args[0])
-            return Promise.resolve()
+            return
           }
         }
         // fs.promises always returns a promise. A bare return is `undefined`, and callers such as
         // flying-squid `writeFile(...).catch(...)` throw when a zip world is read-only.
-        if (oneOf(p, 'writeFile', 'mkdir', 'rename')) return Promise.resolve()
+        if (oneOf(p, 'writeFile', 'mkdir', 'rename')) return
       }
       if (p === 'open' && fsState.isReadonly) {
         args[1] = 'r' // read-only, zipfs throw otherwise
       }
+      // a file that is open and not stored yet: the open file knows its size, reading it needs it stored
+      const unstored = p === 'stat' || p === 'readFile' ? findUnstoredHandle(args[0]) : undefined
+      if (unstored && p === 'stat') return promisify(fs.fstat)(unstored.fd)
       if (p === 'readFile') {
         fsState.openReadOperations++
       } else if (p === 'writeFile') {
         fsState.openWriteOperations++
       }
       const fsPromises = typeof args[0] === 'string' && newFsMounts.some(m => args[0] === m || args[0].startsWith(m + '/')) ? zenFsPromises : target
-      return fsPromises[p](...args).finally(() => {
+      const run = async () => {
+        // browser storage (IndexedDB) only: other mounts replace a file in one step or keep it in memory
+        const encoding = typeof args[2] === 'string' ? args[2] : args[2]?.encoding
+        if (p === 'writeFile' && args[0].startsWith('/data/') && (args[2]?.flag ?? 'w') === 'w') return replaceFile(fs, args[0], args[1], encoding ?? undefined)
+        if (unstored) await unstored.store()
+        return fsPromises[p](...args)
+      }
+      return run().finally(() => {
         if (p === 'readFile') {
           fsState.openReadOperations--
         } else if (p === 'writeFile') {
@@ -115,41 +126,37 @@ fs.promises = new Proxy(Object.fromEntries(['readFile', 'writeFile', 'stat', 'mk
 fs.promises.open = async (...args) => {
   //@ts-expect-error
   const fd = await promisify(fs.open)(...args)
+  const path = String(args[0])
+  const stored = createStoredHandle(path.startsWith('/') ? path : '/' + path, fd as unknown as number, async () => promisify(fs.fsync)(fd))
   return {
-    ...Object.fromEntries(['read', 'write', 'close'].map(x => [x, async (...args) => {
-      return new Promise(resolve => {
-        // todo it results in world corruption on interactions eg block placements
-        if (x === 'write' && fsState.isReadonly) {
-          resolve({ buffer: Buffer.from([]), bytesRead: 0 })
-          return
-        }
-
+    ...Object.fromEntries(['read', 'write'].map(x => [x, async (...args) => {
+      // todo it results in world corruption on interactions eg block placements
+      // todo if readonly probably there is no need to open at all (return some mocked version - check reload)?
+      if (x === 'write' && fsState.isReadonly) return { buffer: Buffer.from([]), bytesRead: 0 }
+      const call = async () => new Promise((resolve, reject) => {
         if (x === 'read') {
           fsState.openReadOperations++
-        } else if (x === 'write' || x === 'close') {
+        } else {
           fsState.openWriteOperations++
         }
         fs[x](fd, ...args, (err, bytesRead, buffer) => {
           if (x === 'read') {
             fsState.openReadOperations--
-          } else if (x === 'write' || x === 'close') {
+          } else {
             // todo that's not correct
             fsState.openWriteOperations--
           }
-          if (err) throw err
-          // todo if readonly probably there is no need to open at all (return some mocked version - check reload)?
-          if (x === 'write' && !fsState.isReadonly) {
-            // flush data, though alternatively we can rely on close in unload
-            fs.fsync(fd, () => { })
-          }
-          resolve({ buffer, bytesRead })
+          if (err) reject(err)
+          else resolve({ buffer, bytesRead })
         })
       })
+      return x === 'write' ? stored.write(call) : call()
     }])),
     // for debugging
     fd,
     filename: args[0],
     async close () {
+      await stored.store()
       return new Promise<void>(resolve => {
         fs.close(fd, (err) => {
           if (err) {

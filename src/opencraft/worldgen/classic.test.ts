@@ -15,11 +15,10 @@ describe('seeds from the server library', () => {
 
   it('builds OpenCraft worlds made since the upgrade from the same number as when they were made', () => {
     // Typed seeds, small or large, were hashed as text.
-    for (const seed of [123n, -42n, 99_162_322n, 8_091_867_987_493_326_313n]) {
+    for (const seed of [0n, 123n, -42n, 99_162_322n, 8_091_867_987_493_326_313n]) {
       expect(legacySeed(seed)).toBeUndefined()
       expect(toSeedNumber(seed)).toBe(toSeedNumber(String(seed)))
     }
-    expect(toSeedNumber(0n)).toBe(0)
   })
 
   it('gives Classic a 32-bit seed as typed, and the high word of a longer one', () => {
@@ -34,10 +33,11 @@ describe('which saved worlds stay Classic', () => {
     expect(keepsClassicTerrain('default', old(7), 'noise')).toBe(true)
     expect(keepsClassicTerrain('largeBiomes', old(7), 'noise')).toBe(true)
     expect(keepsClassicTerrain('default', 7n, 'empty')).toBe(true)
-    expect(keepsClassicTerrain('default', 0n, 'noise')).toBe(true)
   })
 
   it('leaves vanilla-like, empty, flat and other known worlds alone', () => {
+    // A typed seed of 0 is an ordinary seed.
+    expect(keepsClassicTerrain('default', 0n, 'noise')).toBe(false)
     expect(keepsClassicTerrain('default', 8_091_867_987_493_326_313n, 'noise')).toBe(false)
     expect(keepsClassicTerrain('noise', old(7), 'noise')).toBe(false)
     expect(keepsClassicTerrain('empty', old(7), 'empty')).toBe(false)

@@ -5,6 +5,8 @@ description: Milestone gate (project to milestone to tasks). Use whenever a mile
 
 # Milestone bouncer
 
+Read `docs/superpowers/WORKBENCH-WORKFLOW.md` for orchestrated projects. You are the isolated milestone gate after focused task reviews and integration, not a task reviewer or the implementer of the milestone under review. Write your actual reviewed head/verdict into reviewer-owned evidence; the orchestrator records its reference in durable state. Whole-project/Codex reconciliation, critique and final adversarial review are later distinct gates and do not replace this milestone acceptance. Never carry an old sign-off forward across changed code without checking the affected delta.
+
 ## Hierarchy (do not blur)
 
 ```text

@@ -34,7 +34,7 @@ describe('real mesh tracing snapshot', () => {
 
   it('samples the evaluated skeleton and morph pose without advancing time', () => {
     const geometry = triangle()
-    geometry.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(Array(12).fill(0), 4))
+    geometry.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(new Uint16Array(12), 4))
     geometry.setAttribute('skinWeight', new THREE.Float32BufferAttribute([1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0], 4))
     geometry.morphAttributes.position = [new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 0, 1, 0], 3)]
     geometry.morphTargetsRelative = true
@@ -51,7 +51,7 @@ describe('real mesh tracing snapshot', () => {
 
   it('refuses capacity and unsupported material effects instead of replacing the object', () => {
     const geometry = triangle()
-    geometry.setIndex(Array((MAX_PREVIEW_TRIANGLES + 1) * 3).fill(0))
+    geometry.setIndex(Array.from({ length: (MAX_PREVIEW_TRIANGLES + 1) * 3 }, () => 0))
     expect(() => snapshotMeshPreview(new THREE.Mesh(geometry, new THREE.MeshBasicMaterial()))).toThrow(/8192 triangles/)
     expect(() => snapshotMeshPreview(new THREE.Mesh(triangle(), new THREE.ShaderMaterial()))).toThrow(/ShaderMaterial/)
     expect(() => snapshotMeshPreview(new THREE.InstancedMesh(triangle(), new THREE.MeshBasicMaterial(), 1))).toThrow(/InstancedMesh/)
