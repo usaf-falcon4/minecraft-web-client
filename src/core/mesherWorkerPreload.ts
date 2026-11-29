@@ -1,4 +1,5 @@
 import { UserError } from '../mineflayer/userError'
+import { responsiveTimeout } from './responsiveTimeout'
 
 /** Structured reason so logs / support can tell fetch vs worker vs ping failures apart. */
 export type MesherWorkerPreloadFailure =
@@ -29,18 +30,35 @@ function isMcWebPong (data: unknown): boolean {
 }
 
 const DEFAULT_FETCH_MS = 45_000
-const DEFAULT_PING_MS = 10_000
+// A script that fails to load or throws is reported by an event at once. This only ends the wait for a worker that stays silent,
+// so it is long: on a busy machine loading and starting the 900 KB worker can take far more than a few seconds.
+const DEFAULT_PING_MS = 90_000
+const DEFAULT_SLOW_MS = 10_000
+
+type PreloadOptions = {
+  fetchTimeoutMs?: number
+  pingTimeoutMs?: number
+  /** called once if the preload is still waiting after `slowAfterMs` */
+  onSlow?: () => void
+  slowAfterMs?: number
+}
 
 /**
  * Validates `mesher.js` over HTTP (not HTML/error page), then instantiates a Worker and waits for `mc-web-pong`.
- * Single-file builds skip (blob worker).
+ * Timeouts count only time in which the page was running. Single-file builds skip (blob worker).
  */
-export async function preloadMesherWorkerScript (opts?: {
-  fetchTimeoutMs?: number
-  pingTimeoutMs?: number
-}): Promise<void> {
+export async function preloadMesherWorkerScript (opts?: PreloadOptions): Promise<void> {
   if (process.env.SINGLE_FILE_BUILD) return
 
+  const slowTimer = opts?.onSlow && setTimeout(opts.onSlow, opts.slowAfterMs ?? DEFAULT_SLOW_MS)
+  try {
+    await checkMesherWorkerScript(opts)
+  } finally {
+    clearTimeout(slowTimer)
+  }
+}
+
+async function checkMesherWorkerScript (opts?: PreloadOptions): Promise<void> {
   const fetchTimeoutMs = opts?.fetchTimeoutMs ?? DEFAULT_FETCH_MS
   const pingTimeoutMs = opts?.pingTimeoutMs ?? DEFAULT_PING_MS
   const scriptUrl = new URL('mesher.js', document.baseURI).href
@@ -48,7 +66,7 @@ export async function preloadMesherWorkerScript (opts?: {
   let res: Response
   try {
     const ctrl = new AbortController()
-    const t = window.setTimeout(() => ctrl.abort(), fetchTimeoutMs)
+    const cancelTimeout = responsiveTimeout(fetchTimeoutMs, () => ctrl.abort())
     try {
       res = await fetch(scriptUrl, {
         credentials: 'same-origin',
@@ -56,7 +74,7 @@ export async function preloadMesherWorkerScript (opts?: {
         signal: ctrl.signal,
       })
     } finally {
-      clearTimeout(t)
+      cancelTimeout()
     }
   } catch (e: any) {
     const err = e
@@ -114,18 +132,15 @@ export async function preloadMesherWorkerScript (opts?: {
 
   await new Promise<void>((resolve, reject) => {
     let settled = false
-    const pingTimer = window.setTimeout(() => {
-      if (settled) return
-      settled = true
-      cleanup()
-      reject(new MesherWorkerPreloadError(
-        `Mesher worker did not reply with mc-web-pong within ${pingTimeoutMs}ms (wrong script, SW stale cache, worker blocked, or COEP/CORP). URL: ${scriptUrl}`,
+    const cancelPingTimeout = responsiveTimeout(pingTimeoutMs, () => {
+      fail(new MesherWorkerPreloadError(
+        `Mesher worker did not reply with mc-web-pong within ${pingTimeoutMs}ms (wrong script, SW stale cache, worker blocked, or COEP/CORP). Press Reconnect to try again. URL: ${scriptUrl}`,
         { phase: 'ping', code: 'timeout' }
       ))
-    }, pingTimeoutMs)
+    })
 
     const cleanup = () => {
-      clearTimeout(pingTimer)
+      cancelPingTimeout()
       const w = worker
       worker = undefined
       if (!w) return

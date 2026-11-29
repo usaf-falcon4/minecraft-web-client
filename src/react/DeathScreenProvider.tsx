@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { proxy, useSnapshot } from 'valtio'
-import { disconnect } from '../flyingSquidUtils'
+import { disconnect, worldLeaveState } from '../flyingSquidUtils'
 import { MessageFormatPart, formatMessage } from '../chatUtils'
 import { showModal, hideModal } from '../globalState'
 import { options } from '../optionsStorage'
@@ -12,6 +12,7 @@ const dieReasonProxy = proxy({ value: null as MessageFormatPart[] | null })
 export default () => {
   const { value: dieReasonMessage } = useSnapshot(dieReasonProxy)
   const isModalActive = useIsModalActive('death-screen')
+  const { step: leaveStep } = useSnapshot(worldLeaveState)
 
   useEffect(() => {
     bot._client.on('death_combat_event', (data) => {
@@ -40,12 +41,14 @@ export default () => {
   }, [])
 
   useEffect(() => {
+    // the saving screen and the question after a failed save open above this screen and must stay visible
+    if (leaveStep) return
     if (dieReasonProxy.value) {
       if (!isModalActive) showModal({ reactType: 'death-screen' })
     } else if (isModalActive) {
       hideModal({ reactType: 'death-screen' })
     }
-  }, [dieReasonMessage, isModalActive])
+  }, [dieReasonMessage, isModalActive, leaveStep])
 
   if (!isModalActive || !dieReasonMessage || options.autoRespawn) return null
 

@@ -228,7 +228,9 @@
       "minecraft-protocol": "patches/minecraft-protocol@1.68.0.patch",
       "browserfs@2.0.0-zardoy": "patches/browserfs@2.0.0-zardoy.patch",
       "prismarine-world@3.6.3": "patches/prismarine-world@3.6.3.patch",
-      "prismarine-block@1.23.0": "patches/prismarine-block@1.23.0.patch"
+      "prismarine-block@1.23.0": "patches/prismarine-block@1.23.0.patch",
+      "prismarine-provider-anvil@2.13.0": "patches/prismarine-provider-anvil@2.13.0.patch",
+      "@zardoy/flying-squid@0.0.139": "patches/@zardoy__flying-squid@0.0.139.patch"
     },
     "ignoredBuiltDependencies": [
       "canvas",

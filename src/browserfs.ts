@@ -187,18 +187,7 @@ const removeFileRecursiveSync = (path) => {
 
 window.removeFileRecursiveSync = removeFileRecursiveSync
 
-export const mkdirRecursive = async (path: string) => {
-  const parts = path.split('/')
-  let current = ''
-  for (const part of parts) {
-    current += part + '/'
-    try {
-      // eslint-disable-next-line no-await-in-loop
-      await fs.promises.mkdir(current)
-    } catch (err) {
-    }
-  }
-}
+export { mkdirRecursive } from './mkdirRecursive'
 
 export const uniqueFileNameFromWorldName = async (title: string, savePath: string) => {
   const name = sanitizeFilename(title)

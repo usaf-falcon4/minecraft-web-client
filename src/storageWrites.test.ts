@@ -1,5 +1,6 @@
 import { promisify } from 'util'
 import { beforeAll, beforeEach, describe, expect, test, vi } from 'vitest'
+import { memoryIndexedDB } from './memoryIndexedDB.testHelper'
 import { createStoredHandle, findUnstoredHandle, replaceFile, storePendingWrites } from './storageWrites'
 
 /** sizes of everything committed to storage, in order */
@@ -7,33 +8,8 @@ let puts: number[] = []
 /** runs right after storage took a copy of what is being stored */
 let afterPut: ((size: number) => void) | undefined
 
-/** The part of IndexedDB BrowserFS uses, in memory: saved worlds live on its async key-value file system. */
-const memoryIndexedDB = () => {
-  const data = new Map<string, ArrayBuffer>()
-  const request = (run: () => any) => {
-    const req: any = {}
-    setTimeout(() => {
-      req.onsuccess({ target: { result: run() } })
-    })
-    return req
-  }
-  const put = (value: ArrayBuffer, key: string) => request(() => {
-    puts.push(value.byteLength)
-    data.set(key, structuredClone(value)) // IndexedDB copies what it stores
-    afterPut?.(value.byteLength)
-  })
-  const store = {
-    get: (key: string) => request(() => data.get(key)),
-    put,
-    add: put,
-    delete: (key: string) => request(() => { data.delete(key) }),
-  }
-  const db = {
-    objectStoreNames: { contains: () => true },
-    transaction: () => ({ objectStore: () => store, abort () {} }),
-  }
-  return { open: () => request(() => db) }
-}
+/** while true, the browser has no room for what is written */
+let storageFull = false
 
 let fs: any
 const run = async (method: string, ...args: any[]) => promisify(fs[method])(...args) as Promise<any>
@@ -43,7 +19,13 @@ const CONTENT = 1000
 
 beforeAll(async () => {
   // the library reads the global when it is loaded
-  ;(globalThis as any).indexedDB = memoryIndexedDB()
+  ;(globalThis as any).indexedDB = memoryIndexedDB({
+    isFull: () => storageFull,
+    onPut (copy) {
+      puts.push(copy.byteLength)
+      afterPut?.(copy.byteLength)
+    }
+  })
   // the build the app bundles; the package has no entry point node can resolve
   const browserfs = await import('browserfs/dist/browserfs.mjs')
   await browserfs.configureAsync({ fs: 'MountableFileSystem', options: { '/data': { fs: 'IndexedDB' } } })
@@ -53,6 +35,7 @@ beforeAll(async () => {
 beforeEach(() => {
   puts = []
   afterPut = undefined
+  storageFull = false
 })
 
 describe('replacing a saved file', () => {
@@ -74,6 +57,16 @@ describe('replacing a saved file', () => {
     expect(await read('/data/player.dat')).toBe('much longer content')
     await replaceFile(fs, '/data/player.dat', '')
     expect(await read('/data/player.dat')).toBe('')
+  })
+
+  test('reports that storage is full and keeps the old content', async () => {
+    await replaceFile(fs, '/data/full.dat', 'old')
+    storageFull = true
+
+    await expect(replaceFile(fs, '/data/full.dat', 'new content')).rejects.toMatchObject({ code: 'ENOSPC' })
+
+    storageFull = false
+    expect(await read('/data/full.dat')).toBe('old')
   })
 
   test('fails like a plain write when the folder is missing', async () => {
@@ -143,5 +136,19 @@ describe('a file written in pieces', () => {
     await storePendingWrites()
 
     expect(await read('/data/r.3.0.mca')).toBe('chunk')
+  })
+
+  // BrowserFS reported a store as done before its transaction was, so a save could succeed with nothing stored
+  test('a store the browser aborts for lack of space fails the save, and the next save stores the content', async () => {
+    const { write } = await openRegion('/data/r.4.0.mca')
+    await write('chunk', 0)
+    storageFull = true
+
+    await expect(storePendingWrites()).rejects.toMatchObject({ code: 'ENOSPC' })
+    expect(findUnstoredHandle('/data/r.4.0.mca')).toBeDefined()
+
+    storageFull = false
+    await storePendingWrites()
+    expect(await read('/data/r.4.0.mca')).toBe('chunk')
   })
 })

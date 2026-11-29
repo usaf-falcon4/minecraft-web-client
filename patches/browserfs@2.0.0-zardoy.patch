@@ -1,5 +1,5 @@
 diff --git a/dist/browserfs.mjs b/dist/browserfs.mjs
-index c661c1447d9851c7c0598b93141a0eb5263f5e65..a05ebc4c307e2eebdc3b077b6d7f3bede06e9318 100644
+index c661c1447d9851c7c0598b93141a0eb5263f5e65..cefe387aab66f94ab44e25ee45110b957e5dadd4 100644
 --- a/dist/browserfs.mjs
 +++ b/dist/browserfs.mjs
 @@ -7399,9 +7399,6 @@ var AsyncKeyValueFileSystem = class extends BaseFileSystem {
@@ -50,3 +50,25 @@ index c661c1447d9851c7c0598b93141a0eb5263f5e65..a05ebc4c307e2eebdc3b077b6d7f3bed
          if (!parentListing[fileName]) {
            tx.abort(() => {
              cb(ApiError.ENOENT(p));
+@@ -7888,6 +7888,12 @@ var IndexedDBROTransaction = class {
+ var IndexedDBRWTransaction = class extends IndexedDBROTransaction {
+   constructor(tx, store) {
+     super(tx, store);
++    // Nothing is stored until the transaction completes, and the browser can abort it after every request has succeeded
++    // (that is how it reports that storage is full).
++    this.outcome = new Promise((resolve2) => {
++      tx.oncomplete = () => resolve2(void 0);
++      tx.onabort = () => resolve2(convertError2(tx.error || new Error("Transaction aborted")));
++    });
+   }
+   put(key, data, overwrite, cb) {
+     try {
+@@ -7914,7 +7920,7 @@ var IndexedDBRWTransaction = class extends IndexedDBROTransaction {
+     }
+   }
+   commit(cb) {
+-    setTimeout(cb, 0);
++    this.outcome.then((e) => setTimeout(cb, 0, e));
+   }
+   abort(cb) {
+     let _e = null;
