@@ -1,3 +1,8 @@
+<!-- project-order:start -->
+> **PROJECT HANDOFF — P1/P2 — Shared foundations and content support**
+> Read [PROJECT-ORDER](../PROJECT-ORDER.md) first: prioritize playable P1/P2/P3 progress, use at most two independent project branches, and preserve this document's prerequisites. This is navigation, not implementation authorization.
+<!-- project-order:end -->
+
 # Offline Minecraft feature extension design
 
 Status: design choices approved for detailed planning on November 28, 2026. The user returned all eight visual-review decisions as agree. Game implementation remains unauthorized. See [approval record](../../modpack-parity-spec/evidence/design-approval.json).
@@ -282,3 +287,9 @@ The builder may not choose a hosted gameplay dependency, require a separate laun
 This document receives a fresh builder check before being handed over. Routine implementation choices are recorded as builder calls; already answered questions are resolved from the conversation/research. Remaining choices that would change the user's product are brought back explicitly.
 
 The user has completed design review, and Superpowers writing-plans is now the active planning step. That plan will name actual files, consumed/produced interfaces, meaningful tests, commands and pass criteria. Approval of a planning document does not authorize game implementation; the user's planning-only instruction remains in force.
+
+
+<!-- project-order:continue -->
+> **CONTINUE — P1/P2 — Shared foundations and content support**
+> Return to [PROJECT-ORDER](../PROJECT-ORDER.md#continue-from-here). Record converted/registered/accepted-in-game counts and evidence; take the next dependency-ready task or independent batch. After complete project acceptance, perform its serialized minor-version checkpoint, then continue to the next ready project. Do not push or treat this handoff as permission to implement.
+<!-- project-order:continue-end -->

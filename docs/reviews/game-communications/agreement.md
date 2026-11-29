@@ -82,3 +82,7 @@ Date: 2026-11-28, America/Los_Angeles.
 - Source/performance/browser/provider/LAN experiments remain explicit future implementation gates, not waived acceptance criteria.
 - Consensus: accept; ready for the user-authorized documentation merge into `main`.
 - The earlier backend prototype remains on its separate branch and is excluded from this merge.
+
+## Subsequent project-order navigation
+
+The later project-order documentation adds marked navigation wrappers above and below the specification and plan. Their original bodies remain byte-for-byte unchanged between the wrappers. The reviewed-body hashes above still identify those bodies; the historical Claude/Codex signatures do not claim review of the later roadmap/navigation instructions. This addition does not authorize implementation or change any communication acceptance requirement.

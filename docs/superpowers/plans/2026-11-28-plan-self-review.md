@@ -1,3 +1,8 @@
+<!-- project-order:start -->
+> **PROJECT HANDOFF — P1/P2 — Shared foundations and content support**
+> Read [PROJECT-ORDER](../PROJECT-ORDER.md) first: prioritize playable P1/P2/P3 progress, use at most two independent project branches, and preserve this document's prerequisites. This is navigation, not implementation authorization.
+<!-- project-order:end -->
+
 # Planning self-review and coverage
 
 Date: November 28, 2026. This is the writing-plans self-review, not a new independent builder review, game test or benchmark. The earlier design received its separate fresh builder check. The user agreed to all eight visual-review choices; game implementation remains unauthorized.
@@ -45,3 +50,9 @@ R2/R4/C1 close that gap through explicit deliverables and deterministic expansio
 Physics/Lua compatibility, source rights, inaccessible services and named-device capacity are unresolved engineering/evidence conditions. Browser secure-context and actual-device LAN/microphone constraints remain required tests. These are not reasons to drop source requirements or substitute hosted gameplay.
 
 No product code, tester, asset converter, game fixture, runtime exporter, simulation, network service or packaging implementation has been built. No game run, dependency installation, build, runtime test or benchmark has been performed for these plans. Document integrity verification is recorded separately in `planning-verification.json`.
+
+
+<!-- project-order:continue -->
+> **CONTINUE — P1/P2 — Shared foundations and content support**
+> Return to [PROJECT-ORDER](../PROJECT-ORDER.md#continue-from-here). Record converted/registered/accepted-in-game counts and evidence; take the next dependency-ready task or independent batch. After complete project acceptance, perform its serialized minor-version checkpoint, then continue to the next ready project. Do not push or treat this handoff as permission to implement.
+<!-- project-order:continue-end -->

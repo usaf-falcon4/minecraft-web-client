@@ -1,3 +1,8 @@
+<!-- project-order:start -->
+> **PROJECT HANDOFF — P5 — Communications**
+> Read [PROJECT-ORDER](../PROJECT-ORDER.md) first: prioritize playable P1/P2/P3 progress, use at most two independent project branches, and preserve this document's prerequisites. This is navigation, not implementation authorization.
+<!-- project-order:end -->
+
 # In-game teams, chat, voice and video: design specification
 
 **Status:** Researched design for user review. Documentation only; no implementation is authorized by this document or its AI review signatures.
@@ -409,3 +414,9 @@ Decisions deliberately left to evidence: embedded versus separate communication 
 Deferred product additions: native companion unless required, Java voice-mod protocol compatibility, recording/transcription, screen sharing, custom video effects, E2EE, custom roles/per-channel secret ACLs, cross-community federation and multi-region scale-out. Named team channels and basic moderation remain in the product roadmap, even where the first backend slice starts with General.
 
 The earlier code draft is not the source of truth, is not reviewed or approved by this design agreement, and must not be treated as authorized implementation. This documentation branch changes Markdown only.
+
+
+<!-- project-order:continue -->
+> **CONTINUE — P5 — Communications**
+> Return to [PROJECT-ORDER](../PROJECT-ORDER.md#continue-from-here). Record converted/registered/accepted-in-game counts and evidence; take the next dependency-ready task or independent batch. After complete project acceptance, perform its serialized minor-version checkpoint, then continue to the next ready project. Do not push or treat this handoff as permission to implement.
+<!-- project-order:continue-end -->
