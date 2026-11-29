@@ -25,7 +25,7 @@ overrides:
 
 patchedDependencies:
   '@zardoy/flying-squid@0.0.139':
-    hash: 12e34476a9ce23e5578b8f11ad2f63525e0554fda5fd674bdc1efcc2a0f2b6f5
+    hash: 467c45f182aa93c5196cdfd07d54c9e491363249dfda1e0052559501665bd8e3
     path: patches/@zardoy__flying-squid@0.0.139.patch
   browserfs@2.0.0-zardoy:
     hash: ab878d6d63694d689f3cb354c07e19237740826053e6cba8c64fc021247bdcd2
@@ -142,7 +142,7 @@ importers:
         version: 10.1.6
       flying-squid:
         specifier: npm:@zardoy/flying-squid@^0.0.139
-        version: '@zardoy/flying-squid@0.0.139(patch_hash=12e34476a9ce23e5578b8f11ad2f63525e0554fda5fd674bdc1efcc2a0f2b6f5)(encoding@0.1.13)'
+        version: '@zardoy/flying-squid@0.0.139(patch_hash=467c45f182aa93c5196cdfd07d54c9e491363249dfda1e0052559501665bd8e3)(encoding@0.1.13)'
       framer-motion:
         specifier: ^12.9.2
         version: 12.9.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -11459,7 +11459,7 @@ snapshots:
       '@types/emscripten': 1.40.0
       tslib: 1.14.1
 
-  '@zardoy/flying-squid@0.0.139(patch_hash=12e34476a9ce23e5578b8f11ad2f63525e0554fda5fd674bdc1efcc2a0f2b6f5)(encoding@0.1.13)':
+  '@zardoy/flying-squid@0.0.139(patch_hash=467c45f182aa93c5196cdfd07d54c9e491363249dfda1e0052559501665bd8e3)(encoding@0.1.13)':
     dependencies:
       '@tootallnate/once': 2.0.0
       chalk: 5.4.1
