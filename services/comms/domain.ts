@@ -11,6 +11,9 @@ const publicUser = (user: User) => ({ id: user.id, name: user.name, verified: fa
 const get = <T>(record: Record<string, T>, id: unknown): T | undefined => (typeof id === 'string' && Object.hasOwn(record, id) ? record[id] : undefined)
 const deny = () => { throw new ApiError(403, 'Permission denied') }
 const limit = (condition: boolean) => { if (condition) throw new ApiError(409, 'Collection capacity reached') }
+// Cleanup-set marker: a retirement could not be recorded because its bounded queue is full.
+export const CLEANUP_OVERFLOW = 'overflow'
+const CLEANUP_QUEUE_LIMIT = 1000
 const has = (value: object, key: string) => Object.hasOwn(value, key)
 
 function text (value: unknown, label: string, max: number, empty = false): string {
@@ -64,21 +67,32 @@ function retire (state: State, channels: Channel[], { actor, now = Date.now(), c
   }
   for (const channel of issued) {
     const room = roomName(state, channel)
-    if (!state.retiredRooms.includes(room)) state.retiredRooms.push(room)
-    cleanup?.add(room)
+    // Authorization always commits: a full queue reports the unrecorded room instead of rejecting.
+    if (state.retiredRooms.includes(room)) {
+      cleanup?.add(room)
+    } else if (state.retiredRooms.length < CLEANUP_QUEUE_LIMIT) {
+      state.retiredRooms.push(room)
+      cleanup?.add(room)
+    } else {
+      cleanup?.add(CLEANUP_OVERFLOW)
+    }
     channel.epoch = randomUUID()
     channel.mediaIssued = false
   }
-  limit(state.retiredRooms.length > 1000)
 }
 function removeParticipant (state: State, channels: Channel[], identity: string, cleanup?: Set<string>) {
   state.removedParticipants ??= []
   for (const channel of channels.filter(c => c.mediaIssued)) {
     const room = roomName(state, channel)
-    cleanup?.add(room + ':' + identity)
-    if (!state.removedParticipants.some(p => p.room === room && p.identity === identity)) state.removedParticipants.push({ room, identity })
+    if (state.removedParticipants.some(p => p.room === room && p.identity === identity)) {
+      cleanup?.add(room + ':' + identity)
+    } else if (state.removedParticipants.length < CLEANUP_QUEUE_LIMIT) {
+      state.removedParticipants.push({ room, identity })
+      cleanup?.add(room + ':' + identity)
+    } else {
+      cleanup?.add(CLEANUP_OVERFLOW)
+    }
   }
-  limit(state.removedParticipants.length > 1000)
 }
 const teamChannels = (state: State, teamId: string) => Object.values(state.channels).filter(c => c.teamId === teamId)
 const channelsFor = (state: State, userId: string) => Object.values(state.channels).filter(c => c.teamId === null || has(state.teams[c.teamId].members, userId))

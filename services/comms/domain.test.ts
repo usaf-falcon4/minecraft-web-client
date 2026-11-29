@@ -6,7 +6,7 @@ import { afterEach, mock, test } from 'node:test'
 
 import { Store } from './store'
 import type { State } from './store'
-import { Community } from './domain'
+import { CLEANUP_OVERFLOW, Community } from './domain'
 
 const cleanups: Array<() => Promise<void>> = []
 // Dispose sockets/writers before their data directories.
@@ -379,4 +379,129 @@ void test('n5 directory-sync failure warns about durability and keeps memory con
     failure.mock.restore()
     warning.mock.restore()
   }
+})
+
+type Fixture = Awaited<ReturnType<typeof fixture>>
+// Fills both bounded cleanup queues so the next retirement has nowhere to be recorded.
+async function fillCleanupQueues (f: Fixture) {
+  await f.store.transact(s => {
+    for (let i = 0; i < 1000; i++) s.retiredRooms.push(`${s.instanceId}_stale-${i}_${randomUUID()}`)
+    s.removedParticipants = Array.from({ length: 1000 }, (_, i) => ({ room: `${s.instanceId}_stale-${i}_${randomUUID()}`, identity: randomUUID() }))
+  })
+  assert.equal(f.store.read().retiredRooms.length, 1000)
+  assert.equal(f.store.read().removedParticipants?.length, 1000)
+}
+// Closes the writer and reopens the persisted snapshot, which runs validate() on disk contents.
+async function reopenPersisted (f: Fixture) {
+  await f.store.close()
+  const reopened = await Store.open(f.file)
+  cleanups.push(async () => reopened.close())
+  return reopened
+}
+const act = async (f: Fixture, user: any, action: string, payload: Record<string, unknown> = {}) => {
+  const cleanup = new Set<string>()
+  const result = await f.community.execute(user.user.id, action, payload, { cleanup })
+  return { result, cleanup }
+}
+
+void test('a full cleanup queue never rejects a ban', async () => {
+  const f = await fixture()
+  const owner = await f.guest('Owner')
+  const member = await f.guest('Member')
+  const team = await f.command(owner, 'team.create', { name: 'Ban queue', joinPolicy: 'open' })
+  await f.command(member, 'team.join', { teamId: team.id })
+  await f.store.transact(s => { s.channels[team.channelId].mediaIssued = true })
+  await fillCleanupQueues(f)
+  const { cleanup } = await act(f, owner, 'team.member', { teamId: team.id, userId: member.user.id, action: 'ban' })
+  assert.ok(cleanup.has(CLEANUP_OVERFLOW))
+  assert.ok(f.store.read().teams[team.id].banned.includes(member.user.id))
+  assert.equal(f.community.canRead(member.user.id, team.channelId), false)
+  await reopenPersisted(f)
+})
+
+void test('a full cleanup queue never rejects a kick', async () => {
+  const f = await fixture()
+  const owner = await f.guest('Owner')
+  const member = await f.guest('Member')
+  const team = await f.command(owner, 'team.create', { name: 'Kick queue', joinPolicy: 'open' })
+  await f.command(member, 'team.join', { teamId: team.id })
+  await f.store.transact(s => { s.channels[team.channelId].mediaIssued = true })
+  await fillCleanupQueues(f)
+  await act(f, owner, 'team.member', { teamId: team.id, userId: member.user.id, action: 'kick' })
+  assert.equal(f.store.read().teams[team.id].members[member.user.id], undefined)
+  assert.equal(f.community.canRead(member.user.id, team.channelId), false)
+  await reopenPersisted(f)
+})
+
+void test('a full cleanup queue never rejects team deletion', async () => {
+  const f = await fixture()
+  const owner = await f.guest('Owner')
+  const team = await f.command(owner, 'team.create', { name: 'Delete queue' })
+  await f.store.transact(s => { s.channels[team.channelId].mediaIssued = true })
+  await fillCleanupQueues(f)
+  await act(f, owner, 'team.delete', { teamId: team.id })
+  assert.equal(f.store.read().teams[team.id], undefined)
+  assert.equal(f.store.read().channels[team.channelId], undefined)
+  await reopenPersisted(f)
+})
+
+void test('a full cleanup queue never rejects channel deletion', async () => {
+  const f = await fixture()
+  const owner = await f.guest('Owner')
+  const team = await f.command(owner, 'team.create', { name: 'Channel queue' })
+  const extra = await f.command(owner, 'channel.create', { teamId: team.id, name: 'Extra' })
+  await f.store.transact(s => { s.channels[extra.id].mediaIssued = true })
+  await fillCleanupQueues(f)
+  await act(f, owner, 'channel.delete', { channelId: extra.id })
+  assert.equal(f.store.read().channels[extra.id], undefined)
+  await reopenPersisted(f)
+})
+
+void test('a full cleanup queue never rejects leaving a team', async () => {
+  const f = await fixture()
+  const owner = await f.guest('Owner')
+  const member = await f.guest('Member')
+  const team = await f.command(owner, 'team.create', { name: 'Leave queue', joinPolicy: 'open' })
+  await f.command(member, 'team.join', { teamId: team.id })
+  await f.store.transact(s => { s.channels[team.channelId].mediaIssued = true })
+  await fillCleanupQueues(f)
+  await act(f, member, 'team.leave', { teamId: team.id })
+  assert.equal(f.store.read().teams[team.id].members[member.user.id], undefined)
+  assert.equal(f.community.canRead(member.user.id, team.channelId), false)
+  await reopenPersisted(f)
+})
+
+void test('a full cleanup queue never rejects session revocation', async () => {
+  const f = await fixture()
+  const owner = await f.guest('Owner')
+  const team = await f.command(owner, 'team.create', { name: 'Revoke queue' })
+  await f.store.transact(s => { s.channels[team.channelId].mediaIssued = true; s.channels.lobby.mediaIssued = true })
+  await fillCleanupQueues(f)
+  const { cleanup } = await act(f, owner, 'session.revoke')
+  assert.ok(cleanup.has(CLEANUP_OVERFLOW))
+  assert.throws(() => f.community.authenticate(owner.token), /session/i)
+  await reopenPersisted(f)
+})
+
+void test('a full cleanup queue never rejects recovery', async () => {
+  const f = await fixture()
+  const guest = await f.guest('Recovering')
+  await f.store.transact(s => { s.channels.lobby.mediaIssued = true })
+  await fillCleanupQueues(f)
+  const resumed: any = await f.community.execute(null, 'resume', { userId: guest.user.id, recoveryKey: guest.recoveryKey })
+  assert.equal(f.community.authenticate(resumed.token).id, guest.user.id)
+  await reopenPersisted(f)
+})
+
+void test('session.revoke rotates private team rooms and queues the old room for retirement', async () => {
+  const f = await fixture()
+  const owner = await f.guest('Owner')
+  const team = await f.command(owner, 'team.create', { name: 'Private rotate' })
+  await f.store.transact(s => { s.channels[team.channelId].mediaIssued = true })
+  const previousEpoch = f.store.read().channels[team.channelId].epoch
+  await f.command(owner, 'session.revoke')
+  const channel = f.store.read().channels[team.channelId]
+  assert.notEqual(channel.epoch, previousEpoch)
+  assert.equal(channel.mediaIssued, false)
+  assert.ok(f.store.read().retiredRooms.some(room => room.endsWith('_' + previousEpoch)))
 })

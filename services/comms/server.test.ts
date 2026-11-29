@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
-import { mkdtemp, mkdir, rm } from 'node:fs/promises'
+import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
+import { randomUUID } from 'node:crypto'
 import { afterEach, mock, test } from 'node:test'
 import WebSocket from 'ws'
 import { createCommsServer, RateLimits } from './server'
@@ -206,4 +207,40 @@ void test('guest creation is rate limited and unauthenticated sockets expire', a
   cleanups.push(async () => { ws.terminate() })
   const code = await new Promise<number>((resolve, reject) => { ws.once('close', resolve); ws.once('error', reject) })
   assert.equal(code, 4001)
+})
+
+void test('a full cleanup queue reports an unrecorded ban as committed and pending instead of rejecting it', async () => {
+  await mkdir('.tmp/comms-tests', { recursive: true })
+  const dir = await mkdtemp(path.resolve('.tmp/comms-tests/overflow-'))
+  cleanups.push(async () => rm(dir, { recursive: true, force: true }))
+  const file = path.join(dir, 'state.json')
+  const options = { dataFile: file, allowedOrigins: ['http://game.test'] }
+  const requester = (origin: string) => async (method: string, route: string, token?: string, body?: unknown) => {
+    const response = await fetch(origin + route, { method, headers: { Origin: 'http://game.test', ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(body === undefined ? {} : { 'Content-Type': 'application/json' }) }, body: body === undefined ? undefined : JSON.stringify(body) })
+    return { status: response.status, body: await response.json() }
+  }
+  const first = await createCommsServer(options)
+  const firstRequest = requester(await first.listen(0))
+  const owner = (await firstRequest('POST', '/v1/guests', undefined, { name: 'Owner' })).body
+  const member = (await firstRequest('POST', '/v1/guests', undefined, { name: 'Member' })).body
+  const team = (await firstRequest('POST', '/v1/teams', owner.token, { name: 'Overflow', joinPolicy: 'open' })).body
+  await firstRequest('POST', `/v1/teams/${team.id}/join`, member.token)
+  await first.close()
+  // Seed both bounded queues on disk, then restart so the server loads them.
+  const state = JSON.parse(await readFile(file, 'utf8'))
+  state.channels[team.channelId].mediaIssued = true
+  state.retiredRooms = Array.from({ length: 1000 }, (_, i) => `${state.instanceId}_stale-${i}`)
+  state.removedParticipants = Array.from({ length: 1000 }, (_, i) => ({ room: `${state.instanceId}_stale-${i}`, identity: randomUUID() }))
+  await writeFile(file, JSON.stringify(state))
+  const second = await createCommsServer(options)
+  cleanups.push(async () => second.close())
+  const request = requester(await second.listen(0))
+  const ban = await request('POST', `/v1/teams/${team.id}/members/${member.user.id}`, owner.token, { action: 'ban' })
+  assert.equal(ban.status, 503)
+  assert.equal(ban.body.committed, true)
+  assert.equal(ban.body.result.updated, true)
+  const ownerState = await request('GET', '/v1/state', owner.token)
+  assert.deepEqual(ownerState.body.myTeams[0].banned, [member.user.id])
+  const access = await request('GET', `/v1/channels/${team.channelId}/messages`, member.token)
+  assert.equal(access.status, 403)
 })

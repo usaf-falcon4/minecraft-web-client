@@ -4,7 +4,7 @@ import type { AddressInfo } from 'node:net'
 import express from 'express'
 import type { Request, Response, NextFunction } from 'express'
 import WebSocket, { WebSocketServer } from 'ws'
-import { ApiError, Community } from './domain'
+import { ApiError, CLEANUP_OVERFLOW, Community } from './domain'
 import { MediaRooms } from './media'
 import type { MediaConfig } from './media'
 import { CapacityError, Store } from './store'
@@ -76,6 +76,11 @@ export async function createCommsServer (config: CommsConfig) {
   }
   const flushChanges = async (cleanup: Set<string>) => {
     if (!cleanup.size) return
+    if (cleanup.has(CLEANUP_OVERFLOW)) {
+      // The change already committed; this room could not be queued, so report it through the same pending path.
+      await flushMedia().catch(() => {})
+      throw new Error('Media retirement could not be recorded because the cleanup queue is full')
+    }
     try { await flushMedia() } catch (error) {
       const state = store.read()
       if (state.retiredRooms.some(room => cleanup.has(room)) || state.removedParticipants?.some(p => cleanup.has(p.room + ':' + p.identity))) throw error
