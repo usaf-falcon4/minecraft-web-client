@@ -70,6 +70,8 @@ Gate IDs are dependency milestones, not calendar phases. Performance, recovery a
 
 ## Dispatch and short-lived agents
 
+Use the [execution ledger](../../modpack-parity-spec/EXECUTION_LEDGER.md) to record assignments, review outcomes and the next action. Its update protocol keeps parent tasks and acceptance evidence synchronized.
+
 Recommendation for future authorized implementation: subagent-driven work, with one integrator and at most three concurrent specialists under the current four-slot limit. Shared registries/save/protocol contracts have a single owner. Two tasks may run together only when their consumed interfaces are frozen and their write sets are disjoint.
 
 - A useful task packet carries one task ID, plan/spec links, input digests, exact owned files, consumed/produced signatures, assertions, command and expected result.

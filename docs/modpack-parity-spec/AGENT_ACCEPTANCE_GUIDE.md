@@ -8,6 +8,7 @@ The [accepted design](../superpowers/specs/2026-11-28-offline-modpack-extension-
 
 ## Before dispatch
 
+- Maintain the [execution ledger](EXECUTION_LEDGER.md) as the current coordination record. Reconcile it with the task, program, component and job records at each phase boundary.
 - Record the current branch, commit and working-tree changes. Work in the checkout or an isolated worktree chosen for the assignment, preserve existing changes, and agree on exclusive write ownership before parallel edits.
 - Use the current repository and the latest capture handoff to update historical status statements in older plans. Treat their earlier authorization and baseline descriptions as dated records.
 - Assign one integrator to own the shared contracts and requirement ledger. Give each worker a bounded packet and have an independent reviewer check it. The project porter and verifier definitions cover static asset jobs. Reference capture, gameplay, physics and release acceptance need separately scoped workers and evidence.
