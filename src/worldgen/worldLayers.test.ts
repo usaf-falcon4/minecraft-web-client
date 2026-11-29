@@ -19,6 +19,17 @@ const addRegion = (dir = 'region') => {
   fs.writeFileSync(path.join(world, dir, 'r.0.0.mca'), 'chunks')
 }
 
+/** Stands in for Web Locks: one holder per key at a time, shared by every "tab" in a test. */
+const turns = () => {
+  const queues = new Map<string, Promise<unknown>>()
+  return async <T>(key: string, task: () => Promise<T>) => {
+    const turn = (queues.get(key) ?? Promise.resolve()).then(task)
+    queues.set(key, turn.catch(() => {}))
+    return turn
+  }
+}
+const sharedLocks = turns()
+
 interface Setup {
   vanilla?: string
   variant?: VanillaVariant
@@ -28,13 +39,14 @@ interface Setup {
   worldFolder?: string | null
   readOnly?: boolean
   fsOverride?: Partial<typeof fs.promises>
-  exclusive?: LayerSessionDeps['exclusive']
+  /** `null`: a browser without Web Locks */
+  exclusive?: LayerSessionDeps['exclusive'] | null
   /** runs while this device's current packs are being read */
   whileReading?: () => Promise<unknown>
 }
 
 /** One server session on a device with the given packs. Returns what the generator would load, and what the player was told. */
-const open = async ({ vanilla = 'vanilla', variant = 'full', extension, extra, uncertain = false, worldFolder = world, readOnly = false, fsOverride, exclusive, whileReading }: Setup = {}) => {
+const open = async ({ vanilla = 'vanilla', variant = 'full', extension, extra, uncertain = false, worldFolder = world, readOnly = false, fsOverride, exclusive = sharedLocks, whileReading }: Setup = {}) => {
   const notices: Array<{ message: string, isError: boolean }> = []
   const current: CurrentLayers = {
     uncertain,
@@ -52,7 +64,7 @@ const open = async ({ vanilla = 'vanilla', variant = 'full', extension, extra, u
       return current
     },
     notify: (message, isError) => notices.push({ message, isError }),
-    exclusive,
+    exclusive: exclusive ?? undefined,
     settle: { attempts: 40, delayMs: 10 }
   }
   const session = createLayerSession({ worldFolder: worldFolder ?? undefined, readOnly }, deps)
@@ -180,13 +192,11 @@ describe('a world keeps the datapack layers it was made with', () => {
   })
 
   it('records one world at a time, so two tabs end up with the same layers', async () => {
-    let queue: Promise<unknown> = Promise.resolve()
+    const locks = turns()
     const keys: string[] = []
     const exclusive = async <T>(key: string, task: () => Promise<T>) => {
       keys.push(key)
-      const turn = queue.then(task)
-      queue = turn.catch(() => {})
-      return turn
+      return locks(key, task)
     }
     const [one, two] = await Promise.all([open({ extra: 'pack-A', exclusive }), open({ extra: 'pack-B', exclusive })])
 
@@ -194,6 +204,58 @@ describe('a world keeps the datapack layers it was made with', () => {
 
     expect(second).toEqual(first)
     expect(new Set(keys)).toEqual(new Set([path.join(world, 'mc-worldgen')]))
+  })
+
+  it('makes a second tab wait for a manifest that is still being written', async () => {
+    let other: Promise<string[]> | undefined
+    const first = await open({ extra: 'pack-A', fsOverride: {
+      async rename (from, to) {
+        // The folder backend shows an empty file while it is still being filled.
+        const content = fs.readFileSync(from)
+        fs.writeFileSync(to, '')
+        other = (await open({ extra: 'pack-B' })).layers()
+        other.catch(() => {})
+        await new Promise(resolve => {
+          setTimeout(resolve, 30)
+        })
+        fs.writeFileSync(to, content)
+        fs.rmSync(from)
+      }
+    } })
+
+    expect(await first.layers()).toEqual(['vanilla', 'pack-A'])
+    expect(await other).toEqual(['vanilla', 'pack-A'])
+  })
+
+  it('writes no record where tabs cannot take turns, says so, and still honours one', async () => {
+    const insecure = await open({ extra: 'pack-A', exclusive: null })
+
+    expect(await insecure.layers()).toEqual(['vanilla', 'pack-A'])
+    expect(fs.readdirSync(world)).toEqual([])
+    expect(insecure.notices).toEqual([{ message: expect.stringContaining('secure connection'), isError: true }])
+
+    await (await open({ extra: 'pack-A' })).layers()
+    expect(await (await open({ extra: 'pack-B', exclusive: null })).layers()).toEqual(['vanilla', 'pack-A'])
+  })
+
+  const halfRename = async (_from: unknown, to: unknown) => {
+    fs.writeFileSync(to as string, '')
+    throw Object.assign(new Error('disk full'), { code: 'ENOSPC' })
+  }
+
+  it('removes the half written manifest of a failed rename, so the world still opens', async () => {
+    const failed = await open({ extra: 'pack-A', fsOverride: { rename: halfRename } })
+
+    expect(await failed.layers()).toEqual(['vanilla', 'pack-A'])
+    expect(fs.existsSync(record())).toBe(false)
+    expect(failed.notices).toEqual([{ message: expect.stringContaining('could not be saved'), isError: true }])
+    expect(await (await open({ extra: 'pack-A' })).layers()).toEqual(['vanilla', 'pack-A'])
+  })
+
+  it('stops generating when a half written manifest cannot be removed', async () => {
+    const stuck = await open({ extra: 'pack-A', fsOverride: { rename: halfRename, async unlink () { throw new Error('locked') } } })
+
+    await expect(stuck.layers()).rejects.toThrow(/worldgen datapack record is damaged/i)
   })
 
   it('records again over files left by an interrupted attempt', async () => {

@@ -34,7 +34,7 @@ export interface LayerSessionDeps {
   bundled: () => Promise<Uint8Array>
   current: () => Promise<CurrentLayers>
   notify: (message: string, isError: boolean) => void
-  /** runs `task` with no other holder of `key`, across tabs where the browser can */
+  /** runs `task` with no other holder of `key` in any tab. Without it no record is written */
   exclusive?: <T>(key: string, task: () => Promise<T>) => Promise<T>
   /** how long to wait for a written file to read back whole; 10 s by default */
   settle?: { attempts: number, delayMs: number }
@@ -145,28 +145,34 @@ const writeRecord = async (deps: LayerSessionDeps, dir: string, layers: Array<{ 
   const temporary = path.join(dir, `${MANIFEST}.${Math.random().toString(36).slice(2)}.tmp`)
   await fs.writeFile(temporary, manifest)
   await confirmStored(deps, temporary, manifest)
-  await fs.rename(temporary, path.join(dir, MANIFEST))
   try {
+    // The folder backend renames by copying, so a failure can leave the manifest empty or partly written.
+    await fs.rename(temporary, path.join(dir, MANIFEST))
     await confirmStored(deps, path.join(dir, MANIFEST), manifest)
   } catch (error) {
-    // A readable manifest here is another writer's and stays. A broken one would block the world, so it goes.
-    if (await readRecord(fs, dir).catch(() => undefined)) return
-    await fs.unlink(path.join(dir, MANIFEST)).catch(() => {})
+    // A readable manifest stays. A broken one would block the world, so it goes.
+    const readable = await readRecord(fs, dir).then(() => true, () => false)
+    if (!readable) await fs.unlink(path.join(dir, MANIFEST)).catch(() => {})
     throw error
   }
 }
 
-const unshared = async <T>(_key: string, task: () => Promise<T>) => task()
-
 const resolveLayers = async ({ worldFolder, readOnly }: LayerWorld, deps: LayerSessionDeps): Promise<Uint8Array[]> => {
-  const { fs, bundled, current, notify, exclusive = unshared } = deps
+  const { fs, bundled, current, notify, exclusive } = deps
   const dir = worldFolder === undefined ? undefined : path.join(worldFolder, WORLD_LAYERS_DIR)
-  const record = dir === undefined ? undefined : await readRecord(fs, dir)
+  // Reading takes a turn too: another tab may be in the middle of writing the manifest.
+  const readInTurn = async (recordDir: string) => (exclusive ? exclusive(recordDir, async () => readRecord(fs, recordDir)) : readRecord(fs, recordDir))
+  const record = dir === undefined ? undefined : await readInTurn(dir)
   if (record) return loadRecorded(dir!, record, deps)
 
   const [vanilla, { overlays, uncertain }] = await Promise.all([bundled(), current()])
   const layers = [vanilla, ...overlays.map(overlay => overlay.data)]
   if (dir === undefined || readOnly) return layers
+  if (!exclusive) {
+    // Without turns, two tabs could each record the world and the later one would replace what the first generates with.
+    notify('This world cannot keep its worldgen datapacks without a secure connection (https or localhost). New terrain follows your current packs.', true)
+    return layers
+  }
 
   return exclusive(dir, async () => {
     // Another tab may have recorded this world while the packs above were being read.
@@ -182,6 +188,9 @@ const resolveLayers = async ({ worldFolder, readOnly }: LayerWorld, deps: LayerS
       await writeRecord(deps, dir, [{ role: 'vanilla', data: vanilla }, ...overlays])
     } catch (error) {
       console.warn('could not record the worldgen datapacks of this world', error)
+      // Throws, and so stops generation, if a broken manifest is still there: the next visit could not open the world.
+      const left = await readRecord(fs, dir)
+      if (left) return loadRecorded(dir, left, deps)
       notify('The worldgen datapacks of this world could not be saved with it, so new terrain follows your current packs.', true)
       return layers
     }

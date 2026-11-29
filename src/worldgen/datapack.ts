@@ -110,9 +110,10 @@ const worldFs: LayerFs = {
 
 const packUrl = (data: Uint8Array) => URL.createObjectURL(new Blob([data], { type: 'application/zip' }))
 
-/** Web Locks exist only in secure contexts; without them the record is still checked again before it is written. */
-const exclusive = async <T>(key: string, task: () => Promise<T>): Promise<T> => {
-  return navigator.locks ? navigator.locks.request(`mc-worldgen:${key}`, task) : task()
+/** Web Locks exist only in secure contexts (https, localhost). */
+const webLocks = () => {
+  if (!globalThis.navigator?.locks) return
+  return async <T>(key: string, task: () => Promise<T>): Promise<T> => navigator.locks.request(`mc-worldgen:${key}`, task)
 }
 
 /**
@@ -126,7 +127,7 @@ export const createWorldgenProvider = (world: LayerWorld): DatapackProvider => {
     bundled: async () => fetchPack(bundledUrl),
     current: currentLayers,
     notify (message, isError) { globalThis.showNotification?.(message, '', isError) },
-    exclusive
+    exclusive: webLocks()
   })
   let urls: Promise<string[]> | undefined
   return async () => {
