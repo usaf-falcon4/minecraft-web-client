@@ -149,4 +149,43 @@ describe('container-transactions', () => {
     expect(replay.accepted).toBe(true)
     expect(replay.events).toHaveLength(1)
   })
+
+  test('nested event payloads in a result cannot rewrite a replay', () => {
+    const authority = createContainerAuthority(initial(), { authorize: allowPlayer })
+    const first = authority.apply(transfer('p1', 0, 3))
+
+    ;(first.events[0]!.payload as { count: number }).count = 999
+    const replay = authority.apply(transfer('p1', 0, 3))
+
+    expect((replay.events[0]!.payload as { count: number }).count).toBe(3)
+  })
+
+  test('equivalent payloads with different key order are the same action, not a conflict', () => {
+    const authority = createContainerAuthority(initial(), { authorize: allowPlayer })
+    const original = authority.apply(transfer('k1', 0, 3))
+    const reordered: Action = {
+      id: 'k1',
+      actorId: 'player',
+      expectedRevision: 0,
+      kind: 'transfer',
+      payload: { count: 3, to: 1, from: 0, containerId: 'chest' },
+    }
+
+    expect(authority.apply(reordered)).toEqual(original)
+    expect(counts(authority.read('chest'))).toEqual([4, 3])
+  })
+
+  test('a payload that cannot be fingerprinted is rejected before any mutation and does not consume the ID', () => {
+    const authority = createContainerAuthority(initial(), { authorize: allowPlayer })
+    const cyclic = transfer('c9', 0, 3) as Action & { payload: Record<string, unknown> }
+    cyclic.payload.self = cyclic.payload
+
+    const rejected = authority.apply(cyclic)
+
+    expect(rejected.accepted).toBe(false)
+    expect(rejected.reason).toBe('invalid-payload')
+    expect(authority.read('chest').revision).toBe(0)
+    expect(counts(authority.read('chest'))).toEqual([7, 0])
+    expect(authority.apply(transfer('c9', 0, 3)).accepted).toBe(true)
+  })
 })

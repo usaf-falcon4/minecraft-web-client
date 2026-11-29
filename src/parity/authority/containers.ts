@@ -5,7 +5,7 @@
 // boundary, so callers cannot alter authority state through a reference.
 
 import type { Action, ActionResult, ContainerState, Stack, StateEvent } from '../contracts'
-import { createTransactionLog } from './transactions'
+import { actionFingerprint, createTransactionLog } from './transactions'
 
 export type ContainerAuthorityOptions = {
   /** Maximum items per slot. Must be a positive safe integer. */
@@ -126,14 +126,21 @@ export function createContainerAuthority (
 
   return {
     apply (action) {
-      const lookup = log.lookup(action)
+      // Fingerprint before any mutation: an unserializable payload is rejected without committing anything.
+      let fingerprint: string
+      try {
+        fingerprint = actionFingerprint(action)
+      } catch {
+        return reject(action, 'invalid-payload')
+      }
+      const lookup = log.lookup(action.id, fingerprint)
       if (lookup.kind === 'hit') return lookup.result
       if (lookup.kind === 'conflict') return reject(action, 'idempotency-conflict')
 
       const result = action.kind === 'transfer'
         ? applyTransfer(action)
         : reject(action, 'unsupported-kind')
-      log.record(action, result)
+      log.record(action.id, fingerprint, result)
       return result
     },
     read (containerId) {
