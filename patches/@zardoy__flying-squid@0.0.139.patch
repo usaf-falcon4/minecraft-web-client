@@ -1,3 +1,30 @@
+diff --git a/dist/levelDat.js b/dist/levelDat.js
+index a5524b3..5007a18 100644
+--- a/dist/levelDat.js
++++ b/dist/levelDat.js
+@@ -47,7 +47,7 @@ async function writeLevelDat(path, value, oldLevelRaw) {
+                             ...Object.fromEntries(Object.entries(value.GameRules ?? {}).map(([key, val]) => {
+                                 return [key, {
+                                         type: 'string',
+-                                        value: val ? 'true' : 'false'
++                                        value: String(val)
+                                     }];
+                             })),
+                         }
+diff --git a/dist/lib/modules/gamerules.js b/dist/lib/modules/gamerules.js
+index d6cca31..05f0690 100644
+--- a/dist/lib/modules/gamerules.js
++++ b/dist/lib/modules/gamerules.js
+@@ -5,7 +5,8 @@ const server = function (serv, options) {
+     serv.gamerules ??= {};
+     serv.on('pluginsReady', () => {
+         for (const [key, val] of Object.entries(serv.levelData?.GameRules ?? {})) {
+-            serv.gamerules[key] = val === 'true';
++            // saved rules are text: only `true` and `false` are booleans, others (randomTickSpeed) are kept as they are
++            serv.gamerules[key] = val === 'true' ? true : val === 'false' ? false : val;
+         }
+     });
+     const knownGameRules = [
 diff --git a/dist/lib/modules/placeBlock.js b/dist/lib/modules/placeBlock.js
 index 936997f..f845d45 100644
 --- a/dist/lib/modules/placeBlock.js
@@ -38,3 +65,19 @@ index 936997f..f845d45 100644
  const directionToVector = [new vec3_1.Vec3(0, -1, 0), new vec3_1.Vec3(0, 1, 0), new vec3_1.Vec3(0, 0, -1), new vec3_1.Vec3(0, 0, 1), new vec3_1.Vec3(-1, 0, 0), new vec3_1.Vec3(1, 0, 0)];
  const directionToAxis = ['y', 'y', 'z', 'z', 'x', 'x'];
  const directionToFacing = ['south', 'west', 'north', 'east',];
+diff --git a/dist/lib/modules/world.js b/dist/lib/modules/world.js
+index 908a111..c2496a3 100644
+--- a/dist/lib/modules/world.js
++++ b/dist/lib/modules/world.js
+@@ -148,9 +148,8 @@ const server = async function (serv, options) {
+             }
+             if (!serv.time && serv.levelData?.DayTime)
+                 serv.time = (0, levelDat_1.longArrayToNumber)(serv.levelData?.DayTime);
+-            const parseBool = (x, defValue) => x ? x === 'false' : defValue;
+-            // RESTORE GAMERULES
+-            serv.doDaylightCycle = parseBool(serv.levelData?.GameRules?.doDaylightCycle, serv.doDaylightCycle);
++            // Game rules are restored by the gamerules module. `serv.doDaylightCycle` is a separate switch: setting it from the saved
++            // rule would keep the day stopped after `/gamerule doDaylightCycle true`.
+         }
+         catch (err) {
+             seed = newSeed;
