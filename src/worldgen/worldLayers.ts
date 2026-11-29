@@ -150,6 +150,8 @@ const writeRecord = async (deps: LayerSessionDeps, dir: string, layers: Array<{ 
     await fs.rename(temporary, path.join(dir, MANIFEST))
     await confirmStored(deps, path.join(dir, MANIFEST), manifest)
   } catch (error) {
+    // A failed copy-rename can leave the temporary file behind. Nothing reads it, so it goes, best-effort.
+    await fs.unlink(temporary).catch(() => {})
     // A readable manifest stays. A broken one would block the world, so it goes.
     const readable = await readRecord(fs, dir).then(() => true, () => false)
     if (!readable) await fs.unlink(path.join(dir, MANIFEST)).catch(() => {})

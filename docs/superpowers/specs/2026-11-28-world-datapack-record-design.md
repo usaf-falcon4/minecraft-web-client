@@ -33,3 +33,4 @@ The additional worldgen datapack was one device-wide setting, and `gendata-ext.z
 - Terrain can still differ after an app upgrade changes the generator or the bundled data of the same variant.
 - History before this change cannot be reconstructed: an existing world is fixed to the layers present when it is next generated.
 - No shared storage or cleanup between worlds; deleting a world deletes its layers.
+- Web Locks are per origin. An https address and a plain-http address for the same server are different origins, so they do not take turns on one shared world folder.

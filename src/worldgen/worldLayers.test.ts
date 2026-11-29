@@ -252,6 +252,19 @@ describe('a world keeps the datapack layers it was made with', () => {
     expect(await (await open({ extra: 'pack-A' })).layers()).toEqual(['vanilla', 'pack-A'])
   })
 
+  it('removes its temporary manifest when a failed copy-rename leaves it behind', async () => {
+    const copyThenFail = async (from: unknown, to: unknown) => {
+      fs.copyFileSync(from as string, to as string)
+      throw Object.assign(new Error('disk full'), { code: 'ENOSPC' })
+    }
+    const failed = await open({ extra: 'pack-A', fsOverride: { rename: copyThenFail as any } })
+
+    expect(await failed.layers()).toEqual(['vanilla', 'pack-A'])
+    expect(fs.readdirSync(path.join(world, 'mc-worldgen')).filter(f => f.endsWith('.tmp'))).toEqual([])
+    // The copied manifest is whole, so the record it names stays and the next visit honours it.
+    expect(await (await open({ extra: 'pack-B' })).layers()).toEqual(['vanilla', 'pack-A'])
+  })
+
   it('stops generating when a half written manifest cannot be removed', async () => {
     const stuck = await open({ extra: 'pack-A', fsOverride: { rename: halfRename, async unlink () { throw new Error('locked') } } })
 
