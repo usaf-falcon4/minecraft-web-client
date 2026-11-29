@@ -14,7 +14,7 @@ Generated jobs and disposable worlds belong in the configured working directorie
 
 `pnpm modpipe source-inventory --jar <path-to-jar> --subject wolf` emits JSON to stdout with the archive SHA-256 and matching entry names and hashes. It writes or extracts no assets. Matching is case-insensitive and limited to a simple name. This is a discovery aid, not a complete object dependency graph: obfuscated Java, shared resources, generated models, animation, game state and events remain unknown. Follow normal frozen modpipe jobs for extracting pinned mod content; retain restricted evidence in ignored locations.
 
-Nested archives are not searched. A `.jar` or `.zip` entry is matched by its own name only; every one found is listed with its hash under `unsearchedNestedArchives`, so zero matches does not mean the subject is absent while that list has entries.
+Nested archives are not searched. A `.jar` or `.zip` entry is recognised by either of its names, the local header name or the central directory name, so one that differs between them is still listed; every one found is listed with its hash under `unsearchedNestedArchives`, so zero matches does not mean the subject is absent while that list has entries.
 
 Every entry is decompressed and checked against its stored size and CRC32, including entries that do not match. The command fails with a non-zero exit code if any check fails, an entry cannot be decompressed, or the central directory holds a different number of records than it declares. ZIP64 archives are supported, as are archives past 65535 entries whose 16-bit record count wrapped.
 

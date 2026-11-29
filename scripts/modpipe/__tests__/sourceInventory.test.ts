@@ -186,6 +186,14 @@ describe('read-only source inventory', () => {
       expect(report.anomalies).toEqual([{ kind: 'name-mismatch', resolvedName: 'x/', paths: ['wolf.png', 'x/'] }])
     })
 
+    it('skips an empty record whose local and central names are both directories, even though the names differ', async () => {
+      // Both names end in a slash, so the record is a directory under either reading: it is not matched, and the mismatch is still reported.
+      const report = await inventoryArchive(rawZip([{ name: 'x/', centralName: 'y/', data: '' }]), 'wolf')
+      expect(report.matches).toEqual([])
+      expect(report.unsearchedNestedArchives).toEqual([])
+      expect(report.anomalies).toEqual([{ kind: 'name-mismatch', resolvedName: 'x/', paths: ['x/', 'y/'] }])
+    })
+
     it('keeps an empty directory that both names agree on out of the matches', async () => {
       const report = await inventoryArchive(rawZip([{ name: 'wolf-empty/', data: '' }]), 'wolf')
       expect(report.matches).toEqual([])
