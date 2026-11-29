@@ -6,12 +6,16 @@ declare namespace NodeJS {
     MAX_MC_VERSION?: string
     ALWAYS_COMPRESS_LARGE_DATA?: 'true' | 'false'
     SINGLE_FILE_BUILD?: 'true' | 'false'
+    /** slim single file build, see rsbuild.config.ts */
+    SLIM_BUILD?: 'true' | 'false'
     WS_PORT?: string
     DISABLE_SERVICE_WORKER?: 'true' | 'false'
     CONFIG_JSON_SOURCE?: 'BUNDLED' | 'REMOTE'
     LOCAL_CONFIG_FILE?: string
     CONFIG_JSON?: string
     BUILD_VERSION?: string
+    /** build time in ms (production builds), for the relative build time in the main menu */
+    BUILD_TIME?: string
     /** Resolved from installed minecraft-renderer package.json at build time. */
     MINECRAFT_RENDERER_VERSION?: string
     /** Set at compile time: DD.MM.YY (local date when the config ran). */

@@ -235,10 +235,13 @@ export default () => {
 
   return <Screen title='Game Menu'>
     <div style={{ position: 'fixed', top: '5px', left: 'calc(env(safe-area-inset-left) + 5px)', display: 'flex', flexDirection: 'column', gap: '5px' }}>
-      <Button
-        icon="pixelarticons:folder"
-        onClick={async () => openWorldActions()}
-      />
+      {/* the only action is saving a local world to browser memory: nothing to show on a server or an in-memory save */}
+      {!fsStateSnap.inMemorySave && singleplayer && (
+        <Button
+          icon="pixelarticons:folder"
+          onClick={async () => openWorldActions()}
+        />
+      )}
       {displayPacketsButtons && (
         <>
           <Button
@@ -291,7 +294,7 @@ export default () => {
       {singleplayer ? (
         <div className={styles.row}>
           <Button className="button" style={{ width: '170px' }} onClick={async () => clickJoinLinkButton()}>
-            {wanOpening ? 'Opening, wait...' : wanOpened ? 'Close Wan' : 'Copy Join Link'}
+            {wanOpening ? 'Opening, wait...' : wanOpened ? 'Stop Sharing' : 'Copy Join Link'}
           </Button>
           {(navigator.share as typeof navigator.share | undefined) ? (
             <Button

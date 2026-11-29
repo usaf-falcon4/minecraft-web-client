@@ -213,7 +213,11 @@ const connectAppWorldViewToBot = () => {
       appViewer.worldView?.chunkProgress()
     },
     chunkColumnUnload (pos: Vec3) {
-      appViewer.worldView?.unloadChunk(pos)
+      const worldView = appViewer.worldView as (typeof appViewer.worldView & { columnUnloadedByServer?: (pos: Vec3) => void }) | undefined
+      // stays drawn one ring past the server's view distance: no blinking far row when stepping back and forth over a chunk border
+      // (renderer >= the release with zardoy/minecraft-renderer#136; older ones unload at once)
+      if (worldView?.columnUnloadedByServer) worldView.columnUnloadedByServer(pos)
+      else worldView?.unloadChunk(pos)
     },
     blockUpdate (oldBlock: any, newBlock: any) {
       const stateId = newBlock.stateId ?? ((newBlock.type << 4) | newBlock.metadata)
@@ -251,7 +255,8 @@ const connectAppWorldViewToBot = () => {
     const waiting = !!appViewer.worldView?.waitingSpiralChunksLoad[key]
     const loaded = !!appViewer.worldView?.loadedChunks[key]
     if (!waiting && loaded) {
-      void appViewer.worldView?.loadChunk(new Vec3(bx, 0, bz), true, 'update_light')
+      // Coalesced by the renderer: at most one light reload per column per frame.
+      appViewer.worldView?.queueLightRemesh(bx, bz)
     } else if (!loaded) {
       pendingUpdateLightRelight.add(key)
     }
