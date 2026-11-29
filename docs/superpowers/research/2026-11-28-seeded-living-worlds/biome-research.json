@@ -1,0 +1,3826 @@
+{
+  "schemaVersion": 1,
+  "researchDate": "2026-11-28",
+  "profile": "Java 1.21.4",
+  "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+  "scope": "Original research summary of all 65 biome declarations, not a bundled vanilla datapack or complete runtime ruleset",
+  "interpretation": [
+    "Spawn names are declared candidates, not unconditional inhabitants; weights/groups/predicates remain in referenced sources",
+    "hasPrecipitation requires runtime dimension/sky/temperature context; this is not a rain forecast",
+    "Empty natural spawn lists do not preclude structure/block/event-created entities",
+    "Music absent from a biome declaration does not prove the client plays no general fallback music",
+    "Effects/feature references require transitive content and executable rules",
+    "No Java oracle, animation parity, rights clearance or complete ecology verification occurred"
+  ],
+  "biomes": [
+    {
+      "biome": "minecraft:badlands",
+      "sourceId": "B01",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/badlands.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "68fe247331f0889236fba724902c79c48e60b12c",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 2,
+        "downfall": 0,
+        "hasPrecipitation": false
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:armadillo"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.overworld.badlands"
+      ],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        30,
+        0,
+        2,
+        8,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:bamboo_jungle",
+      "sourceId": "B02",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/bamboo_jungle.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "a0df35faa01b60150d72039a3d39ed83cb887c71",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.95,
+        "downfall": 0.9,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:sheep",
+          "minecraft:pig",
+          "minecraft:chicken",
+          "minecraft:cow",
+          "minecraft:chicken",
+          "minecraft:parrot",
+          "minecraft:panda"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch",
+          "minecraft:ocelot"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.overworld.bamboo_jungle"
+      ],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        11,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:basalt_deltas",
+      "sourceId": "B03",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/basalt_deltas.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "e3571a1c5806e7e2a30c1ae4fb7e7fb427af7681",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 2,
+        "downfall": 0,
+        "hasPrecipitation": false
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [],
+        "axolotls": [],
+        "creature": [
+          "minecraft:strider"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:ghast",
+          "minecraft:magma_cube"
+        ],
+        "underground_water_creature": [],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.nether.basalt_deltas"
+      ],
+      "ambientLoop": "minecraft:ambient.basalt_deltas.loop",
+      "moodEvent": "minecraft:ambient.basalt_deltas.mood",
+      "additionEvent": "minecraft:ambient.basalt_deltas.additions",
+      "hasAmbientParticles": true,
+      "featureReferencesByStepCount": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        15
+      ],
+      "carverReferencesCount": 21,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:beach",
+      "sourceId": "B04",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/beach.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "8146697dfa77bc1ac5d0b28fa6adb0d7387df472",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.8,
+        "downfall": 0.4,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:turtle"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        7,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:birch_forest",
+      "sourceId": "B05",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/birch_forest.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "2dfdd62bea46734386c0b1d3d0a16c9854bb78bb",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.6,
+        "downfall": 0.6,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:sheep",
+          "minecraft:pig",
+          "minecraft:chicken",
+          "minecraft:cow"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.overworld.forest"
+      ],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        9,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:cherry_grove",
+      "sourceId": "B06",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/cherry_grove.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "fd62577fbf2ac6f7474700ec2309974426856ce4",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.5,
+        "downfall": 0.8,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:pig",
+          "minecraft:rabbit",
+          "minecraft:sheep"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.overworld.cherry_grove"
+      ],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        30,
+        1,
+        2,
+        5,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:cold_ocean",
+      "sourceId": "B07",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/cold_ocean.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "ef30c579a4bde0c73788632ba12f82e75d2f0664",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.5,
+        "downfall": 0.5,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch",
+          "minecraft:drowned"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [
+          "minecraft:cod",
+          "minecraft:salmon"
+        ],
+        "water_creature": [
+          "minecraft:squid"
+        ]
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        10,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:crimson_forest",
+      "sourceId": "B08",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/crimson_forest.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "57cff15d4d035d040bcf4ee8a0401aff7cd105f6",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 2,
+        "downfall": 0,
+        "hasPrecipitation": false
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [],
+        "axolotls": [],
+        "creature": [
+          "minecraft:strider"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:zombified_piglin",
+          "minecraft:hoglin",
+          "minecraft:piglin"
+        ],
+        "underground_water_creature": [],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.nether.crimson_forest"
+      ],
+      "ambientLoop": "minecraft:ambient.crimson_forest.loop",
+      "moodEvent": "minecraft:ambient.crimson_forest.mood",
+      "additionEvent": "minecraft:ambient.crimson_forest.additions",
+      "hasAmbientParticles": true,
+      "featureReferencesByStepCount": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        12,
+        0,
+        6
+      ],
+      "carverReferencesCount": 21,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:dark_forest",
+      "sourceId": "B09",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/dark_forest.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "9096e3bfea6bda03457aa900f1cdbd439ef6a1b5",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.7,
+        "downfall": 0.8,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:sheep",
+          "minecraft:pig",
+          "minecraft:chicken",
+          "minecraft:cow"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.overworld.forest"
+      ],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        9,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:deep_cold_ocean",
+      "sourceId": "B10",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/deep_cold_ocean.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "c26e48f882ba2f414698fcde8217fba8437c7fd6",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.5,
+        "downfall": 0.5,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch",
+          "minecraft:drowned"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [
+          "minecraft:cod",
+          "minecraft:salmon"
+        ],
+        "water_creature": [
+          "minecraft:squid"
+        ]
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        10,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:deep_dark",
+      "sourceId": "B11",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/deep_dark.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "0bffad77679af2e3d0f17e11be3ed4dd57401a40",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.8,
+        "downfall": 0.4,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [],
+        "axolotls": [],
+        "creature": [],
+        "misc": [],
+        "monster": [],
+        "underground_water_creature": [],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.overworld.deep_dark"
+      ],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        29,
+        2,
+        0,
+        9,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:deep_frozen_ocean",
+      "sourceId": "B12",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/deep_frozen_ocean.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "8e834edf7447b2a0498bb78dfb032db03a88b413",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.5,
+        "downfall": 0.5,
+        "hasPrecipitation": true,
+        "temperatureModifier": "frozen"
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:polar_bear"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch",
+          "minecraft:drowned"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [
+          "minecraft:salmon"
+        ],
+        "water_creature": [
+          "minecraft:squid"
+        ]
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        3,
+        2,
+        1,
+        0,
+        29,
+        0,
+        2,
+        8,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:deep_lukewarm_ocean",
+      "sourceId": "B13",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/deep_lukewarm_ocean.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "55caa33902d10affbf7500746851edebb978f3c5",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.5,
+        "downfall": 0.5,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch",
+          "minecraft:drowned"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [
+          "minecraft:cod",
+          "minecraft:pufferfish",
+          "minecraft:tropical_fish"
+        ],
+        "water_creature": [
+          "minecraft:squid",
+          "minecraft:dolphin"
+        ]
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        10,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:deep_ocean",
+      "sourceId": "B14",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/deep_ocean.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "7f964ef6bf8c93d1e1c90c5f92a7ce7d3a7de2f9",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.5,
+        "downfall": 0.5,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch",
+          "minecraft:drowned"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [
+          "minecraft:cod"
+        ],
+        "water_creature": [
+          "minecraft:squid",
+          "minecraft:dolphin"
+        ]
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        10,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:desert",
+      "sourceId": "D15",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/desert.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "9f4c9f6212802675435b9b864b923d5dabdaa22b",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 2,
+        "downfall": 0,
+        "hasPrecipitation": false
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:rabbit"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch",
+          "minecraft:husk"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.overworld.desert"
+      ],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        4,
+        1,
+        0,
+        29,
+        0,
+        2,
+        9,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:dripstone_caves",
+      "sourceId": "B15",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/dripstone_caves.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "9a9b2093a9aae46e4544b5664e635f28d65a8324",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.8,
+        "downfall": 0.4,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch",
+          "minecraft:drowned"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.overworld.dripstone_caves"
+      ],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        2,
+        2,
+        0,
+        0,
+        29,
+        2,
+        2,
+        9,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:end_barrens",
+      "sourceId": "B16",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/end_barrens.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "e3e7b7ee193126b98fe53c558c867a1c746b4687",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.5,
+        "downfall": 0.5,
+        "hasPrecipitation": false
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [],
+        "axolotls": [],
+        "creature": [],
+        "misc": [],
+        "monster": [
+          "minecraft:enderman"
+        ],
+        "underground_water_creature": [],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [],
+      "carverReferencesCount": 0,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:end_highlands",
+      "sourceId": "B17",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/end_highlands.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "87c800cc1c10da8debaea3f0cfcb53b783156b6a",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.5,
+        "downfall": 0.5,
+        "hasPrecipitation": false
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [],
+        "axolotls": [],
+        "creature": [],
+        "misc": [],
+        "monster": [
+          "minecraft:enderman"
+        ],
+        "underground_water_creature": [],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "carverReferencesCount": 0,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:end_midlands",
+      "sourceId": "B18",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/end_midlands.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "e3e7b7ee193126b98fe53c558c867a1c746b4687",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.5,
+        "downfall": 0.5,
+        "hasPrecipitation": false
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [],
+        "axolotls": [],
+        "creature": [],
+        "misc": [],
+        "monster": [
+          "minecraft:enderman"
+        ],
+        "underground_water_creature": [],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [],
+      "carverReferencesCount": 0,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:eroded_badlands",
+      "sourceId": "B19",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/eroded_badlands.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "68fe247331f0889236fba724902c79c48e60b12c",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 2,
+        "downfall": 0,
+        "hasPrecipitation": false
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:armadillo"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.overworld.badlands"
+      ],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        30,
+        0,
+        2,
+        8,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:flower_forest",
+      "sourceId": "B20",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/flower_forest.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "2eea7114d4e206f5beb801dcdc938c4036ccea51",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.7,
+        "downfall": 0.8,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:sheep",
+          "minecraft:pig",
+          "minecraft:chicken",
+          "minecraft:cow",
+          "minecraft:rabbit"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.overworld.flower_forest"
+      ],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        9,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:forest",
+      "sourceId": "D14",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/forest.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "8922b7ab328d1553ef52ea51bc7d3a1a0a5da5d7",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.7,
+        "downfall": 0.8,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:sheep",
+          "minecraft:pig",
+          "minecraft:chicken",
+          "minecraft:cow",
+          "minecraft:wolf"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.overworld.forest"
+      ],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        9,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:frozen_ocean",
+      "sourceId": "B21",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/frozen_ocean.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "2f8fa1249e5bdeaa1c4477d9edd640c92744364b",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0,
+        "downfall": 0.5,
+        "hasPrecipitation": true,
+        "temperatureModifier": "frozen"
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:polar_bear"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch",
+          "minecraft:drowned"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [
+          "minecraft:salmon"
+        ],
+        "water_creature": [
+          "minecraft:squid"
+        ]
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        3,
+        2,
+        1,
+        0,
+        29,
+        0,
+        2,
+        8,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:frozen_peaks",
+      "sourceId": "B22",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/frozen_peaks.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "e192a597259c1063e6c1820be07e4644022c99b8",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": -0.7,
+        "downfall": 0.9,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:goat"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.overworld.frozen_peaks"
+      ],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        30,
+        1,
+        3,
+        1,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:frozen_river",
+      "sourceId": "B23",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/frozen_river.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "6ce80510b97ae937f3b40c021b5ef3fbff420181",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0,
+        "downfall": 0.5,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch",
+          "minecraft:drowned"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [
+          "minecraft:salmon"
+        ],
+        "water_creature": [
+          "minecraft:squid"
+        ]
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        8,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:grove",
+      "sourceId": "B24",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/grove.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "459e9ca1829c5172c4600d533896c12dbb68398d",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": -0.2,
+        "downfall": 0.8,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:wolf",
+          "minecraft:rabbit",
+          "minecraft:fox"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.overworld.grove"
+      ],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        30,
+        1,
+        3,
+        4,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:ice_spikes",
+      "sourceId": "B25",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/ice_spikes.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "0b87fb4a6c157a588836b6f148a59a156a744a38",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0,
+        "downfall": 0.5,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:rabbit",
+          "minecraft:polar_bear"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch",
+          "minecraft:stray"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        2,
+        0,
+        29,
+        0,
+        2,
+        8,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:jagged_peaks",
+      "sourceId": "B26",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/jagged_peaks.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "b7ca0093fd29d75ea01d32dbcfb79f907d237be0",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": -0.7,
+        "downfall": 0.9,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:goat"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.overworld.jagged_peaks"
+      ],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        30,
+        1,
+        3,
+        1,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:jungle",
+      "sourceId": "B27",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/jungle.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "61850c6616d5902b0c247d3498ec64be11793cba",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.95,
+        "downfall": 0.9,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:sheep",
+          "minecraft:pig",
+          "minecraft:chicken",
+          "minecraft:cow",
+          "minecraft:chicken",
+          "minecraft:parrot",
+          "minecraft:panda"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch",
+          "minecraft:ocelot"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.overworld.jungle"
+      ],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        11,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:lukewarm_ocean",
+      "sourceId": "B28",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/lukewarm_ocean.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "0a79ab2f165cff5fa30ff73caa8593e997a1f9f1",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.5,
+        "downfall": 0.5,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch",
+          "minecraft:drowned"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [
+          "minecraft:cod",
+          "minecraft:pufferfish",
+          "minecraft:tropical_fish"
+        ],
+        "water_creature": [
+          "minecraft:squid",
+          "minecraft:dolphin"
+        ]
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        10,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:lush_caves",
+      "sourceId": "D05",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/lush_caves.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "a35df300dba0a699ee12f655c9f3d7b79706dccd",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.5,
+        "downfall": 0.5,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [
+          "minecraft:axolotl"
+        ],
+        "creature": [],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [
+          "minecraft:tropical_fish"
+        ],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.overworld.lush_caves"
+      ],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        30,
+        0,
+        2,
+        9,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:mangrove_swamp",
+      "sourceId": "B29",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/mangrove_swamp.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "7bd6098046e2a02011decf4eae6bf254367c6269",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.8,
+        "downfall": 0.9,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:frog"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch",
+          "minecraft:slime",
+          "minecraft:bogged"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [
+          "minecraft:tropical_fish"
+        ],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.overworld.swamp"
+      ],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        4,
+        0,
+        0,
+        28,
+        0,
+        2,
+        6,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:meadow",
+      "sourceId": "B30",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/meadow.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "393849cfd71dcb1c2d634133f6ae32c1aad6393d",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.5,
+        "downfall": 0.8,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:donkey",
+          "minecraft:rabbit",
+          "minecraft:sheep"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.overworld.meadow"
+      ],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        30,
+        1,
+        2,
+        5,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:mushroom_fields",
+      "sourceId": "B31",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/mushroom_fields.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "af257808b83123c2fbb83a7d5fe2de6b64a6442e",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.9,
+        "downfall": 1,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:mooshroom"
+        ],
+        "misc": [],
+        "monster": [],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        6,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:nether_wastes",
+      "sourceId": "B32",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/nether_wastes.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "c91ce4012a8fe34168818b00ab8cc57a831bc0ac",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 2,
+        "downfall": 0,
+        "hasPrecipitation": false
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [],
+        "axolotls": [],
+        "creature": [
+          "minecraft:strider"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:ghast",
+          "minecraft:zombified_piglin",
+          "minecraft:magma_cube",
+          "minecraft:enderman",
+          "minecraft:piglin"
+        ],
+        "underground_water_creature": [],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.nether.nether_wastes"
+      ],
+      "ambientLoop": "minecraft:ambient.nether_wastes.loop",
+      "moodEvent": "minecraft:ambient.nether_wastes.mood",
+      "additionEvent": "minecraft:ambient.nether_wastes.additions",
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        15,
+        0,
+        3
+      ],
+      "carverReferencesCount": 21,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:ocean",
+      "sourceId": "D18",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/ocean.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "9374025999821488a255c9c970c1a1135cbe651c",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.5,
+        "downfall": 0.5,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch",
+          "minecraft:drowned"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [
+          "minecraft:cod"
+        ],
+        "water_creature": [
+          "minecraft:squid",
+          "minecraft:dolphin"
+        ]
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        10,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:old_growth_birch_forest",
+      "sourceId": "B33",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/old_growth_birch_forest.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "33e51ae0fdea343bad31eeb11d5dcf7bf9560b30",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.6,
+        "downfall": 0.6,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:sheep",
+          "minecraft:pig",
+          "minecraft:chicken",
+          "minecraft:cow"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.overworld.forest"
+      ],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        9,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:old_growth_pine_taiga",
+      "sourceId": "B34",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/old_growth_pine_taiga.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "9c8855819d6e8ae8e713f96c6f6914b535aa5f66",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.3,
+        "downfall": 0.8,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:sheep",
+          "minecraft:pig",
+          "minecraft:chicken",
+          "minecraft:cow",
+          "minecraft:wolf",
+          "minecraft:rabbit",
+          "minecraft:fox"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.overworld.old_growth_taiga"
+      ],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        2,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        13,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:old_growth_spruce_taiga",
+      "sourceId": "B35",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/old_growth_spruce_taiga.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "59752b9ede5369904f35ea3fd90a76065027b7b9",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.25,
+        "downfall": 0.8,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:sheep",
+          "minecraft:pig",
+          "minecraft:chicken",
+          "minecraft:cow",
+          "minecraft:wolf",
+          "minecraft:rabbit",
+          "minecraft:fox"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.overworld.old_growth_taiga"
+      ],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        2,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        13,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:pale_garden",
+      "sourceId": "D13",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/pale_garden.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "d46ba10dc9de01d957c375d4e2c0c99faa2f0bd7",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.7,
+        "downfall": 0.8,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        8,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:plains",
+      "sourceId": "D04",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/plains.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "412495304f387e707c7cbeb945c71aecb0b8b6b0",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.8,
+        "downfall": 0.4,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:sheep",
+          "minecraft:pig",
+          "minecraft:chicken",
+          "minecraft:cow",
+          "minecraft:horse",
+          "minecraft:donkey"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        9,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:river",
+      "sourceId": "B36",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/river.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "834c5e1688b8ad20219b2b1730a09ade829aee06",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.5,
+        "downfall": 0.5,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch",
+          "minecraft:drowned"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [
+          "minecraft:salmon"
+        ],
+        "water_creature": [
+          "minecraft:squid"
+        ]
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        9,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:savanna",
+      "sourceId": "B37",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/savanna.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "c086501116e709f54369a7ea36b59289eec26b7e",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 2,
+        "downfall": 0,
+        "hasPrecipitation": false
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:sheep",
+          "minecraft:pig",
+          "minecraft:chicken",
+          "minecraft:cow",
+          "minecraft:horse",
+          "minecraft:donkey",
+          "minecraft:armadillo"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        9,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:savanna_plateau",
+      "sourceId": "B38",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/savanna_plateau.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "c776c779763ed575a00c31d2d6e1971258a0f31e",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 2,
+        "downfall": 0,
+        "hasPrecipitation": false
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:sheep",
+          "minecraft:pig",
+          "minecraft:chicken",
+          "minecraft:cow",
+          "minecraft:horse",
+          "minecraft:donkey",
+          "minecraft:armadillo",
+          "minecraft:llama",
+          "minecraft:wolf"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        9,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:small_end_islands",
+      "sourceId": "B39",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/small_end_islands.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "13029b493a51d9ee1bd6ff892bec9620a8a8d5dd",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.5,
+        "downfall": 0.5,
+        "hasPrecipitation": false
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [],
+        "axolotls": [],
+        "creature": [],
+        "misc": [],
+        "monster": [
+          "minecraft:enderman"
+        ],
+        "underground_water_creature": [],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        1
+      ],
+      "carverReferencesCount": 0,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:snowy_beach",
+      "sourceId": "B40",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/snowy_beach.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "c5d81fea22cedbaf83d117b7378f4b6471877fdb",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.05,
+        "downfall": 0.3,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        7,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:snowy_plains",
+      "sourceId": "D16",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/snowy_plains.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "489a061ec1254f472bd23f6e784ee221ab14306c",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0,
+        "downfall": 0.5,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:rabbit",
+          "minecraft:polar_bear"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch",
+          "minecraft:stray"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        8,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:snowy_slopes",
+      "sourceId": "B41",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/snowy_slopes.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "df845d7567af67bbf076bb33a760ddf210d4f5ec",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": -0.3,
+        "downfall": 0.9,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:rabbit",
+          "minecraft:goat"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.overworld.snowy_slopes"
+      ],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        30,
+        1,
+        3,
+        3,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:snowy_taiga",
+      "sourceId": "B42",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/snowy_taiga.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "2fe871e8aa7e96b31ad537db227e51364af416ee",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": -0.5,
+        "downfall": 0.4,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:sheep",
+          "minecraft:pig",
+          "minecraft:chicken",
+          "minecraft:cow",
+          "minecraft:wolf",
+          "minecraft:rabbit",
+          "minecraft:fox"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        10,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:soul_sand_valley",
+      "sourceId": "B43",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/soul_sand_valley.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "3ae968fb13e7ed699df2e6c5b99c83f175242309",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 2,
+        "downfall": 0,
+        "hasPrecipitation": false
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [],
+        "axolotls": [],
+        "creature": [
+          "minecraft:strider"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:skeleton",
+          "minecraft:ghast",
+          "minecraft:enderman"
+        ],
+        "underground_water_creature": [],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.nether.soul_sand_valley"
+      ],
+      "ambientLoop": "minecraft:ambient.soul_sand_valley.loop",
+      "moodEvent": "minecraft:ambient.soul_sand_valley.mood",
+      "additionEvent": "minecraft:ambient.soul_sand_valley.additions",
+      "hasAmbientParticles": true,
+      "featureReferencesByStepCount": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        15,
+        0,
+        1
+      ],
+      "carverReferencesCount": 21,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:sparse_jungle",
+      "sourceId": "B44",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/sparse_jungle.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "8ca6b2104f4575758126c0a9bd15e74506043f0a",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.95,
+        "downfall": 0.8,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:sheep",
+          "minecraft:pig",
+          "minecraft:chicken",
+          "minecraft:cow",
+          "minecraft:chicken",
+          "minecraft:wolf"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.overworld.sparse_jungle"
+      ],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        10,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:stony_peaks",
+      "sourceId": "B45",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/stony_peaks.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "1312d6b4f75005c7f57b685329ded5f7535b3f5e",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 1,
+        "downfall": 0.3,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.overworld.stony_peaks"
+      ],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        30,
+        1,
+        2,
+        1,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:stony_shore",
+      "sourceId": "B46",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/stony_shore.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "1637f0f45db8713dd200428d42c0e96751a850c4",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.2,
+        "downfall": 0.3,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        7,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:sunflower_plains",
+      "sourceId": "B47",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/sunflower_plains.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "78ab660db688565b6e01504ac1935d3f5e4ae90b",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.8,
+        "downfall": 0.4,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:sheep",
+          "minecraft:pig",
+          "minecraft:chicken",
+          "minecraft:cow",
+          "minecraft:horse",
+          "minecraft:donkey"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        10,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:swamp",
+      "sourceId": "D17",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/swamp.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "c0a03d9d4f940039800fdf8c7aaff23edcf7a1fa",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.8,
+        "downfall": 0.9,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:sheep",
+          "minecraft:pig",
+          "minecraft:chicken",
+          "minecraft:cow",
+          "minecraft:frog"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch",
+          "minecraft:slime",
+          "minecraft:bogged"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.overworld.swamp"
+      ],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        4,
+        0,
+        0,
+        27,
+        0,
+        2,
+        13,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:taiga",
+      "sourceId": "B48",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/taiga.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "b531870931296f6894f0225cc3831260e94a2f75",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.25,
+        "downfall": 0.8,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:sheep",
+          "minecraft:pig",
+          "minecraft:chicken",
+          "minecraft:cow",
+          "minecraft:wolf",
+          "minecraft:rabbit",
+          "minecraft:fox"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        10,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:the_end",
+      "sourceId": "B49",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/the_end.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "4a26b4e6e06e0ffe1ceaa90bb313b93a3a67614b",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.5,
+        "downfall": 0.5,
+        "hasPrecipitation": false
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [],
+        "axolotls": [],
+        "creature": [],
+        "misc": [],
+        "monster": [
+          "minecraft:enderman"
+        ],
+        "underground_water_creature": [],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "carverReferencesCount": 0,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:the_void",
+      "sourceId": "B50",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/the_void.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "a83c8cd79c8d6c0f5a59c9329669d216143dd6c0",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.5,
+        "downfall": 0.5,
+        "hasPrecipitation": false
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [],
+        "axolotls": [],
+        "creature": [],
+        "misc": [],
+        "monster": [],
+        "underground_water_creature": [],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "carverReferencesCount": 0,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:warm_ocean",
+      "sourceId": "B51",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/warm_ocean.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "50aba537cfe7ddccd74f8bd71249639183347f32",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.5,
+        "downfall": 0.5,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [],
+        "misc": [],
+        "monster": [
+          "minecraft:drowned",
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [
+          "minecraft:pufferfish",
+          "minecraft:tropical_fish"
+        ],
+        "water_creature": [
+          "minecraft:squid",
+          "minecraft:dolphin"
+        ]
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        11,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:warped_forest",
+      "sourceId": "B52",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/warped_forest.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "cd258a147f133298f2abae18a0207a6f974aa7d9",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 2,
+        "downfall": 0,
+        "hasPrecipitation": false
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [],
+        "axolotls": [],
+        "creature": [
+          "minecraft:strider"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:enderman"
+        ],
+        "underground_water_creature": [],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.nether.warped_forest"
+      ],
+      "ambientLoop": "minecraft:ambient.warped_forest.loop",
+      "moodEvent": "minecraft:ambient.warped_forest.mood",
+      "additionEvent": "minecraft:ambient.warped_forest.additions",
+      "hasAmbientParticles": true,
+      "featureReferencesByStepCount": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        13,
+        0,
+        7
+      ],
+      "carverReferencesCount": 21,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:windswept_forest",
+      "sourceId": "B53",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/windswept_forest.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "c94e221f87b63256f5644f36d96f825f7bc4a80e",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.2,
+        "downfall": 0.3,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:sheep",
+          "minecraft:pig",
+          "minecraft:chicken",
+          "minecraft:cow",
+          "minecraft:llama"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        30,
+        1,
+        2,
+        8,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:windswept_gravelly_hills",
+      "sourceId": "B54",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/windswept_gravelly_hills.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "6277321f82732472265e9aa441506dc3adcc52b3",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.2,
+        "downfall": 0.3,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:sheep",
+          "minecraft:pig",
+          "minecraft:chicken",
+          "minecraft:cow",
+          "minecraft:llama"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        30,
+        1,
+        2,
+        8,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:windswept_hills",
+      "sourceId": "B55",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/windswept_hills.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "6277321f82732472265e9aa441506dc3adcc52b3",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 0.2,
+        "downfall": 0.3,
+        "hasPrecipitation": true
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:sheep",
+          "minecraft:pig",
+          "minecraft:chicken",
+          "minecraft:cow",
+          "minecraft:llama"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        30,
+        1,
+        2,
+        8,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:windswept_savanna",
+      "sourceId": "B56",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/windswept_savanna.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "b6a6b1dbf38d3277050fae09c34a9ef0736df993",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 2,
+        "downfall": 0,
+        "hasPrecipitation": false
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:sheep",
+          "minecraft:pig",
+          "minecraft:chicken",
+          "minecraft:cow",
+          "minecraft:horse",
+          "minecraft:donkey",
+          "minecraft:armadillo"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        29,
+        0,
+        2,
+        8,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    },
+    {
+      "biome": "minecraft:wooded_badlands",
+      "sourceId": "B57",
+      "sourceUrl": "https://github.com/misode/mcmeta/blob/277751c76153ac1a084813188ac7ceea2028b625/data/minecraft/worldgen/biome/wooded_badlands.json",
+      "sourceCommit": "277751c76153ac1a084813188ac7ceea2028b625",
+      "gitBlob": "e22ccb1bf2c9637ab051b0fa8f298e7a4f69b1a6",
+      "declarationStatus": "retrieved and summarized",
+      "climate": {
+        "temperature": 2,
+        "downfall": 0,
+        "hasPrecipitation": false
+      },
+      "declaredSpawnSpeciesByCategory": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:armadillo",
+          "minecraft:wolf"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "musicEvents": [
+        "minecraft:music.overworld.badlands"
+      ],
+      "ambientLoop": null,
+      "moodEvent": "minecraft:ambient.cave",
+      "additionEvent": null,
+      "hasAmbientParticles": false,
+      "featureReferencesByStepCount": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        30,
+        0,
+        2,
+        9,
+        1
+      ],
+      "carverReferencesCount": 3,
+      "runtimeVerification": "not run"
+    }
+  ]
+}
