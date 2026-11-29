@@ -11,6 +11,7 @@ import { proxy } from 'valtio'
 import { filterDatapack } from 'minecraft-worldgen/dist/data/pack'
 // `generated/mc-worldgen-data.zip`, or `mc-worldgen-data-slim-structures.zip` (essential structures only) in the slim build (see the alias in rsbuildSharedConfig.ts)
 import bundledUrl from 'worldgen-bundled-pack.zip'
+import type { DatapackProvider } from './providerBinding'
 import { createLayerSession, type CurrentLayers, type LayerFs, type LayerWorld, type Overlay } from './worldLayers'
 
 export const worldgenPackState = proxy({
@@ -103,41 +104,44 @@ const worldFs: LayerFs = {
   mkdir: async dir => fs.promises.mkdir(dir),
   rename: async (from, to) => fs.promises.rename(from, to),
   readdir: async dir => fs.promises.readdir(dir) as any,
-  stat: async file => fs.promises.stat(file) as any
+  stat: async file => fs.promises.stat(file) as any,
+  unlink: async file => fs.promises.unlink(file)
 }
 
-let sessionUrls: (() => Promise<string[]>) | undefined
-let issuedUrls: string[] = []
+const packUrl = (data: Uint8Array) => URL.createObjectURL(new Blob([data], { type: 'application/zip' }))
 
-/** Called before a local server starts: from here on the generator gets the layers of this world. */
-export const startWorldgenSession = (world: LayerWorld) => {
-  for (const url of issuedUrls) URL.revokeObjectURL(url)
-  issuedUrls = []
+/** Web Locks exist only in secure contexts; without them the record is still checked again before it is written. */
+const exclusive = async <T>(key: string, task: () => Promise<T>): Promise<T> => {
+  return navigator.locks ? navigator.locks.request(`mc-worldgen:${key}`, task) : task()
+}
+
+/**
+ * The datapack URLs of one local server, for its generation options (see providerBinding.ts). The URLs live as long as the
+ * page: a replaced server can still be running and generating for guests.
+ */
+export const createWorldgenProvider = (world: LayerWorld): DatapackProvider => {
   const layers = createLayerSession(world, {
     fs: worldFs,
     variant: process.env.SLIM_BUILD === 'true' ? 'slim' : 'full',
     bundled: async () => fetchPack(bundledUrl),
     current: currentLayers,
-    notify (message, isError) { globalThis.showNotification?.(message, '', isError) }
+    notify (message, isError) { globalThis.showNotification?.(message, '', isError) },
+    exclusive
   })
   let urls: Promise<string[]> | undefined
-  sessionUrls = async () => {
-    urls ??= layers().then(list => {
-      issuedUrls = list.map(data => URL.createObjectURL(new Blob([data], { type: 'application/zip' })))
-      return issuedUrls
-    })
+  return async () => {
+    urls ??= layers().then(list => list.map(data => packUrl(data)))
     return urls
   }
 }
 
 /**
- * URLs of the datapack zips, lowest priority first. Without a server session (the perf page) these are the device's current packs,
- * read after the stored pack is loaded.
+ * URLs of the datapack zips, lowest priority first, for generators without a server of their own (the perf page): the
+ * device's current packs, read after the stored pack is loaded.
  */
 ;(globalThis as any).__MC_WORLDGEN_DATAPACK_URL = async () => {
-  if (sessionUrls) return sessionUrls()
   const { overlays } = await currentLayers()
-  return [bundledUrl, ...overlays.map(overlay => URL.createObjectURL(new Blob([overlay.data], { type: 'application/zip' })))]
+  return [bundledUrl, ...overlays.map(overlay => packUrl(overlay.data))]
 }
 
 /** reads a datapack (.jar / .zip) chosen by the player, keeps only what the generator reads and stores it on this device */

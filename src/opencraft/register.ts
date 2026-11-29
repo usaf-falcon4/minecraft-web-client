@@ -1,6 +1,7 @@
 // Adds OpenCraft's own world generator and game rules to the single-player server.
 // The server library keeps its generators and plugins in plain lists, so they can be added before a server starts.
 import { Vec3 } from 'vec3'
+import { bindDatapackProvider } from '../worldgen/providerBinding'
 import { WORLD_LAYERS_DIR } from '../worldgen/worldLayers'
 import { lifePlugin, quietFallPlugin } from './life/plugin'
 import { OPENCRAFT_GENERATOR, openCraftGeneration, type OpenCraftGenerator } from './worldgen'
@@ -72,6 +73,7 @@ const copyWorldDatapacks = () => {
 
 export const registerOpenCraft = () => {
   copyWorldDatapacks()
+  bindDatapackProvider(generations)
   writeSignedLongs()
   keepOldNether()
   generations[CLASSIC_GENERATOR] ??= classicGeneration

@@ -24,6 +24,7 @@ export interface LayerFs {
   rename: (from: string, to: string) => Promise<void>
   readdir: (dir: string) => Promise<string[]>
   stat: (file: string) => Promise<{ isDirectory: () => boolean }>
+  unlink: (file: string) => Promise<void>
 }
 
 export interface LayerSessionDeps {
@@ -33,6 +34,10 @@ export interface LayerSessionDeps {
   bundled: () => Promise<Uint8Array>
   current: () => Promise<CurrentLayers>
   notify: (message: string, isError: boolean) => void
+  /** runs `task` with no other holder of `key`, across tabs where the browser can */
+  exclusive?: <T>(key: string, task: () => Promise<T>) => Promise<T>
+  /** how long to wait for a written file to read back whole; 10 s by default */
+  settle?: { attempts: number, delayMs: number }
 }
 
 export interface LayerWorld { worldFolder?: string, readOnly: boolean }
@@ -102,27 +107,59 @@ const hasSavedChunks = async (fs: LayerFs, dir: string, depth = 0): Promise<bool
   return false
 }
 
-const writeRecord = async (fs: LayerFs, dir: string, variant: VanillaVariant, layers: Array<{ role: RecordedLayer['role'], data: Uint8Array }>) => {
+/**
+ * Waits until the file reads back as written. Some browser storage reports a write finished before it is (folder access),
+ * and writes to a read-only mount are dropped without failing.
+ */
+const confirmStored = async ({ fs, settle = { attempts: 100, delayMs: 100 } }: LayerSessionDeps, file: string, data: Uint8Array) => {
+  const expected = digest(data)
+  for (let attempt = 0; attempt < settle.attempts; attempt++) {
+    // eslint-disable-next-line no-await-in-loop
+    const stored = await fs.readFile(file).catch(() => undefined)
+    if (stored?.length === data.length && digest(stored) === expected) return
+    // eslint-disable-next-line no-await-in-loop
+    await new Promise(resolve => {
+      setTimeout(resolve, settle.delayMs)
+    })
+  }
+  throw new Error(`${path.basename(file)} was not stored`)
+}
+
+const writeRecord = async (deps: LayerSessionDeps, dir: string, layers: Array<{ role: RecordedLayer['role'], data: Uint8Array }>) => {
+  const { fs, variant } = deps
   await fs.mkdir(path.dirname(dir)).catch(() => {})
   await fs.mkdir(dir).catch(error => { if (error?.code !== 'EEXIST') throw error })
   const records: RecordedLayer[] = []
   for (const { role, data } of layers) {
     const sha256 = digest(data)
     // Only reached without a manifest, so a file already here was left by an interrupted attempt.
+    const file = path.join(dir, `${sha256}.zip`)
     // eslint-disable-next-line no-await-in-loop
-    await fs.writeFile(path.join(dir, `${sha256}.zip`), data)
+    await fs.writeFile(file, data)
+    // eslint-disable-next-line no-await-in-loop
+    await confirmStored(deps, file, data)
     records.push({ role, sha256, bytes: data.length, ...role === 'vanilla' ? { variant } : {} })
   }
   // Last, and by rename: a manifest only ever names layers that are fully stored.
-  const temporary = path.join(dir, `${MANIFEST}.tmp`)
-  await fs.writeFile(temporary, new TextEncoder().encode(JSON.stringify({ schema: 1, layers: records }, undefined, 2)))
+  const manifest = new TextEncoder().encode(JSON.stringify({ schema: 1, layers: records }, undefined, 2))
+  const temporary = path.join(dir, `${MANIFEST}.${Math.random().toString(36).slice(2)}.tmp`)
+  await fs.writeFile(temporary, manifest)
+  await confirmStored(deps, temporary, manifest)
   await fs.rename(temporary, path.join(dir, MANIFEST))
-  // The browser file system drops writes to a read-only mount without failing, so read the record back.
-  if (!await readRecord(fs, dir)) throw new Error('the record was not stored')
+  try {
+    await confirmStored(deps, path.join(dir, MANIFEST), manifest)
+  } catch (error) {
+    // A readable manifest here is another writer's and stays. A broken one would block the world, so it goes.
+    if (await readRecord(fs, dir).catch(() => undefined)) return
+    await fs.unlink(path.join(dir, MANIFEST)).catch(() => {})
+    throw error
+  }
 }
 
+const unshared = async <T>(_key: string, task: () => Promise<T>) => task()
+
 const resolveLayers = async ({ worldFolder, readOnly }: LayerWorld, deps: LayerSessionDeps): Promise<Uint8Array[]> => {
-  const { fs, variant, bundled, current, notify } = deps
+  const { fs, bundled, current, notify, exclusive = unshared } = deps
   const dir = worldFolder === undefined ? undefined : path.join(worldFolder, WORLD_LAYERS_DIR)
   const record = dir === undefined ? undefined : await readRecord(fs, dir)
   if (record) return loadRecorded(dir!, record, deps)
@@ -131,20 +168,27 @@ const resolveLayers = async ({ worldFolder, readOnly }: LayerWorld, deps: LayerS
   const layers = [vanilla, ...overlays.map(overlay => overlay.data)]
   if (dir === undefined || readOnly) return layers
 
-  const existing = await hasSavedChunks(fs, worldFolder!)
-  if (existing && uncertain) {
-    notify('A worldgen datapack could not be checked, so this world was not fixed to its packs yet. Reopen it to try again.', true)
-    return layers
-  }
-  try {
-    await writeRecord(fs, dir, variant, [{ role: 'vanilla', data: vanilla }, ...overlays])
-  } catch (error) {
-    console.warn('could not record the worldgen datapacks of this world', error)
-    notify('The worldgen datapacks of this world could not be saved with it, so new terrain follows your current packs.', true)
-    return layers
-  }
-  if (existing) notify('This world now keeps its own worldgen datapacks. Changing your packs no longer changes it.', false)
-  return layers
+  return exclusive(dir, async () => {
+    // Another tab may have recorded this world while the packs above were being read.
+    const made = await readRecord(fs, dir)
+    if (made) return loadRecorded(dir, made, deps)
+
+    const existing = await hasSavedChunks(fs, worldFolder!)
+    if (existing && uncertain) {
+      notify('A worldgen datapack could not be checked, so this world was not fixed to its packs yet. Reopen it to try again.', true)
+      return layers
+    }
+    try {
+      await writeRecord(deps, dir, [{ role: 'vanilla', data: vanilla }, ...overlays])
+    } catch (error) {
+      console.warn('could not record the worldgen datapacks of this world', error)
+      notify('The worldgen datapacks of this world could not be saved with it, so new terrain follows your current packs.', true)
+      return layers
+    }
+    if (existing) notify('This world now keeps its own worldgen datapacks. Changing your packs no longer changes it.', false)
+    // What is on disk decides: it is what the next visit will load.
+    return loadRecorded(dir, (await readRecord(fs, dir))!, deps)
+  })
 }
 
 /** The layers for one run of the server: decided on the first request and then the same for every dimension. */

@@ -1,6 +1,6 @@
 import { LocalServer } from './customServer'
 import { registerOpenCraft } from './opencraft/register'
-import { startWorldgenSession } from './worldgen/datapack'
+import { createWorldgenProvider } from './worldgen/datapack'
 import './worldgen/gamedata'
 import { fsState } from './loadSave'
 import { withWorldgenWorkers } from './worldgen/workerOptions'
@@ -12,8 +12,14 @@ export const startLocalServer = (serverOptions) => {
   const { worldFolder } = serverOptions
   // The browser file system silently drops writes to read-only mounts; copies under /data are written even then.
   const readOnly = fsState.isReadonly && !(worldFolder?.startsWith('/data') && !fsState.inMemorySave)
-  startWorldgenSession({ worldFolder, readOnly })
-  const passOptions = { ...withWorldgenWorkers(serverOptions), Server: LocalServer }
+  const worldgenProvider = createWorldgenProvider({ worldFolder, readOnly })
+  const options = withWorldgenWorkers(serverOptions)
+  const { generation } = options
+  const passOptions = {
+    ...options,
+    ...generation && { generation: { ...generation, options: { ...generation.options, worldgenProvider } } },
+    Server: LocalServer
+  }
   const server: NonNullable<typeof localServer> = createMCServer(passOptions)
   server.formatMessage = (message) => `[server] ${message}`
   server.options = passOptions

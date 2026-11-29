@@ -28,10 +28,13 @@ interface Setup {
   worldFolder?: string | null
   readOnly?: boolean
   fsOverride?: Partial<typeof fs.promises>
+  exclusive?: LayerSessionDeps['exclusive']
+  /** runs while this device's current packs are being read */
+  whileReading?: () => Promise<unknown>
 }
 
 /** One server session on a device with the given packs. Returns what the generator would load, and what the player was told. */
-const open = async ({ vanilla = 'vanilla', variant = 'full', extension, extra, uncertain = false, worldFolder = world, readOnly = false, fsOverride }: Setup = {}) => {
+const open = async ({ vanilla = 'vanilla', variant = 'full', extension, extra, uncertain = false, worldFolder = world, readOnly = false, fsOverride, exclusive, whileReading }: Setup = {}) => {
   const notices: Array<{ message: string, isError: boolean }> = []
   const current: CurrentLayers = {
     uncertain,
@@ -44,8 +47,13 @@ const open = async ({ vanilla = 'vanilla', variant = 'full', extension, extra, u
     fs: { ...fs.promises, ...fsOverride } as any,
     variant,
     bundled: async () => bytes(vanilla),
-    current: async () => current,
-    notify: (message, isError) => notices.push({ message, isError })
+    async current () {
+      await whileReading?.()
+      return current
+    },
+    notify: (message, isError) => notices.push({ message, isError }),
+    exclusive,
+    settle: { attempts: 40, delayMs: 10 }
   }
   const session = createLayerSession({ worldFolder: worldFolder ?? undefined, readOnly }, deps)
   return { session, notices, layers: async () => (await session()).map(text) }
@@ -133,6 +141,59 @@ describe('a world keeps the datapack layers it was made with', () => {
 
     expect(await dropped.layers()).toEqual(['vanilla', 'pack-A'])
     expect(dropped.notices).toEqual([{ message: expect.stringContaining('could not be saved'), isError: true }])
+  })
+
+  it('waits for storage that reports a write finished before it is', async () => {
+    // The browser's folder access backend answers before the file is closed, and renames by copying.
+    const later = async (file: string, data: Uint8Array) => {
+      await fs.promises.writeFile(file, new Uint8Array(0))
+      setTimeout(() => fs.writeFileSync(file, data), 40)
+    }
+    const slow = await open({ extra: 'pack-A', fsOverride: {
+      writeFile: later as any,
+      async rename (from, to) {
+        await later(to as string, fs.readFileSync(from))
+        fs.rmSync(from)
+      }
+    } })
+
+    expect(await slow.layers()).toEqual(['vanilla', 'pack-A'])
+    expect(slow.notices).toEqual([])
+    expect(await (await open({ extra: 'pack-B' })).layers()).toEqual(['vanilla', 'pack-A'])
+  })
+
+  it('leaves no manifest behind when a layer never arrives whole', async () => {
+    const truncating = await open({ extra: 'pack-A', fsOverride: {
+      writeFile: (async (file: string, data: Uint8Array) => fs.promises.writeFile(file, data.slice(0, 3))) as any
+    } })
+
+    expect(await truncating.layers()).toEqual(['vanilla', 'pack-A'])
+    expect(fs.existsSync(record())).toBe(false)
+    expect(truncating.notices).toEqual([{ message: expect.stringContaining('could not be saved'), isError: true }])
+  })
+
+  it('uses the record another tab made while this one was still reading its packs', async () => {
+    const late = await open({ extra: 'pack-B', whileReading: async () => (await open({ extra: 'pack-A' })).layers() })
+
+    expect(await late.layers()).toEqual(['vanilla', 'pack-A'])
+    expect(await (await open()).layers()).toEqual(['vanilla', 'pack-A'])
+  })
+
+  it('records one world at a time, so two tabs end up with the same layers', async () => {
+    let queue: Promise<unknown> = Promise.resolve()
+    const keys: string[] = []
+    const exclusive = async <T>(key: string, task: () => Promise<T>) => {
+      keys.push(key)
+      const turn = queue.then(task)
+      queue = turn.catch(() => {})
+      return turn
+    }
+    const [one, two] = await Promise.all([open({ extra: 'pack-A', exclusive }), open({ extra: 'pack-B', exclusive })])
+
+    const [first, second] = await Promise.all([one.layers(), two.layers()])
+
+    expect(second).toEqual(first)
+    expect(new Set(keys)).toEqual(new Set([path.join(world, 'mc-worldgen')]))
   })
 
   it('records again over files left by an interrupted attempt', async () => {
