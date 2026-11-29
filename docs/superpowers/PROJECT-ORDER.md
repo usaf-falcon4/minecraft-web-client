@@ -21,6 +21,10 @@ P2 is a continuing delivery stream: begin independent content after P1; do not w
 
 ## Show progress with accepted in-game batches
 
+### Environment and world-generation extension projects
+
+The proposed [world ecology/generation program](plans/2026-11-28-world-ecology-program.md) adds separately owned W0 world-policy/geofences, W1 surface geography, W2 entities/population, W3 Overworld underground/caves and W4 Nether projects behind shared extension contracts. See [research and architectural boundaries](specs/2026-11-28-world-ecology-and-generation-research.md). These support P1/P2 content and P3 terrain/water consumers; they do not silently renumber priorities or authorize five concurrent projects. Underground means Overworld caves, not a new dimension. Habitat, occurrence and behavior evidence join appearance/asset counts in every relevant progress card.
+
 Freeze a bounded, homogeneous source batch, usually 10–25 assets/objects where the pipeline supports that unit. “20 working objects” is a useful delivery example, not a quota that permits cherry-picking or shrinking scope. Start with reference-supported, independently testable content.
 
 | Delivery | Player-visible evidence |
