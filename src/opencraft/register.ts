@@ -15,7 +15,7 @@ export const openCraftWorldOf = (serv: any) => (serv.overworldOriginalGenerator 
 
 /**
  * The library saves a noise world as `default`, the name older Classic worlds have, so one whose seed looks like theirs
- * (such as 0) would reopen as Classic. A new one is saved as `noise`.
+ * (its low 32 bits empty) would reopen as Classic. A new one is saved as `noise`.
  */
 const saveAsNoise = (serv: any) => {
   const write = serv.writeLevelDat
