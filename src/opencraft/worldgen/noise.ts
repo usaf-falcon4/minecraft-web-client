@@ -19,8 +19,22 @@ export const chance2 = (seed: number, x: number, z: number) => hash2(seed, x, z)
 
 export const chance3 = (seed: number, x: number, y: number, z: number) => hash3(seed, x, y, z) / 4_294_967_296
 
+/**
+ * Older saves store the seed `n` as the pair [n, 0]. The server library now reads that pair as one 64-bit number, `n << 32`.
+ * Returns `n` for such a seed, and nothing for any other value.
+ */
+export const legacySeed = (seed: unknown) => {
+  if (typeof seed !== 'bigint' || seed === 0n || BigInt.asUintN(32, seed) !== 0n) return
+  return Number(BigInt.asIntN(32, seed >> 32n))
+}
+
 /** Turns a text or number seed into a 32-bit number. */
 export const toSeedNumber = (seed: unknown) => {
+  // The server library hands over every seed as a bigint. Ones that fit in 32 bits mean the same as the number did.
+  if (typeof seed === 'bigint') {
+    const old = legacySeed(seed) ?? (seed === BigInt.asIntN(32, seed) ? Number(seed) : undefined)
+    if (old !== undefined) return old
+  }
   if (typeof seed === 'number' && Number.isFinite(seed)) return int32(Math.trunc(seed))
   let h = 0x81_1C_9D_C5
   for (const char of String(seed)) h = Math.imul(h ^ (char.codePointAt(0) ?? 0), 0x01_00_01_93)

@@ -1,5 +1,6 @@
 import { LocalServer } from './customServer'
 import { registerOpenCraft } from './opencraft/register'
+import { CLASSIC_GENERATOR } from './opencraft/worldgen/classic'
 import './worldgen/datapack'
 import './worldgen/gamedata'
 import { createWorldgenWorker } from './worldgen/workerFactory'
@@ -7,8 +8,8 @@ import { currentDeviceInfo, lowMemoryWorldgenWorkers } from './worldgen/lowMemor
 
 const { createMCServer } = require('flying-squid/dist')
 
-/** world types flying-squid generates with the noise generator (Create World sends `default`) */
-const NOISE_GENERATION_ALIASES = new Set(['noise', 'default', 'diamond_square'])
+/** names meaning the Classic generator (Create World sends `default`); flying-squid on its own would use the noise generator for them */
+const CLASSIC_GENERATION_ALIASES = new Set(['default', 'diamond_square'])
 
 /**
  * Chunk generation of the noise generator runs in Web Workers (otherwise it blocks the main thread: ~100-600 ms per chunk).
@@ -17,8 +18,7 @@ const NOISE_GENERATION_ALIASES = new Set(['noise', 'default', 'diamond_square'])
  */
 const withWorldgenWorkers = (serverOptions) => {
   const rawGen = serverOptions.generation
-  // without this a world made in Create World ('default') generated every chunk on the main thread: 0.5-2 s freezes while moving
-  const gen = rawGen && NOISE_GENERATION_ALIASES.has(rawGen.name) ? { ...rawGen, name: 'noise' } : rawGen
+  const gen = rawGen && CLASSIC_GENERATION_ALIASES.has(rawGen.name) ? { ...rawGen, name: CLASSIC_GENERATOR } : rawGen
   if (gen !== rawGen) serverOptions = { ...serverOptions, generation: gen }
   if (process.env.SINGLE_FILE_BUILD === 'true' || typeof Worker === 'undefined') return serverOptions
   // debugging override: ?worldgenWorkers=N (0 = generate on the main thread)

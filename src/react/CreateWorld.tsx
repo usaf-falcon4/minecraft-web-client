@@ -208,7 +208,8 @@ const CreateWorldBase = ({ cancelClick, createClick, customizeClick, versions, d
             Save Type: Java
           </Button>
         </div>
-        {type === 'default' && <DatapackField />}
+        {/* datapacks only apply to the noise generator, which this screen does not offer while it fails to load */}
+        {type === 'noise' && <DatapackField />}
       </div>
     )}
     <div style={{ display: 'flex' }}>

@@ -17,7 +17,7 @@ module.exports = {
     // all_the_blocks
     // nether
     // opencraft (ours; saved worlds keep the generator they were made with)
-    // Classic / Create World "default" is remapped to noise + Web Workers in createLocalServer.ts
+    // classic (ours; Create World "default" is remapped to it in createLocalServer.ts)
     'name': 'opencraft',
     options: {
       // for noise worlds: chunks are generated in Web Workers (see createLocalServer.ts); `workers: 0` forces in-process generation
