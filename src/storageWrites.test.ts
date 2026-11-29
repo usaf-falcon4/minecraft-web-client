@@ -7,32 +7,81 @@ let puts: number[] = []
 /** runs right after storage took a copy of what is being stored */
 let afterPut: ((size: number) => void) | undefined
 
-/** The part of IndexedDB BrowserFS uses, in memory: saved worlds live on its async key-value file system. */
+/** while true, the browser has no room: it aborts a transaction that wrote something, after all its requests succeeded */
+let storageFull = false
+
+/**
+ * The part of IndexedDB BrowserFS uses, in memory: saved worlds live on its async key-value file system. Transactions behave as in a
+ * browser where that matters here: what one writes appears all at once when it completes, and nobody else sees it before. (A browser
+ * lets readers run side by side; running every transaction after the one before it is an order it may also choose.)
+ */
 const memoryIndexedDB = () => {
   const data = new Map<string, ArrayBuffer>()
-  const request = (run: () => any) => {
-    const req: any = {}
-    setTimeout(() => {
-      req.onsuccess({ target: { result: run() } })
+  const waiting: Array<() => void> = []
+
+  const transaction = () => {
+    const requests: Array<{ request: any, run: () => unknown }> = []
+    const changes = new Map<string, ArrayBuffer | undefined>()
+    let aborted = false
+    const ask = (run: () => unknown) => {
+      const request: any = {}
+      requests.push({ request, run })
+      return request
+    }
+    const put = (value: ArrayBuffer, key: string) => ask(() => {
+      puts.push(value.byteLength)
+      changes.set(key, structuredClone(value)) // IndexedDB copies what it stores
+      afterPut?.(value.byteLength)
     })
-    return req
+    const store = {
+      get: (key: string) => ask(() => (changes.has(key) ? changes.get(key) : data.get(key))),
+      put,
+      add: put,
+      delete: (key: string) => ask(() => { changes.set(key, undefined) }),
+    }
+    const tx: any = {
+      objectStore: () => store,
+      abort () { aborted = true }
+    }
+    // one request at a time; a success handler may ask for more, and the transaction ends when none is left
+    const step = () => {
+      const next = aborted ? undefined : requests.shift()
+      if (next) {
+        next.request.onsuccess({ target: { result: next.run() } })
+        setTimeout(step)
+        return
+      }
+      if (!aborted && storageFull && changes.size) {
+        tx.error = new DOMException('no room', 'QuotaExceededError')
+        aborted = true
+      }
+      if (!aborted) {
+        for (const [key, value] of changes) {
+          if (value) data.set(key, value)
+          else data.delete(key)
+        }
+      }
+      if (aborted) tx.onabort?.()
+      else tx.oncomplete?.()
+      waiting.shift()
+      if (waiting.length) setTimeout(waiting[0]!)
+    }
+    waiting.push(step)
+    if (waiting.length === 1) setTimeout(step)
+    return tx
   }
-  const put = (value: ArrayBuffer, key: string) => request(() => {
-    puts.push(value.byteLength)
-    data.set(key, structuredClone(value)) // IndexedDB copies what it stores
-    afterPut?.(value.byteLength)
-  })
-  const store = {
-    get: (key: string) => request(() => data.get(key)),
-    put,
-    add: put,
-    delete: (key: string) => request(() => { data.delete(key) }),
-  }
+
   const db = {
     objectStoreNames: { contains: () => true },
-    transaction: () => ({ objectStore: () => store, abort () {} }),
+    transaction,
   }
-  return { open: () => request(() => db) }
+  return {
+    open () {
+      const request: any = {}
+      setTimeout(() => request.onsuccess({ target: { result: db } }))
+      return request
+    }
+  }
 }
 
 let fs: any
@@ -53,6 +102,7 @@ beforeAll(async () => {
 beforeEach(() => {
   puts = []
   afterPut = undefined
+  storageFull = false
 })
 
 describe('replacing a saved file', () => {
@@ -74,6 +124,16 @@ describe('replacing a saved file', () => {
     expect(await read('/data/player.dat')).toBe('much longer content')
     await replaceFile(fs, '/data/player.dat', '')
     expect(await read('/data/player.dat')).toBe('')
+  })
+
+  test('reports that storage is full and keeps the old content', async () => {
+    await replaceFile(fs, '/data/full.dat', 'old')
+    storageFull = true
+
+    await expect(replaceFile(fs, '/data/full.dat', 'new content')).rejects.toMatchObject({ code: 'ENOSPC' })
+
+    storageFull = false
+    expect(await read('/data/full.dat')).toBe('old')
   })
 
   test('fails like a plain write when the folder is missing', async () => {
@@ -143,5 +203,19 @@ describe('a file written in pieces', () => {
     await storePendingWrites()
 
     expect(await read('/data/r.3.0.mca')).toBe('chunk')
+  })
+
+  // BrowserFS reported a store as done before its transaction was, so a save could succeed with nothing stored
+  test('a store the browser aborts for lack of space fails the save, and the next save stores the content', async () => {
+    const { write } = await openRegion('/data/r.4.0.mca')
+    await write('chunk', 0)
+    storageFull = true
+
+    await expect(storePendingWrites()).rejects.toMatchObject({ code: 'ENOSPC' })
+    expect(findUnstoredHandle('/data/r.4.0.mca')).toBeDefined()
+
+    storageFull = false
+    await storePendingWrites()
+    expect(await read('/data/r.4.0.mca')).toBe('chunk')
   })
 })
