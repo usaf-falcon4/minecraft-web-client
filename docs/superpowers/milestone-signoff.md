@@ -1,33 +1,34 @@
-# Milestone sign-off: premerge-fixes
+# Milestone sign-off: review-fixes
 
 - Verdict: accept
-- Branch: codex/feature/premerge-fixes → main
-- Head: 01393a08
-- Base: 1eb87c5f
-- Reviewer: milestone-bouncer (Claude, independent context, three passes)
+- Branch: codex/feature/review-fixes → main
+- Head: 0a8dbd928ce05564bc88d718fc35d956c0c4464c
+- Base: af6768ac
+- Reviewer: milestone-bouncer (Claude, independent context)
 - Slash inputs: bugbot none, security none
 
 ## Findings
 
+Found by a read-only review of `94e591fa..fdd0d926` on main, and by the gate reviews of this branch.
+
 | Severity | Location | Finding | Resolution |
 |---|---|---|---|
-| major | `src/opencraft/worldgen/noise.ts` (fix-sync-bugs, first version) | Worlds made with a typed seed on main would reopen with different terrain. | fixed in 1eb87c5f before this branch |
-| minor | `src/opencraft/worldgen/noise.ts`, `classic.ts` | The special cases for seed 0 changed worlds made with a typed 0. | fixed |
-| minor | `scripts/graphics/viewerData.ts` | The dev middleware limited the entity textures the game loads. | fixed |
-| minor | `src/modpackViewer/index.ts`, `scripts/modpipe/commands/view.ts` | Library links opened the graphics demo. | fixed |
-| minor | `src/opencraftAssistant.ts` | `/ai stop` did not free the assistant. | fixed |
-| minor | `src/opencraftAssistant.ts` | A timeout while the answer was arriving showed the wrong message. | fixed |
-| minor | `src/opencraft/worldgen` (accepted gap) | An older save that randomly drew seed 0 (about 1 in 2^31) now opens with the noise generator. | waived: cannot be told apart from a typed 0; documented in the code |
-| note | noise worlds | Saving and reopening noise worlds, and offering the type in Create World, are not covered here. | deferred: in progress on codex/task/open-items-noise |
-
-After the last review pass, two test-only edits were made: fake timers are now restored in `afterEach`, and the noise-world smoke test got a longer time limit after exceeding 60 s once on a busy machine.
+| major | `src/react/CreateWorld.tsx`, `src/worldgen/datapack.ts` | The extra worldgen datapack is one device-wide setting, so changing it alters new terrain in saved noise worlds. | deferred: not changed here; awaiting a product decision |
+| major | `src/worldgen/datapack.ts` | Noise worlds do not record which datapack layers built them. | deferred: same decision |
+| minor | `src/react/noiseWorldVersion.ts` | Version text such as `1.17.100` passed the 1.18 guard. | fixed |
+| minor | `src/react/CreateWorld.tsx` | The guard failed open for text that is not a release number. | fixed |
+| minor | `scripts/build.js` | The worldgen worker script was not precached. | fixed |
+| minor | `scripts/modpipe/sourceInventory.ts` | Corrupt archives passed, and skipped or renamed entries were not reported. | fixed |
+| minor | `scripts/modpipe/sourceInventory.ts` | A central directory name that differs from the local header name is not detected. | deferred-minor: documented in the commit message |
+| minor | `docs/modpack-parity-spec/reference-capture/verify_handoff.py` | Packaged documents could be dropped without failing verification. | fixed |
+| minor | `docs/modpack-parity-spec` | The research bundle failed verification on main after roadmap edits. | fixed: manifest and ZIP rebuilt |
 
 ## Checks run (changed-scope)
 
-- Format/lint: ESLint on `{src,e2e}`, no errors (warnings remain); `eslint e2e/smoke.spec.ts` after the last edit.
-- Tests: unit 368, modpipe 66, graphics 9, `agents:check`, `scripts/checkDiamondSquareShim.mjs` (189 chunks, 0 different).
-- Expanded: `tsc`, production build, both single-file builds, Playwright smoke tests (3 tests, run twice after the last edit, 6 of 6 passed).
-- Baselines: GitHub CI has not run on this branch.
+- Format/lint: ESLint on `{src,e2e}`, no errors (warnings remain).
+- Tests: unit 398, modpipe 96, graphics 9, `agents:check`, `scripts/checkDiamondSquareShim.mjs`.
+- Expanded: `tsc`, modpipe `tsc`, `verify_handoff.py --archive`, production build, both single-file builds, Playwright smoke tests (3 of 3).
+- Baselines: GitHub CI has not run on this branch. `src/storageWrites.test.ts` failed once under load on an earlier base; main has since given it a longer wait.
 
 ## Consensus
 
