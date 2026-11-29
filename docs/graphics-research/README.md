@@ -4,6 +4,8 @@ Research date: November 28, 2026. Code baseline: `fb59ef58`, with pre-existing w
 
 ## Recommendation
 
+The continuing work now has a [standalone project dossier](project/README.md), [framework comparison](frameworks-and-capabilities.md), [extension blueprint](extension-blueprint.md), [catalog/animation audit](catalog-and-animation.md), and an [interactive demonstration](demo.md). The initial audit below remains a dated research snapshot; implementation status and review findings are tracked in those newer documents.
+
 Keep the existing Minecraft client and renderer integration. First establish reproducible renderer development, trustworthy measurements, and validated graphics settings. Add an opt-in enhanced appearance with independent controls, while retaining the current appearance. Evaluate WebGPU in a bounded parity scene before choosing how much of the renderer to migrate. Reserve full path tracing for a separate experiment or photo mode.
 
 The largest near-term opportunities are display-resolution control, texture compatibility, color/material correctness, selective shadows, and water. The newest API alone does not supply these improvements. Desktop and mobile should expose the same controls and receive equal correctness testing; the effective resolutions, distances, and effects must fit each device.
@@ -156,5 +158,5 @@ For each image, retain effective settings and actual output dimensions. For each
 - **Confirmed:** desktop and mobile equally; enhanced appearance must switch off; users need control over quality, effects, and distance.
 - **Recommended:** preserve classic mode, keep backend selection separate from appearance, build trustworthy measurements before renderer migration, and expose requested versus effective settings.
 - **Still to choose:** exact artistic style, representative minimum devices, acceptable minimum sustained FPS, resource-pack/PBR scope, and whether tracing is primarily gameplay or photo mode.
-- **Implementation boundary:** the settings catalog and phased program are proposals. No graphics toggle, shader, backend, CLI, skill, agent definition, dependency, or game behavior was changed in this research.
+- **Initial audit boundary:** the settings catalog and phased production program are proposals. The initial audit changed no game behavior; the subsequent isolated demo and its actual implementation status are recorded in [demo.md](demo.md) and [the project dossier](project/README.md).
 
