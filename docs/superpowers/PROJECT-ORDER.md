@@ -2,6 +2,8 @@
 
 > **START HERE:** Read this index before dispatching a Superpowers project. Planning/continuation instructions do not authorize product implementation, deployment or a remote push. The current work is documentation only.
 
+> **WORLD RESEARCH UPDATE:** Seeded living worlds, entity/world/audio configuration and the CLI/in-game seed explorer now have researched specs and a staged plan (170 source references; all 65 Java 1.21.4 biome declarations summarized). These remain planning-only. Keep exact-version reference and source-access gates ahead of implementation; source metadata is not complete behavior or runtime parity. The detailed documents are integrated through the separate seeded-world research branch; reconcile that accepted documentation into this planning branch before dispatch.
+
 ## Delivery priority
 
 Show playable progress early. Priorities **P1, P2 and P3** take precedence over social features and agent infrastructure. Use bounded working releases rather than waiting for every mod or the entire collection to be complete. Full parity retains its original denominator and acceptance rules.
@@ -24,6 +26,19 @@ P2 is a continuing delivery stream: begin independent content after P1; do not w
 ### Environment and world-generation extension projects
 
 The proposed [world ecology/generation program](plans/2026-11-28-world-ecology-program.md) adds separately owned W0 world-policy/geofences, W1 surface geography, W2 entities/population, W3 Overworld underground/caves and W4 Nether projects behind shared extension contracts. See [research and architectural boundaries](specs/2026-11-28-world-ecology-and-generation-research.md). These support P1/P2 content and P3 terrain/water consumers; they do not silently renumber priorities or authorize five concurrent projects. Underground means Overworld caves, not a new dimension. Habitat, occurrence and behavior evidence join appearance/asset counts in every relevant progress card.
+
+Add the following dependency-ordered workstreams within that P1/P2 environment program. Existing P1–P6 priorities remain intact; independent content batches can continue. These are separately bounded scopes, not automatic extra concurrent projects:
+
+| Sequence | New scope / entry document | Dependency and owner boundary |
+|---|---|---|
+| ENV-A | Seed/version/content identity and Java reference feasibility — `plans/2026-11-28-seeded-living-worlds.md`, W0 | First: reconcile P1/S7 authority, dimension and existing save/storage owners; locate target 1.21.4 oracle/runtime and owned generator source |
+| ENV-B | Seeded surface/caves/topography and world extent — same plan, W1 | After ENV-A; shared generation provider owns all terrain stages, coordinates and publication; caves remain Overworld work |
+| ENV-C | Entity/world configuration contracts — `specs/2026-11-28-world-configuration-design.md` | After ENV-A; define territory/habitat, frequency/spread/speed, HP, home/town, equipment/loot and reactions. S7 owns authoritative scheduler/state; config adds schemas and admitted epochs, not another simulation |
+| ENV-D | Bounded inhabitants, reactions, animation and environmental audio — seeded-world plan W2 | After ENV-B and relevant ENV-C capabilities; manual weather presentation only. Biome playlists/tracks and event sounds consume existing audio playback; hearing/vibration stays authoritative |
+| ENV-E | Seed explorer CLI and in-game locator — `specs/2026-11-28-seed-explorer-package-design.md`, E0–E3 | Admission after ENV-A; query core after ENV-B. One read-only provider for CLI/game, bounded work and predicted/observed status; no live-world mutation or implicit Bedrock support |
+| ENV-F | Structures/treasure/towns, natural weather/world processes, dimensions and combined packs — seeded-world W3–W6 | Expand detailed leaf plans after references/contracts close. Preserve both source-pack evidence and one original combined browser profile; apply existing underground/Nether project ownership |
+
+Naming crosswalk: the ecology program's W0–W4 are **project IDs**; the seeded-living-world plan's W0–W6 are **delivery milestones**. They are not interchangeable dispatch IDs. Use ENV sequence plus exact entry document and contract owner in handoffs. Config and explorer specifications include subsystem roadmaps; later leaf implementation plans still require their stated gates. Resource data, completeness and agent-readiness entries live under `research/2026-11-28-seeded-living-worlds/` after documentation integration.
 
 Freeze a bounded, homogeneous source batch, usually 10–25 assets/objects where the pipeline supports that unit. “20 working objects” is a useful delivery example, not a quota that permits cherry-picking or shrinking scope. Start with reference-supported, independently testable content.
 
@@ -77,3 +92,5 @@ Signed communications documents retain their original reviewed text between clea
 ## Continue from here
 
 > **END / NEXT:** If implementation is authorized, start or resume P1's smallest playable slice, while optionally assigning independent P2 reference/static preparation on a separate branch. If P1 has accepted evidence, select the next ready P2 batch and/or P3 slice. Record the next owner, exact entry file, prerequisites and demo. After full-project acceptance, perform its serialized minor-version checkpoint and continue to the next ready priority above. If authorization or a hard dependency is missing, leave an explicit handoff and stop dependent execution. No remote push is authorized by this index.
+
+> **WORLD RESEARCH NEXT:** Reconcile the accepted seeded-world documentation, then prepare ENV-A's bounded reference/identity assignment when authorized. Preserve the no-code research boundary until implementation is explicitly requested. Record config/playlist and explorer dependencies above; do not count all-biome declarations as all reactions/animations implemented, reserve extra concurrent projects, minor-bump for this documentation, or publish packages from this handoff.
