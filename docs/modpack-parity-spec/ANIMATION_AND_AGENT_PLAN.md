@@ -109,3 +109,7 @@ Every assignment includes task and requirement IDs; exact source/reference diges
 Each handoff reports changed files or inspected sources, exact covered IDs, decisions/assumptions, checks run and results, evidence paths, known gaps, compatibility changes and proposed next integration step. Keep reports compact and link artifacts rather than copying entire inventories into every agent context.
 
 The integrator checks ownership, diffs/provenance, interfaces, relevant tests and reviewer findings before acceptance. Serialize shared migrations and integration commits; parallelize independent research, content batches and isolated fixtures. No implementation, asset import, paid generation, deployment or game execution is authorized by this planning update.
+
+## Research supplement (2026-11-28)
+
+See [animation, assets and weather parity](../graphics-research/animation-weather-parity.md) for verified coverage, version-specific sources, reference fixtures and the proposed delivery sequence.

@@ -1,4 +1,6 @@
 import { parseArgs } from 'util'
+import fs from 'fs'
+import { inventoryArchive } from './sourceInventory'
 import { extractKindSchema, packKeySchema, rightsStatusSchema } from './schema'
 import { inspectContainer, listPackContainers } from './commands/inspect'
 import { closeJob, createJob, jobSummaries, submitHandoff } from './commands/job'
@@ -45,6 +47,7 @@ Judge flow
   modpipe review verify --job <id>                     check review.json, record accept/reject on the job
 
 Other
+  modpipe source-inventory --jar <path> --subject <name>  read-only filename candidates and SHA-256 hashes (JSON)
   modpipe coverage <pack> [--container <path>] [--top N] [--json]
                                                        what the pipeline classifies vs what it still cannot see
   modpipe job list | job status --job <id> | lessons | schema [--out dir]
@@ -71,6 +74,7 @@ const main = async () => {
   const { positionals, values } = parseArgs({
     allowPositionals: true,
     options: {
+      'jar': { type: 'string' },
       'pack': { type: 'string' },
       'container': { type: 'string' },
       'kinds': { type: 'string' },
@@ -123,6 +127,11 @@ const main = async () => {
   }
 
   switch (command) {
+    case 'source-inventory': {
+      const report = await inventoryArchive(fs.readFileSync(requireValue('jar')), requireValue('subject'))
+      console.log(JSON.stringify(report, undefined, 2))
+      return
+    }
     case 'inspect': {
       const pack = packKeySchema.parse(sub ?? values.pack)
       if (!values.container) {
