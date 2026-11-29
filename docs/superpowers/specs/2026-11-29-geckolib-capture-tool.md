@@ -119,3 +119,15 @@ Until 1 is approved, nothing below M0 is started.
 - Scope note (from section 10): this is the pack's `bat.animation` played through GeckoLib on a spike entity, not a shipped in-pack entity. Every evidence record must say so.
 - M1 criteria met: at least 80 ticks, bone names match, one bone changes over time.
 - Open: M2 (converter and schema), M3 (comparison to the source file), M4 (dossier feed).
+
+## 12. M2 and M3 result (bat, 2026-11-29)
+
+- M2: `scripts/geckolib-capture/convert.mjs` parses capture-v1 (schema check, 7-value bone arrays, required tick) and emits GeckoLib-style keyframes in degrees and seconds. Tests: 3 passing.
+- M3 comparator: `scripts/geckolib-capture/compare.mjs` evaluates the pack's Molang subset (anim_time, sin/cos in degrees) against the captured bone values. Tests: 4 passing.
+- Findings, each checked against the data:
+  - Time: `query.anim_time` is seconds. Raw ticks correlate at zero; tick/20 correlates strongly. The GeckoLib wiki states anim_time is seconds (search, 2026-11-29).
+  - Offset: a global offset of -1.8 ticks (about -0.09 s) gives mean correlation 0.9999. This is a calibration of the spike's sampling against the animation clock, not a bug in either side.
+  - Axis convention: captured X and Y are the negation of the JSON value; Z matches. The comparator applies it as AXIS_SIGN = [-1, -1, 1]. The search did not find this documented in GeckoLib or Bedrock docs, so it is a measured result.
+  - Rest pose: the geometry's bone rest rotation is added before the sign is applied (captured = sign * (animation + rest)). Without it, leftArm Z is off by a constant 62.5 degrees and jaw X by 10 degrees.
+- Residual on the real capture (475 ticks, 45 channels): 44 channels are within 1 degree of the source. The one outlier (leftArm Z, 18.7 degrees) is at tick 0.6 only, while the clip blends in. Every other tick is within 5 degrees.
+- Not yet: bat has no keyframe times, so this comparison tests the Molang expressions, not keyframes. Bike, creeper, botarium and extendedrendererentity need their own captures. M4 (dossier evidence and judge review) is not started.
