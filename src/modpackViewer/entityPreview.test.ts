@@ -8,7 +8,7 @@ vi.mock('minecraft-renderer/src/three/entity/EntityMesh', () => ({
   EntityMesh: class { mesh = factory.object },
 }))
 
-function snapshot(player: PlayerObject) {
+function snapshot (player: PlayerObject) {
   const transforms: number[][] = []
   player.traverse(node => transforms.push([...node.position, ...node.quaternion, ...node.scale]))
   return transforms
@@ -86,7 +86,9 @@ describe('entity preview representation and resource ownership', () => {
     const controller = new AbortController()
     const loading = loadEntityPreview(entry, controller.signal)
     const rejected = expect(loading).rejects.toMatchObject({ name: 'AbortError' })
-    await new Promise(resolve => setTimeout(resolve, 0))
+    await new Promise(resolve => {
+      setTimeout(resolve, 0)
+    })
     controller.abort()
     await rejected
     expect(releaseGeometry).toHaveBeenCalledTimes(1)

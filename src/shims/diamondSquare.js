@@ -14,7 +14,7 @@ const rand = require('random-seed')
 const MinecraftData = require('minecraft-data')
 
 class Perlin {
-  constructor (seed, numOctaves = 4) {
+  constructor(seed, numOctaves = 4) {
     // public fields
     this.numOctaves = numOctaves
     this.seed = seed
@@ -25,7 +25,7 @@ class Perlin {
     this.ySinOffsets = []
 
     for (let i = 0; i < numOctaves; i++) {
-      const power = Math.pow(Math.E, i)
+      const power = Math.E ** i
 
       this.xSinAmplitudes.push((i + 1) * (i + 1))
       this.xSinOffsets.push(this.rng(1) * power)
@@ -36,22 +36,22 @@ class Perlin {
   }
 
   // public methods
-  value (x, y) {
-    if (typeof x === 'string') x = parseInt(x)
-    if (typeof y === 'string') y = parseInt(y)
+  value(x, y) {
+    if (typeof x === 'string') x = parseInt(x, 10)
+    if (typeof y === 'string') y = parseInt(y, 10)
 
-    let value = 0.0
+    let value = 0
     for (let i = 0; i < this.numOctaves; i++) {
-      const power = Math.pow(Math.E, i + 1)
+      const power = Math.E ** (i + 1)
       value += this.xSinAmplitudes[i] * Math.sin((x - this.xSinOffsets[i]) / power)
       value += this.ySinAmplitudes[i] * Math.sin((y - this.ySinOffsets[i]) / power)
     }
-    return 1 / (1 + Math.pow(Math.E, value / 70))
+    return 1 / (1 + Math.E ** (value / 70))
   }
 }
 
 class Worley {
-  constructor (density, seed) {
+  constructor(density, seed) {
     // public fields
     this.expectedPoints = 10
 
@@ -67,11 +67,11 @@ class Worley {
   }
 
   // public methods
-  value (x, y) {
+  value(x, y) {
     return this._closestDistanceAndPoint(x, y)[1]
   }
 
-  pointIndex (x, y) {
+  pointIndex(x, y) {
     // Same answer as _closestDistanceAndPoint(x, y)[0], without the unused distance scale.
     const points = this._nearbyPoints(x, y)
     let closestPointIdx = -1
@@ -89,7 +89,7 @@ class Worley {
   }
 
   // private methods
-  _nearbyPoints (x, y) {
+  _nearbyPoints(x, y) {
     // Get current batch
     const batchX = x - x % this.batchSize
     const batchY = y - y % this.batchSize
@@ -105,11 +105,11 @@ class Worley {
         if (!(centerX in this.pointCache)) this.pointCache[centerX] = {}
         const thisPoints = []
         const centeredRng = rand.create(`${this.seed}:${centerX}:${centerY}`)
-        let numPointsRandomNumber = centeredRng.random() / Math.pow(Math.E, -this.expectedPoints)
+        let numPointsRandomNumber = centeredRng.random() / Math.E ** -this.expectedPoints
         let numPoints
         let curFactorial = 1
         let curExp = 1
-        for (let i = 0; true; i++) {
+        for (let i = 0; ; i++) {
           if (i !== 0) {
             curFactorial *= i
             curExp *= this.expectedPoints
@@ -138,7 +138,7 @@ class Worley {
     return points
   }
 
-  _closestDistanceAndPoint (x, y) {
+  _closestDistanceAndPoint(x, y) {
     const points = this._nearbyPoints(x, y)
     // Now, get closest point
     let closestPointIdx = -1
@@ -172,11 +172,11 @@ class Worley {
   }
 }
 
-function duplicateArr (arr, times) {
-  return Array(times).fill([...arr]).reduce((a, b) => a.concat(b))
+function duplicateArr(arr, times) {
+  return Array.from({ length: times }, () => arr).flat()
 }
 
-function generation ({ version, seed, worldHeight = 80, minY, waterline = 32, size = 10000000, roughness = null, getRenamedData } = {}) {
+function generation({ version, seed, worldHeight = 80, minY, waterline = 32, size = 10_000_000, roughness = null, getRenamedData } = {}) {
   const Chunk = require('prismarine-chunk')(version)
   const blocksCache = {}
   const originalRegistry = require('prismarine-registry')(version)
@@ -192,7 +192,7 @@ function generation ({ version, seed, worldHeight = 80, minY, waterline = 32, si
     }),
     biomesByName: data.biomesByName
   }
-  const blocksByName = registry.blocksByName
+  const { blocksByName } = registry
 
   if (roughness === null) roughness = size / 500
   const seedRand = rand.create(seed)
@@ -201,7 +201,7 @@ function generation ({ version, seed, worldHeight = 80, minY, waterline = 32, si
   const soilNoise = new Perlin(seedRand(0, maxInt))
   const soilNoise2 = new Perlin(seedRand(0, maxInt))
   const bedrockNoise = new Perlin(seedRand(0, maxInt))
-  const biomeNoise = new Worley(0.00005, seedRand(0, maxInt))
+  const biomeNoise = new Worley(0.000_05, seedRand(0, maxInt))
 
   const biomes = [
     ...duplicateArr(['plains'], 15),
@@ -209,7 +209,7 @@ function generation ({ version, seed, worldHeight = 80, minY, waterline = 32, si
     ...duplicateArr(['desert'], 10)
   ]
 
-  function generateSimpleChunk (chunkX, chunkZ) {
+  function generateSimpleChunk(chunkX, chunkZ) {
     const chunk = new Chunk({
       minY,
       worldHeight
@@ -361,7 +361,7 @@ function generation ({ version, seed, worldHeight = 80, minY, waterline = 32, si
         const decorationVec = new Vec3(x, surface + 1, z)
         const waterDepth = Math.max(currentWaterline - surface, 0)
         if (['forest', 'plains'].includes(biome) && placements(30) === 0) { // Grass
-          const block = blocksByName.short_grass ?? blocksByName.tallgrass ?? blocksByName.grass;
+          const block = blocksByName.short_grass ?? blocksByName.tallgrass ?? blocksByName.grass
           setBlock(decorationVec, block)
           if (theFlattening) chunk.setBlockStateId(decorationVec, block.defaultState)
         } else if (['plains'].includes(biome) && placements(100) === 0) { // Flowers
