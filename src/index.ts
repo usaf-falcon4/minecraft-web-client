@@ -62,6 +62,7 @@ import { CYPRESS_SINGLEPLAYER_FLAT_OVERRIDES } from './cypressFlatWorld'
 import { isCypress } from './standaloneUtils'
 
 import { startLocalServer, unsupportedLocalServerFeatures } from './createLocalServer'
+import { registerLevelDatQueue } from './levelDatWriter'
 import defaultServerOptions from './defaultLocalServerOptions'
 
 import { onAppLoad, resourcepackReload, resourcePackState } from './resourcePack'
@@ -393,7 +394,11 @@ export async function connect (connectOptions: ConnectOptions) {
   let localReplaySession: ReturnType<typeof startLocalReplayServer> | undefined
   let lastKnownKickReason = undefined as string | undefined
   try {
-    await progress.executeWithMessage('Loading mesher', 'preload-mesher', preloadMesherWorkerScript)
+    await progress.executeWithMessage('Loading mesher', 'preload-mesher', async () => preloadMesherWorkerScript({
+      onSlow () {
+        progress.setSubStage('preload-mesher', 'slow to start, still waiting')
+      }
+    }))
 
     const serverOptions = defaultsDeep({}, connectOptions.serverOverrides ?? {}, options.localServerOptions, defaultServerOptions)
     Object.assign(serverOptions, connectOptions.serverOverridesFlat ?? {})
@@ -504,6 +509,7 @@ export async function connect (connectOptions: ConnectOptions) {
       }
 
       startSingleplayerLoadingProgress({ waitForChunks: shouldWaitForChunks(true) })
+      registerLevelDatQueue()
       localServer = window.localServer = window.server = startLocalServer(serverOptions)
       connectOptions?.connectEvents?.serverCreated?.()
       // todo need just to call quit if started
