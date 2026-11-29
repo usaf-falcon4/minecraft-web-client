@@ -42,10 +42,14 @@ export async function runMilitaryCommand (args: string[]) {
     if (!renderer?.sceneOrigin) throw new Error('This renderer cannot show custom models yet. Use the standard Three.js renderer.')
     const origin = bot.entity.position.floored().offset(8, 0, 3)
     // Do not put a model inside terrain or outside the currently loaded area.
-    for (let x = -5; x <= 3; x++) for (let z = -2; z <= 2; z++) for (let y = 0; y <= 3; y++) {
-      const pos = origin.offset(x, y, z)
-      if (!bot.blockAt(pos)) throw new Error('The tank needs a loaded, clear area nearby.')
-      if (await player.world.getBlockStateId(pos) !== 0) throw new Error('The tank needs a larger clear, flat area. Nothing was changed.')
+    for (let x = -5; x <= 3; x++) {
+      for (let z = -2; z <= 2; z++) {
+        for (let y = 0; y <= 3; y++) {
+          const pos = origin.offset(x, y, z)
+          if (!bot.blockAt(pos)) throw new Error('The tank needs a loaded, clear area nearby.')
+          if (await player.world.getBlockStateId(pos) !== 0) throw new Error('The tank needs a larger clear, flat area. Nothing was changed.')
+        }
+      }
     }
     if (localServer !== server || !miscUiState.singleplayer || miscUiState.wanOpened || server.players.length !== 1) throw new Error('The world changed. Try again.')
     const tank = createTankModel()
@@ -54,6 +58,8 @@ export async function runMilitaryCommand (args: string[]) {
     renderer.sceneOrigin.addAndTrack(tank)
     tank.position.set(origin.x, origin.y, origin.z)
     previews.push({ renderer, object: tank })
+    // One listener per world, however many tanks are placed.
+    bot.off('end', clearPreviews)
     bot.once('end', clearPreviews)
     displayClientChat('Placed a custom 3D tank preview nearby. It is stationary and lasts for this session; /military clear removes it.')
   } catch (error) {
