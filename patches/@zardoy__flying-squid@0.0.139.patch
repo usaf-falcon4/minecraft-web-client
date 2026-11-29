@@ -1,8 +1,17 @@
 diff --git a/dist/levelDat.js b/dist/levelDat.js
-index a5524b3..5007a18 100644
+index a5524b3..d5a6ec3 100644
 --- a/dist/levelDat.js
 +++ b/dist/levelDat.js
-@@ -47,7 +47,7 @@ async function writeLevelDat(path, value, oldLevelRaw) {
+@@ -36,6 +36,8 @@ async function writeLevelDat(path, value, oldLevelRaw) {
+         type: 'compound',
+         name: '',
+         value: {
++            // tags beside Data: mod loaders keep theirs there
++            ...oldLevelRaw?.value,
+             Data: {
+                 type: 'compound',
+                 value: {
+@@ -47,7 +49,7 @@ async function writeLevelDat(path, value, oldLevelRaw) {
                              ...Object.fromEntries(Object.entries(value.GameRules ?? {}).map(([key, val]) => {
                                  return [key, {
                                          type: 'string',
@@ -11,6 +20,14 @@ index a5524b3..5007a18 100644
                                      }];
                              })),
                          }
+@@ -55,6 +57,7 @@ async function writeLevelDat(path, value, oldLevelRaw) {
+                     Version: {
+                         type: 'compound',
+                         value: {
++                            ...oldLevelRaw?.value?.Data?.value.Version?.value,
+                             Name: {
+                                 type: 'string',
+                                 value: value.Version?.Name
 diff --git a/dist/lib/modules/gamerules.js b/dist/lib/modules/gamerules.js
 index d6cca31..05f0690 100644
 --- a/dist/lib/modules/gamerules.js
@@ -66,7 +83,7 @@ index 936997f..f845d45 100644
  const directionToAxis = ['y', 'y', 'z', 'z', 'x', 'x'];
  const directionToFacing = ['south', 'west', 'north', 'east',];
 diff --git a/dist/lib/modules/world.js b/dist/lib/modules/world.js
-index 908a111..c2496a3 100644
+index 908a111..eb17bc4 100644
 --- a/dist/lib/modules/world.js
 +++ b/dist/lib/modules/world.js
 @@ -148,9 +148,8 @@ const server = async function (serv, options) {
@@ -81,3 +98,61 @@ index 908a111..c2496a3 100644
          }
          catch (err) {
              seed = newSeed;
+@@ -636,6 +635,46 @@ const server = async function (serv, options) {
+ };
+ exports.server = server;
+ const levelDatWriter = (serv, options) => {
++    // what the last readable level.dat held, for a save that finds the file gone, empty or half written
++    let lastRead;
++    /** The saved level.dat, whose entries a save keeps. Failing to read a file that is there fails the save. */
++    const readOldLevelDat = async (file) => {
++        let content;
++        try {
++            content = await fs_1.default.promises.readFile(file);
++        }
++        catch (err) {
++            if (err.code === 'ENOENT')
++                return lastRead;
++            throw err;
++        }
++        try {
++            const { parsed } = await prismarine_nbt_1.default.parse(content, 'big');
++            if (parsed.value.Data?.type !== 'compound')
++                throw new Error('it has no Data compound');
++            lastRead = parsed;
++        }
++        catch (err) {
++            // nothing read before: keep the bytes, they are all there is of this world's data
++            if (!lastRead && content.length) {
++                const copy = `${file}_unreadable-${Date.now()}`;
++                await fs_1.default.promises.writeFile(copy, content);
++                serv.warn(`level.dat could not be read (${err.message}), a copy is kept as ${copy}`);
++            }
++        }
++        return lastRead;
++    };
++    /** What a save carries over from the old file. */
++    const carriedOver = (old) => {
++        // Not the player: playerdata/ holds the newer one, and a client may copy a level.dat player over that when it opens the world.
++        // `savePlayersSingleplayer` writes the current one back.
++        const { Player, ...data } = old.value.Data.value;
++        if (data.LastPlayed) {
++            const now = BigInt(Date.now());
++            data.LastPlayed = { type: 'long', value: [Number(BigInt.asIntN(32, now >> 32n)), Number(BigInt.asIntN(32, now))] };
++        }
++        return { ...old, value: { ...old.value, Data: { type: 'compound', value: data } } };
++    };
+     serv.writeLevelDat = async () => {
+         const { worldFolder } = options;
+         if (!worldFolder)
+@@ -666,7 +705,9 @@ const levelDatWriter = (serv, options) => {
+             time: serv.time,
+             GameRules: serv.gamerules,
+         };
+-        await (0, levelDat_1.writeLevelDat)(worldFolder + '/level.dat', newLevelDat);
++        const file = worldFolder + '/level.dat';
++        const old = await readOldLevelDat(file);
++        await (0, levelDat_1.writeLevelDat)(file, newLevelDat, old && carriedOver(old));
+         serv.levelData = {
+             ...serv.levelData,
+             ...newLevelDat
