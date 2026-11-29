@@ -62,6 +62,7 @@ import { CYPRESS_SINGLEPLAYER_FLAT_OVERRIDES } from './cypressFlatWorld'
 import { isCypress } from './standaloneUtils'
 
 import { startLocalServer, unsupportedLocalServerFeatures } from './createLocalServer'
+import { registerLevelDatQueue } from './levelDatWriter'
 import defaultServerOptions from './defaultLocalServerOptions'
 
 import { onAppLoad, resourcepackReload, resourcePackState } from './resourcePack'
@@ -508,6 +509,7 @@ export async function connect (connectOptions: ConnectOptions) {
       }
 
       startSingleplayerLoadingProgress({ waitForChunks: shouldWaitForChunks(true) })
+      registerLevelDatQueue()
       localServer = window.localServer = window.server = startLocalServer(serverOptions)
       connectOptions?.connectEvents?.serverCreated?.()
       // todo need just to call quit if started
