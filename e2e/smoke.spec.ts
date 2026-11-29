@@ -6,6 +6,11 @@ test('Loads & renders singleplayer', async ({ page }) => {
   await waitForWorld(page)
 })
 
+test('Loads & renders singleplayer from a seed link', async ({ page }) => {
+  await openApp(page, '/?singleplayer=1&seed=abc', { changedSettings: { renderDistance: 2 } })
+  await waitForWorld(page)
+})
+
 test('Loads & renders zip world', async ({ page }) => {
   await openApp(page)
   // shift+click opens the zip / folder picker; the file input is filled directly
