@@ -569,10 +569,15 @@ describe('alongside the server library', () => {
     const summoned = adopt()
     const spawned = adopt()
     spawned.spawnerKey = 'overworld:1,2,3'
+    // Tamed, then told to hold its spot.
+    const claimed = adopt()
+    claimed.spawnerKey = 'overworld:1,2,3'
+    claimed.openCraftMob.team = 'ally'
     player.position = new Vec3(500.5, 64, 500.5)
     life.tick()
     expect(spawned.openCraftMob.dead).toBe(true)
     expect(summoned.openCraftMob.dead).toBe(false)
+    expect(claimed.openCraftMob.dead).toBe(false)
   })
 })
 
