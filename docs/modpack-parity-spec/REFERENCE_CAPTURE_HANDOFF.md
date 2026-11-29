@@ -63,4 +63,4 @@ python docs/modpack-parity-spec/reference-capture/verify_handoff.py --archive do
 python docs/modpack-parity-spec/reference-capture/verify_handoff.py --sources
 ```
 
-The ZIP contains the source-linked plan, observation tools and reviewed extracts. The disposable game directories, original mod binaries, raw session logs and personal worlds stay outside the package. Upstream project and version links are in the [reference catalog](REFERENCE_CATALOG.md).
+The ZIP contains the source-linked plan, observation tools and reviewed extracts. The disposable game directories, original mod binaries, raw session logs and personal worlds stay outside the package. So do job capture PNGs, which are renders of mod assets. Upstream project and version links are in the [reference catalog](REFERENCE_CATALOG.md).

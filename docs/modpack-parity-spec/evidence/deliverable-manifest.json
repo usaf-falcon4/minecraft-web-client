@@ -41,8 +41,8 @@
     },
     {
       "path": "../superpowers/plans/2026-11-28-modpack-extension-program.md",
-      "bytes": 13215,
-      "sha256": "9fb7c73dd62efde3b38259976bc302ef868ff86396af4b7f6c1fea61cda83d70"
+      "bytes": 13429,
+      "sha256": "71af643353350338700ca0c8060be81daf2d9de21911416fd92b6e0859aa23fb"
     },
     {
       "path": "../superpowers/plans/2026-11-28-packages-offline-lifecycle.md",
@@ -91,8 +91,8 @@
     },
     {
       "path": "AGENT_ACCEPTANCE_GUIDE.md",
-      "bytes": 9391,
-      "sha256": "9b773f5e2215cc25736dea4d76b52ebc4834dda1b7be355e9d732371c6e134c0"
+      "bytes": 9628,
+      "sha256": "745efa72a882f56a0e247bd1e0956b42ffe2dc4cbf8ee05990b0811d903d9a2f"
     },
     {
       "path": "ANIMATION_AND_AGENT_PLAN.md",
@@ -245,9 +245,14 @@
       "sha256": "0ae3537759c0129ee87a7d010c302341025c82895f75169459788a48a8ea7df0"
     },
     {
+      "path": "EXECUTION_LEDGER.md",
+      "bytes": 3986,
+      "sha256": "daf85b1c7c882e2dd29bbac2717eb6f59cfd997db5224cb7793ad1659ac977d0"
+    },
+    {
       "path": "jobs/20261128-forgemultipart-static/captures/capture.json",
-      "bytes": 5809,
-      "sha256": "940abd387aee7501ccd8e7238aada626425231e4f7f2a173714d7d1aaea1931d"
+      "bytes": 5987,
+      "sha256": "cd8b2ea83508ce0d308b287659e59041d96adb84f0fb718f45da138e0d1d56d5"
     },
     {
       "path": "jobs/20261128-forgemultipart-static/handoff.md",
@@ -321,8 +326,8 @@
     },
     {
       "path": "REFERENCE_CAPTURE_HANDOFF.md",
-      "bytes": 11869,
-      "sha256": "1d56ff7f7d0a5618c7308bd3968a4daa6778c6307ff22cc17889fdbaf59e4de2"
+      "bytes": 11926,
+      "sha256": "bfff722c2805e033cb12670ba51891cc7b5bcbc81a5ba1de67f273e02eca31bd"
     },
     {
       "path": "REFERENCE_CATALOG.md",
@@ -446,8 +451,8 @@
     },
     {
       "path": "reference-capture/verify_handoff.py",
-      "bytes": 3648,
-      "sha256": "fa8979a0e91c8bc1ab207a7e2badf317aa5f2d5142d287a510b16cd45042f029"
+      "bytes": 3990,
+      "sha256": "947a2a5aff2013010c45f1dfbcaebcca6d57cb85090da4eedf0ca014e1e3551b"
     },
     {
       "path": "reference-capture/voltz-config-comparison.json",
