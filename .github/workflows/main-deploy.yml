@@ -1,4 +1,4 @@
-name: Vercel Deploy Next (Beta)
+name: Vercel Deploy Main (Beta)
 env:
   VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
   VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
@@ -7,7 +7,7 @@ env:
 on:
   push:
     branches:
-      - next
+      - main
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -74,7 +74,7 @@ jobs:
             const { data: pulls } = await github.rest.pulls.list({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              head: `${context.repo.owner}:next`,
+              head: `${context.repo.owner}:main`,
               base: 'release',
               state: 'open'
             });
@@ -84,7 +84,7 @@ jobs:
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 title: 'Release',
-                head: 'next',
+                head: 'main',
                 base: 'release',
                 body: 'PR was created automatically by the release workflow, hope you release it as soon as possible!',
               });

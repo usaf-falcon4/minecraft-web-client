@@ -109,7 +109,7 @@ jobs:
           message: |
             Deployed to Vercel Preview: ${{ steps.deploy.outputs.stdout }}
             [DEPLOY LINK](${{ steps.deploy.outputs.stdout }}/)
-      # - run: git checkout next scripts/githubActions.mjs
+      # - run: git checkout main scripts/githubActions.mjs
       - name: Set deployment alias
         if: ${{ steps.alias.outputs.alias != '' && steps.alias.outputs.alias != 'mcraft.fun' && steps.alias.outputs.alias != 's.mcraft.fun' }}
         run: |

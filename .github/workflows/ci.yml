@@ -86,7 +86,7 @@ jobs:
       #     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # - name: Store Bundle Stats
-      #   if: github.event.pull_request.base.ref == 'next'
+      #   if: github.event.pull_request.base.ref == 'main'
       #   uses: actions/github-script@v6
       #   env:
       #     GITHUB_TOKEN: ${{ secrets.GIST_TOKEN }}
@@ -154,7 +154,7 @@ jobs:
       #       });
   # dedupe-check:
   #   runs-on: ubuntu-latest
-  #   if: github.event.pull_request.head.ref == 'next'
+  #   if: github.event.pull_request.head.ref == 'main'
   #   steps:
   #     - name: Checkout repository
   #       uses: actions/checkout@v2

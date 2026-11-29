@@ -4,7 +4,7 @@ Status: design accepted; detailed planning delivered. Updated November 28, 2026.
 
 The [Superpowers offline extension design](../superpowers/specs/2026-11-28-offline-modpack-extension-design.md) carries the accepted product architecture. All eight visual-review choices were agreed to; game implementation remains unauthorized. The [detailed program/subsystem plans](../superpowers/plans/2026-11-28-modpack-extension-program.md) now specify future work.
 
-Repository: `C:\Users\parke\Documents\github\minecraft-web-client`. Canonical research and planning directory: `docs/modpack-parity-spec`. Source baseline: `4f5243c245c96aac44bbe147c61a4ea5612338f9` on `next`.
+Repository: `C:\Users\parke\Documents\github\minecraft-web-client`. Canonical research and planning directory: `docs/modpack-parity-spec`. Source baseline: `4f5243c245c96aac44bbe147c61a4ea5612338f9` (reviewed on the then-default branch `next`, now `main`).
 
 ## Objective
 

@@ -22,7 +22,7 @@ jobs:
         run: git fetch --all
       # - name: Checkout PR
       #   run: git checkout ${{ github.event.issue.pull_request.head.ref }}
-      - name: Merge From Next
-        run: git merge origin/next --strategy-option=theirs
+      - name: Merge From Main
+        run: git merge origin/main --strategy-option=theirs
       - name: Push Changes
         run: git push

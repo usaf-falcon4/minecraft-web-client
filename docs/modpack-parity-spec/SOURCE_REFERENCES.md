@@ -1,6 +1,6 @@
 # Repository source reference ledger
 
-Baseline: commit `4f5243c245c96aac44bbe147c61a4ea5612338f9`, branch `next`, reviewed November 28, 2026. Application source links use the configured origin and exact baseline commit; public accessibility was not checked for every link. Dependency source is identified by installed package version plus file SHA-256 and is not covered by the application commit. Line anchors are navigation aids; verify the digest before relying on an old line after changes.
+Baseline: commit `4f5243c245c96aac44bbe147c61a4ea5612338f9`, reviewed November 28, 2026 on the then-default branch `next` (now `main`). Application source links use the configured origin and exact baseline commit; public accessibility was not checked for every link. Dependency source is identified by installed package version plus file SHA-256 and is not covered by the application commit. Line anchors are navigation aids; verify the digest before relying on an old line after changes.
 
 No build, test, game, benchmark or implementation was run for this audit. Claims describe inspected code paths, not proven execution behavior.
 
