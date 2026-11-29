@@ -34,7 +34,7 @@ Production presets, minimum devices, exact artistic direction, Java-version cove
 The original comparison/research were integrated into main externally during this session (`b1a3a156` research, `4bbd065e` original demo). The follow-up settings and dossier were developed from `4bbd065e` in:
 
 ```text
-C:/Users/parke/Documents/github/minecraft-web-client/.worktrees/graphics-controls
+historical graphics-controls task checkout
 codex/task/graphics-controls-integration
 feature parent: codex/feature/graphics-controls
 ```
@@ -43,7 +43,7 @@ The current task owns `src/modpackViewer/graphicsDemo.ts`, `graphicsDemoScene.ts
 
 Verified source checkpoint: **`0041afb8` — `feat(viewer): add applied ray quality and camera controls`**. It includes the reviewed settings/camera implementation and seventeen focused regression cases. The later dossier checkpoint adds documentation only. Neither checkpoint merges or publishes production work.
 
-Material-correction checkout: `C:/Users/parke/.codex/worktrees/graphics-controls/minecraft-web-client`, branch `codex/fix-graphics-materials`, starting at **`681be13f`**. This is the native checkout selected for the current correction after the user revoked the earlier repository workflow instructions. The earlier project-local location above is historical; follow current user instructions and actual checkout state when resuming. New schema/scene/UI checks are recorded separately below; the seventeen-test checkpoint and its media do not cover the correction.
+Material-correction branch: `codex/fix-graphics-materials`, starting at **`681be13f`**. The earlier project-local location above is historical; follow current user instructions and actual checkout state when resuming. New schema/scene/UI checks are recorded separately below; the seventeen-test checkpoint and its media do not cover the correction.
 
 The existing router's `/asset-viewer.html?graphics-demo=1` branch loads the demonstration before package discovery; ordinary asset-library/object routes remain distinct. `window.__graphicsDemo` is separate from `window.__modpackViewer` and never writes modpack capture evidence. No modpack asset bytes were copied or modified.
 
@@ -145,6 +145,12 @@ Both the earlier demonstration and current correction used a temporary esbuild w
 Temporary setup/recording scripts, bundles, screenshots and video belong in ignored `.tmp/graphics-demo/`. The worktree uses a junction to the primary installed dependencies. If removing that junction, unlink the junction itself; never recursively traverse it and delete the primary dependencies. Preserve media and source commits before archiving a worktree. These files are original geometry renders, not mod art; modpipe's separate rights rules remain intact.
 
 ## Resume checklist
+
+### Object viewer and tooling follow-up
+
+The dev-only object comparison now includes a Java 1.21.4 registry selector, existing built mod-package previews, supported procedural entity animation, and a bounded mesh ray-tracing experiment. Unsupported models and animations remain explicit; this is not full-game parity or all-mod support. Run `pnpm graphics:preview` for the local comparison and `pnpm graphics:verify` for its browser checks; `--modpack-work <directory>` on the preview command selects an existing local package work directory. See `scripts/graphics/preview.cjs` and `scripts/graphics/verify-objects.cjs` for actual behavior and prerequisites. Existing modpipe commands and skills remain the asset inspection/validation/capture workflow; a dedicated `graphics-evidence` skill and general benchmark CLI remain proposed, not installed.
+
+For the wolf experiment see [wolf HD trial](../wolf-hd-trial.md): Faithful 32x Java provides a credited alternative texture from a pinned revision. The optional `wolf-hd.png` lives in ignored `.tmp/graphics-hd/` only; a fresh checkout will not have it. It must be separately acquired according to the documented attribution/license and verified before the HD option can work. The bundled vanilla texture is unchanged. The current preview has direct illumination and reflections, not full PBR pack support or bounced global illumination.
 
 1. Read current main/task branch state; do not assume this session's paths, HEAD, or running server still exist.
 2. Read current user instructions and applicable repository guidance; the user revoked the earlier AGENTS/workflow instructions for this correction. Do not reimpose the historical project-local checkout requirement without checking current authority; preserve the selected native branch and others' work.

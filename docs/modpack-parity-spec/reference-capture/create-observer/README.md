@@ -4,7 +4,7 @@ The uninstrumented world and diagnostic recipe book are available in the [baseli
 
 ## Resume the prepared run
 
-On the capture machine the disposable profile is `C:\Users\parke\AppData\Local\Temp\create-forge-reference-oomsahus`. Its `game/saves/World` holds the clean fixed-seed checkpoint. When desktop capture resumes, enter that world and wait for `parity-server-reference.json.gz` in the Java working directory. The observer uses the supported Forge server-start event and requires no commands in the world. Quit through the game menu and retain the closed export. Temp folders are machine-local and may expire.
+On the capture machine the disposable profile is `%TEMP%\create-forge-reference-oomsahus`. Its `game/saves/World` holds the clean fixed-seed checkpoint. When desktop capture resumes, enter that world and wait for `parity-server-reference.json.gz` in the Java working directory. The observer uses the supported Forge server-start event and requires no commands in the world. Quit through the game menu and retain the closed export. Temp folders are machine-local and may expire.
 
 For a new disposable profile, follow the [baseline instructions](../create/README.md), use the default preparation mode to include the optional assets, and prepare a clean seed-20261128 Survival checkpoint. From the repository root in PowerShell, build and install the observer into the stopped disposable profile. Here `$run` and `$install` are the scratch and launcher-install paths from preparation.
 

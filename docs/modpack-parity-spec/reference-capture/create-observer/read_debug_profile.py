@@ -47,4 +47,4 @@ if __name__ == "__main__":
     parser.add_argument("archive", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    args.output.write_text(json.dumps(inspect(args.archive), indent=2) + "\n", encoding="utf-8")
+    args.output.write_text(json.dumps(inspect(args.archive), indent=2) + "\n", encoding="utf-8", newline="\n")

@@ -38,7 +38,7 @@ Every observed package has a planning entry. Every observed non-class archive re
 
 No percentage of gameplay parity is claimed. A final 100% claim requires all reference behavior to be enumerated, implemented, and verified, and all unresolved exclusions to be closed. Disabled content, broken quest references, unavailable services, and rights restrictions stay visible rather than disappearing from the denominator.
 
-The target repository is `C:\Users\parke\Documents\github\minecraft-web-client`, inspected at commit `4f5243c245c96aac44bbe147c61a4ea5612338f9`. This directory, `docs/modpack-parity-spec`, is now the canonical home for the research and plan. Its source explicitly filters out Minecraft 1.7 versions, and its integrated server is Flying Squid rather than Forge. The detailed source audit identifies reusable renderer/animation/worker hooks and significant container, registry, save/dimension and lifecycle gaps. Existing extension entry points do not establish Forge mod compatibility.
+The target repository is `minecraft-web-client`, inspected at commit `4f5243c245c96aac44bbe147c61a4ea5612338f9`. This directory, `docs/modpack-parity-spec`, is now the canonical home for the research and plan. Its source explicitly filters out Minecraft 1.7 versions, and its integrated server is Flying Squid rather than Forge. The detailed source audit identifies reusable renderer/animation/worker hooks and significant container, registry, save/dimension and lifecycle gaps. Existing extension entry points do not establish Forge mod compatibility.
 
 ## Research data
 

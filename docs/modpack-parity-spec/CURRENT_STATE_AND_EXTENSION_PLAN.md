@@ -8,7 +8,7 @@ The repository is a useful browser client, renderer and JavaScript extension fou
 
 This assessment supersedes any interpretation of the earlier plan that treats a mod toggle, custom model channel, inventory window or import button as evidence of complete gameplay support. The earlier installed-file inventory remains useful and unchanged; the repository audit changes implementation readiness and priorities.
 
-Baseline: `4f5243c245c96aac44bbe147c61a4ea5612338f9` (reviewed on the then-default branch `next`, now `main`), at `C:\Users\parke\Documents\github\minecraft-web-client`. Three independent explorers reviewed client extensions, authority/saves and rendering/performance. Their work was read-only. No game, tests, builds or benchmarks were run. [Source ledger](SOURCE_REFERENCES.md) records 88 checked line anchors across 58 files with file digests; dependency files have their installed package/version anchors.
+Baseline: `4f5243c245c96aac44bbe147c61a4ea5612338f9` (reviewed on the then-default branch `next`, now `main`), at `minecraft-web-client`. Three independent explorers reviewed client extensions, authority/saves and rendering/performance. Their work was read-only. No game, tests, builds or benchmarks were run. [Source ledger](SOURCE_REFERENCES.md) records 88 checked line anchors across 58 files with file digests; dependency files have their installed package/version anchors.
 
 ## What exists and should be retained
 

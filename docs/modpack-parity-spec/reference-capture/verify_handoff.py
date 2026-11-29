@@ -64,7 +64,7 @@ def verify_package(archive):
 def verify_sources():
     evidence = RESEARCH / "evidence"
     inventories = json.loads((evidence / "inventory.json").read_text(encoding="utf-8"))["packs"]
-    roots = {key: Path(value["sourceRoot"]).resolve() for key, value in inventories.items()}
+    roots = {key: Path(value["sourceRoot"]).expanduser().resolve() for key, value in inventories.items()}
     checked = set()
     for line in (evidence / "source-files.jsonl").read_text(encoding="utf-8").splitlines():
         row = json.loads(line)

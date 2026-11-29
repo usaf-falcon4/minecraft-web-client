@@ -51,6 +51,6 @@ if __name__ == "__main__":
     packs = json.loads(evidence.read_text(encoding="utf-8"))["packs"]
     json.dump({
         "basis": "Installed player profile. Clean defaults and input-context conflicts require separate observation.",
-        "packs": {name: inspect(Path(pack["sourceRoot"])) for name, pack in packs.items()},
+        "packs": {name: inspect(Path(pack["sourceRoot"]).expanduser()) for name, pack in packs.items()},
     }, sys.stdout, indent=2)
     print()

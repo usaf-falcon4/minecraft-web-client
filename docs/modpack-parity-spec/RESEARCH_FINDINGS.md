@@ -8,10 +8,10 @@ The installed files are the primary version anchors. Voltz's manifest names vers
 
 Source roots inspected read-only:
 
-- `C:\Users\parke\curseforge\minecraft\Instances\Voltz (Volts) Community Modpack (WITH OFFICIAL SERVER) (1)`
-- `C:\Users\parke\curseforge\minecraft\Instances\Create Guns and Boats`
+- `%USERPROFILE%\curseforge\minecraft\Instances\Voltz (Volts) Community Modpack (WITH OFFICIAL SERVER) (1)`
+- `%USERPROFILE%\curseforge\minecraft\Instances\Create Guns and Boats`
 
-The target is `C:\Users\parke\Documents\github\minecraft-web-client` at the reviewed baseline commit `4f5243c245c96aac44bbe147c61a4ea5612338f9`, now explicitly confirmed by the user. Research and planning reside in its `docs/modpack-parity-spec` directory. The game source was unchanged during the read-only review; document additions are separate from implementation.
+The target is `minecraft-web-client` at the reviewed baseline commit `4f5243c245c96aac44bbe147c61a4ea5612338f9`, now explicitly confirmed by the user. Research and planning reside in its `docs/modpack-parity-spec` directory. The game source was unchanged during the read-only review; document additions are separate from implementation.
 
 The subsequent [current-state assessment](CURRENT_STATE_AND_EXTENSION_PLAN.md) adds source-based extension and readiness findings. The [repository source ledger](SOURCE_REFERENCES.md) records 88 anchors across 58 source/dependency files. The [reference catalog](REFERENCE_CATALOG.md) records 155 launcher project/file identities. These references supplement the earlier modpack inventories and do not convert static findings into tested runtime behavior.
 

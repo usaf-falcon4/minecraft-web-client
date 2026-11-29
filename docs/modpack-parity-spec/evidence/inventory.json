@@ -3,7 +3,7 @@
   "method": "Read-only static inventory; no game launched; no runtime registries captured. Source files never modified. Archive entries are evidence, not proof of runtime registration.",
   "packs": {
     "voltz": {
-      "sourceRoot": "C:\\Users\\parke\\curseforge\\minecraft\\Instances\\Voltz (Volts) Community Modpack (WITH OFFICIAL SERVER) (1)",
+      "sourceRoot": "~/curseforge/minecraft/Instances/Voltz (Volts) Community Modpack (WITH OFFICIAL SERVER) (1)",
       "manifestName": "Voltz Community Modpack",
       "manifestVersion": "1.5.8",
       "minecraft": {
@@ -15336,7 +15336,7 @@
       "worldServerConfigs": []
     },
     "create-guns-boats": {
-      "sourceRoot": "C:\\Users\\parke\\curseforge\\minecraft\\Instances\\Create Guns and Boats",
+      "sourceRoot": "~/curseforge/minecraft/Instances/Create Guns and Boats",
       "manifestName": "Create Guns & Boats 3.0",
       "manifestVersion": "",
       "minecraft": {

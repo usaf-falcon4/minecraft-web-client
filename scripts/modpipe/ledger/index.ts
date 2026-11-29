@@ -1,5 +1,6 @@
 import { createHash } from 'crypto'
 import fs from 'fs'
+import os from 'os'
 import path from 'path'
 import readline from 'readline'
 import { paths } from '../paths'
@@ -97,10 +98,13 @@ export const getInventoryPack = (pack: PackKey) => {
 
 export const getInventoryPackage = (pack: PackKey, container: string) => getInventoryPack(pack).packages.find(p => p.path === container)
 
+/** The ledger records install folders as `~/...` so it names no particular user. */
+export const expandHome = (dir: string) => (dir.startsWith('~/') ? path.join(os.homedir(), dir.slice(2)) : dir)
+
 /** Source root for a pack; overridable per pack with MODPIPE_ROOT_VOLTZ / MODPIPE_ROOT_CREATE_GUNS_BOATS. */
 export const getSourceRoot = (pack: PackKey) => {
   const envName = `MODPIPE_ROOT_${pack.toUpperCase().replaceAll('-', '_')}`
-  return process.env[envName] ?? getInventoryPack(pack).sourceRoot
+  return process.env[envName] ?? expandHome(getInventoryPack(pack).sourceRoot)
 }
 
 export const loadOverlaps = (pack: PackKey) => {

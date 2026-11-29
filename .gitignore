@@ -30,3 +30,8 @@ docs/modpack-parity-spec/reference-capture/**/*.png
 .env*.local
 .tmp/
 .worktrees/
+
+# playwright
+/test-results/
+/playwright-report/
+/benchmark.txt
