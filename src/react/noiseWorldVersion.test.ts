@@ -12,7 +12,8 @@ describe('supportsNoiseWorld', () => {
   })
 
   it('rejects releases older than 1.18', () => {
-    for (const version of ['1.8', '1.8.9', '1.17.1']) {
+    // parts of three or more digits would outrank 1.18 when compared as padded text
+    for (const version of ['1.8', '1.8.9', '1.17.1', '1.17.100', '1.8.999', '1.017', '1.0180']) {
       expect(supportsNoiseWorld(version), version).toBe(false)
     }
   })
