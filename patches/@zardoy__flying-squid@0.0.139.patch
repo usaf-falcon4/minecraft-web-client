@@ -28,6 +28,71 @@ index a5524b3..d5a6ec3 100644
                              Name: {
                                  type: 'string',
                                  value: value.Version?.Name
+diff --git a/dist/lib/modules/digging.js b/dist/lib/modules/digging.js
+index 41ae743..ba455dd 100644
+--- a/dist/lib/modules/digging.js
++++ b/dist/lib/modules/digging.js
+@@ -206,7 +206,8 @@
+                 catch (e) {
+                 }
+                 const silkTouch = enchants?.map(enchant => enchant.name).includes('silk_touch');
+-                const blockDrops = mcData.blockLoot[currentlyDugBlock.name].drops.filter(drop => !(drop[`${silkTouch ? 'noS' : 's'}ilkTouch`] ?? false));
++                // an item this version does not have (`grass` is `short_grass` from 1.20.3) drops nothing, rather than throwing
++                const blockDrops = mcData.blockLoot[currentlyDugBlock.name].drops.filter(drop => !(drop[`${silkTouch ? 'noS' : 's'}ilkTouch`] ?? false) && mcData.itemsByName[drop.item]);
+                 for (const drop of blockDrops) {
+                     drops.push({
+                         ...dropBase,
+@@ -226,10 +227,7 @@
+                 // a tool loses one point per block (swords two), none for blocks that break instantly
+                 if ((currentlyDugBlock.hardness ?? 1) > 0)
+                     player.damageHeldItem(/sword$/.test(player.inventory.slots[36 + player.heldItemSlot]?.name ?? '') ? 2 : 1);
+-                const aboveBlock = await player.world.getBlock(data.position.offset(0, 1, 0));
+-                if (aboveBlock.material === 'plant') {
+-                    await player.setBlock(data.position.offset(0, 1, 0), 0);
+-                }
++                await removeOtherHalf(data.position, currentlyDugBlock);
+                 if (data.dropBlock) {
+                     drops.forEach(drop => dropBlock(drop));
+                 }
+@@ -260,6 +258,26 @@
+             }
+         }
+     }
++    /** The block one up or down that makes up the same two-half block (a door, a tall plant) with the one at `position`. */
++    async function otherHalfPosition(position, block) {
++        const half = block.getProperties().half;
++        if (half !== 'upper' && half !== 'lower')
++            return undefined;
++        const otherPosition = position.offset(0, half === 'upper' ? -1 : 1, 0);
++        return (await player.world.getBlock(otherPosition)).name === block.name ? otherPosition : undefined;
++    }
++    /** A broken block takes its other half with it. Any other plant above a broken block goes too. */
++    async function removeOtherHalf(position, block) {
++        const other = await otherHalfPosition(position, block);
++        if (other) {
++            await player.setBlock(other, 0);
++            return;
++        }
++        const aboveBlock = await player.world.getBlock(position.offset(0, 1, 0));
++        if (aboveBlock.material === 'plant') {
++            await player.setBlock(position.offset(0, 1, 0), 0);
++        }
++    }
+     function dropBlock({ blockDropPosition, blockDropWorld, blockDropVelocity, blockDropId, blockDropDamage, blockDropCount, blockDropPickup, blockDropDeath }) {
+         serv.spawnObject(mcData.entitiesByName[mcData.version['<']('1.11') ? 'Item' : 'item'].id, blockDropWorld, blockDropPosition, {
+             velocity: blockDropVelocity,
+@@ -285,10 +303,7 @@
+             blockDropDeath: 60 * 5 * 1000
+         }, async (data) => {
+             player.changeBlock(data.position, 0, 0);
+-            const aboveBlock = await player.world.getBlock(data.position.offset(0, 1, 0));
+-            if (aboveBlock.material === 'plant') {
+-                await player.setBlock(data.position.offset(0, 1, 0), 0);
+-            }
++            await removeOtherHalf(data.position, currentlyDugBlock);
+             if (data.dropBlock)
+                 dropBlock(data);
+         }, cancelDig);
 diff --git a/dist/lib/modules/gamerules.js b/dist/lib/modules/gamerules.js
 index d6cca31..3600ff9 100644
 --- a/dist/lib/modules/gamerules.js
@@ -131,6 +196,45 @@ index 936997f..b303c67 100644
  const directionToVector = [new vec3_1.Vec3(0, -1, 0), new vec3_1.Vec3(0, 1, 0), new vec3_1.Vec3(0, 0, -1), new vec3_1.Vec3(0, 0, 1), new vec3_1.Vec3(-1, 0, 0), new vec3_1.Vec3(1, 0, 0)];
  const directionToAxis = ['y', 'y', 'z', 'z', 'x', 'x'];
  const directionToFacing = ['south', 'west', 'north', 'east',];
+diff --git a/dist/lib/modules/signs.js b/dist/lib/modules/signs.js
+index 484cf97..221b933 100644
+--- a/dist/lib/modules/signs.js
++++ b/dist/lib/modules/signs.js
+@@ -7,12 +7,13 @@
+     const oakWallSign = mcData.blocksByName.wall_sign;
+     serv.on('asap', () => {
+         if (serv.supportFeature('theFlattening')) {
+-            const placeHandler = ({ player, placedPosition, direction, properties }) => {
++            // a sign item places its standing or wall block; from 1.14 each wood has its own pair (oak_sign, oak_wall_sign, ...)
++            const placeHandler = (standing, wall) => ({ player, placedPosition, direction, properties }) => {
+                 if (direction === 0)
+                     return { id: -1, data: 0 };
+-                let block = oakSign;
++                let block = standing;
+                 if (direction !== 1) {
+-                    block = oakWallSign;
++                    block = wall;
+                     properties.facing = ['north', 'south', 'west', 'east'][direction - 2];
+                 }
+                 player._client.write('open_sign_entity', {
+@@ -22,11 +23,14 @@
+                 return { id: block.id, data };
+             };
+             if (serv.supportFeature('multiTypeSigns')) {
+-                const signTypes = ['oak_sign', 'spruce_sign', 'birch_sign', 'acacia_sign', 'jungle_sign', 'dark_oak_sign'];
+-                signTypes.forEach(type => serv.onItemPlace(type, placeHandler));
++                for (const wood of ['oak', 'spruce', 'birch', 'acacia', 'jungle', 'dark_oak']) {
++                    const standing = mcData.blocksByName[`${wood}_sign`];
++                    const wall = mcData.blocksByName[`${wood}_wall_sign`];
++                    serv.onItemPlace(`${wood}_sign`, placeHandler(standing, wall));
++                }
+             }
+             else {
+-                serv.onItemPlace('sign', placeHandler);
++                serv.onItemPlace('sign', placeHandler(oakSign, oakWallSign));
+             }
+         }
+         else {
 diff --git a/dist/lib/modules/world.js b/dist/lib/modules/world.js
 index 908a111..eb17bc4 100644
 --- a/dist/lib/modules/world.js
@@ -205,42 +309,3 @@ index 908a111..eb17bc4 100644
          serv.levelData = {
              ...serv.levelData,
              ...newLevelDat
-diff --git a/dist/lib/modules/signs.js b/dist/lib/modules/signs.js
-index 484cf97..221b933 100644
---- a/dist/lib/modules/signs.js
-+++ b/dist/lib/modules/signs.js
-@@ -7,12 +7,13 @@
-     const oakWallSign = mcData.blocksByName.wall_sign;
-     serv.on('asap', () => {
-         if (serv.supportFeature('theFlattening')) {
--            const placeHandler = ({ player, placedPosition, direction, properties }) => {
-+            // a sign item places its standing or wall block; from 1.14 each wood has its own pair (oak_sign, oak_wall_sign, ...)
-+            const placeHandler = (standing, wall) => ({ player, placedPosition, direction, properties }) => {
-                 if (direction === 0)
-                     return { id: -1, data: 0 };
--                let block = oakSign;
-+                let block = standing;
-                 if (direction !== 1) {
--                    block = oakWallSign;
-+                    block = wall;
-                     properties.facing = ['north', 'south', 'west', 'east'][direction - 2];
-                 }
-                 player._client.write('open_sign_entity', {
-@@ -22,11 +23,14 @@
-                 return { id: block.id, data };
-             };
-             if (serv.supportFeature('multiTypeSigns')) {
--                const signTypes = ['oak_sign', 'spruce_sign', 'birch_sign', 'acacia_sign', 'jungle_sign', 'dark_oak_sign'];
--                signTypes.forEach(type => serv.onItemPlace(type, placeHandler));
-+                for (const wood of ['oak', 'spruce', 'birch', 'acacia', 'jungle', 'dark_oak']) {
-+                    const standing = mcData.blocksByName[`${wood}_sign`];
-+                    const wall = mcData.blocksByName[`${wood}_wall_sign`];
-+                    serv.onItemPlace(`${wood}_sign`, placeHandler(standing, wall));
-+                }
-             }
-             else {
--                serv.onItemPlace('sign', placeHandler);
-+                serv.onItemPlace('sign', placeHandler(oakSign, oakWallSign));
-             }
-         }
-         else {
