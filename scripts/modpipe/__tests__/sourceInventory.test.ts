@@ -15,8 +15,8 @@ describe('read-only source inventory', () => {
       'assets/minecraft/textures/entity/wolf/wolf.png.mcmeta',
       'some/WolfModel.class',
     ])
-    expect(report.matches.every(m => /^[a-f0-9]{64}$/.test(m.sha256))).toBe(true)
-    expect(report.archiveSha256).toMatch(/^[a-f0-9]{64}$/)
+    expect(report.matches.every(m => /^[a-f\d]{64}$/.test(m.sha256))).toBe(true)
+    expect(report.archiveSha256).toMatch(/^[a-f\d]{64}$/)
     expect(report.runtimeBehavior).toBe('unknown')
   })
   it('rejects empty or path-like selectors', async () => {
