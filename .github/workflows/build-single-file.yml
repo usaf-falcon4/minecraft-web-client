@@ -21,8 +21,16 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
+      - name: Install ffmpeg (encodes the sounds of the single file builds)
+        run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+
       - name: Build single-file version - minecraft.html
         run: pnpm build-single-file && mv dist/single/index.html minecraft.html
+        env:
+          LOCAL_CONFIG_FILE: config.mcraft-only.json
+
+      - name: Build slim single-file version - minecraft-slim.html
+        run: pnpm build-single-file-slim && mv dist/single-slim/index.html minecraft-slim.html
         env:
           LOCAL_CONFIG_FILE: config.mcraft-only.json
 
@@ -31,3 +39,9 @@ jobs:
         with:
           name: minecraft.html
           path: minecraft.html
+
+      - name: Upload slim artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: minecraft-slim.html
+          path: minecraft-slim.html

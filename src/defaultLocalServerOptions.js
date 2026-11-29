@@ -11,18 +11,17 @@ module.exports = {
   'pluginsFolder': true,
   // todo set sid, disable entities auto-spawn
   'generation': {
-    // grass_field
-    // diamond_square
+    // noise (Minecraft 26.3 noise worldgen from the minecraft-worldgen package; an optional worldgen datapack the player loads is layered on top)
     // empty
     // superflat
     // all_the_blocks
     // nether
     // opencraft (ours; saved worlds keep the generator they were made with)
+    // Classic / Create World "default" is remapped to noise + Web Workers in createLocalServer.ts
     'name': 'opencraft',
-    options: {}
-    // 'options': {
-    //   'worldHeight': 80
-    // }
+    options: {
+      // for noise worlds: chunks are generated in Web Workers (see createLocalServer.ts); `workers: 0` forces in-process generation
+    }
   },
   'kickTimeout': 10_000,
   'plugins': {},
@@ -35,6 +34,6 @@ module.exports = {
   keepAlive: false,
   'everybody-op': true,
   'max-entities': 100,
-  'version': '1.18',
-  versionMajor: '1.18'
+  'version': '1.21.4',
+  versionMajor: '1.21'
 }

@@ -4,9 +4,12 @@ import { useSnapshot } from 'valtio'
 import type { Block } from 'prismarine-block'
 import { getThreeJsRendererMethods } from 'minecraft-renderer/src/three/threeJsMethods'
 import { BlockStateModelInfo } from 'minecraft-renderer/src/mesher-shared/shared'
+import type { WorldRendererCommon } from 'minecraft-renderer/src/lib/worldrendererCommon'
+import { formatLightingLine } from 'minecraft-renderer/src/lighting/lightingDebugInfo'
 import { miscUiState } from '../globalState'
 import { getFixedFilesize } from '../downloadAndOpenFile'
 import { options } from '../optionsStorage'
+import { getCursorEntity } from '../mineflayer/cursorEntity'
 import styles from './DebugOverlay.module.css'
 import { withInjectableUi } from './extendableSystem'
 
@@ -34,8 +37,7 @@ const DebugOverlayBase = () => {
   const [packetsString, setPacketsString] = useState('')
   const { showDebugHud } = useSnapshot(miscUiState)
   const [pos, setPos] = useState<{ x: number, y: number, z: number }>({ x: 0, y: 0, z: 0 })
-  const [skyL, setSkyL] = useState(0)
-  const [blockL, setBlockL] = useState(0)
+  const [lightLine, setLightLine] = useState('Light: -')
   const [biomeId, setBiomeId] = useState(0)
   const [day, setDay] = useState(0)
   const [timeOfDay, setTimeOfDay] = useState(0)
@@ -132,20 +134,29 @@ const DebugOverlayBase = () => {
       updateTps(false)
     })
 
+    // the overlay is mounted all the time: skip the work while F3 is closed (it raycast the cursor and set ~9 states every 100 ms for every player)
     const freqUpdateInterval = setInterval(() => {
+      if (!miscUiState.showDebugHud) return
       setPos({ ...bot.entity.position })
-      setSkyL(bot.world.getSkyLight(bot.entity.position))
-      setBlockL(bot.world.getBlockLight(bot.entity.position))
+      // light and where it comes from (server, client engine, disabled), from the renderer's own light data
+      const worldRenderer = window.world as WorldRendererCommon | undefined
+      const { x, y, z } = bot.entity.position
+      setLightLine(
+        worldRenderer?.getLightingDebugInfo
+          ? formatLightingLine(worldRenderer.getLightingDebugInfo(x, y, z))
+          : `Light: ${bot.world.getBlockLight(bot.entity.position)} (${bot.world.getSkyLight(bot.entity.position)} sky)`
+      )
       setBiomeId(bot.world.getBiome(bot.entity.position))
       setDimension(bot.game.dimension)
       setDay(bot.time.day)
       setTimeOfDay(bot.time.timeOfDay)
-      const cursorState = bot.mouse.getCursorState()
-      setCursorBlock(cursorState.cursorBlock)
-      setCursorEntity(cursorState.entity)
+      // what the mouse plugin found on its last tick: no second raycast
+      setCursorBlock(bot.mouse.cursorBlock)
+      setCursorEntity(getCursorEntity())
     }, 100)
 
     const notFrequentUpdateInterval = setInterval(async () => {
+      if (!miscUiState.showDebugHud) return
       const block = bot.mouse.cursorBlock
       if (!block) {
         setBlockInfo(null)
@@ -195,7 +206,7 @@ const DebugOverlayBase = () => {
       <p>Client TPS: {clientTps} {serverTps ? `Server TPS: ${serverTps.value} ${serverTps.frozen ? '(frozen)' : ''}` : ''}</p>
       <p>Facing (viewer): {bot.entity.yaw.toFixed(3)} {bot.entity.pitch.toFixed(3)}</p>
       <p>Facing (minecraft): {quadsDescription[minecraftQuad.current]} ({minecraftYaw.current.toFixed(1)} {(bot.entity.pitch * -180 / Math.PI).toFixed(1)})</p>
-      <p>Light: {blockL} ({skyL} sky)</p>
+      <p>{lightLine}</p>
 
       <p>Biome: minecraft:{loadedData.biomesArray[biomeId]?.name ?? 'unknown biome'}</p>
       <p>Day: {day} Time: {timeOfDay}</p>
