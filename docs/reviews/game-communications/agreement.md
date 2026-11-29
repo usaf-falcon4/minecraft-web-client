@@ -59,6 +59,11 @@ SHA-256 digests, independently recomputed locally by Codex after Claude's accept
 
 Claude reviewed supplied Markdown text without tools or independent source retrieval. Codex performed the linked primary-source research, local source inspection and document/link/scope checks. Hashes identify documents; the signatures below are typed AI review attestations, not human or cryptographic signatures.
 
+Git normalizes line endings on commit. The reviewed input-byte hashes above therefore differ from the canonical committed blobs below; Codex verified their text is identical after BOM/CRLF normalization, with no substantive edits after signature:
+
+- Specification committed blob SHA-256: `2bc620f4c96205ad702306b124c4c5239de53cb3bd3e1a12a999773340ad5ad0`.
+- Plan committed blob SHA-256: `eec7f33416c81d0b08221ce29c0fb3a8aab9b6c790990d2f31aa8aa33adb2cef`.
+
 ## Signed agreement
 
 **Signed-off-by: Claude Code Sonnet 5.5 (`claude-sonnet-5-5`) — specification and plan only; documentation merge accepted; no implementation approval.** Exact original attestation appears in the final sign-off linked above.
