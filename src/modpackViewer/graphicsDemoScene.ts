@@ -1,4 +1,6 @@
 import * as THREE from 'three'
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
+import { validateGraphicsDemoSettings, type GraphicsDemoSettings } from './graphicsDemoSettings'
 
 type Point = readonly [number, number, number]
 type DemoBox = { center: Point, size: Point, color: number, reflection: number }
@@ -23,25 +25,6 @@ const FLOOR_COLORS = [new THREE.Color(0x90_9d_a9), new THREE.Color(0xe1_e6_e9)]
 const SKY_COLOR = new THREE.Color(0xae_c9_df)
 const SUN_DIRECTION = new THREE.Vector3(-3, 7, 5).normalize()
 
-/** Slab intersection also covers rays parallel to a face and origins inside a box. */
-export function intersectDemoBox (origin: Point, direction: Point, min: Point, max: Point): number | null {
-  let near = -Infinity
-  let far = Infinity
-  for (let axis = 0; axis < 3; axis++) {
-    if (Math.abs(direction[axis]) < 1e-7) {
-      if (origin[axis] < min[axis] || origin[axis] > max[axis]) return null
-      continue
-    }
-    const a = (min[axis] - origin[axis]) / direction[axis]
-    const b = (max[axis] - origin[axis]) / direction[axis]
-    near = Math.max(near, Math.min(a, b))
-    far = Math.min(far, Math.max(a, b))
-    if (near > far) return null
-  }
-  const hit = near > 1e-4 ? near : far
-  return Number.isFinite(hit) && hit > 1e-4 ? hit : null
-}
-
 const fragmentShader = /* glsl */ `
 uniform vec2 u_resolution;
 uniform mat4 u_inverseProjection;
@@ -56,6 +39,9 @@ uniform vec3 u_boxMax[${BOXES.length}];
 uniform vec3 u_boxColor[${BOXES.length}];
 uniform float u_reflection[${BOXES.length}];
 uniform int u_bounces;
+uniform float u_reflectionStrength;
+uniform int u_shadows;
+uniform bool u_transparentBackground;
 
 vec4 boxHit(vec3 origin, vec3 direction, vec3 lo, vec3 hi) {
   float near = -1e20;
@@ -109,11 +95,25 @@ bool closestHit(vec3 origin, vec3 direction, out vec3 position, out vec3 normal,
   return found;
 }
 
-float sunVisibility(vec3 position, vec3 normal) {
+float visibilityInDirection(vec3 position, vec3 normal, vec3 direction) {
   for (int i = 0; i < ${BOXES.length}; i++) {
-    if (boxHit(position + normal * 0.001, u_sun, u_boxMin[i], u_boxMax[i]).x > 0.0) return 0.0;
+    if (boxHit(position + normal * 0.001, direction, u_boxMin[i], u_boxMax[i]).x > 0.0) return 0.0;
   }
   return 1.0;
+}
+
+float sunVisibility(vec3 position, vec3 normal) {
+  if (u_shadows == 0) return 1.0;
+  if (u_shadows == 1) return visibilityInDirection(position, normal, u_sun);
+  vec3 tangent = normalize(cross(u_sun, vec3(0.0, 1.0, 0.0)));
+  vec3 bitangent = cross(u_sun, tangent);
+  float visibility = 0.0;
+  for (int sampleIndex = 0; sampleIndex < 4; sampleIndex++) {
+    vec2 offset = vec2(float(sampleIndex % 2), float(sampleIndex / 2)) * 2.0 - 1.0;
+    vec3 direction = normalize(u_sun + 0.028 * (tangent * offset.x + bitangent * offset.y));
+    visibility += visibilityInDirection(position, normal, direction);
+  }
+  return visibility * 0.25;
 }
 
 void main() {
@@ -127,14 +127,20 @@ void main() {
     vec3 position, normal, color;
     float reflection;
     if (!closestHit(origin, direction, position, normal, color, reflection)) {
+      if (bounce == 0) {
+        // The raster clear color receives output conversion, without tone mapping.
+        gl_FragColor = u_transparentBackground ? vec4(0.0) : vec4(u_sky, 1.0);
+        #include <colorspace_fragment>
+        return;
+      }
       radiance += throughput * u_sky;
       break;
     }
     float visibility = sunVisibility(position, normal);
     float diffuse = max(dot(normal, u_sun), 0.0) * visibility;
     vec3 lit = color * (0.22 + diffuse * 0.95);
-    float fresnel = reflection + (1.0 - reflection) * pow(1.0 - max(dot(-direction, normal), 0.0), 5.0);
-    if (bounce == u_bounces) {
+    float fresnel = u_reflectionStrength * (reflection + (1.0 - reflection) * pow(1.0 - max(dot(-direction, normal), 0.0), 5.0));
+    if (bounce == u_bounces || u_reflectionStrength == 0.0) {
       radiance += throughput * lit;
       break;
     }
@@ -181,11 +187,15 @@ export class GraphicsDemoScene {
   private readonly geometries: THREE.BufferGeometry[] = []
   private readonly materials: THREE.Material[] = []
   private readonly sun: THREE.DirectionalLight
+  private readonly floorMaterial: THREE.MeshStandardMaterial
+  private readonly controls: OrbitControls
   private width = 960
   private height = 540
+  private lastSplit = 0.5
+  private lastTracedEnabled = true
 
   constructor (readonly canvas: HTMLCanvasElement, width = 960, height = 540) {
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true })
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, alpha: true })
     this.renderer.setPixelRatio(1)
     this.renderer.outputColorSpace = THREE.SRGBColorSpace
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping
@@ -208,6 +218,7 @@ export class GraphicsDemoScene {
 
     const floorGeometry = createFloorGeometry()
     const floorMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.25, metalness: 0.1 })
+    this.floorMaterial = floorMaterial
     const floor = new THREE.Mesh(floorGeometry, floorMaterial)
     floor.receiveShadow = true
     this.scene.add(floor)
@@ -244,6 +255,9 @@ export class GraphicsDemoScene {
         u_boxColor: { value: BOXES.map(box => new THREE.Color(box.color)) },
         u_reflection: { value: BOXES.map(box => box.reflection) },
         u_bounces: { value: 3 },
+        u_reflectionStrength: { value: 1 },
+        u_shadows: { value: 1 },
+        u_transparentBackground: { value: false },
       },
       vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }',
       fragmentShader,
@@ -257,6 +271,46 @@ export class GraphicsDemoScene {
     this.geometries.push(screenGeometry)
     this.materials.push(this.rayMaterial)
     this.resize(width, height)
+    this.controls = new OrbitControls(this.camera, canvas)
+    this.controls.target.set(0, 0.8, 0)
+    this.controls.minDistance = 2
+    this.controls.maxDistance = 35
+    this.controls.maxPolarAngle = Math.PI / 2 - 0.04
+    this.controls.enablePan = false
+    this.controls.update()
+    this.controls.addEventListener('change', () => this.render(this.lastSplit, this.lastTracedEnabled))
+  }
+
+  applySettings (settings: GraphicsDemoSettings) {
+    const valid = validateGraphicsDemoSettings(settings)
+    this.rayMaterial.uniforms.u_bounces.value = valid.reflectionBounces
+    this.rayMaterial.uniforms.u_reflectionStrength.value = valid.reflectionStrength
+    this.rayMaterial.uniforms.u_shadows.value = { off: 0, hard: 1, soft: 2 }[valid.shadows]
+    const checker = valid.texturePattern === 'checker'
+    if (this.floorMaterial.vertexColors !== checker) {
+      this.floorMaterial.vertexColors = checker
+      this.floorMaterial.needsUpdate = true
+    }
+    this.floorMaterial.color.copy(checker ? new THREE.Color(0xff_ff_ff) : FLOOR_COLORS[0])
+    this.rayMaterial.uniforms.u_floorB.value = FLOOR_COLORS[checker ? 1 : 0]
+    this.scene.background = valid.transparentBackground ? null : SKY_COLOR
+    this.renderer.setClearColor(valid.transparentBackground ? 0 : SKY_COLOR, valid.transparentBackground ? 0 : 1)
+    this.rayMaterial.uniforms.u_transparentBackground.value = valid.transparentBackground
+    this.resize(960 * valid.renderScale, 540 * valid.renderScale)
+  }
+
+  resetView () {
+    this.camera.position.set(7.6, 5.7, 9.2)
+    this.controls.target.set(0, 0.8, 0)
+    this.controls.update()
+  }
+
+  setInteractionEnabled (enabled: boolean) {
+    this.controls.enabled = enabled
+  }
+
+  getViewState (): { position: number[], target: number[] } {
+    return { position: this.camera.position.toArray(), target: this.controls.target.toArray() }
   }
 
   resize (width: number, height: number) {
@@ -273,6 +327,8 @@ export class GraphicsDemoScene {
 
   render (split: number, tracedEnabled: boolean) {
     const fraction = Number.isFinite(split) ? THREE.MathUtils.clamp(split, 0, 1) : 0.5
+    this.lastSplit = fraction
+    this.lastTracedEnabled = tracedEnabled
     this.renderer.setScissorTest(false)
     this.renderer.setViewport(0, 0, this.width, this.height)
     this.renderer.clear()
@@ -288,6 +344,7 @@ export class GraphicsDemoScene {
   }
 
   dispose () {
+    this.controls.dispose()
     for (const geometry of this.geometries) geometry.dispose()
     for (const material of this.materials) material.dispose()
     this.sun.shadow.map?.dispose()

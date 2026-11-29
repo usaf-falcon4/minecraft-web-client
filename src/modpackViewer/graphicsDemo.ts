@@ -1,4 +1,5 @@
 import { GraphicsDemoScene } from './graphicsDemoScene'
+import { DEFAULT_GRAPHICS_DEMO_SETTINGS, GRAPHICS_DEMO_PRESETS, validateGraphicsDemoSettings, type GraphicsDemoSettings } from './graphicsDemoSettings'
 
 /** Raster fraction: 1 = normal, 0 = traced. The tour finishes with both visible. */
 export const demoSplitAt = (seconds: number) => {
@@ -10,12 +11,26 @@ export const demoSplitAt = (seconds: number) => {
   return 1 - 0.5 * smooth(Math.min(1, seconds - 9))
 }
 
+/** Keep fractional elapsed time so a frame cap does not collapse to a lower cadence. */
+export const advanceFrameClock = (nowMs: number, lastFrameMs: number, frameLimit: GraphicsDemoSettings['frameLimit']): number | null => {
+  if (frameLimit === false) return nowMs
+  const interval = 1000 / frameLimit
+  const elapsed = nowMs - lastFrameMs
+  return elapsed < interval ? null : nowMs - elapsed % interval
+}
+
 interface DemoRecording { dataUrl: string, mimeType: string, elapsedMs: number }
 interface GraphicsDemoAutomation {
   state: 'loading' | 'ready' | 'error' | 'disposed'
   error?: string
   split: number
   tracedEnabled: boolean
+  readonly draftSettings: GraphicsDemoSettings
+  readonly appliedSettings: GraphicsDemoSettings
+  stageSettings: (value: unknown) => void
+  applySettings: () => void
+  resetView: () => void
+  viewState: () => { position: number[], target: number[] }
   setSplit: (value: number) => void
   setTracing: (enabled: boolean) => void
   play: () => Promise<void>
@@ -42,7 +57,7 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
   header.append(back)
   const main = el('main', undefined, 'graphics-demo')
   main.append(el('h2', 'One scene. Two ways to render it.'))
-  main.append(el('p', 'Drag the divider to compare normal raster rendering with analytic ray tracing. The camera, objects, and material colors stay fixed.', 'demo-intro'))
+  main.append(el('p', 'Drag the divider to compare rendering. Drag the scene to rotate; scroll or pinch to zoom. Both views share the same camera and objects.', 'demo-intro'))
   const stage = el('div', undefined, 'demo-stage')
   const canvas = el('canvas')
   canvas.setAttribute('aria-label', 'Block scene comparing normal raster rendering on the left and analytic ray tracing on the right')
@@ -60,7 +75,9 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
   playButton.type = 'button'
   const recordButton = el('button', 'Download 10-second video')
   recordButton.type = 'button'
-  controls.append(toggle, playButton, recordButton)
+  const resetViewButton = el('button', 'Reset view')
+  resetViewButton.type = 'button'
+  controls.append(toggle, playButton, recordButton, resetViewButton)
   const sliderLabel = el('label', 'Comparison divider', 'demo-slider-label')
   const slider = el('input')
   slider.type = 'range'
@@ -73,12 +90,59 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
   const value = el('output', '50% normal / 50% ray traced')
   const sliderRow = el('div', undefined, 'demo-slider-row')
   sliderRow.append(sliderLabel, slider, value)
-  const status = el('p', 'Ready. Drag across the image or use the keyboard-accessible slider.', 'demo-status')
+  const status = el('p', 'Ready. Drag the divider handle to compare, or drag the scene to rotate.', 'demo-status')
   status.setAttribute('role', 'status')
   main.append(controls, sliderRow, status)
+  const settingsPanel = el('section', undefined, 'demo-settings')
+  settingsPanel.append(el('h3', 'Ray tracing settings'))
+  settingsPanel.append(el('p', 'Edit settings, then Apply. Reflections and shadows affect the traced side; resolution changes both views. Higher quality adds GPU work.', 'muted'))
+  const settingsFields = el('fieldset', undefined, 'demo-settings-fields')
+  const legend = el('legend', 'Quality controls')
+  legend.className = 'demo-visually-hidden'
+  settingsFields.append(legend)
+  const makeSelect = (name: string, options: Array<[string, string]>, description: string) => {
+    const label = el('label', undefined, 'demo-setting')
+    const select = el('select')
+    select.setAttribute('aria-label', name)
+    for (const [value, text] of options) { const option = el('option', text); option.value = value; select.append(option) }
+    label.append(el('span', name), select, el('small', description))
+    settingsFields.append(label)
+    return select
+  }
+  const bounces = makeSelect('Reflection bounces', [['0', '0 · Direct light only'], ['1', '1 · One reflection'], ['2', '2 · Reflections of reflections'], ['3', '3 · More reflected detail']], 'More bounces show objects reflected through other surfaces. Zero removes reflections. More bounces can increase rendering cost.')
+  const strengthLabel = el('label', undefined, 'demo-setting')
+  const strength = el('input')
+  strength.type = 'range'; strength.min = '0'; strength.max = '100'; strength.step = '5'
+  strength.setAttribute('aria-label', 'Reflection strength')
+  const strengthValue = el('output')
+  strengthLabel.append(el('span', 'Reflection strength'), strength, strengthValue, el('small', 'Scales the authored reflectivity. Zero is matte; 100% uses the full demo reflectivity. This is an artistic control, not a measured material property.'))
+  settingsFields.append(strengthLabel)
+  const shadows = makeSelect('Traced shadows', [['off', 'Off · No shadow rays'], ['hard', 'Hard · One shadow ray'], ['soft', 'Soft · Four shadow rays']], 'Hard uses one directional visibility ray. Soft averages four nearby directions for softer edges and costs more. Off keeps direct light without occlusion shadows.')
+  const resolution = makeSelect('Render resolution', [['0.5', '50% · 480 × 270'], ['0.75', '75% · 720 × 405'], ['1', '100% · 960 × 540']], 'Scales both comparison views equally. 50% uses one quarter as many pixels as 100%, with a softer image. Pixel count does not predict FPS.')
+  const texture = makeSelect('Procedural floor texture', [['checker', 'Checker'], ['plain', 'Plain']], 'Changes the floor pattern on both sides. This small demo has procedural colors, not Minecraft texture packs; real resource-pack materials belong to the object-catalog phase.')
+  const background = makeSelect('Background', [['solid', 'Solid sky'], ['transparent', 'Transparent']], 'Transparency applies to the background and PNG export. It does not turn opaque objects into glass or add transmission/refraction.')
+  const framePacing = makeSelect('Frame pacing / VSync', [['browser', 'Browser sync · No extra cap'], ['30', '30 FPS target'], ['60', '60 FPS target']], 'Caps comparison playback. Static views render only when changed. The browser controls VSync and presentation; this cannot force VSync off or exceed the display refresh rate.')
+  const settingsActions = el('div', undefined, 'demo-controls')
+  const presetButtons = Object.keys(GRAPHICS_DEMO_PRESETS).map(name => {
+    const button = el('button', `${name[0].toUpperCase()}${name.slice(1)} preset`)
+    button.type = 'button'
+    button.onclick = () => stageSettings(GRAPHICS_DEMO_PRESETS[name])
+    settingsActions.append(button)
+    return button
+  })
+  const applyButton = el('button', 'Apply settings')
+  applyButton.type = 'button'
+  const resetButton = el('button', 'Reset draft')
+  resetButton.type = 'button'
+  settingsActions.append(applyButton, resetButton)
+  const appliedNote = el('p', undefined, 'demo-applied')
+  const pendingNote = el('p', 'No unapplied changes.', 'muted')
+  pendingNote.setAttribute('role', 'status')
+  settingsPanel.append(settingsFields, settingsActions, appliedNote, pendingNote)
+  main.append(settingsPanel)
   const notes = el('div', undefined, 'demo-notes')
   notes.append(el('h3', 'What this demonstrates'))
-  notes.append(el('p', 'The traced side computes ray intersections, light visibility, and reflected rays for a small authored block scene. Both sides use the same camera and boxes.'))
+  notes.append(el('p', 'The traced side computes ray intersections, light visibility, and reflected rays for a small authored block scene. Both sides use the same camera, boxes, and base colors. The raster PBR and traced simplified lighting models differ.'))
   notes.append(el('p', 'This is an experimental object-viewer scene, not a full-game renderer, arbitrary-model tracer, hardware RTX implementation, or general path tracer. Scene materials are demonstration choices; the normal side is not a capture of current gameplay.'))
   notes.append(el('p', 'No mod assets, downloads, or new dependencies. Desktop and mobile share the controls; this demo does not establish device performance.'))
   main.append(notes)
@@ -90,14 +154,25 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
   let playbackFrame = 0
   let cancelPlayback: (() => void) | undefined
   let recorder: MediaRecorder | undefined
+  let draftSettings = { ...DEFAULT_GRAPHICS_DEMO_SETTINGS }
+  let appliedSettings = { ...DEFAULT_GRAPHICS_DEMO_SETTINGS }
   const automation: GraphicsDemoAutomation = {
     state: 'loading', split: 0.5, tracedEnabled: true,
+    get draftSettings () { return { ...draftSettings } },
+    get appliedSettings () { return { ...appliedSettings } },
+    stageSettings, applySettings,
+    resetView () { requireReady(); if (busy) throw new Error('Wait for the comparison to finish'); scene.resetView(); update() },
+    viewState () { requireReady(); return scene.getViewState() },
     setSplit, setTracing, play, record,
-    capture: () => canvas.toDataURL('image/png'),
+    capture () { requireReady(); return canvas.toDataURL('image/png') },
   }
   window.__graphicsDemo = automation
+  const requireReady = () => {
+    if (disposed || automation.state !== 'ready') throw new Error('Graphics renderer is unavailable')
+  }
   const update = () => {
     scene.render(automation.split, automation.tracedEnabled)
+    canvas.setAttribute('aria-label', automation.tracedEnabled ? 'Shared-camera block scene: raster on the left, analytic ray tracing on the right. Drag the scene to rotate; scroll or pinch to zoom.' : 'Normal raster block scene. Drag to rotate; scroll or pinch to zoom.')
     slider.value = String(Math.round(automation.split * 100))
     slider.setAttribute('aria-valuetext', `${slider.value}% normal, ${100 - Number(slider.value)}% ray traced`)
     value.textContent = automation.tracedEnabled ? `${slider.value}% normal / ${100 - Number(slider.value)}% ray traced` : 'Normal rendering only'
@@ -110,24 +185,75 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
     slider.disabled = !automation.tracedEnabled || busy
   }
   function setSplit (fraction: number) {
+    requireReady()
     if (!Number.isFinite(fraction)) throw new TypeError('Divider fraction must be finite')
     automation.split = Math.max(0, Math.min(1, fraction))
     update()
   }
   function setTracing (enabled: boolean) {
+    requireReady()
+    if (typeof enabled !== 'boolean') throw new TypeError('Tracing enabled must be a boolean')
     automation.tracedEnabled = enabled
     update()
   }
   const setBusy = (next: boolean) => {
     busy = next
-    for (const button of [toggle, playButton, recordButton]) button.disabled = next
+    for (const button of [toggle, playButton, recordButton, resetViewButton]) button.disabled = next
+    scene.setInteractionEnabled(!next)
+    settingsFields.disabled = next
+    for (const button of [...presetButtons, applyButton, resetButton]) button.disabled = next
     slider.disabled = next || !automation.tracedEnabled
+    if (automation.state === 'ready') syncSettingsForm()
+  }
+  const syncSettingsForm = () => {
+    const draft = draftSettings
+    bounces.value = String(draft.reflectionBounces)
+    strength.value = String(Math.round(draft.reflectionStrength * 100))
+    strengthValue.textContent = `${strength.value}%`
+    shadows.value = draft.shadows
+    resolution.value = String(draft.renderScale)
+    texture.value = draft.texturePattern
+    background.value = draft.transparentBackground ? 'transparent' : 'solid'
+    framePacing.value = draft.frameLimit === false ? 'browser' : String(draft.frameLimit)
+    const applied = appliedSettings
+    const presetName = (settings: GraphicsDemoSettings) => Object.entries(GRAPHICS_DEMO_PRESETS).find(([, values]) => Object.keys(values).every(key => values[key] === settings[key]))?.[0] ?? 'custom'
+    const preset = presetName(applied)
+    appliedNote.textContent = `Applied: ${preset} · ${applied.reflectionBounces} bounces · ${Math.round(applied.reflectionStrength * 100)}% reflections · ${applied.shadows} shadows · ${Math.round(960 * applied.renderScale)} × ${Math.round(540 * applied.renderScale)} · ${applied.texturePattern} floor · ${applied.transparentBackground ? 'transparent background' : 'solid sky'} · ${applied.frameLimit === false ? 'browser sync' : `${applied.frameLimit} FPS target`}`
+    const changed = Object.keys(draft).some(key => draft[key] !== applied[key])
+    pendingNote.textContent = changed ? `Draft: ${presetName(draft)} · Select Apply settings to update the scene.` : `Draft: ${presetName(draft)} · No unapplied changes.`
+    applyButton.disabled = busy || !changed
+  }
+  function stageSettings (value: unknown) {
+    requireReady()
+    if (busy) throw new Error('Wait for the comparison to finish')
+    draftSettings = validateGraphicsDemoSettings(value)
+    syncSettingsForm()
+  }
+  function applySettings () {
+    requireReady()
+    if (busy) throw new Error('Wait for the comparison to finish')
+    const next = validateGraphicsDemoSettings(draftSettings)
+    const previous = { ...appliedSettings }
+    try {
+      scene.applySettings(next)
+      update()
+    } catch (error) {
+      scene.applySettings(previous)
+      update()
+      throw error
+    }
+    appliedSettings = { ...next }
+    draftSettings = { ...next }
+    syncSettingsForm()
+    status.textContent = automation.tracedEnabled ? 'Settings applied. Drag the divider to compare.' : 'Settings applied. Turn ray tracing on to see the traced settings.'
   }
   async function play () {
+    requireReady()
     if (busy || disposed) throw new Error('A comparison is already running or has been closed')
     setBusy(true)
     setTracing(true)
     const started = performance.now()
+    let lastRendered = started - (appliedSettings.frameLimit ? 1000 / appliedSettings.frameLimit : 0)
     return new Promise<void>((resolve, reject) => {
       cancelPlayback = () => {
         cancelAnimationFrame(playbackFrame)
@@ -139,10 +265,16 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
           return
         }
         const seconds = Math.min(10, (performance.now() - started) / 1000)
+        const now = performance.now()
+        const frameTime = advanceFrameClock(now, lastRendered, appliedSettings.frameLimit)
+        if (frameTime === null && seconds < 10) {
+          playbackFrame = requestAnimationFrame(step)
+          return
+        }
+        lastRendered = frameTime ?? now
         setSplit(demoSplitAt(seconds))
         status.textContent = `Playing comparison · ${seconds.toFixed(1)} / 10.0 seconds`
-        if (seconds < 10) playbackFrame = requestAnimationFrame(step)
-        else {
+        if (seconds < 10) { playbackFrame = requestAnimationFrame(step) } else {
           cancelPlayback = undefined
           setBusy(false)
           status.textContent = 'Comparison complete. Drag the divider to explore.'
@@ -153,6 +285,7 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
     })
   }
   async function record (): Promise<DemoRecording> {
+    requireReady()
     if (busy || disposed) throw new Error('Wait for the current comparison to finish')
     if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) throw new Error('Video recording is unavailable in this browser. Use Play to view the comparison.')
     const mimeType = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4'].find(type => MediaRecorder.isTypeSupported(type))
@@ -186,65 +319,79 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
     }
     paint()
     const stream = output.captureStream(30)
-    const chunks: Blob[] = []
-    const activeRecorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 4_000_000 })
-    recorder = activeRecorder
-    const finished = new Promise<Blob>((resolve, reject) => {
-      activeRecorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data) }
-      activeRecorder.onstop = () => resolve(new Blob(chunks, { type: mimeType }))
-      activeRecorder.onerror = () => reject(new Error('Browser video encoder failed'))
-    })
     let recordingFrame = 0
-    const captureFrame = () => {
-      paint()
-      recordingFrame = requestAnimationFrame(captureFrame)
-    }
-    const started = performance.now()
-    activeRecorder.start()
-    captureFrame()
     try {
-      await play()
-      paint()
+      const chunks: Blob[] = []
+      const activeRecorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 4_000_000 })
+      recorder = activeRecorder
+      const finished = new Promise<Blob>((resolve, reject) => {
+        activeRecorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data) }
+        activeRecorder.onstop = () => resolve(new Blob(chunks, { type: mimeType }))
+        activeRecorder.onerror = () => { cancelPlayback?.(); reject(new Error('Browser video encoder failed')) }
+      })
+      // Encoder errors can arrive before playback completes; observe rejection immediately.
+      void finished.catch(() => {})
+      const captureFrame = () => { paint(); recordingFrame = requestAnimationFrame(captureFrame) }
+      const started = performance.now()
+      activeRecorder.start()
+      captureFrame()
+      let playbackError: unknown
+      try { await play(); paint() } catch (error) { playbackError = error }
+      const elapsedMs = performance.now() - started
+      if (activeRecorder.state !== 'inactive') activeRecorder.stop()
+      const blob = await finished
+      if (playbackError) throw playbackError
+      const dataUrl = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader()
+        reader.onload = () => resolve(String(reader.result))
+        reader.onerror = () => reject(new Error('Cannot read recorded video'))
+        reader.readAsDataURL(blob)
+      })
+      status.textContent = 'Video ready. The comparison remains interactive.'
+      return { dataUrl, mimeType, elapsedMs }
     } finally {
       cancelAnimationFrame(recordingFrame)
-      if (activeRecorder.state !== 'inactive') activeRecorder.stop()
+      if (recorder && recorder.state !== 'inactive') recorder.stop()
       for (const track of stream.getTracks()) track.stop()
       recorder = undefined
     }
-    const elapsedMs = performance.now() - started
-    const blob = await finished
-    const dataUrl = await new Promise<string>((resolve, reject) => {
-      const reader = new FileReader()
-      reader.onload = () => resolve(String(reader.result))
-      reader.onerror = () => reject(new Error('Cannot read recorded video'))
-      reader.readAsDataURL(blob)
-    })
-    status.textContent = 'Video ready. The comparison remains interactive.'
-    return { dataUrl, mimeType, elapsedMs }
   }
   const showError = (error: unknown) => { status.textContent = error instanceof Error ? error.message : String(error) }
   try {
     scene = new GraphicsDemoScene(canvas)
+    scene.applySettings(automation.appliedSettings)
     update()
     automation.state = 'ready'
+    syncSettingsForm()
   } catch (error) {
     automation.state = 'error'
     automation.error = error instanceof Error ? error.message : String(error)
     showError(error)
-    for (const button of [toggle, playButton, recordButton]) button.disabled = true
+    for (const button of [toggle, playButton, recordButton, resetViewButton]) button.disabled = true
     slider.disabled = true
+    settingsFields.disabled = true
+    for (const button of [...presetButtons, applyButton, resetButton]) button.disabled = true
   }
   toggle.onclick = () => setTracing(!automation.tracedEnabled)
   slider.oninput = () => setSplit(Number(slider.value) / 100)
+  const editSettings = () => stageSettings({ reflectionBounces: Number(bounces.value), reflectionStrength: Number(strength.value) / 100, shadows: shadows.value, renderScale: Number(resolution.value), texturePattern: texture.value, transparentBackground: background.value === 'transparent', frameLimit: framePacing.value === 'browser' ? false : Number(framePacing.value) })
+  for (const input of [bounces, strength, shadows, resolution, texture, background, framePacing]) input.oninput = editSettings
+  applyButton.onclick = () => { try { applySettings() } catch (error) { showError(error) } }
+  resetButton.onclick = () => stageSettings(DEFAULT_GRAPHICS_DEMO_SETTINGS)
   const drag = (event: PointerEvent) => {
-    if (busy || !automation.tracedEnabled) return
+    if (busy || disposed || automation.state !== 'ready' || !automation.tracedEnabled) return
     const box = stage.getBoundingClientRect()
     setSplit((event.clientX - box.left) / box.width)
   }
-  stage.onpointerdown = event => { stage.setPointerCapture(event.pointerId); drag(event) }
+  stage.onpointerdown = event => {
+    if (!(event.target instanceof Node) || !divider.contains(event.target)) return
+    stage.setPointerCapture(event.pointerId)
+    drag(event)
+  }
   stage.onpointermove = event => { if (stage.hasPointerCapture(event.pointerId)) drag(event) }
   stage.onpointerup = event => { if (stage.hasPointerCapture(event.pointerId)) stage.releasePointerCapture(event.pointerId) }
   playButton.onclick = () => { void play().catch(showError) }
+  resetViewButton.onclick = () => automation.resetView()
   recordButton.onclick = () => {
     void record().then(result => {
       const link = document.createElement('a')
