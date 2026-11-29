@@ -31,3 +31,48 @@ export const refusedConnectNotice = {
 export const reportRefusedConnect = (show: (message: string, subMessage: string) => void) => {
   show(refusedConnectNotice.message, refusedConnectNotice.subMessage)
 }
+
+/** shows a notification (the notification helper, or a stand-in in tests) */
+type ShowNotice = (message: string, subMessage: string) => void
+
+/**
+ * Runs one connect attempt under the guard. When an attempt is already loading the notice is shown and `body` does not run.
+ * Otherwise `body` receives the release of this attempt and calls it on every exit that ends the attempt (proxy failure, setup
+ * error, kick, early world return, game loaded). If `body` throws before it has released, the guard is released here so that a
+ * later connect is not refused until a reload, and the error is rethrown.
+ */
+export const runConnectAttempt = async (body: (releaseAttempt: () => void) => Promise<void>, show: ShowNotice): Promise<void> => {
+  const attempt = beginConnectAttempt()
+  if (!attempt) {
+    console.warn('[connect] ignored, a connect attempt is already loading')
+    reportRefusedConnect(show)
+    return
+  }
+  const releaseAttempt = () => endConnectAttempt(attempt)
+  try {
+    await body(releaseAttempt)
+  } catch (err) {
+    // released only for this attempt: endConnectAttempt ignores a token that is no longer the loading one
+    releaseAttempt()
+    throw err
+  }
+}
+
+/**
+ * The quick dev reconnect: repeats the last connect unless there are no earlier options, or an attempt is still loading, in which
+ * case the player is told the connect was refused and nothing is dispatched.
+ */
+export const quickReconnectAttempt = ({ lastOptions, show, reset, dispatch }: {
+  lastOptions: unknown
+  show: ShowNotice
+  reset: () => void
+  dispatch: (options: unknown) => void
+}) => {
+  if (!lastOptions) return
+  if (isConnectAttemptLoading()) {
+    reportRefusedConnect(show)
+    return
+  }
+  reset()
+  dispatch(lastOptions)
+}

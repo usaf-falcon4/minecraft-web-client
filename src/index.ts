@@ -70,7 +70,7 @@ import { ConnectPeerOptions, connectToPeer } from './localServerMultiplayer'
 import CustomChannelClient from './customClient'
 import { registerServiceWorker } from './serviceWorker'
 import { appStatusState, quickDevReconnect } from './react/AppStatusProvider'
-import { beginConnectAttempt, endConnectAttempt, reportRefusedConnect } from './core/connectAttempt'
+import { runConnectAttempt } from './core/connectAttempt'
 
 import { fsState } from './loadSave'
 import { loadInMemorySave } from './react/SingleplayerProvider'
@@ -186,15 +186,12 @@ const shouldWaitForChunks = (singleplayer: boolean) => {
 
 export async function connect (connectOptions: ConnectOptions) {
   if (miscUiState.gameLoaded) return
-  // one attempt at a time: a second one would start another server or bot in the same world
-  const attempt = beginConnectAttempt()
-  if (!attempt) {
-    console.warn('[connect] ignored, a connect attempt is already loading')
-    reportRefusedConnect(showNotification)
-    return
-  }
-  // every exit of this attempt releases its guard through this; a stale release from an old attempt is ignored
-  const releaseAttempt = () => endConnectAttempt(attempt)
+  // one attempt at a time: a second one would start another server or bot in the same world. runConnectAttempt holds the guard,
+  // releases it when the body throws, and hands the body its release, which every exit of this attempt calls
+  await runConnectAttempt(async (releaseAttempt) => connectAttemptBody(connectOptions, releaseAttempt), showNotification)
+}
+
+async function connectAttemptBody (connectOptions: ConnectOptions, releaseAttempt: () => void) {
 
   if (sessionStorage.delayLoadUntilFocus) {
     await new Promise(resolve => {
