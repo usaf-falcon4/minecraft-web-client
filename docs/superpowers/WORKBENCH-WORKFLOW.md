@@ -20,6 +20,8 @@ Project branch: `codex/feature/<project>`. Milestone: `codex/milestone/<project>
 
 The harness owns cross-project priority, authorization and shared-contract arbitration. One orchestrator owns each project. Up to two independent projects may run at once; X task workers is bounded by available slots, independent ready tasks and actual ownership. Separate branches alone do not establish independence. Shared schemas/registries/dependencies/saves have one owner and serialized integration.
 
+The hierarchy is logical; runtime delegation depends on the host's actual tools, agent roles, permissions, concurrency and depth limits. Verify those during preparation. Where the orchestrator cannot spawn nested agents, it returns bounded dispatch packets and the harness launches sibling workers/reviewers on its behalf. Independence and ownership remain unchanged; never silently self-implement/self-review or raise limits/bypass permissions. Claude's orchestrator allowlist includes `Agent`, but availability still needs checking against the installed host/version ([official tool/depth documentation](https://code.claude.com/docs/en/sub-agents#restrict-which-subagents-can-be-spawned)).
+
 ## Prepare before dispatch
 
 1. Inspect root, current branch, worktrees, staged/unstaged/untracked changes and existing workbench state. Preserve unrelated work. Reuse a compliant worktree when appropriate.
