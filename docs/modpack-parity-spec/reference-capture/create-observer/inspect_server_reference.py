@@ -76,4 +76,5 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--baseline", type=Path, default=HERE.parent / "create/registry-ids.jsonl")
     args = parser.parse_args()
-    args.output.write_text(json.dumps(inspect(args.capture, args.baseline), indent=2) + "\n", encoding="utf-8")
+    args.output.write_text(json.dumps(inspect(args.capture, args.baseline), indent=2) + "\n",
+                           encoding="utf-8", newline="\n")

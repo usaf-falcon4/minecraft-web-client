@@ -19,7 +19,7 @@ def read(name):
 
 def save(name, data):
     (target / name).write_text(
-        json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf8")
+        json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf8", newline="\n")
 
 
 def digest(data):

@@ -241,8 +241,8 @@
     },
     {
       "path": "reference-capture/compare_profile_settings.py",
-      "bytes": 3327,
-      "sha256": "72e0b724dadc0486f8b35dd2a17769a11f6c2ed95825a611a4543f47ad2adad6"
+      "bytes": 3341,
+      "sha256": "dea11a8a52cbe90e33e42ee353a8332d625c9def5507da022e0eb3971a2e5e75"
     },
     {
       "path": "reference-capture/create/diagnostic-copy.cjs",
@@ -301,13 +301,13 @@
     },
     {
       "path": "reference-capture/create-observer/inspect_server_reference.py",
-      "bytes": 3421,
-      "sha256": "2e69c3f0a7a7973992b1475b98093c600008f3ec22bdbeec96d856a925f0552f"
+      "bytes": 3462,
+      "sha256": "62df6940c919cd93f7d0c790417a7764cfdfcf1b8798ec954f502c23dc606756"
     },
     {
       "path": "reference-capture/create-observer/read_debug_profile.py",
-      "bytes": 2207,
-      "sha256": "46664e7ffb95fd0c21421a4bd86dd5f476ff61ad8d732e282231d5bcaf6b5b3a"
+      "bytes": 2221,
+      "sha256": "84ca1247e889ebd1fff86b629c1a7ca5d35bd001b9afd41194f3c8e14802f464"
     },
     {
       "path": "reference-capture/create-observer/README.md",
@@ -336,8 +336,8 @@
     },
     {
       "path": "reference-capture/read_historical_markers.py",
-      "bytes": 3063,
-      "sha256": "64fe7aed77232203a2d69fb1c582112a31e8752ebbca80222fdff551cd7449e3"
+      "bytes": 3077,
+      "sha256": "4c11a605b2b32eaea86142c341448f90fd70ea78f1ecbd6471629692696a2046"
     },
     {
       "path": "reference-capture/read_input_reference.py",
@@ -371,8 +371,8 @@
     },
     {
       "path": "reference-capture/voltz/export.py",
-      "bytes": 5079,
-      "sha256": "d3274eb21acbeb812fd6b6b706593be37dc60f5c29ef1b77507e453c38c54ff6"
+      "bytes": 5093,
+      "sha256": "ecf52bbab8ea99b212df3b4246945bb9ee7147f7d0abc43d9a1ca64e87e16909"
     },
     {
       "path": "reference-capture/voltz/quest-graph.json",

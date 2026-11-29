@@ -63,7 +63,7 @@ def main():
     }
     serialized = json.dumps(document, indent=2) + "\n"
     if args.output:
-        args.output.write_text(serialized, encoding="utf-8")
+        args.output.write_text(serialized, encoding="utf-8", newline="\n")
     else:
         print(serialized, end="")
 
