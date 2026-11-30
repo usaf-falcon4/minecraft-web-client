@@ -78,8 +78,15 @@ public final class CaptureLog {
         String from = fromClip == null ? "null" : "\"" + escape(fromClip) + "\"";
         String body = "{\"requestedClip\":\"" + escape(requestedClip) + "\",\"fromClip\":" + from
                 + ",\"transitionTicks\":" + transitionTicks
-                + ",\"evidenceNote\":\"spike entity " + escape(openEntity) + " playing the geckolib3 asset, not a pack entity\"}";
+                + ",\"evidenceNote\":\"" + escape(evidenceNote()) + "\"}";
         Files.writeString(file(openClip, ".trigger.json"), body + System.lineSeparator(), StandardCharsets.UTF_8);
+    }
+
+    private static String evidenceNote() {
+        if ("geckolibcapture:botarium_capture".equals(openEntity)) {
+            return "spike block geckolibcapture:botarium_capture playing the botarium geometry of FertilizerTileEntity (geckolib3:fertilizertile) while not raining. The pack's botarium is that fertilizer block entity, not a separate entity";
+        }
+        return "spike entity " + openEntity + " playing the geckolib3 asset, not a pack entity";
     }
 
     public static synchronized void note(String name, String text) throws IOException {

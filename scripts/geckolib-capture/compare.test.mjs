@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { compileMolang, compareRecording, compareToSource, fitOffset, keyframeReport, restRotations } from './compare.mjs';
+import { compileMolang, compareRecording, compareToSource, fitOffset, keyframeReport, restRotations, sampleTimeline } from './compare.mjs';
 
 test('evaluates the Molang subset with degree trig and anim_time', () => {
   const f = compileMolang('math.sin(query.anim_time*360)*50-60');
@@ -59,11 +59,25 @@ test('a vector channel with no keyframe times is reported as no keyframes', () =
   assert.equal(fitted.offsetTicks, null);
 });
 
-test('a timestamped channel is not labeled no keyframes', () => {
-  const src = { bones: { head: { position: { '0.0': { vector: [0, 0, 0] }, '1.0': { vector: [1, 0, 0] } } } } };
-  assert.equal(keyframeReport(src), null);
-  const result = compareRecording(src, { ticks: [{ tick: 1, phase: 'steady', bones: { head: [0, 0, 0, 0, 0, 0, 1] } }] });
-  assert.equal(result.label, 'unscored keyframes');
+test('a timestamped channel is scored on the per-recording offset', () => {
+  const src = { animation_length: 1, bones: { head: { position: { '0.0': { vector: [0, 0, 0] }, '1.0': { vector: [20, 0, 0] } } } } };
+  const ticks = [];
+  for (let i = 0; i < 40; i++) {
+    const tick = 8 + i * 0.5;
+    const age = ((tick - 8) % 20);
+    const x = (age / 20) * 20;
+    ticks.push({ tick, phase: 'steady', bones: { head: [0, 0, 0, x, 0, 0, 1] } });
+  }
+  const result = compareRecording(src, { ticks }, { min: -20, max: 0, step: 0.1 });
+  assert.equal(result.label, 'fitted');
+  assert.ok(Math.abs(result.offsetTicks - -8) < 0.05, `offset ${result.offsetTicks}`);
+  assert.ok(result.worstSteady.degrees < 0.05, `worst ${result.worstSteady.degrees}`);
+});
+
+test('easeInQuad holds the start and reaches a quarter of the span at the midpoint', () => {
+  const channel = { '0.0': { vector: [0, 0, 0] }, '1.0': { vector: [10, 0, 0], easing: 'easeInQuad' } };
+  const mid = sampleTimeline(channel, 10);
+  assert.ok(Math.abs(mid[0] - 2.5) < 1e-9, `mid ${mid[0]}`);
 });
 
 test('a looping clip reports every close offset and marks the one it kept', () => {
@@ -85,6 +99,33 @@ test('a looping clip reports every close offset and marks the one it kept', () =
   assert.ok(result.candidates.some((candidate) => !candidate.kept && Math.abs(candidate.offsetTicks - -30) < 0.2));
 });
 
+test('a loop restart rebases the clock on the crossing sample', () => {
+  const src = { animation_length: 1, bones: { h: { position: { '0.0': { vector: [0, 0, 0] }, '1.0': { vector: [10, 0, 0] } } } } };
+  const ticks = [0, 10, 21, 31].map((tick) => ({
+    tick,
+    phase: 'steady',
+    bones: { h: [0, 0, 0, tick === 0 || tick === 21 ? 0 : 5, 0, 0, 1] },
+  }));
+  const result = compareRecording(src, { ticks }, { min: -1, max: 1, step: 0.1 });
+  assert.equal(result.label, 'fitted');
+  assert.ok(result.worstSteady.degrees < 0.05, `worst ${result.worstSteady.degrees}`);
+});
+
+test('a tick that moves backwards is the same pose and stays out of the fit', () => {
+  const src = { animation_length: 1, bones: { h: { position: { '0.0': { vector: [0, 0, 0] }, '1.0': { vector: [10, 0, 0] } } } } };
+  const ticks = [];
+  for (let i = 0; i < 10; i++) {
+    const tick = 4 + i;
+    const age = tick - 4;
+    ticks.push({ tick, phase: 'steady', bones: { h: [0, 0, 0, (age / 20) * 10, 0, 0, 1] } });
+    ticks.push({ tick: tick - 10, phase: 'steady', bones: { h: [0, 0, 0, (age / 20) * 10, 0, 0, 1] } });
+  }
+  const result = compareRecording(src, { ticks }, { min: -10, max: 0, step: 0.1 });
+  assert.equal(result.duplicateTicks, 10);
+  assert.ok(Math.abs(result.offsetTicks - -4) < 0.05, `offset ${result.offsetTicks}`);
+  assert.ok(result.worstSteady.degrees < 0.05, `worst ${result.worstSteady.degrees}`);
+});
+
 test('a capture with no phase mark flags its first row as blend', () => {
   const src = { bones: { b: { rotation: [0, 0, 'math.sin(query.anim_time*360)*10'] } } };
   const ticks = [{ tick: 0.58, bones: { b: [0, 0, 2, 0, 0, 0, 1] } }];
@@ -98,4 +139,23 @@ test('a capture with no phase mark flags its first row as blend', () => {
   assert.ok(Math.abs(result.offsetTicks - -2) < 0.05, `offset ${result.offsetTicks}`);
   assert.ok(result.worstSteady.degrees < 0.05, `worst ${result.worstSteady.degrees}`);
   assert.ok(result.channels['b.rotation[2]'].firstBlend > 50);
+});
+
+test('the held-out error is the second half, and the fitted error is the same rows as the offset', () => {
+  const src = { animation_length: 5, bones: { h: { position: { '0.0': { vector: [0, 0, 0] }, '1.0': { vector: [20, 0, 0] } } } } };
+  const ticks = [];
+  for (let i = 0; i < 20; i++) {
+    const tick = 4 + i * 0.5;
+    const age = tick - 4;
+    const x = i < 10 ? (age / 20) * 20 : 0;
+    ticks.push({ tick, phase: 'steady', bones: { h: [0, 0, 0, x, 0, 0, 1] } });
+  }
+  const result = compareRecording(src, { ticks }, { min: -10, max: 0, step: 0.1 });
+  assert.equal(result.worstSteady.sameRowsAsFit, true);
+  assert.equal(result.heldOut.disjoint, true);
+  assert.equal(result.heldOut.sameRowsAsFit, false);
+  assert.equal(result.heldOut.fitRows, 10);
+  assert.equal(result.heldOut.scoreRows, 10);
+  assert.ok(result.heldOut.worstSteady.degrees > 1, `held-out ${result.heldOut.worstSteady.degrees}`);
+  assert.ok(Math.abs(result.heldOut.offsetTicks - -4) < 0.05, `held-out offset ${result.heldOut.offsetTicks}`);
 });
