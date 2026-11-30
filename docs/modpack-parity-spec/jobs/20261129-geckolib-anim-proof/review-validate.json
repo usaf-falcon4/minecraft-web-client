@@ -1,0 +1,637 @@
+{
+  "checks": [
+    {
+      "denominator": 27,
+      "dimension": "acceptance",
+      "failures": [],
+      "id": "acceptance-integrity",
+      "passed": 27,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 5,
+      "dimension": "import",
+      "failures": [],
+      "id": "import-digest",
+      "passed": 5,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 3,
+      "dimension": "counts",
+      "failures": [],
+      "id": "counts",
+      "passed": 3,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 0,
+      "dimension": "references",
+      "failures": [],
+      "id": "model-references",
+      "passed": 0,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 0,
+      "dimension": "references",
+      "failures": [],
+      "id": "blockstate-models",
+      "passed": 0,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 0,
+      "dimension": "metadata",
+      "failures": [],
+      "id": "asset-metadata",
+      "passed": 0,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 5,
+      "dimension": "metadata",
+      "failures": [],
+      "id": "format-wellformed",
+      "passed": 5,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 11,
+      "dimension": "identity",
+      "failures": [],
+      "id": "identity",
+      "passed": 11,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 7,
+      "dimension": "provenance",
+      "failures": [],
+      "id": "provenance",
+      "passed": 7,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 0,
+      "dimension": "overlaps",
+      "failures": [],
+      "id": "overlap-precedence",
+      "passed": 0,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 2,
+      "dimension": "determinism",
+      "failures": [],
+      "id": "determinism",
+      "passed": 2,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 5,
+      "dimension": "layout",
+      "failures": [],
+      "id": "layout",
+      "passed": 5,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 78,
+      "dimension": "behavior",
+      "failures": [
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/client/DefaultBipedBoneIdents.class",
+          "waived": false
+        },
+        {
+          "message": "model code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/client/model/armor/GeckoArmorModel.class",
+          "waived": false
+        },
+        {
+          "message": "model code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/client/model/entity/BikeModel.class",
+          "waived": false
+        },
+        {
+          "message": "model code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/client/model/entity/CarModel.class",
+          "waived": false
+        },
+        {
+          "message": "model code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/client/model/entity/ExampleEntityModel.class",
+          "waived": false
+        },
+        {
+          "message": "renderer code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/client/model/entity/ExampleExtendedRendererEntityModel.class",
+          "waived": false
+        },
+        {
+          "message": "model code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/client/model/entity/LEModel.class",
+          "waived": false
+        },
+        {
+          "message": "model code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/client/model/entity/ReplacedCreeperModel.class",
+          "waived": false
+        },
+        {
+          "message": "model code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/client/model/entity/TestModel.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/client/model/entity/TexturePerBoneTestEntityModel.class",
+          "waived": false
+        },
+        {
+          "message": "model code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/client/model/item/JackInTheBoxModel.class",
+          "waived": false
+        },
+        {
+          "message": "model code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/client/model/item/PistolModel.class",
+          "waived": false
+        },
+        {
+          "message": "model code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/client/model/tile/FertilizerModel.class",
+          "waived": false
+        },
+        {
+          "message": "model code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/client/model/tile/HabitatModel.class",
+          "waived": false
+        },
+        {
+          "message": "renderer code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/client/renderer/armor/GeckoArmorRenderer.class",
+          "waived": false
+        },
+        {
+          "message": "renderer code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/client/renderer/entity/BikeGeoRenderer.class",
+          "waived": false
+        },
+        {
+          "message": "renderer code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/client/renderer/entity/CarGeoRenderer.class",
+          "waived": false
+        },
+        {
+          "message": "renderer code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/client/renderer/entity/ExampleExtendedRendererEntityRenderer.class",
+          "waived": false
+        },
+        {
+          "message": "renderer code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/client/renderer/entity/ExampleGeoRenderer.class",
+          "waived": false
+        },
+        {
+          "message": "renderer code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/client/renderer/entity/LERenderer.class",
+          "waived": false
+        },
+        {
+          "message": "renderer code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/client/renderer/entity/ReplacedCreeperRenderer.class",
+          "waived": false
+        },
+        {
+          "message": "renderer code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/client/renderer/entity/TestGeoRenderer.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/client/renderer/entity/TexturePerBoneTestEntityRenderer.class",
+          "waived": false
+        },
+        {
+          "message": "renderer code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/client/renderer/item/JackInTheBoxRenderer.class",
+          "waived": false
+        },
+        {
+          "message": "renderer code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/client/renderer/item/PistolRender.class",
+          "waived": false
+        },
+        {
+          "message": "renderer code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/client/renderer/tile/FertilizerTileRenderer.class",
+          "waived": false
+        },
+        {
+          "message": "renderer code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/client/renderer/tile/HabitatTileRenderer.class",
+          "waived": false
+        },
+        {
+          "message": "renderer code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/entity/ExtendedRendererEntity.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/example/entity/TexturePerBoneTestEntity.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/core/AnimationState.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/core/IAnimatable.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/core/IAnimatableModel.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/core/IAnimationTickable.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/core/builder/Animation.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/core/builder/AnimationBuilder.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/core/builder/RawAnimation.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/core/controller/AnimationController.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/core/keyframe/AnimationPoint.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/core/keyframe/AnimationPointQueue.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/core/keyframe/BoneAnimation.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/core/keyframe/BoneAnimationQueue.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/core/manager/AnimationData.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/core/manager/AnimationFactory.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/core/manager/InstancedAnimationFactory.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/core/manager/SingletonAnimationFactory.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/core/processor/AnimationProcessor.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/core/processor/IBone.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/core/snapshot/BoneSnapshot.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/file/AnimationFile.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/file/AnimationFileLoader.class",
+          "waived": false
+        },
+        {
+          "message": "model code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/file/GeoModelLoader.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/geo/raw/pojo/Bone.class",
+          "waived": false
+        },
+        {
+          "message": "model code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/geo/raw/pojo/ModelProperties.class",
+          "waived": false
+        },
+        {
+          "message": "model code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/geo/raw/pojo/RawGeoModel.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/geo/raw/tree/RawBoneGroup.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/geo/render/built/GeoBone.class",
+          "waived": false
+        },
+        {
+          "message": "model code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/geo/render/built/GeoModel.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/model/AnimatedGeoModel.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/model/AnimatedTickingGeoModel.class",
+          "waived": false
+        },
+        {
+          "message": "model code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/model/provider/GeoModelProvider.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/model/provider/IAnimatableModelProvider.class",
+          "waived": false
+        },
+        {
+          "message": "model code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/model/provider/data/EntityModelData.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/network/messages/SyncAnimationMsg.class",
+          "waived": false
+        },
+        {
+          "message": "renderer code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/renderers/geo/ExtendedGeoEntityRenderer.class",
+          "waived": false
+        },
+        {
+          "message": "renderer code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/renderers/geo/GeoArmorRenderer.class",
+          "waived": false
+        },
+        {
+          "message": "renderer code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/renderers/geo/GeoBlockRenderer.class",
+          "waived": false
+        },
+        {
+          "message": "renderer code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/renderers/geo/GeoEntityRenderer.class",
+          "waived": false
+        },
+        {
+          "message": "renderer code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/renderers/geo/GeoItemRenderer.class",
+          "waived": false
+        },
+        {
+          "message": "renderer code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/renderers/geo/GeoLayerRenderer.class",
+          "waived": false
+        },
+        {
+          "message": "renderer code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/renderers/geo/GeoProjectilesRenderer.class",
+          "waived": false
+        },
+        {
+          "message": "renderer code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/renderers/geo/GeoReplacedEntityRenderer.class",
+          "waived": false
+        },
+        {
+          "message": "renderer code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/renderers/geo/IGeoRenderer.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/util/AnimationUtils.class",
+          "waived": false
+        },
+        {
+          "message": "renderer code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/util/EModelRenderCycle.class",
+          "waived": false
+        },
+        {
+          "message": "renderer code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/util/IRenderCycle.class",
+          "waived": false
+        },
+        {
+          "message": "renderer code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/util/RenderUtils.class",
+          "waived": false
+        },
+        {
+          "message": "animation or rig code; motion and geometry produced by code need a reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar!software/bernie/geckolib3/util/json/JsonAnimationUtils.class",
+          "waived": false
+        },
+        {
+          "message": "container has Java classes; registrations and behavior need reference capture before they can be counted",
+          "subject": "mods/geckolib-forge-1.19-3.1.40.jar",
+          "waived": false
+        }
+      ],
+      "id": "java-generated-content",
+      "passed": 0,
+      "status": "fail",
+      "tier": "unknown"
+    },
+    {
+      "denominator": 5,
+      "dimension": "behavior",
+      "failures": [
+        {
+          "message": "recorded from static data (animated); runtime motion, timing and triggers still need a reference capture",
+          "subject": "cgb:geckolib3/animation/bat.animation",
+          "waived": false
+        },
+        {
+          "message": "recorded from static data (animated); runtime motion, timing and triggers still need a reference capture",
+          "subject": "cgb:geckolib3/animation/bike.animation",
+          "waived": false
+        },
+        {
+          "message": "recorded from static data (animated); runtime motion, timing and triggers still need a reference capture",
+          "subject": "cgb:geckolib3/animation/botarium.animation",
+          "waived": false
+        },
+        {
+          "message": "recorded from static data (animated); runtime motion, timing and triggers still need a reference capture",
+          "subject": "cgb:geckolib3/animation/creeper.animation",
+          "waived": false
+        },
+        {
+          "message": "recorded from static data (animated); runtime motion, timing and triggers still need a reference capture",
+          "subject": "cgb:geckolib3/animation/extendedrendererentity.animation",
+          "waived": false
+        }
+      ],
+      "id": "animation-dossier",
+      "passed": 0,
+      "status": "fail",
+      "tier": "unknown"
+    }
+  ],
+  "generatedAt": "2026-11-29T16:09:24.449Z",
+  "jobId": "20261129-geckolib-anim-proof",
+  "objects": {
+    "cgb:geckolib3/animation/bat.animation": "pass",
+    "cgb:geckolib3/animation/bike.animation": "pass",
+    "cgb:geckolib3/animation/botarium.animation": "pass",
+    "cgb:geckolib3/animation/creeper.animation": "pass",
+    "cgb:geckolib3/animation/extendedrendererentity.animation": "pass"
+  },
+  "passed": true,
+  "schemaVersion": 1,
+  "scorecard": [
+    {
+      "denominator": 27,
+      "dimension": "acceptance",
+      "passed": 27,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 5,
+      "dimension": "import",
+      "passed": 5,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 3,
+      "dimension": "counts",
+      "passed": 3,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 0,
+      "dimension": "references",
+      "passed": 0,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 5,
+      "dimension": "metadata",
+      "passed": 5,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 11,
+      "dimension": "identity",
+      "passed": 11,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 7,
+      "dimension": "provenance",
+      "passed": 7,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 0,
+      "dimension": "overlaps",
+      "passed": 0,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 2,
+      "dimension": "determinism",
+      "passed": 2,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 5,
+      "dimension": "layout",
+      "passed": 5,
+      "status": "pass",
+      "tier": "exact"
+    },
+    {
+      "denominator": 83,
+      "dimension": "behavior",
+      "passed": 0,
+      "status": "fail",
+      "tier": "unknown"
+    }
+  ]
+}

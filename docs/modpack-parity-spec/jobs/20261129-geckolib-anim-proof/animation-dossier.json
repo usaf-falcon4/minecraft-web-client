@@ -1,0 +1,298 @@
+{
+  "entries": [
+    {
+      "assetId": "cgb:geckolib3/animation/bat.animation",
+      "clips": [],
+      "detected": {
+        "clips": [
+          "animation.bat.fly",
+          "animation.bat.walk",
+          "animation.bat.idle",
+          "animation.bat.spin"
+        ],
+        "format": "geckolib-animation",
+        "parts": [
+          "main",
+          "body",
+          "head",
+          "jaw",
+          "leftArm",
+          "bone5",
+          "bone6",
+          "bone7",
+          "rightLeg",
+          "leftLeg",
+          "rightArm",
+          "bone2",
+          "bone3",
+          "bone12",
+          "bone4",
+          "bone9",
+          "bone",
+          "bone8",
+          "bone10",
+          "bone11",
+          "leftear"
+        ]
+      },
+      "events": [],
+      "evidence": [
+        {
+          "kind": "jar-file",
+          "ref": "mods/geckolib-forge-1.19-3.1.40.jar!assets/geckolib3/animations/bat.animation.json",
+          "note": "retracted: the file has no keyframe times and no animation_length; earlier lengths were a misreading of constant vectors. Needs a reference capture."
+        }
+      ],
+      "parts": [],
+      "states": [],
+      "status": "todo",
+      "family": "mob",
+      "motion": "unknown"
+    },
+    {
+      "assetId": "cgb:geckolib3/animation/bike.animation",
+      "clips": [],
+      "detected": {
+        "clips": [
+          "animation.bike.idle"
+        ],
+        "format": "geckolib-animation",
+        "parts": [
+          "body",
+          "lfin1",
+          "lfin2",
+          "rfin1",
+          "rfin2"
+        ]
+      },
+      "events": [],
+      "evidence": [
+        {
+          "kind": "jar-file",
+          "ref": "mods/geckolib-forge-1.19-3.1.40.jar!assets/geckolib3/animations/bike.animation.json",
+          "note": "retracted: the file has no keyframe times and no animation_length; earlier lengths were a misreading of constant vectors. Needs a reference capture."
+        }
+      ],
+      "parts": [],
+      "states": [],
+      "status": "todo",
+      "family": "vehicle",
+      "motion": "unknown"
+    },
+    {
+      "assetId": "cgb:geckolib3/animation/botarium.animation",
+      "clips": [
+        {
+          "name": "Botarium.anim.deploy",
+          "lengthTicks": 60,
+          "loop": "once"
+        },
+        {
+          "name": "Botarium.anim.idle",
+          "lengthTicks": 20,
+          "loop": "loop"
+        }
+      ],
+      "detected": {
+        "clips": [
+          "Botarium.anim.deploy",
+          "Botarium.anim.idle"
+        ],
+        "format": "geckolib-animation",
+        "parts": [
+          "Machine",
+          "screen",
+          "glass",
+          "left_tube",
+          "right_tube",
+          "top_crochets",
+          "frontcrochet",
+          "rightcrochet",
+          "leftcrochet",
+          "backcrochet",
+          "back_tube",
+          "plantsurface",
+          "mediumplatform",
+          "baseplatform",
+          "topplatform",
+          "ceilingplatform",
+          "Box",
+          "frontpanel",
+          "rightpanel",
+          "leftpanel",
+          "backpanel",
+          "toppanel",
+          "topmachine"
+        ]
+      },
+      "events": [],
+      "evidence": [
+        {
+          "kind": "jar-file",
+          "ref": "mods/geckolib-forge-1.19-3.1.40.jar!assets/geckolib3/animations/botarium.animation.json",
+          "note": "clips with a stated animation_length; 0 clip(s) without length omitted: none"
+        }
+      ],
+      "parts": [],
+      "states": [],
+      "status": "recorded",
+      "family": "machine",
+      "motion": "animated"
+    },
+    {
+      "assetId": "cgb:geckolib3/animation/creeper.animation",
+      "clips": [
+        {
+          "name": "creeper_idle",
+          "lengthTicks": 42,
+          "loop": "loop"
+        },
+        {
+          "name": "creeper_walk",
+          "lengthTicks": 42,
+          "loop": "loop"
+        },
+        {
+          "name": "creeper_explode",
+          "lengthTicks": 30,
+          "loop": "once"
+        }
+      ],
+      "detected": {
+        "clips": [
+          "creeper_idle",
+          "creeper_walk",
+          "creeper_explode"
+        ],
+        "format": "geckolib-animation",
+        "parts": [
+          "head",
+          "body2",
+          "leg1",
+          "leg2",
+          "leg3",
+          "leg4",
+          "body"
+        ]
+      },
+      "events": [],
+      "evidence": [
+        {
+          "kind": "jar-file",
+          "ref": "mods/geckolib-forge-1.19-3.1.40.jar!assets/geckolib3/animations/creeper.animation.json",
+          "note": "clips with a stated animation_length; 0 clip(s) without length omitted: none"
+        }
+      ],
+      "parts": [],
+      "states": [],
+      "status": "recorded",
+      "family": "mob",
+      "motion": "animated"
+    },
+    {
+      "assetId": "cgb:geckolib3/animation/extendedrendererentity.animation",
+      "clips": [
+        {
+          "name": "animation.biped.idle",
+          "lengthTicks": 40,
+          "loop": "loop"
+        },
+        {
+          "name": "animation.biped.sit",
+          "lengthTicks": 173,
+          "loop": "loop"
+        },
+        {
+          "name": "animation.biped.arms.left.item-use",
+          "lengthTicks": 7,
+          "loop": "once"
+        },
+        {
+          "name": "animation.biped.arms.right.item-use",
+          "lengthTicks": 8,
+          "loop": "once"
+        },
+        {
+          "name": "animation.biped.arms.cast-spell",
+          "lengthTicks": 21,
+          "loop": "loop"
+        },
+        {
+          "name": "animation.biped.arms.spin-to-win",
+          "lengthTicks": 10,
+          "loop": "loop"
+        },
+        {
+          "name": "animation.biped.arms.attack-greatsword",
+          "lengthTicks": 6,
+          "loop": "once"
+        },
+        {
+          "name": "animation.biped.arms.attack-spear",
+          "lengthTicks": 9,
+          "loop": "once"
+        },
+        {
+          "name": "animation.biped.spin_hands",
+          "lengthTicks": 21,
+          "loop": "once"
+        }
+      ],
+      "detected": {
+        "clips": [
+          "animation.biped.idle",
+          "animation.biped.arms.right.greatsword",
+          "animation.biped.sit",
+          "animation.biped.legs.walk",
+          "animation.biped.legs.run",
+          "animation.biped.body.sneak",
+          "animation.biped.arms.left.block",
+          "animation.biped.arms.right.block",
+          "animation.biped.arms.left.spear",
+          "animation.biped.arms.right.spear",
+          "animation.biped.arms.greatsword",
+          "animation.biped.arms.left.firearm",
+          "animation.biped.arms.right.firearm",
+          "animation.biped.arms.left.firearm-small",
+          "animation.biped.arms.right.firearm-small",
+          "animation.biped.arms.left.item-use",
+          "animation.biped.arms.right.item-use",
+          "animation.biped.arms.cast-spell",
+          "animation.biped.arms.spin-to-win",
+          "animation.biped.arms.attack-greatsword",
+          "animation.biped.arms.attack-spear",
+          "animation.biped.spin_hands"
+        ],
+        "format": "geckolib-animation",
+        "parts": [
+          "bipedArmLeft",
+          "bipedArmRight",
+          "root",
+          "bipedLegs",
+          "bipedLegLeft",
+          "bipedLegRight",
+          "bipedArms",
+          "bipedBody",
+          "bipedHeadBaseRotator",
+          "bipedHandLeft",
+          "bipedHandRight"
+        ]
+      },
+      "events": [],
+      "evidence": [
+        {
+          "kind": "jar-file",
+          "ref": "mods/geckolib-forge-1.19-3.1.40.jar!assets/geckolib3/animations/extendedrendererentity.animation.json",
+          "note": "clips with a stated animation_length; 13 clip(s) without length omitted: animation.biped.arms.right.greatsword, animation.biped.legs.walk, animation.biped.legs.run"
+        }
+      ],
+      "parts": [],
+      "states": [],
+      "status": "recorded",
+      "family": "player",
+      "motion": "animated"
+    }
+  ],
+  "jobId": "20261129-geckolib-anim-proof",
+  "schemaVersion": 1
+}

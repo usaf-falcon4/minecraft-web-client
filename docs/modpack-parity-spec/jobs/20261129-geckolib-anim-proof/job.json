@@ -1,0 +1,138 @@
+{
+  "acceptance": {
+    "changes": [],
+    "checks": [
+      {
+        "dimension": "acceptance",
+        "id": "acceptance-integrity",
+        "tier": "exact"
+      },
+      {
+        "dimension": "import",
+        "id": "import-digest",
+        "tier": "exact"
+      },
+      {
+        "dimension": "counts",
+        "id": "counts",
+        "tier": "exact"
+      },
+      {
+        "dimension": "references",
+        "id": "model-references",
+        "tier": "exact"
+      },
+      {
+        "dimension": "references",
+        "id": "blockstate-models",
+        "tier": "exact"
+      },
+      {
+        "dimension": "metadata",
+        "id": "asset-metadata",
+        "tier": "exact"
+      },
+      {
+        "dimension": "metadata",
+        "id": "format-wellformed",
+        "tier": "exact"
+      },
+      {
+        "dimension": "identity",
+        "id": "identity",
+        "tier": "exact"
+      },
+      {
+        "dimension": "provenance",
+        "id": "provenance",
+        "tier": "exact"
+      },
+      {
+        "dimension": "overlaps",
+        "id": "overlap-precedence",
+        "tier": "exact"
+      },
+      {
+        "dimension": "determinism",
+        "id": "determinism",
+        "tier": "exact"
+      },
+      {
+        "dimension": "layout",
+        "id": "layout",
+        "tier": "exact"
+      },
+      {
+        "dimension": "behavior",
+        "id": "java-generated-content",
+        "tier": "unknown"
+      },
+      {
+        "dimension": "behavior",
+        "id": "animation-dossier",
+        "tier": "unknown"
+      }
+    ],
+    "digest": "7fc14479e17d55eb2a5e74ef5a8a8144173f965b02480749003efddec42c623c"
+  },
+  "createdAt": "2026-11-29T15:57:31.511Z",
+  "denominator": 5,
+  "id": "20261129-geckolib-anim-proof",
+  "ownedScope": [
+    "docs/modpack-parity-spec/jobs/20261129-geckolib-anim-proof/",
+    ".modpack-work/extract/20261129-geckolib-anim-proof/"
+  ],
+  "pack": "create-guns-boats",
+  "package": {
+    "id": "cgb.geckolib-forge-1-19-3-1-40",
+    "version": "0.1.0"
+  },
+  "precedence": [],
+  "requirementIds": [],
+  "rightsDefault": "unresolved",
+  "schemaVersion": 1,
+  "scopeChanges": [],
+  "selection": {
+    "container": "mods/geckolib-forge-1.19-3.1.40.jar",
+    "containerSha256": "b4fd4aba01943d4cc62bba9e2d0fb41d85c871a95fad972fbb2248d3d826ea02",
+    "entries": [
+      {
+        "bytes": 4460,
+        "kind": "animation",
+        "path": "assets/geckolib3/animations/bat.animation.json",
+        "sha256": "6d462961ce4267ef6ac11bcaadc1eb69a186dd0e201547863ba083343f886ea0"
+      },
+      {
+        "bytes": 968,
+        "kind": "animation",
+        "path": "assets/geckolib3/animations/bike.animation.json",
+        "sha256": "15a1dc17cba63b0c4e6f25883e6c7fd94334c4092545e7fe0135b63a52943d3a"
+      },
+      {
+        "bytes": 11523,
+        "kind": "animation",
+        "path": "assets/geckolib3/animations/botarium.animation.json",
+        "sha256": "f162797633ebac58b35728c7da272b4a917139dd984df5b7056a77c96becc620"
+      },
+      {
+        "bytes": 7261,
+        "kind": "animation",
+        "path": "assets/geckolib3/animations/creeper.animation.json",
+        "sha256": "281f4ad45cac87a4bf1d24ae5642fad9e751044e8997edeaa28a719d90b7fcc4"
+      },
+      {
+        "bytes": 9102,
+        "kind": "animation",
+        "path": "assets/geckolib3/animations/extendedrendererentity.animation.json",
+        "sha256": "31e1b64d45f728752f81a601259f3632a41811d562344cf86ca2a7cef0ee5370"
+      }
+    ],
+    "include": [],
+    "kinds": [
+      "animations"
+    ],
+    "limit": 5
+  },
+  "status": "rejected",
+  "title": "GeckoLib animation proof"
+}

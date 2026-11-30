@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "jobId": "20261129-geckolib-anim-proof",
+  "reviewer": "modpack-verifier (claude-opus-5-5)",
+  "reviewedAt": "2026-11-29T17:00:00.000Z",
+  "verdict": "reject",
+  "validateRerun": { "passed": true, "reportSha256": "1f776e7e346034af0264d477916b2837073ab2d433167e4a075a758bbf7312e9" },
+  "spotChecks": [
+    { "subject": "assets/geckolib3/animations/bat.animation.json", "method": "modpipe review spot-check (seed 902947351): sha256 re-read from mods/geckolib-forge-1.19-3.1.40.jar vs selection, manifest and package file", "result": "match" },
+    { "subject": "assets/geckolib3/animations/creeper.animation.json", "method": "modpipe review spot-check (seed 902947351): sha256 re-read from mods/geckolib-forge-1.19-3.1.40.jar vs selection, manifest and package file", "result": "match" },
+    { "subject": "assets/geckolib3/animations/extendedrendererentity.animation.json", "method": "modpipe review spot-check (seed 902947351): sha256 re-read from mods/geckolib-forge-1.19-3.1.40.jar vs selection, manifest and package file", "result": "match" },
+    { "subject": "assets/geckolib3/animations/botarium.animation.json", "method": "modpipe review spot-check (seed 1): sha256 re-read from mods/geckolib-forge-1.19-3.1.40.jar vs selection, manifest and package file", "result": "match" },
+    { "subject": "assets/geckolib3/animations/bike.animation.json", "method": "modpipe review spot-check (seed 2): sha256 re-read from mods/geckolib-forge-1.19-3.1.40.jar vs selection, manifest and package file", "result": "match" }
+  ],
+  "findings": [
+    {
+      "severity": "blocker",
+      "category": "metadata-mismatch",
+      "subject": "cgb:geckolib3/animation/bat.animation",
+      "message": "Dossier records clips fly/walk/idle with lengthTicks 40 'derived as the highest keyframe time (2 s)'. bat.animation.json has no keyframe objects and no animation_length in any clip: every channel is a constant [x,y,z] vector or a Molang expression on query.anim_time. The '2' is the index of the last element of an [x,y,z] array, not a time. The lengths are invented. The Molang period (anim_time*360 in degrees) would suggest 1 s, not 2 s, but no length is stated in the file. animation.bat.spin is described as 'no keyframes' and omitted, yet it is no more keyframeless than the three recorded clips (its single channel uses the {vector:[...]} form). The omission rule is applied inconsistently."
+    },
+    {
+      "severity": "blocker",
+      "category": "metadata-mismatch",
+      "subject": "cgb:geckolib3/animation/bike.animation",
+      "message": "Dossier records animation.bike.idle with lengthTicks 40 'derived as the highest keyframe time (2 s)'. bike.animation.json has no keyframes and no animation_length. All 7 channels are Molang (anim_time*100/200/300/400, yaw_speed, actor_count, distance_from_camera), so the file confirms no period. The length is invented."
+    },
+    {
+      "severity": "major",
+      "category": "tooling-gap",
+      "subject": "scripts/modpipe/commands/review.ts spotCheck",
+      "message": "spot-check samples about half of what was asked. The loop condition `picked.length < Math.min(sample, pool.length)` re-reads pool.length after each splice, so --sample 5 over 5 entries returns 3. The judge needed three seeds (902947351, 1, 2) to cover all 5 entries. Fix: compute the target once before the loop. Add a test that sample == denominator returns every entry."
+    },
+    {
+      "severity": "major",
+      "category": "tooling-gap",
+      "subject": "scripts/modpipe dossier check",
+      "message": "dossier check accepted hand-entered clip lengthTicks for clips whose source has no animation_length and no keyframe times. It should reject a recorded clip length the file cannot back up, or require an explicit 'derived' evidence kind the judge must confirm. The tool's own fill already omits such clips, as in extendedrendererentity, where 13 clips were omitted."
+    },
+    {
+      "severity": "minor",
+      "category": "process",
+      "subject": "handoff.md",
+      "message": "The handoff does not acknowledge the vacuous 0/0 exact checks (model-references, blockstate-models, asset-metadata, overlap-precedence). It also contradicts itself: it asks the judge to 'decide the dossier entries for bat and bike' while stating both are already recorded."
+    },
+    {
+      "severity": "minor",
+      "category": "evidence-missing",
+      "subject": "captures",
+      "message": "No captures from either side. The dev server was not running for the judge, and the worker took none. The package holds only animation JSON with no geometry or texture to bind, so there is nothing to render in this batch. A rig-plus-animation job is needed before visual parity can be judged."
+    }
+  ],
+  "approvedWaivers": []
+}
