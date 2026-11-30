@@ -5,7 +5,7 @@ import { ModelResolver, resolveScene, type ResolvedScene } from './modelResolver
 import { CAPTURE_POSES, CAPTURE_SIZE, ObjectScene } from './scene'
 import { connectDevServer, openFileSystemSource, type CaptureRecord, type ViewerPackage, type ViewerSource } from './source'
 
-type Status = 'pass' | 'fail' | 'waived' | 'unvalidated'
+type Status = 'pass' | 'fail' | 'waived' | 'vacuous' | 'unvalidated'
 
 interface ViewerAutomation {
   state: 'loading' | 'ready' | 'error'
@@ -126,7 +126,7 @@ const renderLibrary = (pkg: ViewerPackage) => {
   automation.views = []
   const text = h('input', { placeholder: 'filter by id or path', value: params.get('q') ?? '', size: 32 })
   const role = h('select', {}, h('option', { value: '' }, 'all roles'), ...ROLE_ORDER.filter(r => pkg.manifest.assets.some(a => a.role === r)).map(r => h('option', { value: r }, r)))
-  const status = h('select', {}, ...['', 'pass', 'fail', 'waived', 'unvalidated'].map(s => h('option', { value: s }, s || 'all statuses')))
+  const status = h('select', {}, ...['', 'pass', 'fail', 'waived', 'vacuous', 'unvalidated'].map(s => h('option', { value: s }, s || 'all statuses')))
   const count = h('span', { className: 'muted' })
   const grid = h('div', { className: 'grid' })
   const assets = [...pkg.manifest.assets].sort((a, b) => ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role) || a.id.localeCompare(b.id))

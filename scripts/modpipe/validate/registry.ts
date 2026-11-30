@@ -10,6 +10,7 @@ import { importDigest } from './checks/importDigest'
 import { javaGenerated } from './checks/javaGenerated'
 import { layout } from './checks/layout'
 import { metadata } from './checks/metadata'
+import { objBindings } from './checks/objBindings'
 import { overlaps } from './checks/overlaps'
 import { provenance } from './checks/provenance'
 import { references } from './checks/references'
@@ -19,7 +20,7 @@ const exactChecks: CheckModule[] = [importDigest, counts, references, blockstate
 
 const acceptanceIntegrity = createAcceptanceIntegrity(exactChecks)
 
-export const CHECKS: CheckModule[] = [acceptanceIntegrity, ...exactChecks, javaGenerated, animationDossier]
+export const CHECKS: CheckModule[] = [acceptanceIntegrity, ...exactChecks, javaGenerated, animationDossier, objBindings]
 
 /** Acceptance block written into every new job; frozen by digest at creation. */
 /** The checks a job created at `now` freezes: a check with a later `since` did not exist yet. */

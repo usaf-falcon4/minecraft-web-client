@@ -63,7 +63,8 @@ const list = (value: string | undefined) => (value ? value.split(/[\s,]+/).filte
 const printReport = (report: Report) => {
   for (const check of report.checks) {
     const waived = check.failures.filter(f => f.waived).length
-    console.log(`${check.status.toUpperCase().padEnd(6)} ${check.tier.padEnd(10)} ${check.id.padEnd(24)} ${check.passed}/${check.denominator}${waived ? ` (${waived} waived)` : ''}`)
+    const vacuous = check.status === 'vacuous' ? ' (vacuous: denominator 0)' : ''
+    console.log(`${check.status.toUpperCase().padEnd(8)} ${check.tier.padEnd(10)} ${check.id.padEnd(24)} ${check.passed}/${check.denominator}${waived ? ` (${waived} waived)` : ''}${vacuous}`)
     for (const failure of check.failures.filter(f => !f.waived).slice(0, 10)) console.log(`         - ${failure.subject}: ${failure.message}`)
     if (check.failures.filter(f => !f.waived).length > 10) console.log(`         ... ${check.failures.length - 10} more in report.json`)
   }
@@ -270,8 +271,9 @@ const main = async () => {
       const mismatched = results.filter(r => r.texelParity && !r.texelParity.passed)
       const verified = results.filter(r => r.texelParity).length
       const seamBroken = results.filter(r => r.animation && !r.animation.loopSeam)
-      console.log(`${results.length} capture(s) saved${unstable.length ? `; ${unstable.length} NOT deterministic across repeats` : ''}${seamBroken.length ? `; ${seamBroken.length} animation loop seam(s) broken` : ''}${values.verify ? `; texel parity ${verified - mismatched.length}/${verified} object(s)` : ''}`)
-      if (unstable.length || mismatched.length || seamBroken.length) process.exitCode = 1
+      const empty = results.filter(r => r.emptyRender)
+      console.log(`${results.length} capture(s) saved${unstable.length ? `; ${unstable.length} NOT deterministic across repeats` : ''}${seamBroken.length ? `; ${seamBroken.length} animation loop seam(s) broken` : ''}${empty.length ? `; ${empty.length} empty/transparent render(s)` : ''}${values.verify ? `; texel parity ${verified - mismatched.length}/${verified} object(s)` : ''}`)
+      if (unstable.length || mismatched.length || seamBroken.length || empty.length) process.exitCode = 1
       return
     }
     case 'waiver': {

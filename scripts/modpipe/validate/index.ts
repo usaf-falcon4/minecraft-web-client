@@ -79,7 +79,10 @@ export const runChecks = async (ctx: ValidationContext, allModules: CheckModule[
     }
     const failures = outcome.failures.map(f => ({ ...f, waived: isWaived(ctx.approvedWaivers, module.id, f.subject) }))
     const unwaived = failures.filter(f => !f.waived).length
-    const status: CheckStatus = failures.length === 0 ? 'pass' : unwaived === 0 ? 'waived' : 'fail'
+    // Denominator 0 means the check had nothing to inspect; mark vacuous so handoff/review cannot treat it as a silent pass.
+    const status: CheckStatus = outcome.denominator === 0 && failures.length === 0
+      ? 'vacuous'
+      : failures.length === 0 ? 'pass' : unwaived === 0 ? 'waived' : 'fail'
     results.push({
       id: module.id,
       tier: declared.get(module.id)?.tier ?? module.tier,
@@ -113,7 +116,15 @@ export const runChecks = async (ctx: ValidationContext, allModules: CheckModule[
     tier: group[0]!.tier,
     passed: group.reduce((sum, r) => sum + r.passed, 0),
     denominator: group.reduce((sum, r) => sum + r.denominator, 0),
-    status: (group.some(r => r.status === 'fail') ? 'fail' : group.some(r => r.status === 'waived') ? 'waived' : 'pass'),
+    status: (group.some(r => r.status === 'fail')
+      ? 'fail'
+      : group.every(r => r.status === 'vacuous')
+        ? 'vacuous'
+        : group.some(r => r.status === 'waived')
+          ? 'waived'
+          : group.some(r => r.status === 'vacuous')
+            ? 'vacuous'
+            : 'pass'),
   }))
 
   const objects: Record<string, CheckStatus> = {}

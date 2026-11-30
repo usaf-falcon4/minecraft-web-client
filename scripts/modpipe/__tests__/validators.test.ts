@@ -35,8 +35,10 @@ describe('positive path', () => {
   it('passes every exact check on a clean batch and keeps unknown tier visible', async () => {
     const jobId = await setupJob()
     const report = await validateJob(jobId)
-    const failing = report.checks.filter(c => c.tier === 'exact' && c.status !== 'pass')
+    // Vacuous (denominator 0) is visible but not a failure; only `fail` blocks acceptance.
+    const failing = report.checks.filter(c => c.tier === 'exact' && c.status === 'fail')
     expect(failing.map(c => `${c.id}: ${JSON.stringify(c.failures)}`)).toEqual([])
+    expect(report.checks.some(c => c.status === 'vacuous')).toBe(true)
     expect(report.passed).toBe(true)
     expect(check(report, 'java-generated-content')).toMatchObject({ tier: 'unknown', status: 'fail', passed: 0 })
     expect(Object.values(report.objects).every(s => s === 'pass')).toBe(true)

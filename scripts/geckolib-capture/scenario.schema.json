@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://minecraft-web-client.local/schemas/mcref-scenario-v1.json",
+  "title": "mcref scenario",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "mcref-scenario-v1" },
+    "world": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "default": "capture-world" },
+        "seed": { "type": ["string", "integer"] },
+        "flat": { "type": "boolean", "default": true },
+        "cheats": { "type": "boolean", "default": true },
+        "gamemode": { "type": "string", "enum": ["creative", "survival", "adventure"], "default": "creative" },
+        "gamerules": { "type": "object", "additionalProperties": { "type": ["string", "boolean", "number"] } }
+      }
+    },
+    "setup": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["op"],
+        "properties": {
+          "op": { "type": "string", "enum": ["fill", "summon", "structure", "time", "weather", "tp"] },
+          "args": { "type": "object", "additionalProperties": true }
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "recordTicks"],
+        "properties": {
+          "id": { "type": "string" },
+          "entity": { "type": "string" },
+          "clip": { "type": "string" },
+          "transitionTicks": { "type": "integer", "minimum": 0 },
+          "recordTicks": { "type": "integer", "minimum": 1 },
+          "fromClip": { "type": ["string", "null"] },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["op"],
+              "properties": {
+                "op": { "type": "string", "enum": ["use", "attack", "interact", "move", "wait"] },
+                "args": { "type": "object", "additionalProperties": true }
+              }
+            }
+          },
+          "record": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["geckolib-bones", "entity-motion", "sound-events", "block-digest", "screenshot"]
+            },
+            "default": ["geckolib-bones"]
+          },
+          "tolerances": {
+            "type": "object",
+            "additionalProperties": { "type": "number" }
+          }
+        }
+      }
+    },
+    "compare": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "heldOutFraction": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.5 },
+        "maxAbsError": { "type": "number", "minimum": 0 },
+        "kinds": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["pose", "series", "events", "grid", "image"] }
+        }
+      }
+    }
+  },
+  "required": ["steps"]
+}

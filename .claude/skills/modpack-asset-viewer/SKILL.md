@@ -35,8 +35,10 @@ Without a dev server, the page offers "Open package folder…" (File System Acce
 | texture-mcmeta | Animation sidecars play at 50 ms per tick with a scrub slider; `interpolate` blends towards the next frame. Behaviour sidecars (`fusion`, `glowsections`, `colors`, `liminals`, `void_worm`) show raw JSON, and say they need runtime code. |
 | model-mqo | Normal-shaded meshes with a parts table. The part names are what MCHeli definitions animate. Textures are not applied. |
 | ponder, model-tcn | Binary; the viewer shows a note. Evidence is the `format-wellformed` result and the dossier. |
-| model-obj | Geometry with normal shading only; MTL textures are not applied (say so in evidence). |
+| model-obj | Geometry with normal shading only; MTL textures are not applied (say so in evidence). Wait for `__modpackViewer.state === 'ready'` (or use `modpipe capture`) before judging a missing render — a still-loading canvas is not evidence of failure. OBJ library cards now use the same reset-camera / save-capture path as block views when the viewer exposes parts. |
 | sound, lang, other | Playback, key/value table, raw JSON. |
+
+**Ready state:** never conclude a render is missing while `window.__modpackViewer.state` is `loading`. Wait for `ready`, or run `pnpm modpipe capture` which already waits. A fully transparent capture or a model with zero faces fails the capture CLI.
 
 The Validation panel lists report failures attributed to the object; the Manifest record panel shows ids, hashes, image info and rights.
 

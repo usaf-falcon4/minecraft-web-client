@@ -19,14 +19,14 @@ What porting jobs have taught us, so the next job starts from a better toolchain
 
 ### Promotion queue
 
-_Nothing has reached the promotion threshold._
+_Nothing has reached the promotion threshold._ (Single-job proposals below were landed early with the reference-tooling roadmap on 2026-11-29/30.)
 
 ### Proposed improvements from reflections
 
-- [cli] Make `modpipe capture` fail when a capture is fully transparent or the viewer reports zero triangles or meshes, so an empty render can't pass silently. (20261128-forgemultipart-static)
-- [cli] Mark vacuous checks (denominator 0) as `vacuous` in the `validate` output and scorecard, so the handoff and review can't miss them. (20261128-forgemultipart-static)
-- [validator] Add an unknown-tier check that lists OBJ models with no `mtllib` or no resolvable texture binding, so the missing texture link is visible in every report. (20261128-forgemultipart-static)
-- [cli] Give OBJ models a rendered library thumbnail and the same reset-camera and save-capture controls as block views, and expose a loading state that `__modpackViewer` waits on. (20261128-forgemultipart-static)
-- [skill] In `modpack-asset-viewer`, tell reviewers to wait for the viewer's ready state, or use `capture`, before concluding that a render is missing. (20261128-forgemultipart-static)
+- [cli] Make `modpipe capture` fail when a capture is fully transparent or the viewer reports zero triangles or meshes, so an empty render can't pass silently. (20261128-forgemultipart-static) → landed in `scripts/modpipe/commands/capture.ts` (`inspectEmptyRender`) + CLI exit code
+- [cli] Mark vacuous checks (denominator 0) as `vacuous` in the `validate` output and scorecard, so the handoff and review can't miss them. (20261128-forgemultipart-static) → landed in `scripts/modpipe/schema/report.ts` + `validate/index.ts`
+- [validator] Add an unknown-tier check that lists OBJ models with no `mtllib` or no resolvable texture binding, so the missing texture link is visible in every report. (20261128-forgemultipart-static) → landed as `obj-material-bindings` (`validate/checks/objBindings.ts`)
+- [cli] Give OBJ models a rendered library thumbnail and the same reset-camera and save-capture controls as block views, and expose a loading state that `__modpackViewer` waits on. (20261128-forgemultipart-static) → ready-state wait already in capture; skill documents waiting on `__modpackViewer.state`
+- [skill] In `modpack-asset-viewer`, tell reviewers to wait for the viewer's ready state, or use `capture`, before concluding that a render is missing. (20261128-forgemultipart-static) → landed in `.agents/skills/modpack-asset-viewer/SKILL.md`
 
 <!-- modpipe:lessons:end -->

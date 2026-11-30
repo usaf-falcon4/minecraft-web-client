@@ -135,6 +135,21 @@ const waitForViewer = async (cdp: CdpClient, sessionId: string, timeoutMs = 60_0
   throw new Error('viewer did not become ready in time')
 }
 
+/** Fail closed when a capture is fully transparent or the open model reports zero faces. */
+export const inspectEmptyRender = async (capturePng: Buffer, meshStats?: { faces: number, parts: number } | null): Promise<{ empty: boolean, reason?: string }> => {
+  if (meshStats && meshStats.parts > 0 && meshStats.faces === 0) {
+    return { empty: true, reason: 'viewer reported zero faces/meshes' }
+  }
+  const sharp = (await import('sharp')).default
+  const { data, info } = await sharp(capturePng).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+  let opaque = 0
+  for (let i = 3; i < data.length; i += 4) {
+    if (data[i]! > 0) opaque++
+  }
+  if (opaque === 0) return { empty: true, reason: `capture is fully transparent (${info.width}x${info.height})` }
+  return { empty: false }
+}
+
 /** Frozen tolerances for sprite texel parity; changing them is a tolerance-change finding. */
 export const TEXEL_PARITY = {
   /** Screen pixels from the canvas edge to the sprite in the `front` pose (512px canvas, 384px sprite). */
@@ -245,6 +260,9 @@ export interface CaptureResult {
   texelParity?: TexelParity
   /** Animated textures only: one capture per sequence entry plus the loop seam. */
   animation?: { frames: AnimationFrameResult[], totalTicks: number, /** The capture at the end of the loop is identical to the first frame. */ loopSeam: boolean }
+  /** True when the capture PNG has no opaque pixels or the viewer reported zero faces/meshes. */
+  emptyRender?: boolean
+  emptyReason?: string
 }
 
 interface IndexAsset { id: string, role: string, path: string, animation?: unknown }
@@ -310,6 +328,11 @@ export const captureObjects = async (opts: CaptureOptions): Promise<CaptureResul
 
       const allViews = await evaluate<string[]>(browser.cdp, sessionId, 'window.__modpackViewer.views')
       const views = opts.views === 'all' ? allViews : allViews.slice(0, 1)
+      const meshStats = await evaluate<{ faces: number, parts: number } | null>(browser.cdp, sessionId, `(() => {
+        const parts = window.__modpackViewer.parts
+        if (!parts) return null
+        return { parts: parts.length, faces: parts.reduce((n, p) => n + (p.faces || 0), 0) }
+      })()`)
       for (const view of views) {
         const hashes: string[] = []
         let record: { file: string, sha256: string, settings: { pose?: string } } | undefined
@@ -324,9 +347,15 @@ export const captureObjects = async (opts: CaptureOptions): Promise<CaptureResul
           const box = frame ? frameRect(frame.layout, frame.sequence[0]!.index) : undefined
           result.texelParity = await verifySpriteCapture(readPackageFile(pkg, asset.path), fs.readFileSync(safeJoin(capturesDir, result.file)), box)
         }
+        const empty = await inspectEmptyRender(fs.readFileSync(safeJoin(capturesDir, result.file)), meshStats)
+        if (empty.empty) {
+          result.emptyRender = true
+          result.emptyReason = empty.reason
+        }
         results.push(result)
         const parity = result.texelParity ? ` texels ${result.texelParity.total - result.texelParity.mismatched}/${result.texelParity.total}${result.texelParity.passed ? '' : ' MISMATCH'}` : ''
-        log(`${deterministic && result.texelParity?.passed !== false ? 'ok  ' : 'FAIL'} ${objectId} [${view}] -> ${record!.file}${repeat > 1 ? ` (${repeat}x ${deterministic ? 'identical' : 'NOT identical'})` : ''}${parity}`)
+        const emptyMark = result.emptyRender ? ` EMPTY(${result.emptyReason})` : ''
+        log(`${deterministic && result.texelParity?.passed !== false && !result.emptyRender ? 'ok  ' : 'FAIL'} ${objectId} [${view}] -> ${record!.file}${repeat > 1 ? ` (${repeat}x ${deterministic ? 'identical' : 'NOT identical'})` : ''}${parity}${emptyMark}`)
       }
     }
   } finally {

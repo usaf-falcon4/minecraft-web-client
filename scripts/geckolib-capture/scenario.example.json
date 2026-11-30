@@ -1,0 +1,41 @@
+{
+  "schema": "mcref-scenario-v1",
+  "world": {
+    "name": "capture-world",
+    "seed": "20261129",
+    "flat": true,
+    "cheats": true,
+    "gamemode": "creative",
+    "gamerules": { "doDaylightCycle": false, "doMobSpawning": false }
+  },
+  "setup": [
+    { "op": "time", "args": { "value": 6000 } },
+    { "op": "weather", "args": { "value": "clear" } }
+  ],
+  "steps": [
+    {
+      "id": "bat-idle",
+      "entity": "geckolibcapture:bat_capture",
+      "clip": "animation.bat.idle",
+      "transitionTicks": 5,
+      "recordTicks": 200,
+      "fromClip": null,
+      "record": ["geckolib-bones", "entity-motion", "sound-events"],
+      "tolerances": { "rotationDeg": 0.5, "position": 0.01 }
+    },
+    {
+      "id": "bat-spin",
+      "entity": "geckolibcapture:bat_capture",
+      "clip": "animation.bat.spin",
+      "transitionTicks": 5,
+      "recordTicks": 200,
+      "fromClip": "animation.bat.idle",
+      "record": ["geckolib-bones", "entity-motion"]
+    }
+  ],
+  "compare": {
+    "heldOutFraction": 0.5,
+    "maxAbsError": 0.5,
+    "kinds": ["pose", "series", "events"]
+  }
+}

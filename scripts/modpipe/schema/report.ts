@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { SCHEMA_VERSION, checkDimensionSchema, checkTierSchema } from './common'
 
-export const checkStatusSchema = z.enum(['pass', 'fail', 'waived'])
+export const checkStatusSchema = z.enum(['pass', 'fail', 'waived', 'vacuous'])
 export type CheckStatus = z.infer<typeof checkStatusSchema>
 
 export const checkFailureSchema = z.object({

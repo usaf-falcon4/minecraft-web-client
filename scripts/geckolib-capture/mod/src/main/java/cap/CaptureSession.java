@@ -123,20 +123,24 @@ public final class CaptureSession {
         }
         index = 0;
         wait = 0;
+        WorldBootstrap.reset();
         stage = Stage.WAIT_WORLD;
         LOG.info("geckolib capture queue has {} steps, output {}", queue.steps.size(), out);
     }
 
-    private static void waitWorld(Minecraft mc) {
-        if (mc.player != null && mc.level != null && mc.getSingleplayerServer() != null) {
+    private static void waitWorld(Minecraft mc) throws IOException {
+        if (WorldBootstrap.ready(mc)) {
             wait = 0;
             stage = Stage.PLACE;
             return;
         }
-        if (!worldLoadStarted && wait > 40 && mc.screen != null && mc.getOverlay() == null && mc.level == null) {
+        if (wait > 40) {
             worldLoadStarted = true;
-            LOG.info("loading capture-world");
-            mc.createWorldOpenFlows().loadLevel(mc.screen, "capture-world");
+            WorldBootstrap.ensureWorld(mc, queue == null ? null : queue.world, out);
+            if (out != null && java.nio.file.Files.exists(out.resolve("CREATE_WORLD_NEEDED.txt"))) {
+                fail(mc, "capture world missing; see CREATE_WORLD_NEEDED.txt");
+                return;
+            }
         }
         if (++wait > WORLD_TIMEOUT) fail(mc, "no singleplayer world became ready");
     }
@@ -154,6 +158,13 @@ public final class CaptureSession {
         begun = false;
         removed = false;
         look(mc);
+        if (step.model() == null) {
+            // Motion/sound/screenshot-only step: no GeckoLib subject to place.
+            placed = null;
+            wait = 0;
+            stage = Stage.WAIT_SAMPLE;
+            return;
+        }
         if (step.model().block) {
             placed = new BlockPos(sx, sy, sz);
             BlockPos pos = placed;
@@ -185,18 +196,41 @@ public final class CaptureSession {
     private static void waitSample(Minecraft mc) throws IOException {
         look(mc);
         CaptureQueue.Step step = active();
-        if (step != null && present(mc, step)) {
-            if (!begun) {
-                CaptureLog.begin(out, step.model().id(), step.clip());
-                begun = true;
-            }
-            if (CaptureLog.lines() > 0) {
-                wait = 0;
-                stage = Stage.RECORD;
-                return;
-            }
+        if (step == null) {
+            fail(mc, "waitSample without a step");
+            return;
         }
-        if (++wait > SAMPLE_TIMEOUT) fail(mc, "no bone samples for " + (step == null ? "step" : step.clip()));
+        boolean needsSubject = step.model() != null;
+        if (needsSubject && !present(mc, step)) {
+            if (++wait > SAMPLE_TIMEOUT) fail(mc, "no samples for " + step.id());
+            return;
+        }
+        if (!begun) {
+            beginRecorders(step);
+            begun = true;
+        }
+        if (step.records("geckolib-bones") && needsSubject && CaptureLog.lines() == 0) {
+            if (++wait > SAMPLE_TIMEOUT) fail(mc, "no bone samples for " + step.id());
+            return;
+        }
+        wait = 0;
+        stage = Stage.RECORD;
+    }
+
+    private static void beginRecorders(CaptureQueue.Step step) throws IOException {
+        if (step.records("geckolib-bones") && step.model() != null && step.clip() != null) {
+            CaptureLog.begin(out, step.model().id(), step.clip());
+        }
+        if (step.records("entity-motion")) MotionRecorder.begin(out, step.id());
+        if (step.records("sound-events")) SoundRecorder.begin(out, step.id());
+    }
+
+    private static void finishRecorders(CaptureQueue.Step step) throws IOException {
+        if (step.records("geckolib-bones") && step.clip() != null) {
+            CaptureLog.finish(step.clip(), step.fromClip(), step.transitionTicks());
+        }
+        MotionRecorder.close();
+        SoundRecorder.close();
     }
 
     private static void record(Minecraft mc) throws IOException {
@@ -206,13 +240,22 @@ public final class CaptureSession {
             fail(mc, "recording without a step");
             return;
         }
-        if (CaptureLog.lines() >= step.recordTicks()) {
-            CaptureLog.finish(step.clip(), step.fromClip(), step.transitionTicks());
+        SoundRecorder.setTick(wait);
+        if (step.records("entity-motion") && step.model() != null && !step.model().block && mc.level != null) {
+            for (CaptureEntity entity : mc.level.getEntities(step.model().entityType(), area(), found -> true)) {
+                MotionRecorder.tick(entity, wait);
+            }
+        } else if (step.records("entity-motion") && mc.player != null) {
+            MotionRecorder.tick(mc.player, wait);
+        }
+        int samples = step.records("geckolib-bones") ? CaptureLog.lines() : (step.records("entity-motion") ? MotionRecorder.lines() : wait + 1);
+        if (samples >= step.recordTicks()) {
+            finishRecorders(step);
             stage = Stage.REMOVE;
             return;
         }
         int budget = step.recordTicks() * 5 + SAMPLE_TIMEOUT;
-        if (++wait > budget) fail(mc, "timed out recording " + step.clip() + " with " + CaptureLog.lines() + " samples");
+        if (++wait > budget) fail(mc, "timed out recording " + step.id() + " with " + samples + " samples");
     }
 
     private static void remove(Minecraft mc) {
@@ -223,19 +266,22 @@ public final class CaptureSession {
             return;
         }
         if (!removed) {
-            if (step.model().block) {
+            if (step.model() == null) {
+                removed = true;
+            } else if (step.model().block) {
                 BlockPos pos = placed;
                 server.execute(() -> {
                     if (pos != null) server.overworld().setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
                 });
+                removed = true;
             } else {
                 EntityType<CaptureEntity> type = step.model().entityType();
                 AABB box = area();
                 server.execute(() -> {
                     for (CaptureEntity entity : server.overworld().getEntities(type, box, found -> true)) entity.discard();
                 });
+                removed = true;
             }
-            removed = true;
         }
         wait = 0;
         stage = Stage.WAIT_GONE;
@@ -243,7 +289,7 @@ public final class CaptureSession {
 
     private static void waitGone(Minecraft mc) throws IOException {
         CaptureQueue.Step step = active();
-        if (step == null || !present(mc, step)) {
+        if (step == null || step.model() == null || !present(mc, step)) {
             index++;
             begun = false;
             removed = false;
@@ -261,7 +307,7 @@ public final class CaptureSession {
     }
 
     private static boolean present(Minecraft mc, CaptureQueue.Step step) {
-        if (mc.level == null) return false;
+        if (mc.level == null || step.model() == null) return false;
         if (step.model().block) {
             return placed != null && mc.level.getBlockState(placed).is(CaptureMod.BOTARIUM_BLOCK.get());
         }
