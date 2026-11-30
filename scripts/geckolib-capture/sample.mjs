@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Expected GeckoLib bone values per tick for one clip, from the geometry and animation JSON alone.
-// Usage: node sample.mjs <geo.json> <animation.json> <clip> <maxTick> [--offset=-1.8] > out.jsonl
+// Usage: node sample.mjs <geo.json> <animation.json> <clip> <maxTick> [--offset=N] > out.jsonl
 // Output lines follow capture-v1 rows: {tick, bones: {name: [rx, ry, rz, px, py, pz, sx]}} in captured units.
 import fs from 'node:fs';
 import { compileMolang, AXIS_SIGN, restRotations } from './compare.mjs';

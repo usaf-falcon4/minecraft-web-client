@@ -66,6 +66,7 @@ public final class CaptureSession {
         if (event.phase != TickEvent.Phase.END) return;
         if (stage == Stage.IDLE || stage == Stage.DONE || stage == Stage.FAILED) return;
         Minecraft mc = Minecraft.getInstance();
+        keepRunning(mc);
         try {
             switch (stage) {
                 case LOAD -> load(mc);
@@ -79,6 +80,21 @@ public final class CaptureSession {
             }
         } catch (RuntimeException | IOException e) {
             fail(mc, e.getMessage() == null ? e.toString() : e.getMessage());
+        }
+    }
+
+    @SubscribeEvent
+    public static void onRender(TickEvent.RenderTickEvent event) {
+        if (event.phase != TickEvent.Phase.START) return;
+        if (stage == Stage.IDLE || stage == Stage.LOAD || stage == Stage.DONE || stage == Stage.FAILED) return;
+        keepRunning(Minecraft.getInstance());
+    }
+
+    /** World load reloads options, and a lost-focus pause freezes the entity clock the capture is reading. */
+    private static void keepRunning(Minecraft mc) {
+        mc.options.pauseOnLostFocus = false;
+        if (mc.player != null && mc.level != null && mc.isPaused()) {
+            mc.setScreen(null);
         }
     }
 
