@@ -88,7 +88,7 @@ let source: ViewerSource | undefined
 let activeScene: ObjectScene | undefined
 let disposeGraphicsDemo: (() => void) | undefined
 
-const header = (pkg?: ViewerPackage, extra?: Child) => h('header', {}, h('h1', {}, 'Modpack asset viewer'), h('span', { className: 'muted' }, source?.kind === 'file-system' ? 'local folder (read-only, no vanilla, no capture)' : 'dev server'), source && source.packages.length > 1 && (() => {
+const header = (pkg?: ViewerPackage, extra?: Child) => h('header', {}, h('h1', {}, 'Modpack asset viewer'), h('a', { href: '?playable=1' }, 'Playable slices'), h('span', { className: 'muted' }, source?.kind === 'file-system' ? 'local folder (read-only, no vanilla, no capture)' : 'dev server'), source && source.packages.length > 1 && (() => {
   const select = h('select', { onchange: (e: Event) => navigate({ package: (e.target as HTMLSelectElement).value }) }, h('option', { value: '' }, 'choose package…'), ...source.packages.map(p => h('option', { value: p.dir, ...p.dir === pkg?.dir ? { selected: true } : {} }, p.dir)))
   return select
 })(), pkg && h('a', { href: `?package=${encodeURIComponent(pkg.dir)}`, onclick (e: Event) { e.preventDefault(); navigate({ package: pkg.dir }) } }, 'library'), pkg?.job && h('span', { className: 'muted' }, `job ${pkg.manifest.source.jobId}: ${pkg.job.status}${pkg.job.verdict ? ` (${pkg.job.verdict})` : ''}`), extra)
@@ -503,7 +503,7 @@ const route = async () => {
   for (const key of params.keys()) params.delete(key)
   for (const [key, value] of current) params.set(key, value)
   try {
-    if (params.get('graphics-demo') === '1' || (!params.has('package') && !params.has('library'))) {
+    if (params.get('graphics-demo') === '1' || params.get('playable') === '1' || (!params.has('package') && !params.has('library'))) {
       automation.state = 'error'
       automation.error = 'Graphics demo uses window.__graphicsDemo, separately from modpack capture.'
       const { mountGraphicsDemo } = await import('./graphicsDemo')

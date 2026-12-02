@@ -34,6 +34,7 @@
     "check-bundled-duplicates": "node scripts/findBundledDuplicateDeps.mjs",
     "modpipe": "tsx scripts/modpipe/cli.ts",
     "test-modpipe": "vitest run --config scripts/modpipe/vitest.config.ts",
+    "test-ingame": "vitest run --config scripts/ingame/vitest.config.ts && vitest run --config vitest.config.ts modpackViewer/playableShelf.test.ts",
     "mcref": "tsx scripts/mcref/cli.ts",
     "test-mcref": "vitest run --config scripts/mcref/vitest.config.ts",
     "workbench": "tsx scripts/workbench/cli.ts",

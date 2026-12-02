@@ -7,6 +7,7 @@ import type { ObjectPreview } from './objectPreviewTypes'
 import { connectDevServer, type ViewerSource, type ViewerPackage } from './source'
 import { loadPackagePreview } from './packagePreview'
 import { framePreviewObject } from './objectPreviewBounds'
+import { demoPlayableEntries, loadPlayablePreview, type PlayableEntry } from './playableShelf'
 
 interface WorkbenchCallbacks {
   select: (object?: THREE.Object3D) => { tracing: boolean, reason?: string, triangles?: number }
@@ -26,6 +27,7 @@ export const mountObjectWorkbench = (host: HTMLElement, callbacks: WorkbenchCall
   panel.setAttribute('aria-label', 'Minecraft objects and animations')
   const sourceSelect = el('select')
   sourceSelect.add(new Option('Vanilla · Java 1.21.4', 'vanilla'))
+  sourceSelect.add(new Option('Playable slices', 'playable'))
   const fields = el('div'); fields.className = 'object-picker'
   const labeled = (name: string, input: HTMLElement) => {
     const label = el('label'); label.className = 'demo-setting'
@@ -149,10 +151,13 @@ export const mountObjectWorkbench = (host: HTMLElement, callbacks: WorkbenchCall
       if (!entry) throw new Error('Choose an object from the catalog')
       selected = entry; objectSelect.value = entry.name
       loading = new AbortController()
+      const playable = (entry as PlayableEntry).playableKind ? entry as PlayableEntry : undefined
       const asset = activePackage?.manifest.assets.find(item => item.id === entry.name)
-      const loaded = await (kind === 'asset' && activePackage && packageSource && asset
-        ? loadPackagePreview(packageSource, activePackage, asset, loading.signal)
-        : kind === 'entity' ? loadEntityPreview({ ...entry, skinUrl: entry.name === 'player' ? localSkinUrl : undefined }, loading.signal, entry.name === 'wolf' && wolfQuality.value === 'hd' ? '/__graphics/wolf-hd.png' : undefined) : loadBlockItemPreview(entry, loading.signal))
+      const loaded = playable
+        ? loadPlayablePreview(playable)
+        : await (kind === 'asset' && activePackage && packageSource && asset
+          ? loadPackagePreview(packageSource, activePackage, asset, loading.signal)
+          : kind === 'entity' ? loadEntityPreview({ ...entry, skinUrl: entry.name === 'player' ? localSkinUrl : undefined }, loading.signal, entry.name === 'wolf' && wolfQuality.value === 'hd' ? '/__graphics/wolf-hd.png' : undefined) : loadBlockItemPreview(entry, loading.signal))
       if (ownGeneration !== generation || disposed) { loaded.dispose(); return }
       preview = loaded
       const group = framePreviewObject(loaded.object)
@@ -202,6 +207,15 @@ export const mountObjectWorkbench = (host: HTMLElement, callbacks: WorkbenchCall
     if (busy || disposed) throw new Error('Wait for the recording to finish')
     await packages; await catalog
     if (busy || disposed) throw new Error('Wait for the recording to finish')
+    if (id === 'playable') {
+      activePackage = undefined
+      sourceSelect.value = id; search.value = ''
+      entries = demoPlayableEntries()
+      category.replaceChildren(new Option('Playable objects', 'block'))
+      catalogNote.textContent = `${entries.length} slice objects. Needs-trace cards refuse to draw. Fixture logic is not a Java capture.`
+      await load('block', entries.find(entry => (entry as PlayableEntry).playableStatus === 'in-game')?.name)
+      return
+    }
     activePackage = id === 'vanilla' ? undefined : packageSource?.packages.find(pkg => pkg.dir === id)
     if (id !== 'vanilla' && !activePackage) throw new Error(`Built mod package ${id} is unavailable`)
     sourceSelect.value = id; search.value = ''

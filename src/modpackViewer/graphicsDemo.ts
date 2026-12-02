@@ -455,6 +455,9 @@ export const mountGraphicsDemo = (app: HTMLElement) => {
         update()
       },
     })
+    if (new URLSearchParams(location.search).get('playable') === '1') {
+      void objectControls.selectSource('playable').catch(showError)
+    }
   } catch (error) {
     automation.state = 'error'
     automation.error = error instanceof Error ? error.message : String(error)
