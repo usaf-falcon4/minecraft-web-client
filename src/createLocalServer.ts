@@ -1,4 +1,5 @@
 import { LocalServer } from './customServer'
+import { registerHostBlockCheck } from './ingame/hostRegistry'
 import { registerOpenCraft } from './opencraft/register'
 import { createWorldgenProvider } from './worldgen/datapack'
 import './worldgen/gamedata'
@@ -9,6 +10,8 @@ const { createMCServer } = require('flying-squid/dist')
 
 export const startLocalServer = (serverOptions) => {
   registerOpenCraft()
+  // Confirms any package cubes queued before this start are in the indexed block table.
+  registerHostBlockCheck()
   const { worldFolder } = serverOptions
   // The browser file system silently drops writes to read-only mounts; copies under /data are written even then.
   const readOnly = fsState.isReadonly && !(worldFolder?.startsWith('/data') && !fsState.inMemorySave)

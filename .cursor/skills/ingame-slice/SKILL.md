@@ -24,6 +24,17 @@ Run one function from `scripts/ingame/slice.ts` at a time. The next step reads t
 
 Do not invent slot counts or reactions. Author a scenario, capture it with `reference-rig` on the Java client, set `trace.fromJava`, then replay. A fixture digest stays labeled fixture.
 
+## Server adapter
+
+After `bind` matches a cube, register it on the local server before the world starts. Read the "Server adapter" section of `docs/modpack-parity-spec/INGAME_SLICE.md`.
+
+1. `queueHostBlocks(version, [{ name, displayName, subjectId, packageId, textureDigest }])` from `src/ingame/hostRegistry.ts`. The name has no colon. Call it before `startLocalServer` and before the first `MinecraftData(version)` in the process.
+2. `startLocalServer` already runs `registerHostBlockCheck` beside OpenCraft. A missing name throws.
+3. Place and save that block name through Flying Squid, then reload and read the same state id.
+4. Leave `scripts/ingame/slice.ts` on its in-memory world until that save round-trips.
+
+The texture digest is stored on the block row. The renderer does not draw it yet. The porter that extracts JAR bytes does not call `queueHostBlocks`.
+
 ## Viewer
 
 `?playable=1` on the asset viewer shows the ladder. Needs-trace cards do not draw.

@@ -36,6 +36,26 @@ The five steps are separate functions in `scripts/ingame/slice.ts`. Each one can
 
 Open the asset viewer with `?playable=1`, or choose **Playable slices** in the object source list. Library mode links there. Cards that need a trace refuse to draw and say why. The cube, sound, skin, effect, and fixture chest draw stand-in meshes. Those meshes are not the mod textures.
 
+## Server adapter
+
+The local server is Flying Squid, started from `src/createLocalServer.ts`. OpenCraft adds itself to Flying Squid's plugin list before `createMCServer`. Package cubes use that same list. `registerHostBlockCheck` is already called there. It only checks names that `queueHostBlocks` was given.
+
+The block table is `minecraft-data` for the world's version. In the browser that table is the restored copy behind `src/shims/minecraftData.ts`. In node tests it is the package's own data module. `queueHostBlocks` writes through whichever one this process loaded.
+
+A chunk saves a numeric state id. The id exists for the bot and the server when the cube is appended before the first `MinecraftData(version)` call in the process. Both sides then share one index. A cube queued after that call is in the raw table and absent from `blocksByName`, and the check throws.
+
+`queueHostBlocks(version, cubes)` assigns the next block id, state id, and item id. The name is the host name (`copper_chest`), lowercase letters, digits, and underscores. The package subject id (`voltz:cube/copper-chest`) and the texture sha256 are stored on the row as `hostSubjectId`, `hostPackageId`, and `hostTextureDigest`. A second call with the same subject returns the same ids. A vanilla name throws. The renderer does not read the texture digest yet. This step is what lets a save keep the id.
+
+Agent order, one accepted cube:
+
+1. Read the closed package. Take one cube whose file hashes `bind` already matched. Leave JAR bytes with modpipe.
+2. Call `queueHostBlocks` with the world version and `{ name, displayName, subjectId, packageId, textureDigest }`. Do this before `startLocalServer` and before any other load of that version.
+3. Start the local server. `registerHostBlockCheck` throws if the queued name is missing from `serv.mcData.blocksByName` or `itemsByName`.
+4. Place and save through the server with that block name. Reload the world and read the same state id back.
+5. Point the slice's `persist` at that save once step 4 round-trips. Until then, `scripts/ingame/slice.ts` still rehearses on its in-memory world.
+
+The image-drain porter does not call `queueHostBlocks`. Logic objects stay on `needs-trace` until a Java trace exists. Sound, skin, and effect ids are still the in-memory ladder. Only a cube gets a block row here.
+
 ## Commands
 
 ```bash
